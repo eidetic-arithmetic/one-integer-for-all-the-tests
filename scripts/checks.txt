@@ -1,0 +1,17 @@
+four values: 2401
+five values, joint split: 1250
+matrix order 2 words 16 joint 2
+matrix order 3 words 512 joint 6
+matrix order 4 words 65536 joint 24
+compatible idempotents through 500, hidden moments through 5
+CRT interactions k=2..7, one accepting extension k=2..4
+both IPS identities on 729 pairs
+K4 minimum worst split count 2
+unique AND extension, binary rows and even carry rule
+Walsh shear, all lifts modulo 9 and 25, rank-one feedback defect
+first repetition vs Pfaffian orders 2..6, mixed powers 0 0 0 -1800
+six-value histograms, K=2, mixed powers through five [0, 0, 0, 0, 0, 2160]
+legal six-point sets in [-10,10] 1716 patterns 10 exceptions 8
+one signing on four cells, Pfaffian prefix checks orders 2..4
+729 ternary quadratics, 9 derivative fibers and 81 address pairs
+private pin edits and complement propagation cycles 1..8

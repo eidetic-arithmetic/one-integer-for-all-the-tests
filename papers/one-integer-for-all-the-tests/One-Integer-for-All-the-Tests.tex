@@ -1,0 +1,3141 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=7.55in,paperheight=10.2in,margin=.88in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,microtype,fancyhdr}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,allcolors=MidnightBlue,pdftitle={One Integer for All the Tests},pdfauthor={Jason Gray}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape One integer for all the tests}
+\fancyhead[R]{\small\scshape Simultaneous arithmetic and Boolean complexity}
+\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem*{ident}{Expository identification}
+\newtheorem*{hypothesis}{External input}
+\newtheorem*{remark}{Scope}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\wt}{\mathcal{W}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\VP}{\mathsf{VP}}
+\newcommand{\VNP}{\mathsf{VNP}}
+\newcommand{\oa}[2]{\href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/#1/paper.pdf}{#2}}
+
+\title{\textbf{One Integer for All the Tests}\\[4pt]
+\large Common Witnesses, the Cost of the Last Missing Scalar,\\
+and the Freedom to Change the Computation}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{2026}
+
+\begin{document}
+\maketitle\vspace{-14pt}
+
+\begin{abstract}\footnotesize
+When can an ordinary computation be forced to pay for using a single
+integer language across several arithmetics simultaneously, even when
+every intermediate gate and representation may be redesigned? We study
+three distinct obligations: shared weighted-moment lifts of local tests,
+common short witnesses to coupled integer and modular constraints, and
+shared integer records decoded by both an exact user and a modular user.
+
+First, for the weighted row and column test on bit matrices, the minimum
+alphabet sizes allowing polynomial-size computation of the first one,
+two, and three weighted moments are four, five, and six, respectively.
+We construct an exact six-value lift using Pfaffian minor summation for
+first collisions, classify every six-value linear exception at the fourth
+weighted moment via a modulo-$3$ and modulo-$4$ divided-difference
+criterion, isolate the unique height-$6$ exceptional $\{1,3\}$ alphabet,
+and prove that a single coefficientwise square always recovers the
+permanent while every residual coloring has exponential flattening rank
+across all balanced cuts.
+
+Second, for two sparse constraint systems---integer parity-copy paths
+with private carries and disjoint modulo-$3$ sums---each system alone is
+trivially solvable, and allowing digit $2$ gives a linear-size common
+solution. Restricting the shared digits to $\{0,1\}$ compiles any
+Boolean verifier with linear overhead. By adding bounded-occurrence
+integer comparisons without adding any digit positions, using even a
+single $2$ forces at least $2/17$ of all shared positions to take value
+$2$. Under the external list-distinctness volume bound $\mathbf{V}$,
+returning any common solution with fewer than $2/17$ fraction of twos on
+solvable inputs requires superlinear unrestricted Boolean circuit size
+$\Omega(tN h^\sigma)$ and forces the same lower bound on three-block
+semantic quantified proofs.
+
+Third, when an arbitrary integer record of $h+r$ entries must serve both
+an exact integer user reading $x$ and a modular user reading $T(x)\bmod q$,
+we extract a linear feedback computation already modulo $9$ and prove an
+$\Omega(h\sqrt{\log N})$ arithmetic decoder lower bound for batched
+Walsh transforms under the external Fourier bound $\mathbf{F}$, even
+with linear storage surplus, exponentially small success fraction, and
+non-arithmetic transcripts, together with a one-digit bounded-degree
+defect bound and a sharp degree-$p$ Frobenius barrier. For $k$
+independent Hamiltonian cycle increments, $h+k$ scalars suffice at cost
+$O(k)$, whereas $h+k-1$ scalars force superpolynomial arithmetic decoder
+size at every sufficiently large modulus under the external inputs
+$\mathbf{E}$ and $\mathbf{O}$ (and without $\mathbf{E}$ at minimum width
+$r=0$). This paper develops a shared-record and simultaneous-test
+lower-bound theory and universal-ceiling reformulation; it is neither an
+independent proof of $\VP \neq \VNP$ nor a proof of $\mathsf{P} \neq
+\mathsf{NP}$.
+\end{abstract}
+
+\vspace{-10pt}\setcounter{tocdepth}{1}
+\begingroup\scriptsize
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2em}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{Introduction and headline results}\label{sec:intro}
+
+Suppose a computational task is easy in each arithmetic separately,
+including over the integers. If the task is merely to compute a fixed
+integer polynomial together with its reductions modulo several primes,
+then the integer straight-line program already serves every user gate by
+gate through ring homomorphisms, and separate answers can simply be
+computed side by side. The question becomes genuinely nontrivial only
+when all intermediate gates may be freely redesigned, yet some returned
+object---an integer value used in weighted sums, a common witness vector,
+or a compact integer record---must simultaneously serve incompatible
+arithmetic obligations.
+
+This paper establishes a systematic theory of such simultaneous
+obligations across algebraic circuits, tensor networks, read-once and
+decomposable Boolean representations, unrestricted Boolean circuits, and
+proof systems. A central theme is the sharp separation between what is
+forced unconditionally by algebra and combinatorics and what follows
+quantitatively when combined with named external complexity bounds.
+
+\subsection*{Honest scope and external inputs}
+
+All algebraic identities, reductions, compilers, classification theorems,
+rank bounds, and structured-model lower bounds (including the exponential
+bounds for tensor trees, read-once branching programs, and DNNFs) are
+proved unconditionally in this paper. Quantitative superlinear or
+superpolynomial lower bounds for \emph{unrestricted} Boolean or
+arithmetic circuits combine these unconditional reductions with four
+explicitly named external inputs, labeled $\mathbf{V}$, $\mathbf{F}$,
+$\mathbf{O}$, and $\mathbf{E}$ throughout:
+
+\begin{itemize}
+\item \textbf{External input $\mathbf{V}$ (Batched list-distinctness volume, \cite[Theorem 2.2]{volume}):}
+For each fixed finite field, $N = 2h \cdot 2^h$, large $h$, and
+$1 \le t \le 2^h$, every trivalent binary-index tensor network computing
+the $t$-fold distinctness tensor $D_h^{\otimes t}$ has volume exceeding
+$tN h^\sigma$ for an absolute constant $\sigma > 0$.
+\item \textbf{External input $\mathbf{F}$ (Robust finite Fourier feedback bound, \cite[Theorem 1.2]{fft}):}
+Over any field of characteristic different from $2$, if a direct sum $T$
+of $J$ unnormalized Walsh matrices of order $N = 2^a$ ($h = JN$) is
+written as a unique-solution binary linear feedback computation plus an
+error of rank at most $\beta h$ and a sparse error supported on at most
+$\eta h \cdot 2^{\sqrt{\log_2 N}/8}$ entries, then the feedback
+computation requires at least $c h\sqrt{\log_2 N}$ scalar states, where
+$c, \beta, \eta > 0$ are absolute constants.
+\item \textbf{External input $\mathbf{O}$ (Border circuit lower bounds for $\mathrm{HC}_n$ and $\per_n$, \cite[Theorem 1.1]{circuit}):}
+With $L(n) = (\log n)^2 / (\log\log n)^2$, the degree-component border
+circuit complexity of the directed Hamiltonian cycle polynomial
+$\mathrm{HC}_n$ over every fixed characteristic, and of the permanent
+$\per_n$ outside characteristic $2$, is at least $\exp(c L(n))$ for an
+absolute constant $c > 0$.
+\item \textbf{External input $\mathbf{E}$ (Complex component extraction):}
+Suppose a system of polynomial equations over $\C$ presented by an
+arithmetic circuit of total size $S$ (counting variables and equations)
+has an irreducible component dominating the input space $X$ on which a
+distinguished coordinate equals a polynomial $f(X)$ of degree $d$. Then
+$f$ has complex border circuit complexity at most $\poly(S + d + 1)$.
+\end{itemize}
+
+\begin{remark}
+Inputs $\mathbf{V}$, $\mathbf{F}$, and $\mathbf{O}$ are taken from
+preprints~\cite{volume,fft,circuit}, and $\mathbf{E}$ is an explicit
+geometric extraction hypothesis used only when positive storage surplus
+$r > 0$ is permitted in Section~\ref{sec:last} (at minimum width $r=0$,
+Proposition~\ref{prop:inverse} avoids $\mathbf{E}$ completely). We do
+not independently verify these external inputs. Moreover, the hard
+unrestricted Boolean instances under $\mathbf{V}$ lie in $\mathsf{P}$,
+while the universal ceiling problem is $\mathsf{NP}$-complete. Thus this
+paper provides a shared-record and simultaneous-test lower-bound theory
+and a universal-ceiling reformulation; it is neither an independent
+proof of $\VP \neq \VNP$ nor a proof of $\mathsf{P} \neq \mathsf{NP}$.
+\end{remark}
+
+\subsection*{Unconditional headline theorems}
+
+\begin{mainthm}[Weighted-moment thresholds, Pfaffian signing, and fourth-moment classification]\label{main:A}
+Consider the row and column predicates $R, C \colon \bits^{n^2} \to \bits$
+on $n \times n$ bit matrices, with paired-weight operator $\wt$ of~\eqref{eq:weights}
+and joint polynomial $J = \wt(RC)$ projecting to $\per_n$.
+\begin{enumerate}
+\item \emph{Four values vs.\ all finite quotients (Theorems~\ref{thm:four} and~\ref{thm:finite}):}
+For every answer-only integral lift $a(x) \equiv R(x) \pmod 2$,
+$a(x) \equiv C(x) \pmod 3$, the first two weighted moments $A_1, A_2$
+together with the easy polynomials $B_\varnothing, B_1, B_2$ linearly
+recover $J$ over $\Q$ with $O(1)$ extra gates. In contrast, there is a
+single coherent family of idempotent records over all $\Z/m\Z$ ($m \ge 2$)
+and all $\Z_p$ whose every positive weighted moment is computed from
+$B_1, B_2$ in three gates; no integer lift induces this family once a
+mixed profile occurs.
+\item \emph{Five and six values (Theorems~\ref{thm:five}, \ref{thm:delay}, Lemma~\ref{lem:first}, and Theorem~\ref{thm:sixanswer}):}
+There is a five-value integral lift in $[-8,8]$ (using the permutation
+sign $S$) with polynomial-size integer circuits for $A_1, A_2$, while
+for every lift taking at most five values, $A_1, A_2, A_3$ linearly
+recover $\per_n$. Using Pfaffian minor summation to sign first column
+collisions, there is an explicit six-value lift in $\{-8,-6,-3,4,7,9\}$
+whose first three weighted moments have polynomial-size integer circuits
+and whose fourth moment recovers $\per_n$ with mixed coefficient $-1800$.
+For any lift with three fixed nonjoint values and $t$ joint values,
+moments through $t+1$ recover $J$ unless $t \equiv -1 \pmod 6$.
+\item \emph{Complete fourth-moment classification and residual rank (Theorems~\ref{thm:classification}, \ref{thm:onejoin}, and~\ref{thm:rawfailure}):}
+For every six-value integral lift, the first four weighted moments
+linearly recover $J$ unless both split cells share one fixed parity bit
+$R$ and opposite ternary residues $C$ (a parity-split exclusion proved
+modulo $4$) and satisfy the two rational annihilator equations~\eqref{eq:ann2}.
+Below integer height $6$ no linear exception exists; at height $6$ the
+unique exception is $E_1 = (-6,-5,-2,0,3,4)$, whose scaled residual
+deviation~\eqref{eq:deviations} takes values $\{1,3\}$. For every
+six-value lift, a single coefficientwise square $\odot$ on one split
+cell recovers $\per_n$, and for every coloring on failed injections in
+any exceptional alphabet, the residual paired-weight tensor has complex
+flattening rank $2^{\Omega(n)}$ across every balanced cut of the $n^2$
+raw sites.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[Universal compilers, structured exponential separations, and robust $2/17$ carry propagation]\label{main:B}
+\leavevmode
+\begin{enumerate}
+\item \emph{Universal local compiler and delay hierarchy (Theorems~\ref{thm:compiler} and~\ref{thm:chain}, Proposition~\ref{prop:newton}):}
+Every Boolean circuit $V$ of size $s$ on $r$ inputs compiles to two
+disjoint constant-arity tests on $O(s+r)$ bits whose joint polynomial
+$J$ projects with multiplicity $1$ to the accepting-input generating
+polynomial~\eqref{eq:accept}. For any $k \ge 2$, subdivision produces
+$k$ families on $O(k(s+r))$ bits whose proper conjunctions all have
+linear-size circuits while every affine CRT lift recovers $B_{[k]}$ at
+moment $k$, and every arbitrary answer-only lift recovers $B_{[k]}$ by
+moment $2^{k-1}$.
+\item \emph{Exponential first-use and read-once separations (Theorems~\ref{thm:layout}, \ref{thm:errors}, \ref{thm:bool}, \ref{thm:packing}, and~\ref{thm:address}):}
+On a bounded-degree expander with $m = dn$ ports, every integral lift of
+vertex-equality mod $2$ and edge-equality mod $3$ has rational flattening
+rank at least $2^{\rho m}$ across every balanced cut (surviving
+simultaneous divisible and Frobenius-norm errors), forcing $2^{\Omega(m)}$
+width for every read-once oblivious algebraic branching program and
+every binary tensor tree, while each prime separately has constant width.
+For the independent-set variant, every free BDD and every DNNF deciding
+$R \land C$ has size $2^{\Omega(m)}$, whereas an unrestricted linear-size
+Boolean circuit computes $(R,C)$. Conversely, terminal cut-packing
+demands alone admit a universal $O(m)$-size graph. For the paired-weight
+address subexperiment, fixed-degree $\F_2$ decoding after storing $b$
+bits forces $\sum_{j=0}^{\min(qD,b)} \binom{b}{j} \ge M^q$.
+\item \emph{Universal binary-vs.-ternary witness compiler and $2/17$ propagation quota (Theorems~\ref{thm:digits}, \ref{thm:protected}, and~\ref{thm:propagate}):}
+Every Boolean verifier $V(x,w)$ of size $s$ compiles in linear work to
+coupled integer parity-copy equations and disjoint modulo-$3$ row
+equations~\eqref{eq:digitsys} of length $L = O(s+|x|+|w|)$ such that
+binary common solutions are in bijection with accepting witnesses,
+whereas allowing digit $2$ admits a fixed local linear-size solution.
+Adding bounded-occurrence integer comparisons with private bit slack,
+leaving all $L$ shared digit positions and all modular rows unchanged,
+forces every common solution either to be binary everywhere or to use
+digit $2$ in at least $\frac{2}{17}L$ shared positions, while preserving
+both every binary solution and the local even solution. Allowing
+$O(L/(1-\delta))$ extra positions achieves any fixed quota $\delta < 1$.
+\end{enumerate}
+\end{mainthm}
+
+\subsection*{Conditional headline theorems}
+
+\begin{mainthm}[Unrestricted Boolean circuits, quantified proofs, and ordinary totals under $\mathbf{V}$]\label{main:C}
+Assume external input $\mathbf{V}$.
+\begin{enumerate}
+\item \emph{Common witness search and robust quota (Theorems~\ref{thm:realbits}, \ref{thm:protected}, and~\ref{thm:propagate}):}
+There are explicit coupled systems of length $L = \Theta(tN)$ on $tN$
+data bits whose two constraints separately, and whose unrestricted
+three-digit problem, have linear-size Boolean circuits, yet any
+unrestricted Boolean circuit returning \emph{some} common binary
+solution---or any solution with strictly fewer than $\frac{2}{17}L$
+occurrences of $2$ in the propagated system---on solvable inputs
+requires $\Omega(tN h^\sigma)$ binary gates. The same bound holds for
+factor-$<2$ ceiling approximation and for distinct gates in three-block
+semantic universal-reduction quantified proofs of~\eqref{eq:qbf}.
+\item \emph{Ordinary integer totals (Theorem~\ref{thm:sum} and Corollary~\ref{cor:fourth}):}
+For ordinary unweighted integer totals $\sum a^d$ over a fixed alphabet
+$E$, the rational span condition $rc \in \mathcal{L}$ is necessary and
+sufficient for the $\Omega(N(\log N)^\sigma)$ Boolean lower bound to
+survive all fixed local enlargements. In particular, six values can
+conceal four powers in an enlarged sum experiment, whereas order five
+forces the lower bound for every six-value alphabet.
+\item \emph{One-digit ternary permutation threshold (Theorem~\ref{thm:singledist}):}
+At modulus $q = 3$ and minimum storage width $m = h = tN + 1$, there is
+an explicit triangular polynomial automorphism of $\F_3^h$ for which
+shared-record decoding~\eqref{eq:record} requires
+$\Omega(tN(\log N)^\sigma)$ gates (even over arbitrary binary
+ternary-valued gates), while one spare entry drops the decoding cost to
+zero.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[Fourier decoding from arbitrary nonlinear records under $\mathbf{F}$]\label{main:D}
+Assume external input $\mathbf{F}$, and let $T$ be the batched Walsh
+transform on $h = JN$ coordinates.
+\begin{enumerate}
+\item \emph{Two-digit modulus $9$ with surplus, failures, and transcripts (Theorems~\ref{thm:walsh}, \ref{thm:twodigits}, and Corollary~\ref{cor:nine}):}
+For any prime $p$ and any circuits $F, G$ over $\Z/p^2\Z$ of joint size
+$s$ on $m = h + r$ record entries succeeding on at least $p^{2h-b}$
+inputs, $A \bmod p = M + B$ with $\rk B \le 3r + 2b$ and $M$ computed by
+a linear feedback circuit of size $s + O(h+r)$. Hence at $q = 9$ (and
+every multiple of $9$), even with linear surplus $r \le \beta h/6$ and
+success fraction $3^{-\beta h/4}$, decoding requires
+$\Omega(h\sqrt{\log N})$ arithmetic gates. Any exact solver with
+$s = o(h\sqrt{\log N})$ aided by at most $3^a$ arbitrary non-arithmetic
+transcripts must satisfy $3r + 2a > \beta h$.
+\item \emph{One-digit bounded-degree transfer and Frobenius barrier (Theorem~\ref{thm:digitdefect}, Propositions~\ref{prop:froberror} and~\ref{prop:primepower}):}
+When the exact reader covers at least $p^{2h-b}$ inputs modulo $p^2$
+while the modular reader answers modulo $p$ and a codimension-$u$
+subspace of the formal discrepancy $D = G - AF$ has total degree
+$d < p$, the rank defect is at most $u + (r+b)/(1 - \log_p d)$, yielding
+the $\Omega(h\sqrt{\log N})$ Walsh bound at $p=3, d=2$. At degree
+$d = p$, raising outputs to the $p$th power kills all formal derivatives
+at $O(h\log p)$ cost, and degree-$p$ functional linear computation is
+equivalent in size to formally computing $A(v_1^p,\dots,v_h^p)^t$.
+\end{enumerate}
+\end{mainthm}
+
+\begin{mainthm}[Sharp storage threshold for Hamiltonian blocks and weighted-moment sizes under $\mathbf{E}$ and $\mathbf{O}$]\label{main:E}
+Assume external input $\mathbf{O}$.
+\begin{enumerate}
+\item \emph{Minimum weighted-moment alphabets and linear IPS obstruction (Corollaries~\ref{cor:hard}, \ref{cor:complete}, Theorems~\ref{thm:five}, \ref{thm:proof}, \ref{thm:sixanswer}, and~\ref{thm:onejoin}):}
+For the row and column instance, the minimum alphabet sizes allowing
+polynomial-size computation of the first $1, 2, 3$ weighted moments are
+sharply $4, 5, 6$, and for the Hamiltonian verifier, $A_2$ of the signed
+lift $3R - 2C$ is $\VNP$-complete under one-query oracle reductions.
+For any linear-use IPS certificate of the nilpotent system~\eqref{eq:ips},
+$(s+n+1)W(U_2) \ge \exp(\Omega(L(n)))$, whereas quadratic use or
+dropping multilinearity admits a polynomial-size certificate.
+\item \emph{Cost of the last missing scalar (Theorem~\ref{thm:extract}, Corollary~\ref{cor:threshold}, Propositions~\ref{prop:inverse} and~\ref{prop:finitegrid}):}
+For $k \le n^{O(1)}$ independent Hamiltonian cycle increments
+$T(X_i, y_i) = (X_i, y_i + \mathrm{HC}_n(X_i))$ on $h = k(n^2+1)$
+coordinates, shared records of width $h+k$ admit $O(k)$-gate decoding
+uniformly in precision. At width $h+k-1$ or less, assuming also
+$\mathbf{E}$, decoding requires $\exp(\Omega(L(n)))$ arithmetic gates at
+every sufficiently large modulus (and along powers of any single prime),
+even when the encoding changes freely with the modulus. At minimum width
+$r = 0$, exact inverse-Taylor extraction yields the same lower bound for
+a single block without $\mathbf{E}$.
+\end{enumerate}
+\end{mainthm}
+
+\subsection*{Organization of the paper}
+
+Sections~\ref{sec:base}--\ref{sec:six} develop the weighted-moment
+framework, starting from base change and paired weights
+(Section~\ref{sec:base}), two-moment recovery and coherent profinite
+idempotents (Section~\ref{sec:two}), the universal verifier compiler
+(Section~\ref{sec:compiler}), $k$-test delay hierarchies
+(Section~\ref{sec:delay}), refinements and characters
+(Section~\ref{sec:refine}), and the five-value determinant escape
+(Section~\ref{sec:sign}). Sections~\ref{sec:layout}--\ref{sec:ips}
+establish the first-use tensor-tree and two-error bounds
+(Section~\ref{sec:layout}), read-once and DNNF separations
+(Section~\ref{sec:bool}), the repetition compiler and terminal
+cut-packing barrier (Section~\ref{sec:transfer}), and the nilpotent IPS
+separation (Section~\ref{sec:ips}). Sections~\ref{sec:short}--\ref{sec:last}
+treat single-input witness search (Section~\ref{sec:short}),
+unbounded-precision descent for arbitrary nonlinear records
+(Section~\ref{sec:language}), Fourier feedback extraction modulo $p^2$
+(Section~\ref{sec:fourier}), and the exact $h+k$ storage threshold
+(Section~\ref{sec:last}). Sections~\ref{sec:six}--\ref{sec:guard}
+resolve the third-moment six-value alphabet via Pfaffians
+(Section~\ref{sec:six}), establish the span dichotomy for ordinary
+integer totals (Section~\ref{sec:total}), classify all fourth-moment
+six-value exceptions (Section~\ref{sec:fourthnew}), price the residual
+self-contraction and balanced cuts (Section~\ref{sec:joincost}), prove
+the one-digit transfer and Frobenius barrier (Section~\ref{sec:single}),
+analyze paired-weight address queries (Section~\ref{sec:lookups}), and
+construct the $2/17$ carry-propagation repair (Section~\ref{sec:guard}).
+Section~\ref{sec:reassessment} summarizes what remains open. Exact
+finite witnesses for the numerical and combinatorial examples throughout
+the paper are independently reproduced by the accompanying verification
+suite.
+
+\section{What an integer already gives away}\label{sec:base}
+
+Suppose a calculation is easy in each arithmetic separately, including
+over the integers. If the task is simply to compute a fixed integer
+polynomial and its reductions modulo primes, then the integer program
+already serves every user gate by gate.
+
+\begin{ident}[Base change and parallel composition]
+Use division-free straight-line programs with binary $+$, $-$, and
+$\times$. Every homomorphism of commutative unital rings transports
+every wire value, by induction in gate order. Thus, when the integer
+task itself is on the list and only its images are required, the
+simultaneous optimum in gates equals the integer optimum. Even a demand
+for all intermediate reductions costs nothing when their values are
+induced by that program. In the other direction, programs over $r$ rings
+combine over their product at cost at most the sum of their sizes plus
+$O(r)$ per output, using the coordinate idempotents. The Chinese
+Remainder Theorem (CRT) realizes this over a product of coprime moduli,
+while saying nothing about lifting the resulting \emph{identities} to
+$\Z$. For ordinary bits, any fixed list of outputs computable separately
+can simply be concatenated.
+\end{ident}
+
+What if a circuit at a prime has already chosen its intermediate values?
+On a fixed acyclic graph with the same operations, arbitrary scalar
+labels specified modulo pairwise coprime integers lift by CRT. For total
+modulus $M$, each label needs at most $\lceil\log_2 M\rceil + 1$ signed
+bits. If labels at successive prime powers are compatible, retain the
+highest power first. This realizes all prescribed modular transcripts,
+including all cancellations. An exact integer equation in the lifted
+labels is a further demand. Conversely, two prescribed values for the
+same wire inconsistent modulo the greatest common divisor cannot be
+repaired by a larger circuit retaining that wire. One must therefore
+specify which wires can be replaced.
+
+We allow every gate to be replaced, fixing only the allowed uses of a
+returned answer. This moves the difficulty from the names of gates to a
+polynomial or relation determined by the task. Three different
+comparisons appear below: for arithmetic circuits we compare all finite
+quotients with one integer record used repeatedly; for structured
+networks and trees we require one organization of the inputs already on
+the first use; and for ordinary Boolean circuits and shared records we
+determine which obligations survive arbitrary redesign of gates and
+encodings. None contradicts base change.
+
+\subsection*{Acts and the information they retain}
+
+For $x\in\bits^m$, let $F_i(x)$ be Boolean tests valued in $\bits$.
+Fix distinct primes $p_i$ and write $M=\prod_i p_i$. A record $a(x)$ in
+a ring $D$ must satisfy
+\begin{equation}\label{eq:crt}
+                 a(x)-F_i(x)\in p_i D \qquad \text{for every } i.
+\end{equation}
+An \emph{answer-only} record is a table
+$a(x)=h(F_1(x),\ldots,F_k(x))$. Over $\Z$, it identifies exactly the
+inputs with the same test vector and may choose any representative in
+each residue class. A refined record may distinguish inputs inside a
+class. At a place where $p_i$ is a unit its condition is empty. We show
+explicitly what happens if one fixes the integer table before passing to
+the local places.
+
+The user of the record can ask for the weighted sum of a function $g$ of
+it. Use an independent pair of weights for each input bit:
+\begin{equation}\label{eq:weights}
+ \wt(f)=\sum_{x\in\bits^m} f(x)\prod_{j=1}^m z_{j,x_j},
+ \qquad B_i=\wt(F_i),\quad B_\varnothing=\prod_{j=1}^m(z_{j,0}+z_{j,1}).
+\end{equation}
+In particular, request $A_d=\wt(a^d)$. One program may share all work
+among the requests. The formal polynomial remembers every entry by
+coefficient inspection. Setting $z_{j,0}=1-X_j$ and $z_{j,1}=X_j$ gives
+the unique multilinear extension, denoted by a hat. Conversely,
+substitute $X_j=z_{j,1}/(z_{j,0}+z_{j,1})$ and clear the displayed
+product. This costs polynomially many division-free gates even over
+$\Z$: replace each denominator $u_j$ by $1+t(u_j-1)$, expand its inverse
+through degree $m$ in $t$, multiply by the modified product, and set
+$t=1$. Multilinearity ensures that the cleared polynomial has degree at
+most $m$ in $t$, and truncation after each gate costs $O((m+1)^2)$
+operations per gate. Thus either interface may be used at polynomial
+overhead.
+
+The diagonal in $a^2$ matters. In $A_1^2$, two independently chosen
+words can contribute. To obtain $A_2$, one must identify the words
+\emph{before} summing and retain each weight once. In tensor language,
+take two value arrays and at every site apply
+$e_b\otimes e_c\mapsto [b=c]e_b$, which is a local restriction of their
+grouped product. A small circuit for a generating polynomial need not
+give a small network with a separate leg available at every site.
+
+\section{The first two uses of one record}\label{sec:two}
+
+Let $R$ and $C$ be any two Boolean tests. Use $p_1=2$ and $p_2=3$, and
+denote $\wt(RC)$ by $J$. The following elementary four-entry calculation
+carries much of the arithmetic.
+
+\begin{thm}[Two uses, every choice of representatives]\label{thm:four}
+For every answer-only integral lift of $(R,C)$, one can compute $J$ over
+$\Q$ from $A_1,A_2,B_\varnothing,B_1,B_2$ with constantly many
+additional gates and arbitrary constants. Conversely, these three easy
+polynomials and $J$ suffice for any fixed list of table readouts at
+constant extra cost per readout. The forward implication also holds for
+border circuits over $\C$ for each fixed table.
+\end{thm}
+\begin{proof}
+Write $a,b,c,d\in\Z$ for the table values on profiles
+$(R,C)=(0,0),(1,0),(0,1),(1,1)$, extending the table by legal entries at
+any missing profiles. Put $\partial h=d-b-c+a$. Because $R,C\in\bits$,
+expanding $h(R,C)$ on the two-bit cube gives
+\[
+ h(R,C) = a + (b-a)R + (c-a)C + (d-b-c+a)RC,
+\]
+and applying the linear operator $\wt$ gives
+\begin{equation}\label{eq:mixed}
+ A_1=a B_\varnothing+(b-a)B_1+(c-a)B_2+\partial h\, J.
+\end{equation}
+If $\partial h\neq 0$, solving~\eqref{eq:mixed} for $J$ uses constantly
+many operations over $\Q$. If instead $\partial h=0$, then $d=b+c-a$, so
+the mixed difference of $h^2$ is
+\[
+ \partial(h^2) = d^2 - b^2 - c^2 + a^2 = (b+c-a)^2 - b^2 - c^2 + a^2
+               = 2(b-a)(c-a).
+\]
+By~\eqref{eq:crt}, $b\equiv 1\pmod 2$ and $a\equiv 0\pmod 2$, so $b-a$
+is odd and hence nonzero; similarly $c\equiv 1\pmod 3$ and
+$a\equiv 0\pmod 3$, so $c-a\equiv 1\pmod 3$ and hence nonzero. Therefore
+$\partial(h^2)\neq 0$, and applying~\eqref{eq:mixed} to $h^2$ yields $J$
+from $A_2,B_\varnothing,B_1,B_2$ over $\Q$.
+
+A fixed linear combination of outputs and fixed auxiliary circuits is
+continuous in the Zariski topology, so it maps limits of border circuits
+into the closure of the image. The converse follows by
+applying~\eqref{eq:mixed} to each requested readout.
+\end{proof}
+
+The least nonnegative representatives are $0,3,4,1$, which already
+charge $-6J$ at first use. The signed representatives $0,3,-2,1$ delay
+the obstruction by one full step:
+\begin{equation}\label{eq:signed}
+    a(x)=3R(x)-2C(x),\qquad A_2=9B_1+4B_2-12J.
+\end{equation}
+The carry in changing the second convention to the first is
+$6(C-RC)$, so even publishing the carry can have the same arithmetic
+complexity as publishing the joint answer. More generally, if
+$a=uR+vC+w$, every continuation $g(a)$ costs exactly the easy terms plus
+its mixed difference $\partial(g\circ h)$ times $J$.
+
+\begin{thm}[All finite quotients at once]\label{thm:finite}
+There is one coherent family of records over all $\Z/m\Z$ ($m\ge 2$)
+whose every positive power has weighted polynomial obtainable from
+$B_1,B_2$ with three gates. It also yields records over every $\Z_p$,
+and every field admits such a solution. No integer record induces this
+specific family when a profile with unequal answers occurs.
+\end{thm}
+\begin{proof}
+At the $2$-adic component take $R$, and at every odd prime take $C$. For
+each $m\ge 2$, write $m = 2^e m'$ with $m'$ odd, and by CRT let $e_m\in
+\Z/m\Z$ be the unique idempotent congruent to $1\pmod{2^e}$ and
+$0\pmod{m'}$. The record $a_m(x) = e_m R(x) + (1-e_m) C(x)$ satisfies
+$a_m\equiv R\pmod 2$ (when $2\mid m$) and $a_m\equiv C\pmod 3$ (when
+$3\mid m$). Because $e_m^2=e_m$, $e_m(1-e_m)=0$, and $R^2=R, C^2=C$,
+we have $a_m(x)^d = a_m(x)$ for every $d\ge 1$. Hence
+$\wt(a_m^d) = e_m B_1 + (1-e_m) B_2$, which uses three gates from
+$B_1, B_2$. By uniqueness of $e_m$, these choices commute with every
+reduction $\Z/m\Z \to \Z/b\Z$ ($b\mid m$), defining a coherent profinite
+element in $\widehat{\Z}=\prod_p\Z_p$. Over a field, choose $R$ in
+characteristic $2$ and $C$ otherwise.
+
+Finally, suppose an integer $a\in\Z$ agrees with $R(x)$ modulo $2^e$ for
+all $e\ge 1$ and with $C(x)$ modulo $3^f$ for all $f\ge 1$. Then
+$2^e\mid (a-R(x))$ for all $e$ forces $a=R(x)$, while $3^f\mid(a-C(x))$
+for all $f$ forces $a=C(x)$, which is impossible whenever
+$R(x)\neq C(x)$.
+\end{proof}
+
+Here lies the distinction between infeasibility and price. The specified
+family of idempotents cannot descend to $\Z$. The weaker CRT
+conditions~\eqref{eq:crt} have many integral solutions,
+including~\eqref{eq:signed}, and Theorem~\ref{thm:four} prices
+\emph{all} answer-only solutions to those conditions. Reducing the fixed
+table~\eqref{eq:signed} at $5$ does not kill $-12$; the finite solutions
+choose their representatives coherently before they are required to be
+ordinary integers.
+
+\section{A verifier inside a single square}\label{sec:compiler}
+
+\begin{thm}[Local checks with a universal joint answer]\label{thm:compiler}
+Given a Boolean circuit $V$ of size $s$ with $r$ inputs, one can
+construct $O(s+r)$ bit positions and two tests $R,C$. Each test is a
+product of disjoint constant-arity predicates with a linear-size
+multilinear formula for its weighted polynomial. Setting selected
+weights of $J=\wt(RC)$ to constants or variables gives
+\begin{equation}\label{eq:accept}
+             \sum_{u\in\bits^r:\,V(u)=1}\prod_{i=1}^r y_{i,u_i}.
+\end{equation}
+This is a projection, with multiplicity one even for unused inputs.
+\end{thm}
+\begin{proof}
+Take fan-in two. Split unbounded fan-out with binary copy gates,
+counting input incidences, and give every input a port. Use a free
+unary source and a unary acceptance constraint, and terminate unused
+outputs with free sinks. Every wire now has two distinct endpoint bits.
+Let $R$ check each gate on its own ports (including sources and sinks),
+and let $C$ check equality at the two ends of every wire. Both
+partitions are disjoint within themselves, with constant block sizes.
+For any block $D$ with local predicate $f_D$, its weighted polynomial is
+$\sum_{b\in\bits^D} f_D(b)\prod_{j\in D} z_{j,b_j}$, and multiplying
+across disjoint blocks yields a linear-size multilinear formula for
+$B_1=\wt(R)$ and $B_2=\wt(C)$.
+
+When both $R$ and $C$ hold, the two blocks incident with each wire see
+the same bit, so by topological evaluation in gate order every accepted
+input $u\in\bits^r$ extends to a unique accepting port assignment, while
+rejected inputs have none. Setting the source port weights of input $i$
+to $y_{i,0}, y_{i,1}$ and all other weights to $1$ produces~\eqref{eq:accept}
+with multiplicity one.
+\end{proof}
+
+For a completely explicit example, take $V$ to recognize permutation
+matrices; setting $y_{ij,0}=1$ and $y_{ij,1}=X_{ij}$ in~\eqref{eq:accept}
+gives the permanent $\per_n$. For directed Hamiltonian cycle
+$\mathrm{HC}_n$, check indegree $1$ and outdegree $1$ at every vertex
+and follow the successor of vertex $1$ for $n$ steps, testing that its
+first return to vertex $1$ occurs at step $n$; this projects to
+$\mathrm{HC}_n$ without dividing by $n$. For $\per_n$ one can omit the
+circuit tableau altogether: on the $n^2$ positions take $R$ to test
+exactly one $1$ per row and $C$ to test exactly one $1$ per column. Each
+block sum has a linear recurrence tracking zero and one occurrences, so
+$B_1$ and $B_2$ have $O(n^2)$ gates.
+
+\subsection*{Quantitative consequences under $\mathbf{O}$}
+
+Recall from Section~\ref{sec:intro} that $L(n)=(\log n)^2/(\log\log n)^2$
+and that external input $\mathbf{O}$ \cite[Theorem 1.1]{circuit} gives a
+degree-component border lower bound $\exp(c L(n))$ for $\mathrm{HC}_n$
+over every fixed characteristic and for $\per_n$ outside characteristic
+$2$.
+
+\begin{cor}[Separate and simultaneous arithmetic sizes]\label{cor:hard}
+For the row and column instance, assuming $\mathbf{O}$, the minimum
+joint size of $A_1,A_2$ for an answer-only integral record is
+$\exp(\Omega(L(n)))$, even allowing complex border circuits after
+choosing the record. Both tests, the first use of a suitable integral
+record, and any positive power at every finite level as in
+Theorem~\ref{thm:finite} have size $O(n^2)$. The integral upper bound
+for the pair is $2^{O(n)}$.
+\end{cor}
+\begin{proof}
+Apply~\eqref{eq:mixed} (Theorem~\ref{thm:four}) and project $J$ to
+$\per_n$; the $O(n^2)$ auxiliary cost of $B_\varnothing, B_1, B_2$ is
+absorbed by $\exp(\Omega(L(n)))$. For the upper bound, evaluate $J$ by
+dynamic programming over partial injections of successive rows,
+retaining the subset of used columns (at most $2^n$ states per row);
+each choice of column contributes its one-weight and the zero-weights of
+the remaining positions in that row, and~\eqref{eq:signed} yields
+$A_1,A_2$ in $2^{O(n)}$ gates.
+\end{proof}
+
+Notice that the border quantifier fixes the integer table before taking
+a limit. If both outputs converge coefficientwise in the ordinary
+complex topology while their exact integral entries vary, the entries
+eventually stabilize in each fixed dimension. A Zariski closure allowing
+the table parameters themselves to vary freely is a different problem.
+
+\begin{cor}[One fixed polynomial family]\label{cor:complete}
+For the Hamiltonian verifier construction, $A_2$ of~\eqref{eq:signed} is
+$\VNP$-complete under polynomial-size oracle reductions over every
+characteristic-zero field, and already one query to its circuit suffices.
+Over any field of characteristic other than $2$ or $3$ the same
+reduction works. Under $\mathbf{O}$, this gives a superpolynomial lower
+bound for ordinary unrestricted arithmetic circuits computing this
+explicit family.
+\end{cor}
+\begin{proof}
+In~\eqref{eq:weights}, the summand $a(x)^2\prod_j z_{j,x_j}$ is computed
+by a polynomial-size arithmetic circuit on the Boolean selectors and
+weights of polynomial formal degree, so $A_2\in\VNP$. Since $12$ is
+invertible outside characteristics $2$ and $3$, equation~\eqref{eq:signed}
+recovers $J$ with one query to $A_2$ and polynomial-size auxiliary
+circuits for $B_1,B_2$. By~\eqref{eq:accept} and Valiant completeness
+of $\mathrm{HC}_n$~\cite{valiant,circuit}, $A_2$ is $\VNP$-complete
+under one-query oracle reductions, and $\mathbf{O}$ supplies the lower
+bound.
+\end{proof}
+
+The same compiler yields a clean equivalence independent of
+$\mathbf{O}$: over characteristic zero, a polynomial upper bound on the
+joint cost of $A_1,A_2$ for some answer-only integral lift for every
+polynomial-size family of disjoint local tests is equivalent to
+$\VP=\VNP$.
+
+\section{How long can the obstruction be postponed?}\label{sec:delay}
+
+Instead of two tests, take $k\ge 2$ tests $F_1,\ldots,F_k$. For
+$S\subseteq[k]$ put $B_S=\wt(\prod_{i\in S} F_i)$, writing $B_i$ for a
+singleton. Can \emph{every} proper subset of tests be easy while the
+full family encodes an arbitrary verifier?
+
+\begin{thm}[A chain with a prescribed last use]\label{thm:chain}
+From the verifier in Theorem~\ref{thm:compiler}, one can construct $k$
+families of disjoint local predicates on $O(k(s+r))$ bits such that all
+proper conjunctions $B_S$ ($S\subsetneq[k]$) have linear-size arithmetic
+circuits in this bit budget, while $B_{[k]}$ still projects
+to~\eqref{eq:accept}. There are integral answer-only lifts whose moments
+below $k$ together cost $2^k\poly(k,s+r)$ gates. For \emph{every affine}
+integral lift $h=w+\sum_{i=1}^k a_i F_i$ satisfying~\eqref{eq:crt} on
+the full profile cube, its $k$th moment recovers $B_{[k]}$ over $\Q$ at
+the same additive overhead. All finite quotients admit compatible lifts
+cheap at every positive moment.
+\end{thm}
+\begin{proof}
+Consider the bipartite incidence graph with gate checks on the left,
+wire checks on the right, and old port bits as edges. Replace each edge
+bit by a chain of $k-1$ bits; the left endpoint reads position $1$ and
+the right endpoint reads position $k-1$. Let $F_1$ check the left
+blocks, $F_k$ check the right blocks, and for $1<i<k$ let $F_i$ enforce
+equality between positions $i-1$ and $i$ on every chain. When all $k$
+tests hold, every chain is constant and the extension is unique. If any
+single test $F_i$ is omitted, no connected component of the remaining
+constraints contains two old endpoint blocks: every remaining component
+is either a single endpoint block with incident equal string prefixes or
+an unattached string segment. Enumerating the boundedly many valid
+assignments on each remaining block and multiplying across disjoint
+components yields a linear-size circuit for every proper $B_S$.
+
+For the affine lift, choose $a_i\equiv 1\pmod{p_i}$ and
+$a_i\equiv 0\pmod{p_j}$ for $j\neq i$ with $|a_i|\le M$, and set $w=0$.
+For any legal affine table, $a_i\neq 0$ because $a_i\equiv 1\pmod{p_i}$.
+Expanding $h^j$ in the algebra $F_i^2=F_i$, every monomial of degree
+$j<k$ omits at least one $F_i$ (so involves only proper $B_S$), whereas
+for $j=k$ the unique full-support monomial $\prod_{i=1}^k F_i$ appears
+with coefficient $k!\prod_{i=1}^k a_i\neq 0$. The coefficients of all
+proper $B_S$ in $A_j$ are obtained by successive finite differences on
+the $2^k$ profiles in $O(k 2^k)$ operations. For finite quotients,
+assign each designated prime $p_i$ to $F_i$ and all unlisted primes to
+$F_1$; the resulting CRT idempotents are pairwise orthogonal and sum to
+$1$, making every positive power equal to the first.
+\end{proof}
+
+For fixed $k$, and even for $k=O(\log n)$ on a polynomial-size
+Hamiltonian verifier, Theorem~\ref{thm:chain} yields a hierarchy of
+adjacent moments under $\mathbf{O}$ within affine lifts. Constants in
+the constructive affine choice have
+$O(k\log M + \log(k!) + k\log(k+1))$ bits through moment $k$, whereas
+the lower bound allows free constants of arbitrary height.
+
+\begin{prop}[Arbitrary tables]\label{prop:newton}
+For every answer-only integral lift of $k$ tests, some moment of order
+at most $2^{k-1}$ recovers $B_{[k]}$ over $\Q$ given the proper
+conjunctions $B_S$ ($S\subsetneq[k]$). This includes nonaffine
+recodings. At $k=2$, the worst delay is exactly $2$ when $B_{[2]}$ is
+hard.
+\end{prop}
+\begin{proof}
+Extend the table legally at any unrealized profiles. Its $2^k$ entries
+are pairwise distinct by~\eqref{eq:crt}. In the expansion of $h^j$ on
+the profile cube, the coefficient of $\prod_{i=1}^k F_i$ is, up to
+sign,
+\[
+ \sum_{u\in\bits^k:\,\sum u_i \text{ even}} h(u)^j
+ \;-\;
+ \sum_{u\in\bits^k:\,\sum u_i \text{ odd}} h(u)^j.
+\]
+If this difference vanished for every $1\le j\le 2^{k-1}$, then the two
+sets of $2^{k-1}$ integers (indexed by even-weight and odd-weight
+profiles) would have identical power sums through degree $2^{k-1}$. By
+Newton's identities over $\Q$, their monic root polynomials would be
+identical, so the two multisets would coincide, contradicting the
+distinctness of all $2^k$ table entries. Subtracting the proper terms
+and dividing by the nonzero full-support coefficient recovers $B_{[k]}$.
+For $k=2$, equation~\eqref{eq:signed} achieves delay $2$.
+\end{proof}
+
+Between $k$ and $2^{k-1}$, a table whose first $t$ full differences
+vanish is precisely a solution to a Prouhet--Tarry--Escott system with
+individually prescribed residue classes.
+
+\section{Let the record remember more}\label{sec:refine}
+
+Requiring four answers is natural if the instrument sees only the test
+outcomes, but is an extra assumption if it can inspect the raw input.
+Two mechanisms cover arbitrary refinements.
+
+\begin{thm}[Refinements, heights, and a single character]\label{thm:refine}
+Suppose an integral lift takes at most $D$ distinct values. From the
+moments of orders $0,\ldots,D-1$ one obtains $B_{[k]}$ over $\Q$ with
+$O(D)$ extra gates and nonuniform constants. If all values have
+magnitude at most $H$, then order $2H$ suffices. For two tests, with
+\emph{no} range restriction whatsoever, the single readout
+\[
+ \wt(\zeta^{a(x)}),\qquad \zeta=\exp(2\pi\mathrm{i}/6),
+\]
+together with $B_\varnothing, B_1, B_2$ recovers $J$ over $\Q(\zeta)$.
+In particular, any arithmetic circuit computing the formal polynomial
+$\sum_x t^{a(x)+b}\prod_j z_{j,x_j}$ (where the common shift $b$ makes
+all exponents nonnegative) obeys the same lower bound under $\mathbf{O}$.
+\end{thm}
+\begin{proof}
+On any set $E$ of $D$ distinct integers, Lagrange interpolation yields a
+polynomial $q(T)\in\Q[T]$ of degree at most $D-1$ equal to $1$ on
+$\{e\in E : e\equiv 1\pmod{p_i}\text{ for all }i\}$ and $0$ on all other
+elements of $E$. By~\eqref{eq:crt}, $q(a(x))=\prod_{i=1}^k F_i(x)$ on
+every input $x$, so linearity of $\wt$ recovers $B_{[k]}$ from
+$A_0,\ldots,A_{D-1}$ in $O(D)$ operations. If $|a(x)|\le H$, then
+$D\le 2H+1$, so degree $2H$ suffices.
+
+For two tests, $a(x)\equiv 3R(x)-2C(x)\pmod 6$ by~\eqref{eq:crt}. Since
+$\zeta^6=1$, we have $\zeta^{a(x)}=(\zeta^3)^{R(x)}(\zeta^{-2})^{C(x)}$,
+whose mixed difference is $(\zeta^3-1)(\zeta^{-2}-1)=(-2)(\zeta^{-2}-1)\neq 0$.
+Applying~\eqref{eq:mixed} over $\Q(\zeta)$ recovers $J$. Evaluating the
+formal $t$-polynomial at $t=\zeta$ and dividing by $\zeta^b$ gives
+$\wt(\zeta^{a(x)})$ with no degree charge.
+\end{proof}
+
+For $k$ primes, a primitive $M$th root of unity and the CRT coefficients
+of Theorem~\ref{thm:chain} yield a product of $k$ nonzero first
+differences. Thus any hope of escaping by hiding distinctions in high
+digits depends on which future observations are allowed; a polynomial
+bound on \emph{bit length} alone gives exponentially many values in the
+interpolation argument.
+
+\subsection*{Hiding all low moments from an observer who averages first}
+
+There is an exact escape if the user sees only an expectation over
+private coins, even when~\eqref{eq:crt} holds on \emph{every} draw. Fix
+$t\ge 1$ and let $U_1,\ldots,U_t$ be independent uniform residues in
+$\{0,\ldots,M-1\}$. Given the desired CRT residue $r\in\{0,\ldots,M-1\}$,
+append the unique $U_{t+1}\in\{0,\ldots,M-1\}$ such that
+$\sum_{i=1}^{t+1} U_i \equiv r\pmod M$, and return the ordinary integer
+sum $a=\sum_{i=1}^{t+1} U_i$. Any $t$ of the $t+1$ coordinates are
+mutually independent uniform residues, because the omitted coordinate
+uniquely adjusts the sum modulo $M$. Consequently, expanding
+$\E[a^d]$ for any $1\le d\le t$ involves only monomials in at most $t$
+variables and yields the same scalar constant for every $r$. All
+averaged weighted moments through order $t$ are scalar multiples of
+$B_\varnothing$, with values bounded by $(t+1)(M-1)$, while the
+character $\zeta^a$ still reads $J$. For fixed coins the record is
+answer-only and Theorem~\ref{thm:four} applies.
+
+\subsection*{A quantitative price for pretending to be idempotent}
+
+For any integer $u\notin\{0,1\}$, let $D$ be a product of prime powers
+on which $u\equiv 0$ or $1$, one prime power per prime. Then
+\begin{equation}\label{eq:height}
+ D\mid u(u-1),\qquad D\le |u|(|u|+1).
+\end{equation}
+The scale is sharp by taking $D=u(u-1)$ for $u\ge 2$ and assigning its
+coprime factors to opposite answers. For primes $2$ and $3$ at depths
+$b$ and $c$, any nontrivial mixed representative satisfies
+$\log_2(1+|u|)\ge (b+c\log_2 3)/2$, matched within a factor $2$ by a
+centered CRT representative. In a constant-free circuit starting from
+$0,\pm 1$, $s$ binary operations produce at most $2^s+O(1)$ bits by
+repeated squaring, so linear height growth alone gives only a
+logarithmic gate bound. Charging every intermediate polynomial $P_g$ via
+$b_g=\log_2\max(1,\|P_g\|_1)$ gives $b_g\le 1+\max b_i$ at sums and
+$b_g\le b_1+b_2$ at products, hence $b_g\le 2^d(B+s)$ after
+multiplicative depth $d$, size $s$, and initial bit bound $B$. A
+coefficient difference of two such programs vanishing modulo a modulus
+exceeding twice their common bound vanishes identically, provided the
+\emph{same} bounded programs are used throughout.
+
+\section{A determinant hidden in the lift}\label{sec:sign}
+
+Deleting the answer-only hypothesis in Theorem~\ref{thm:four} fails on
+the very bit matrices used to prove the separation: one extra value
+suffices. Let $R,C$ be the row and column tests on $n\times n$ bit
+matrices, and let $S$ be $0$ off permutation matrices and equal to the
+permutation sign on them. Then
+\[
+ S^2 = RC,\qquad RS = CS = S,\qquad
+ \wt(S) = \left(\prod_{i,j} z_{ij,0}\right)
+          \det\left(\frac{z_{ij,1}}{z_{ij,0}}\right).
+\]
+Using a division-free determinant~\cite{berkowitz} and the denominator
+clearing of Section~\ref{sec:base} produces a polynomial-size integer
+circuit for $\wt(S)$.
+
+\begin{thm}[A sharp five-value escape]\label{thm:five}
+There is an integral lift taking five values in $[-8,8]$ whose first and
+second weighted moments have polynomial-size integer circuits. For
+\emph{every} lift taking at most five values, the first three moments
+recover $\per_n$ over $\Q$ with polynomial overhead. Under $\mathbf{O}$,
+five is the minimum number of values permitting two easy moments.
+\end{thm}
+\begin{proof}
+First take $P=9R-2C+6S$. Its five values on $(0,0),(1,0),(0,1)$ and
+even/odd permutations are $0,9,-2,13,1$, all satisfying~\eqref{eq:crt},
+and
+\begin{equation}\label{eq:detcancel}
+ P^2 = 81R + 4C - 36RC + 36S^2 + (108-24)S = 81R + 4C + 84S,
+\end{equation}
+because $S^2=RC$ and $RS=CS=S$. Subtracting $6$ from $P$ yields values
+in $\{-8,-6,-5,3,7\}\subseteq[-8,8]$ without changing the CRT residues
+or the polynomial-size circuits for $\wt(P-6)$ and $\wt((P-6)^2)$.
+
+For the converse, all four profiles occur for $n\ge 2$ and their CRT
+residues are disjoint. At most four values force an answer-only record,
+settled by Theorem~\ref{thm:four}. With five values, exactly one
+profile splits into two values. Replacing $R$ by $1-R$ and/or $C$ by
+$1-C$ (which changes $J$ only by sign plus easy terms $B_\varnothing,
+B_1,B_2$) moves the split profile to $(1,1)$. Subtracting the new
+$(0,0)$ value via binomial expansion on the moments shifts the values on
+$(0,0),(1,0),(0,1)$ to $0,b,c$. By~\eqref{eq:crt}, $b$ is odd and $c$ is
+even, and both are nonzero. Let $q(T)=T^2-uT+v$ be the monic polynomial
+whose roots are the two shifted values on $(1,1)$. For $g\in\{q,Tq\}$,
+$g$ vanishes identically on $(1,1)$, so on the entire cube
+\[
+ g(a) = g(0) + (g(b)-g(0))R + (g(c)-g(0))C + (g(0)-g(b)-g(c))RC.
+\]
+Hence $\wt(g(a))$ is a linear combination of $B_\varnothing,B_1,B_2$ and
+$J$ with coefficient $g(0)-g(b)-g(c)$. If this coefficient vanished for
+both $g=q$ and $g=Tq$, then
+\[
+ v - (b^2-ub+v) - (c^2-uc+v) = 0,
+ \qquad
+ 0 - (b^3-ub^2+vb) - (c^3-uc^2+vc) = 0,
+\]
+that is,
+\[
+ v = u(b+c) - b^2 - c^2,
+ \qquad
+ b^3 + c^3 - u(b^2+c^2) + v(b+c) = 0.
+\]
+Substituting the first equation into the second gives
+\[
+ 0 = b^3 + c^3 - u(b^2+c^2) + (u(b+c)-b^2-c^2)(b+c)
+   = 2ubc - b^2c - bc^2
+   = bc(2u - b - c).
+\]
+Since $b$ is odd and $c$ is even, $b+c$ is odd whereas $2u$ is even, so
+$2u-b-c\neq 0$; combined with $b\neq 0$ and $c\neq 0$, this is a
+contradiction. Thus at least one of $q(a)$ or $a q(a)$ (each of degree
+at most $3$) has a nonzero $J$-coefficient, recovering $J$ and hence
+$\per_n$ over $\Q$ with no restriction on which inputs receive which of
+the two values.
+\end{proof}
+
+Within the sign ansatz $w+bR+cC+dS$, the height $8$ is sharp: the CRT
+conditions force $6\mid w,d$, $b\equiv 3\pmod 6$, and $c\equiv 4\pmod 6$.
+For both moments to be cheap under $\mathbf{O}$, cancellation of the
+$RC$-term forces $2bc+d^2=0$, so $9\mid b$ (as $3\nmid c$), whence
+$|b|\ge 9$ and $|d|\ge 6$, giving spread $|b|+|d|\ge 15$ between $w+c$
+and the farther of $w+b+c\pm d$ and therefore maximum magnitude at least
+$8$.
+
+\begin{thm}[A residue constraint on the last possible delay]\label{thm:delay}
+Suppose the three nonjoint profiles have fixed representatives and the
+joint profile uses $t$ distinct integers. Moments through order $t+2$
+always extract $J$. Moments through order $t+1$ already suffice unless
+$t\equiv -1\pmod 6$. More generally, for two distinct primes $p,q$, the
+exceptional congruence is $t\equiv -1\pmod{pq}$.
+\end{thm}
+\begin{proof}
+Shift the $(0,0)$ value to $0$ as in Theorem~\ref{thm:five}, giving
+nonjoint values $0,b,c$ with $b\equiv 1, c\equiv 0\pmod p$ and
+$b\equiv 0, c\equiv 1\pmod q$ (in particular $b,c,b-c$ are all nonzero),
+and every shifted joint value congruent to $1\pmod{pq}$. Let $Q(T)\in
+\Z[T]$ be the monic degree-$t$ polynomial whose roots are the $t$ joint
+values; then $Q(T)\equiv (T-1)^t\pmod{pq}$ and $Q(0)\equiv (-1)^t\not\equiv 0
+\pmod{pq}$.
+
+For $j\in\{0,1,2\}$, the polynomial $T^j Q(T)$ vanishes on all joint
+values, so its mixed difference is $\delta_j = 0^j Q(0) - b^j Q(b) -
+c^j Q(c)$ (with $0^0=1$). If $\delta_0=\delta_1=\delta_2=0$, then the
+vector $(Q(0),-Q(b),-Q(c))^t$ lies in the kernel of the $3\times 3$
+Vandermonde matrix at the distinct nodes $0,b,c$, forcing $Q(0)=0$, a
+contradiction. Hence moments through $t+2$ always extract $J$.
+
+Now suppose $\delta_0=\delta_1=0$, i.e., $Q(b)+Q(c)=Q(0)$ and
+$b Q(b)+c Q(c)=0$. Eliminating $Q(b)$ gives
+$(b-c)Q(c) = b Q(0)$, and subtracting $(b-c)Q(0)$ from both sides yields
+\[
+ (b-c)\big(Q(c) - Q(0)\big) = c Q(0).
+\]
+Since $Q(T)\in\Z[T]$, writing $Q(c)-Q(0)=c Q'(0)+c^2 R(c)$ for a
+polynomial $R(T)\in\Z[T]$ and cancelling the nonzero integer $c$ gives
+\[
+ (b-c)\big(Q'(0) + c R(c)\big) = Q(0) \qquad \text{in }\Z.
+\]
+Reducing modulo $p$ (where $b\equiv 1$ and $c\equiv 0$) yields
+$Q'(0)\equiv Q(0)\pmod p$. Because $Q(T)\equiv (T-1)^t\pmod p$, we have
+$Q(0)\equiv (-1)^t$ and $Q'(0)\equiv t(-1)^{t-1}=-t(-1)^t\pmod p$, so
+$-t\equiv 1\pmod p$, i.e., $t\equiv -1\pmod p$. Exchanging $b,c$ and
+$p,q$ gives $t\equiv -1\pmod q$, hence $t\equiv -1\pmod{pq}$.
+\end{proof}
+
+\section{A cost that already occurs at the first use}\label{sec:layout}
+
+We next prove an unconditional exponential separation when the algorithm
+must organize the variables once. No second moment, choice of table,
+height bound, or external input enters the lower bound.
+
+Fix an explicit bounded-degree $d$-regular expander graph on $n$
+vertices such that every subset of size between $n/4$ and $3n/4$ has at
+least $\gamma n$ crossing edges for a constant $\gamma>0$ (for example,
+the Margulis--Gabber--Galil family~\cite{expander} along square orders,
+keeping parallel edges and loops with distinct ports at the two ends of
+a loop). Give each of the $m=dn$ ports a bit. Let $R$ require all ports
+at each vertex to agree, and let $C$ require the two ends of each edge
+to agree. Each test is a product of disjoint equality blocks and thus
+admits a constant-width read-once oblivious algebraic branching program
+(ROABP) in its own block order: read each block retaining its first bit
+and a failure flag, weighting each transition on bit $b$ by $z_{j,b}$
+and summing over $b$.
+
+\begin{lem}[Two incompatible partitions]\label{lem:cut}
+Every bipartition of the $m$ ports with at least $m/3$ ports on each
+side splits at least $\rho m$ blocks of one of the two partitions, for a
+constant $\rho>0$.
+\end{lem}
+\begin{proof}
+Let $s$ be the number of split vertex blocks. If $s < n/12$, then each
+side contains at least $(m/3 - ds)/d = n/3 - s > n/4$ complete vertices.
+Expanding the smaller class of whole vertices yields at least
+$\gamma n$ edges leaving it; at most $ds$ of those edges can touch a
+split vertex, so at least $\gamma n - ds$ edges cross between the two
+classes of whole vertices and are therefore split edge blocks. Thus
+either $s\ge \min(n/12, \gamma n/(2d))$ or at least $\gamma n/2$ edge
+blocks split, giving $\rho = \min(1/(12d), \gamma/(2d^2)) > 0$.
+\end{proof}
+
+\begin{thm}[All lifts, every order, and every binary tree]\label{thm:layout}
+For any integer array $A$ reporting these tests modulo $2$ and $3$,
+\emph{every} balanced flattening has rational rank at least $2^{\rho m}$.
+Hence every ROABP for its value tensor or paired-weight polynomial (one
+port per layer, any variable order) and every binary tree tensor network
+with the ports as leaves has width at least $2^{\rho m}$ over
+characteristic zero. This includes arbitrary refinements. Each prime
+separately admits constant width, whereas an unrestricted multilinear
+integer formula of linear size suffices for a single first use
+by~\eqref{eq:signed}.
+\end{thm}
+\begin{proof}
+Across any balanced cut, choose the prime $p\in\{2,3\}$ whose partition
+has at least $\rho m$ split equality blocks by Lemma~\ref{lem:cut}. Over
+$\F_p$, each split equality block contributes a $2\times 2$ identity
+factor (rank $2$) and each unsplit block contributes rank $1$, so by
+multiplicativity of tensor rank the reduced flattening has $\F_p$-rank
+at least $2^{\rho m}$. A nonzero minor modulo $p$ remains nonzero over
+$\Q$, so the rational rank of $A$ across the cut is at least $2^{\rho m}$.
+
+Cutting a layer of an ROABP or opening an edge of a binary tree tensor
+network writes the tensor as a sum of at most the width many separated
+products. Every tree of maximum degree $3$ has a balanced edge (walk
+from any vertex toward a subtree containing more than $2m/3$ leaves
+until no such step exists, and take a largest component). The value
+tensor and the paired-weight coefficient matrix are identical. Separate
+prime solutions have constant width as noted above.
+\end{proof}
+
+Two small trees in different orders added at the root destroy this lower
+bound; the obstructed resource is committing to a single partition
+before summing. This connects to variable-order sensitivity of
+OBDDs~\cite{bova} and compatibility in tractable probabilistic
+circuits~\cite{atlas}.
+
+\subsection*{Divisible and small errors at both primes}
+
+We now prove a robust version adapting the minor estimate of~\cite[Section 2]{arith}.
+For $p\in\{2,3\}$, let $Y_p$ be the equality tensor of the $p$-partition
+and suppose
+\[
+ Y_p = Z + G_p + E_p,\qquad DZ\text{ integral},\qquad
+ G_p\in p^{q_p}\Z\text{ entrywise},\qquad
+ \|E_p\|_F \le \epsilon_p \|Y_p\|_F,
+\]
+where $D\ge 1$ is an integer, $q_p\ge 1$, and $0\le\epsilon_p<1$. For
+$r_p$ the rank of a chosen cut of $Y_p$, set
+\[
+ c_p = (1-\epsilon_p^2)
+ \frac{q_p\log p - \log\!\big(1+\epsilon_p/\sqrt{1-\epsilon_p^2}\big)}
+      {q_p\log p + \log D}.
+\]
+
+\begin{thm}[One network under two local error allowances]\label{thm:errors}
+The rank of $Z$ across the chosen cut is at least $\max_p c_p r_p$. If
+$\min_p c_p$ is bounded below by a positive constant, the common width
+lower bound loses at most a constant factor. For a general tensor
+network with ports at specified vertices, every edge separator dividing
+the ports in a balanced way must carry at least
+$\rho m + \log_2\min_p c_p$ bits (counting a bond of dimension $h$ as
+$\log_2 h$).
+\end{thm}
+\begin{proof}
+Fix $p$, omit its subscript, and write $r=r_p$. In the flattening of
+$Y$, fixing the common values of all unsplit blocks and restricting to
+rows and columns that are constant on each half of every split block
+exhibits a collection of $r\times r$ identity submatrices whose
+positions are pairwise disjoint and exhaust all $1$-entries of $Y$.
+Since $\|Y\|_F^2$ equals the number of $1$-entries ($r$ per identity
+block), averaging $\|E\|_F^2\le \epsilon^2\|Y\|_F^2$ over the blocks
+selects one $r\times r$ block on which $\|E\|_F^2\le \epsilon^2 r$.
+
+On this block, $B = Z + G = I_r - E$. Let $s = \rk B$ and
+$k = r - s = \dim\ker B$. Choosing an orthonormal basis $v_1,\ldots,v_k$
+of $\ker B$, each $v_i$ satisfies $E v_i = (I_r - B)v_i = v_i$, hence
+$\|E v_i\|_2^2 = 1$. Summing over $i$ gives
+\[
+ k = \sum_{i=1}^k \|E v_i\|_2^2 \le \|E\|_F^2 \le \epsilon^2 r,
+\]
+so $s = r - k \ge (1-\epsilon^2)r$. Let $u = \rk Z$ across the cut. If
+$u > s$ or the numerator of $c_p$ is nonpositive, the claimed bound
+$u\ge c_p r$ holds immediately, so assume $u\le s$. Pick a nonzero
+$s\times s$ minor $M$ of $B$. Writing $M = Z' + G'$ and expanding
+$\det(Z'+G')$ by multilinearity in the rows, any term using more than
+$u$ rows from $Z'$ vanishes because $\rk Z'\le u$. Every remaining term
+has at least $s-u$ rows from $G'\in p^q\Z$ and at most $u$ rows from
+$Z'\in D^{-1}\Z$, so $D^u \det M$ is a nonzero integer divisible by
+$p^{q(s-u)}$. Hence
+\[
+ |\det M| \ge \frac{p^{q(s-u)}}{D^u}.
+\]
+On the other hand, $M = I_s - E'$ where $E'$ is the corresponding
+$s\times s$ submatrix of $E$, so $\|E'\|_F \le \epsilon\sqrt{r}$. By
+AM--GM on the singular values $\sigma_1,\ldots,\sigma_s$ of $M$, the
+triangle inequality for the nuclear norm, and Cauchy--Schwarz,
+\begin{align*}
+ |\det M|^{1/s}
+ &= \left(\prod_{j=1}^s \sigma_j(I_s-E')\right)^{1/s}
+  \le \frac{1}{s}\sum_{j=1}^s \sigma_j(I_s-E') \\
+ &\le 1 + \frac{1}{s}\sum_{j=1}^s \sigma_j(E')
+  \le 1 + \frac{\|E'\|_F}{\sqrt{s}}
+  \le 1 + \epsilon\sqrt{\frac{r}{s}}.
+\end{align*}
+Since $s\ge (1-\epsilon^2)r$, we have $\epsilon\sqrt{r/s}\le
+\epsilon/\sqrt{1-\epsilon^2}$. Taking logarithms of the two bounds on
+$|\det M|$ gives
+\[
+ q(s-u)\log p - u\log D \le s\log\!\big(1+\epsilon/\sqrt{1-\epsilon^2}\big),
+\]
+which rearranges to
+\[
+ u \ge s\,\frac{q\log p - \log\!\big(1+\epsilon/\sqrt{1-\epsilon^2}\big)}
+               {q\log p + \log D}
+   \ge c_p r.
+\]
+Finally, fixing all crossing bond indices of a separator decouples the
+two sides, bounding the cut rank by the product of the crossing bond
+dimensions.
+\end{proof}
+
+\subsection*{Compiling circuits to placed wire networks}
+
+A placed Boolean DAG compiles to a tensor network for the graph of its
+function: at each gate place the $0$--$1$ tensor of its truth table
+(copying its output to every outgoing incidence), and represent each bit
+wire by the shared index $\sum_{b\in\bits} e_b\otimes e_b$. Contracting
+internal wires yields the value array; a $b$-bit wire carries bond
+logarithm at most $b$. Conversely, a separator of $w$ Boolean wires
+yields a $w$-bit protocol in topological order. Combining this compiler
+with the planar wire-length inequality of~\cite[Theorem 1.1]{arith}
+gives an immediate placed-wire lower bound $N\sum_I \Delta(I)\log_2 d_I$
+for $Y^{\otimes N}$ at specified planar sites (where $\Delta(I)$ is half
+the convex hull perimeter), surviving the two-error regime of that
+paper, whereas Theorems~\ref{thm:layout} and~\ref{thm:errors} use only
+elementary minors. Likewise, the simultaneous adelic
+comparison~\cite[Theorem 1.3]{adelic} (refining~\cite[Theorem A.1]{hodge})
+bounds $\sum_p \E_{\lambda,p}[H(T)-P_\lambda(T)]\le\lambda h_\infty(T)$,
+which does not convert low rank modulo $p$ alone into an expected local
+loss; we make no such assumption here.
+
+\section{A Boolean lower bound and its precise escape}\label{sec:bool}
+
+Even an adaptive read-once Boolean algorithm can be forced to pay
+exponentially. Modify the edge predicate of Section~\ref{sec:layout} to
+forbid two $1$s on an edge, using a simple bounded-degree edge expander
+(discard loops and merge parallel edges from the previous family, losing
+at most a constant in expansion), while keeping vertex equality on
+ports. Let $H$ be the event that the record is congruent to $1\pmod 6$;
+for every lift, $H = R\land C$.
+
+\begin{thm}[Adaptive read-once separation]\label{thm:bool}
+Each separate test has a linear-size OBDD. Any free binary decision
+diagram returning both residues at its sinks, or merely deciding $H$,
+has size $2^{\Omega(m)}$. The same $2^{\Omega(m)}$ lower bound holds for
+every decomposable negation normal form (DNNF) deciding $H$. In
+contrast, there are linear-size unrestricted Boolean circuits returning
+$(R,C)$.
+\end{thm}
+\begin{proof}
+Each separate test is a conjunction of disjoint bounded-size blocks and
+hence has a linear-size OBDD. For the lower bound, keep one port per
+vertex and existentially forget all other ports. The projected language
+is the set of independent sets of the expander graph. In a DNNF,
+replacing every forgotten literal by true commutes with existential
+projection at OR gates and (by disjointness of variable sets) at AND
+gates, without increasing circuit size. We now recall the rectangle
+argument for independent sets~\cite{dnnf} (complementing bits).
+
+Binarize and smooth the DNNF (inserting tautologies on missing variables
+at OR inputs and at the root) at polynomial overhead in wire count. On
+any accepting trace, follow the chosen child at OR and the child with
+more variables at AND until reaching a gate $g$ depending on between
+$n/3$ and $2n/3$ vertices. All accepting assignments passing through $g$
+are covered by one combinatorial rectangle $A_g\times B_g$ contained in
+the language: by decomposability, the outside trace tests only variables
+disjoint from $g$, so any two sides splice to an accepting assignment.
+
+Across the balanced cut defined by $g$, expansion supplies $\Omega(n)$
+crossing edges, and greedily deleting at most $2d$ incident edges per
+selected edge extracts a crossing matching of size $k=\Omega(n)$. On
+each matched edge, at least one endpoint must be fixed to $0$ throughout
+$A_g\times B_g$ (otherwise splicing places $1$s at both ends). In a
+uniformly random independent set of any induced subgraph of maximum
+degree $d$, any given vertex is present with probability at least
+$1/(1+2^d)$: deleting its neighbors maps independent sets omitting it to
+independent sets on the complement of its closed neighborhood with at
+most $2^d$ preimages, and those sets correspond bijectively to sets
+containing it. Conditioning on forced zeros merely deletes vertices, so
+forcing $k$ vertices to zero leaves probability at most
+$(1-(1+2^d)^{-1})^k = 2^{-\Omega(n)}$ per rectangle. Hence at least
+$2^{\Omega(n)} = 2^{\Omega(m)}$ gates are required.
+
+A free BDD branching on $x$ compiles to $(x\land D_1)\lor(\neg x\land D_0)$
+with no occurrence of $x$ below it, giving a DNNF of the same size
+(relabeling sinks to select $H$ if both residues are returned). Finally,
+an unrestricted Boolean DAG evaluates both partitions directly in linear
+size by reading each port twice.
+\end{proof}
+
+Notice that two separate DNNF roots conjoined outside evade the
+decomposability hypothesis; the lower bound charges a single DNNF or a
+common sink in a free BDD.
+
+\subsection*{Pointwise arithmetic lifts of arbitrary Boolean circuits}
+
+Conversely, for any Boolean circuit returning $(R,C)$, arithmetizing
+each gate ($\neg x \mapsto 1-x$, $x\land y \mapsto xy$,
+$x\lor y \mapsto x+y-xy$, $x\oplus y \mapsto x+y-2xy$) and forming
+$3R-2C$ and its square yields an ordinary arithmetic circuit of linear
+size computing a valid integer record and its square on every input bit
+vector. Even demanding an algebraic proof of local Booleanity preserves
+linear size, because
+\[
+ (xy)^2 - xy = y^2(x^2-x) + x(y^2-y), \qquad
+ (1-x)^2 - (1-x) = x^2 - x
+\]
+propagate with sharing using placeholder variables $B_i$ for
+$x_i^2-x_i$. Thus no lower bound on pointwise lifts alone can exceed the
+Boolean upper bound by more than constant compiler overhead.
+
+\section{What transfers to ordinary circuits}\label{sec:transfer}
+
+\begin{thm}[A compiler with a measurable failure term]\label{thm:repeat}
+Let a size-$s$ arithmetic circuit over a field compute a polynomial $P$
+on $m$ variables. Let $\mathcal{D}(P)$ consist of all subsets
+$S\subseteq[m]$ simultaneously repeated (i.e., each variable in $S$ has
+degree at least $2$) in some surviving monomial of $P$, including
+$\varnothing$, and put $W(P)=\sum_{S\in\mathcal{D}(P)} 3^{|S|}$. Then
+$\wt(P|_{\bits^m})$ has arithmetic circuit size
+$O((m+1)^2(s+m+1)W(P))$, allowing arbitrary intermediate degrees and
+cancellations at nonuniform cost.
+\end{thm}
+\begin{proof}
+For each variable $x_i$, define the linear operator
+$M_i P = (1-x_i)P|_{x_i=0} + x_i P|_{x_i=1}$. On any monomial
+$x_i^e Q$ ($x_i\nmid Q$), we have $(M_i-1)(x_i^e Q) = 0$ if $e\in\{0,1\}$
+and $(x_i - x_i^e)Q$ if $e\ge 2$. Since the operators $M_i$ commute and
+replace every $x_i^e$ ($e\ge 1$) by $x_i$, the product
+\[
+ \widehat{P} = \left(\prod_{i=1}^m M_i\right) P
+             = \sum_{S\subseteq[m]} \left(\prod_{i\in S} (M_i - 1)\right) P
+\]
+is the unique multilinear extension of $P|_{\bits^m}$. Moreover, a term
+indexed by $S$ vanishes identically unless some surviving monomial of
+$P$ has degree at least $2$ in every variable $x_i$ ($i\in S$), i.e.,
+unless $S\in\mathcal{D}(P)$. For each $S\in\mathcal{D}(P)$, expanding
+$\prod_{i\in S}((1-x_i)\mathrm{ev}_{x_i=0} + x_i\mathrm{ev}_{x_i=1} - 1)$
+expresses $(\prod_{i\in S}(M_i-1))P$ as a linear combination of $3^{|S|}$
+partial restrictions of $P$ (setting each $i\in S$ to $0$, $1$, or
+leaving it unspecialized), costing $O((s+m+1)3^{|S|})$ gates. Summing
+over $S\in\mathcal{D}(P)$ gives $\widehat{P}$ in size
+$O((s+m+1)W(P))$, and clearing denominators as in Section~\ref{sec:base}
+yields $\wt(P|_{\bits^m})$ at $O((m+1)^2)$ multiplicative overhead.
+\end{proof}
+
+Applying Theorem~\ref{thm:repeat} to any circuits computing an
+answer-only record and its square on the row and column instance gives,
+under $\mathbf{O}$,
+\[
+ (s+n+1)(W(P_1)+W(P_2)) \ge \exp(\Omega(L(n))),
+\]
+and similarly with $+W(P_3)$ for any five-value record. Since $m=n^2$
+and having at most $r$ repeated variables per monomial gives
+$W\le \sum_{i\le r}\binom{m}{i}3^i$, any polynomial-size arithmetic
+circuit for $(P_1,P_2)$ must retain a surviving monomial with
+$\Omega(\log n/(\log\log n)^2)$ simultaneously repeated variables.
+Dually, any deterministic decomposable Boolean circuit (disjoint ANDs,
+disjoint-outcome ORs) compiles directly to $\wt$ without a fixed
+variable order and obeys the same lower bound.
+
+\subsection*{Counting, existence, and barriers}
+
+Independently of $\mathbf{O}$, for any fixed integer table $g$ on
+$(R,C)$ and the disjoint block lists of Theorem~\ref{thm:compiler}, the
+unweighted sum $\sum_x g(R(x),C(x))$ is computable in polynomial bit
+time if $\partial g=0$, and is $\#\mathsf{P}$-hard under a one-query
+polynomial-time reduction (and in $\mathsf{FP}^{\#\mathsf{P}}$) if
+$\partial g\neq 0$. Similarly, pinning part of the source input
+in~\eqref{eq:accept} makes deciding existence of a joint assignment
+$\mathsf{NP}$-complete; for a universal SAT verifier, polynomial-size
+Boolean circuits are equivalent to $\mathsf{NP}\subseteq\mathsf{P/poly}$
+and polynomial time to $\mathsf{P}=\mathsf{NP}$. On permutation
+matrices, existence is bipartite matching (in $\mathsf{P}$), illustrating
+why no generic reduction passes from existence to the weighted sum
+without contradicting $\mathbf{O}$, and why nothing here produces a
+natural proof in the sense of~\cite{natural}.
+
+\subsection*{Why fractional packing of terminal cuts stops at linear size}
+
+Suppose we retain only simultaneous terminal separator demands on an
+accepting circuit graph, allowing arbitrarily many cuts and arbitrary
+nonnegative weights chosen even after seeing the graph.
+
+\begin{thm}[A universal linear budget for terminal cuts]\label{thm:packing}
+Assign $m$ binary terminals arbitrary bipartition demands
+$b(I)\le \min(|I|, m-|I|)$. There is a single bounded-degree,
+linear-size graph meeting all these demands simultaneously by edge
+capacity. Up to constant factors, the same holds for deletion of
+nonterminal gates and for multiway demands bounded by the number of
+terminals outside a largest part. A graph with this guarantee can occur
+inside \emph{every} accepting proof of a linear-size tautology, or be
+adjoined to any circuit with linear additive overhead. On this graph,
+every fractional packing of demands charging each producer at most once
+has total value $O(m)$.
+\end{thm}
+\begin{proof}
+Take a bounded-degree edge expander on $m$ vertices (padding to a square
+of comparable order) satisfying $|\partial S|\ge h\min(|S|,|S^c|)$ for
+all $S$ with $h>0$, and place one terminal at each designated vertex.
+Every extension of a terminal bipartition $(I,I^c)$ to the vertices
+crosses at least $h\min(|I|,m-|I|)$ edges, so constant parallel edge
+capacity suffices.
+
+To realize this inside every accepting proof of a Boolean circuit, build
+one producer $x_i\lor\neg x_i$ per terminal, one binary AND of the two
+endpoints on each expander edge, and conjoin all edge gates by a binary
+tree (using constant true producers at padding vertices), then conjoin
+the root with the original circuit. Deleting $t$ gates disables at most
+$O(t)$ expander edges. For a multiway terminal partition, treat deleted
+producers as isolated vertices retaining their terminal labels; each
+surviving component contains terminals from at most one part. Group
+components by part (assigning terminal-free components freely). If one
+group holds more than half the vertices, sum expansion over the other
+groups; otherwise sum over all groups. Since each removed edge is
+counted at most twice, the number of deleted gates is $\Omega(1)$ times
+the number of terminals outside a largest part.
+
+Explicitly, if $S_j$ are gate separators and $\lambda_j\ge 0$ satisfy
+$\sum_{j:g\in S_j}\lambda_j\le 1$ for every gate $g$, then
+$\sum_j \lambda_j b_j \le O(1)\sum_j \lambda_j |S_j| \le O(m)$.
+\end{proof}
+
+Integrating the cut-capacity bound over thresholds and projection
+angles $\theta\in[0,\pi]$ shows that even all planar convex-hull
+perimeter bounds for products of shared labels can hold simultaneously
+on the same linear-size graph. By contrast, forcing \emph{simultaneous
+routing} of a distant terminal matching (greedily pairing $\Omega(m)$
+terminals at graph distance $\Omega(\log m)$) with congestion $c$ does
+require $\Omega(m\log m/c)$ edges, pinpointing why cut capacities alone
+cannot force superlinear circuit size without a simultaneous-routing
+compiler.
+
+\section{When a proof must do the second computation}\label{sec:ips}
+
+One way to oblige a computation to reuse its own answer is to invert a
+short polynomial in a nilpotent indeterminate $t$. Take
+$P = 3\widehat{R} - 2\widehat{C}$ on the row and column instance, and
+consider the unsatisfiable system
+\begin{equation}\label{eq:ips}
+ 1 - tP = 0,\qquad t^3 = 0,\qquad x_i^2 - x_i = 0.
+\end{equation}
+An Ideal Proof System (IPS) certificate~\cite{ips} is an arithmetic
+circuit $D(x,t,Y,Z,B)$ vanishing formally at $Y=Z=B=0$ and satisfying
+$D(x,t,1-tP,t^3,x^2-x)=1$ identically. We constrain only the slice
+$D(x,t,Y,0,0)$.
+
+\begin{thm}[A linear-use obstruction and a quadratic escape]\label{thm:proof}
+Suppose the slice $D(x,t,Y,0,0) = Y\,U(x,t)$ is linear in $Y$, and put
+$U_j=[t^j]U$. Assuming $\mathbf{O}$, over characteristic zero (and over
+every fixed characteristic other than $2$ and $3$), every such
+certificate of size $s$ satisfies
+\[
+ (s+n+1)W(U_2) \ge \exp(\Omega(L(n))).
+\]
+In particular, this is a superpolynomial size lower bound whenever $U_2$
+is multilinear. Conversely, there is a polynomial-size integer
+certificate whose slice is quadratic in $Y$ and multilinear in $x$, and
+a polynomial-size linear-use certificate when multilinearity is dropped.
+\end{thm}
+\begin{proof}
+Restricting $D(x,t,1-tP,t^3,x^2-x)=1$ to the Boolean cube $x\in\bits^m$
+and reducing modulo $t^3$ kills all terms containing $B$ or $Z$, giving
+$(1-tP)U \equiv 1\pmod{t^3}$ on $\bits^m$, and hence $U_2 = P^2$ on
+$\bits^m$. Setting $Y=1, Z=B=0$ and truncating modulo $t^3$ after every
+gate computes the formal polynomial $U_2$ at constant-factor overhead.
+Since $12$ is invertible outside characteristics $2$ and $3$,
+equation~\eqref{eq:signed} and Theorem~\ref{thm:repeat} yield the lower
+bound under $\mathbf{O}$.
+
+The two explicit polynomial-size escapes are
+\begin{equation}\label{eq:ips-escapes}
+\begin{split}
+ D_{\mathrm{quad}} &= Y(1+2tP) - Y^2 tP + Z P^3,\\
+ D_{\mathrm{lin}}  &= Y(1+tP+t^2 P^2) + Z P^3.
+\end{split}
+\end{equation}
+Substituting $Y=1-tP$ and $Z=t^3$ yields $1$ identically without using
+$B$: for $D_{\mathrm{quad}}$,
+$(1-tP)(1+2tP) - (1-tP)^2 tP + t^3 P^3 = (1+tP-2t^2 P^2) - (tP-2t^2 P^2+t^3 P^3) + t^3 P^3 = 1$,
+and for $D_{\mathrm{lin}}$, $(1-tP)(1+tP+t^2P^2)+t^3P^3=1$. In
+$D_{\mathrm{quad}}$ the $Y$-slice is multilinear in $x$ because $P$ is;
+in $D_{\mathrm{lin}}$ it uses the unreduced square $P^2$.
+\end{proof}
+
+Linear-use certificates with multilinear $U_2$ do exist (replace $P^2$
+in $D_{\mathrm{lin}}$ by its multilinear reduction and compensate with
+$B_i$), but Theorem~\ref{thm:proof} shows they must be superpolynomial
+under $\mathbf{O}$. In characteristic $2$ or $3$, $P$ is a single test
+whose Booleanity $P^2-P$ has a polynomial-size certificate $E(x,B)$ by
+tracking the three prefix states (zero, one, overflow) on each row and
+propagating orthogonality and idempotence via $(ab)(cd)=(ac)(bd)$;
+adding $t^2(1-tP)E(x,B)$ to $Y(1+tP+t^2P)+ZP^3$ yields a small
+multilinear linear-use certificate at those characteristics (and
+analogously for the idempotent choices of Theorem~\ref{thm:finite}).
+Using the five-value lift of Theorem~\ref{thm:five} with $t^4$, or the
+$k$-chain of Theorem~\ref{thm:chain} with $t^{k+1}$, forces higher
+moments in the same way.
+
+\clearpage
+\section{One common short witness}\label{sec:short}
+
+A natural objection to weighted-polynomial tests is that an ordinary
+algorithm is handed one concrete input and asked for one answer, rather
+than a formal generating polynomial over all inputs. We now answer this
+objection in two complementary ways: first (in this section) by forcing
+an unrestricted Boolean circuit on a single actual input to find a short
+common witness to two sparse systems, and then (in
+Sections~\ref{sec:language}--\ref{sec:last}) by allowing arbitrary
+nonlinear encodings and redesign of all intermediate representations in
+a shared record serving an exact user and a modular user.
+
+Consider a list of shared places, one for each occurrence of a logical
+bit, arranged into paths of copies and into disjoint rows of length at
+most three. The only instance data are right-hand sides
+$b_D\in\bits$. At place $i$ put a digit $z_i$, subject to
+\begin{equation}\label{eq:digitsys}
+\begin{array}{ll}
+ I:& z_i+2c_e=z_j+2d_e\quad(e=(i,j)\text{ on a path}),\\[2pt]
+ M:& \displaystyle\sum_{i\in D} z_i \equiv b_D \pmod 3
+     \quad(D\text{ a row}),
+\end{array}
+\end{equation}
+where $c_e,d_e\in\bits$ are private edge carries. System $I$ is an exact
+integer identity (trivially satisfied by $z=0, c=d=0$), and each digit
+appears in at most two path identities and one modular row. System $M$
+alone is trivially satisfied by putting $b_D$ in the first position of
+each row and $0$ elsewhere.
+
+\begin{thm}[Two digits or three]\label{thm:digits}
+For every Boolean verifier $V(x,w)$ of binary size $s$, there are fixed
+arrangements of length $O(s+|x|+|w|)$ in~\eqref{eq:digitsys},
+constructed in linear circuit-description work with right-hand sides
+equal to constants or single input bits, such that:
+\begin{enumerate}
+\item Binary common solutions ($z_i\in\bits$) exist if and only if
+$\exists w\,V(x,w)=1$. Moreover, the binary digit vectors $z$ are in
+bijection with accepting witnesses $w$, with linear-size forward
+translation given $x$, and all carries may be taken zero.
+\item Allowing the extra digit $2$ ($z_i\in\{0,1,2\}$) yields a common
+solution by a fixed local linear-size rule depending only on the
+right-hand sides $b_D$. Thus determining the minimum allowed digit
+ceiling in $\{1,2\}$ is an exact decision problem for $\exists w\,V(x,w)$.
+\item Both conclusions persist if each modular row is replaced by the
+exact integer identity $\sum_{i\in D} z_i = b_D + 3a_D$ with a private
+bit $a_D\in\bits$, charging the ceiling only on the shared digits $z_i$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+For binary digits $z_i,z_j\in\bits$ and $c_e,d_e\in\bits$, the equation
+$z_i+2c_e=z_j+2d_e$ implies $z_i\equiv z_j\pmod 2$, hence $z_i=z_j$
+(and conversely $z_i=z_j$ holds with $c_e=d_e=0$). Thus on binary
+digits, system $I$ forces all occurrences along every path to be equal.
+For any row $D$ of length at most $3$ with binary entries,
+$\sum_{i\in D} z_i\in\{0,1,2,3\}$: when $b_D=1$, $\sum_{i\in D} z_i\equiv 1
+\pmod 3$ forces $\sum_{i\in D} z_i = 1$ (exactly one entry is $1$);
+when $b_D=0$ and $|D|\le 2$, $\sum_{i\in D} z_i\equiv 0\pmod 3$ forces
+$\sum_{i\in D} z_i = 0$ (all entries are $0$).
+
+Express $V$ using AND and NOT gates. For each logical wire name $x'$
+(input, witness, constant, or AND output), introduce a complement name
+$\bar x'$ with the length-$2$ complement row $x'+\bar x'\equiv 1\pmod 3$;
+NOT gates simply reference $\bar x'$. For each AND gate with inputs
+$a,b$ and output $w'$, introduce three auxiliary bits $u,v,t$ and impose
+three length-$3$ rows:
+\[
+ u + w' + \bar a \equiv 1,\qquad
+ v + w' + \bar b \equiv 1,\qquad
+ u + v + t \equiv 1 \pmod 3.
+\]
+On binary digits these become exact integer equations $u+w'+(1-a)=1$,
+$v+w'+(1-b)=1$, and $u+v+t=1$, so $u=a-w'\ge 0$, $v=b-w'\ge 0$, and
+$u+v=a+b-2w'\le 1$. The first two inequalities force $w'\le\min(a,b)=ab$,
+and when $a=b=1$ the third gives $2-2w'\le 1$, forcing $w'=1$. Hence
+$w'=ab$, and $(u,v,t)=(a-ab, b-ab, 1-a-b+2ab)$ is uniquely determined
+in $\bits^3$ (even if $a$ and $b$ refer to the same logical name, since
+their occurrences are separate). To pin a wire $v'$ to an input bit or
+constant $b\in\bits$, impose the length-$2$ row $v'+o\equiv b\pmod 3$
+together with the unary row $o\equiv 0\pmod 3$ (forcing $o=0$ and
+$v'=b$ on binary digits). Pin the acceptance bit to $1$, retain a
+complement pair even for unused witness bits, and connect all
+occurrences of each logical name in a path. Evaluating gates in
+topological order gives the stated bijection and $O(s+|x|+|w|)$ size.
+
+For item~(2), every row with $b_D=1$ has length $2$ or $3$ (only the
+auxiliary unary rows $o\equiv 0$ have length $1$, and their right-hand
+side is $0$). Put $z_i=2$ on the first two positions of every row with
+$b_D=1$ and $z_i=0$ on all other positions. Then every row sum equals
+$4\equiv 1\pmod 3$ (when $b_D=1$) or $0\equiv 0\pmod 3$ (when $b_D=0$),
+so the integer formulation in item~(3) holds with $a_D=b_D\in\bits$.
+Because every digit is even ($z_i\in\{0,2\}$), setting $c_e=z_j/2\in\bits$
+and $d_e=z_i/2\in\bits$ satisfies $z_i+2c_e=z_i+z_j=z_j+2d_e$ on every
+path edge $e=(i,j)$, regardless of whether $z_i=z_j$.
+\end{proof}
+
+This construction is a signed-carry realization of classical exact-one
+constraints~\cite{schaefer}. The private carry condition is essential:
+without carries, exact equality on copy paths would exclude the even
+solution.
+
+\subsection*{An unrestricted Boolean gate lower bound on a single input}
+
+Recall external input $\mathbf{V}$~\cite[Theorem 2.2]{volume}: with
+$N=2h\cdot 2^h$ and $D_h$ testing that $2^h$ words of length $2h$ are
+pairwise distinct, every trivalent binary-index tensor network over a
+fixed finite field computing $D_h^{\otimes t}$ ($1\le t\le 2^h$) has
+volume exceeding $tN h^\sigma$ for an absolute constant $\sigma>0$
+(the immediate Boolean circuit consequence for $D_h$ is also noted
+in~\cite{braulov}).
+
+\begin{thm}[Unrestricted common solution cost]\label{thm:realbits}
+Assume $\mathbf{V}$. There are explicit systems~\eqref{eq:digitsys} of
+length $\Theta(tN)$ on $tN$ data bits such that every unrestricted
+Boolean circuit returning the minimum digit ceiling requires
+$\Omega(tN h^\sigma)$ binary gates. The same lower bound holds if the
+circuit need only return \emph{some} common binary solution on solvable
+inputs, with arbitrary behavior on unsolvable inputs, without
+identifying the ceiling, accepting witness, or carries. Each constraint
+separately, and the common three-digit task, take linear size.
+\end{thm}
+\begin{proof}
+In Theorem~\ref{thm:digits}, take $V(x,w)$ to verify a collision among
+the $t$ lists: the witness $w$ specifies a list index and two positions
+$i<j$ in that list, balanced multiplexers (padded to powers of two)
+extract the two $2h$-bit words in $O(tN)$ gates, and $V$ checks $i<j$
+and word equality. Thus a binary solution exists if and only if
+$D_h^{\otimes t}(x)=0$, so the minimum ceiling is $1+D_h^{\otimes t}(x)$.
+
+For the search problem, append a linear-size checker to the candidate
+vector $z$ returned by the circuit, verifying $z_i\in\bits$, equality
+along every copy path, and every modular row sum. On any input with a
+collision, the solver must output a valid binary solution and the
+checker outputs $1$; on any collision-free input, no binary solution
+exists, so the checker outputs $0$ regardless of the solver's output.
+Negating the checker computes $D_h^{\otimes t}$ in $s'=s+O(tN)$ gates.
+
+Compile this Boolean circuit for $D_h^{\otimes t}$ to a trivalent
+binary-index tensor network over $\F_2$: replace each binary gate by its
+$0$--$1$ truth-table tensor, fan out each wire via a binary tree of
+degree-$3$ equality tensors, and pin the output wire to $1$. With $s'$
+gates and $tN$ inputs, there are at most $2s'$ gate inputs, so the total
+volume is $O(tN+s')$. On any input $x$, the network has exactly one
+consistent internal assignment if $D_h^{\otimes t}(x)=1$ and none
+otherwise, so it computes $D_h^{\otimes t}$ exactly over $\F_2$. By
+$\mathbf{V}$, $tN+s'=\Omega(tN h^\sigma)$, whence
+$s=\Omega(tN h^\sigma)$.
+\end{proof}
+
+Because the acceptance pin prevents the all-zero solution, the optimal
+ceiling is $1$ on positive instances and $2$ on negative instances;
+hence even approximating the minimum ceiling within any factor strictly
+less than $2$ obeys the same $\Omega(tN h^\sigma)$ bound, while the
+explicit even solution achieves factor $2$ in linear size.
+
+\begin{cor}[A quantitative normal form]\label{cor:np}
+For any layout of length $L$ produced by Theorem~\ref{thm:digits} from a
+verifier $V$, the minimum Boolean circuit size for deciding the minimum
+ceiling differs from that of $\exists w\,V(x,w)$ by at most constant
+output recoding, and the minimum sizes for returning a valid binary lift
+and for returning an accepting witness on positive instances differ by
+$O(L)$.
+\end{cor}
+\begin{proof}
+The ceiling predicate is the negation of $\exists w\,V(x,w)$. Extracting
+witness bits from their designated occurrences converts a binary lift to
+an accepting witness in $O(L)$ wires, while evaluating $V$ and its local
+row gadgets converts an accepting witness to the unique binary lift in
+$O(L)$ gates.
+\end{proof}
+
+Instantiating Theorem~\ref{thm:digits} with a universal polynomial-time
+SAT verifier shows that deciding whether digit ceiling $1$ suffices is
+$\mathsf{NP}$-complete: polynomial-time algorithms are equivalent to
+$\mathsf{P}=\mathsf{NP}$, and polynomial-size Boolean circuits are
+equivalent to $\mathsf{NP}\subseteq\mathsf{P/poly}$. The collision
+family of Theorem~\ref{thm:realbits} is in $\mathsf{P}$ (sorting each
+list) and does not separate $\mathsf{P}$ from $\mathsf{NP}$.
+
+\subsection*{Allowing a small number of twos and counting modulo $p^d$}
+
+If the circuit is permitted to place digit $2$ at up to $k$ positions of
+its choice, repeating the hard layout $k+1$ times disjointly on the
+\emph{same} data guarantees that on every positive instance at least one
+copy is purely binary, yielding $s + O((k+1)tN) = \Omega(tN h^\sigma)$
+under $\mathbf{V}$---still superlinear in the enlarged length for
+$k+1\le h^\delta$ ($0<\delta<\sigma$). Section~\ref{sec:guard} removes
+this restriction and achieves a constant positive fraction $2/17$ of
+twos without adding any digit positions.
+
+Moreover, for any verifier of binary solvability of size $s$ and any
+fixed prime $p$, if no positive input has witness count $K$ divisible by
+$q=p^d$, then $q(s+tN)=\Omega_p(tN h^{\sigma_p})$ under $\mathbf{V}$
+over $\F_p$: contracting $p^j$ copies of the verifier augmented by
+strictly increasing lexicographic comparisons on the witness strings
+computes $\binom{K}{p^j}\bmod p$ (the $j$th base-$p$ digit of $K$ by
+expanding $(1+T)^K$ in $\F_p[T]$), and taking
+$1-\prod_{j=0}^{d-1}(1-\binom{K}{p^j}^{p-1})$ in $\F_p$ uses
+$(p-1)\sum_{j=0}^{d-1} p^j = q-1$ copies of the verifier to recover
+$1-D_h^{\otimes t}$ over $\F_p$.
+
+\subsection*{A three-block quantified proof separation}
+
+Let $A(x,z)$ check that $z$ is a valid binary solution
+to~\eqref{eq:digitsys} (eliminating carries), and consider the false
+three-block quantified Boolean formula
+\begin{equation}\label{eq:qbf}
+ \exists x\;\forall z\;\exists w\quad \big(A(x,w)\land \neg A(x,z)\big).
+\end{equation}
+On unsolvable $x$ the matrix is false for all $w,z$; on solvable $x$, a
+universal winning strategy must supply a valid binary solution $z=f(x)$.
+Introducing Tseitin variables for the linear-size circuits $A(x,w)$ and
+$A(x,z)$ into the final existential block converts the matrix into a
+bounded-occurrence 3-CNF of linear length without changing the winning
+strategies.
+
+A \emph{semantic universal-reduction refutation} of a closed QBF
+$\exists x\,\forall z\,\exists w\,\Phi(x,z,w)$ is a sequence of
+Boolean circuits (lines) $L_1,\ldots,L_m$ ending in the constant false
+circuit $0$, where each line is either (i) the matrix $\Phi$, (ii) a
+sound propositional consequence of earlier lines (i.e., implied by them
+under all truth assignments), or (iii) obtained from an earlier line
+$L_a$ by \emph{universal reduction} on a universal variable $z_r$:
+$L_b$ depends only on variables preceding $z_r$ (here $x$ and
+$z_1,\ldots,z_{r-1}$), and there is a substitution circuit $S_b$
+depending only on variables preceding $z_r$ such that
+$L_a[z_r := S_b] \models L_b$ semantically. The proof cost $G$ is the
+total number of distinct binary gates in all lines and substitution
+circuits combined.
+
+\begin{prop}[Strategy extraction and digit-budget proof separation]\label{prop:qbf}
+Every semantic universal-reduction refutation of cost $G$ for a false
+formula $\exists x\,\forall z\,\exists w\,\Phi(x,z,w)$ with $V$
+variables yields a Boolean circuit of size $O(G+V)$ computing a winning
+universal strategy $z=f(x)$. Consequently, under $\mathbf{V}$, every
+such refutation of~\eqref{eq:qbf} for the collision layout requires
+$\Omega(tN h^\sigma)$ distinct gates, whereas allowing digit $2$ in $A$
+admits a linear-size refutation.
+\end{prop}
+\begin{proof}
+Construct the strategy $z_1(x),\ldots,z_\ell(x)$ inductively in
+quantifier order. Given circuits already computing $z_1(x),\ldots,z_{r-1}(x)$,
+list in proof order all universal-reduction lines $L_{b_1},\ldots,L_{b_k}$
+that eliminate $z_r$, with their substitution circuits
+$S_{b_1},\ldots,S_{b_k}$. Define $z_r(x)$ by a priority multiplexer
+returning $S_{b_j}(x,z_{<r}(x))$ for the \emph{first} index $j$ such
+that $L_{b_j}(x,z_{<r}(x))=0$, and defaulting to $0$ if all $L_{b_j}$
+evaluate to $1$. Because every line $L_{b_j}$ and substitution $S_{b_j}$
+already appears in the proof DAG (sharing gates across lines), each
+reduction step adds $O(1)$ selector gates, so the entire strategy
+circuit has size $O(G+V)$.
+
+To verify correctness, fix any $x,w$ and evaluate $z=f(x)$. Since the
+final line $L_m\equiv 0$ is false, let $L_t$ be the \emph{first} line in
+the proof evaluating to $0$ on $(x,f(x),w)$. It cannot be a sound
+propositional consequence of earlier lines (all of which evaluate to
+$1$). If $L_t$ were a universal reduction on $z_r$ from an earlier line
+$L_a$ with substitution $S_t$, then because $L_t$ is the first false
+line, it is also the first false $z_r$-reduction line; hence by
+definition $f_r(x) = S_t(x,f_{<r}(x))$. Since $L_a[z_r:=S_t]\models L_t$
+and $L_t(x,f_{<r}(x))=0$, we must have $L_a(x,f(x),w)=0$, contradicting
+minimality of $t$. Thus $L_t$ must be the matrix $\Phi$, so
+$\Phi(x,f(x),w)=0$ for all $x,w$.
+
+For~\eqref{eq:qbf}, any winning strategy must return a binary solution
+on every solvable $x$, so Theorem~\ref{thm:realbits} forces
+$G=\Omega(tN h^\sigma)$ under $\mathbf{V}$. Allowing digit $2$ yields a
+linear-size strategy $f(x)$, and reducing each $z_r$ in reverse order by
+substituting $f_r(x)$ produces a linear-size refutation.
+\end{proof}
+
+\section{Changing the whole language of the computation}\label{sec:language}
+
+We now drop weighted moments, witness search, and quantifiers alike, and
+consider two users reading from a single shared integer record. Let
+$x\in\Z^h$, let $T\colon\Z^h\to\Z^h$ be an integer polynomial map, and
+let $m=h+r$ ($r\ge 0$). The first user must recover $x$ exactly over
+$\Z$; the second must recover $T(x)$ modulo $q$. Both receive the
+\emph{same} $m$-tuple of integers $e_q(x)\in\Z^m$ (reduced modulo $q$
+for the second user):
+\begin{equation}\label{eq:record}
+ F_q(e_q(x)) = x,\qquad G_q(e_q(x)\bmod q) \equiv T(x)\pmod q,
+\end{equation}
+where $F_q$ is a division-free arithmetic circuit with integer constants
+and $G_q$ has constants in $\Z/q\Z$. The encoding map $e_q$ is
+completely uncharged, may be arbitrary and nonlinear, may use integers
+of unbounded height, and may change freely with $q$, as may $F_q,G_q$.
+Gate size $s$ counts only the two decoders. Either user alone can store
+its own answer at width $h$ and cost $0$.
+
+Notice that if each decoder instead receives a fresh mask $u$ and must
+output the formal inner product $u\cdot x$ or $u\cdot T(x)$,
+reverse-mode differentiation at $u=0$ recovers all coordinates at linear
+overhead in gates plus mask length (and conversely a dot product
+recovers the masked query).
+
+\begin{lem}[Descent from unbounded precision]\label{lem:descent}
+Suppose~\eqref{eq:record} holds with joint decoder size at most $s$ for
+arbitrarily large integers $q$. Then there exist complex polynomial
+circuits $F,G$ of joint size at most $s$ such that
+\begin{equation}\label{eq:complex}
+ \{(x,T(x)) : x\in\Z^h\} \;\subseteq\; \{(F(v),G(v)) : v\in\C^m\}.
+\end{equation}
+The same holds with $\Z^h$ replaced by any subset $X\subseteq\Z^h$ such
+that every finite subset of $X$ is eventually covered along one sequence
+$q\to\infty$ (in particular, along powers of a single prime).
+\end{lem}
+\begin{proof}
+Since there are only finitely many circuit DAG topologies of size at
+most $s$, pass to a subsequence of unbounded moduli $q\to\infty$ on
+which the DAG shapes of $(F_q,G_q)$ are fixed. Introduce scalar
+indeterminates for all constant slots of $(F_q,G_q)$ and, for each
+$x\in X$, $m$ fresh indeterminates $v^{(x)}=(v^{(x)}_1,\ldots,v^{(x)}_m)$
+representing its record. Form the ideal $I$ over $\Q$ generated by all
+polynomial equations $F(v^{(x)})=x$ and $G(v^{(x)})=T(x)$ ($x\in X$).
+
+If $1\in I$, then a finite subset of these equations has a polynomial
+combination equal to $1$ over $\Q$; clearing denominators gives a
+nonzero integer $N\in\Z$ in the $\Z$-ideal generated by that finite
+subsystem. For any modulus $q$ covering that finite subset, reducing
+both $F_q$ and $G_q$ modulo $q$ yields a solution in $\Z/q\Z$ to the
+finite subsystem, forcing $q\mid N$, impossible for arbitrarily large
+$q$. Hence $I$ is proper. Passing to a prime ideal $\mathfrak{p}\supseteq I$
+and taking the fraction field $K=\operatorname{Frac}(\Q[\text{vars}]/\mathfrak{p})$
+yields a countably generated field of characteristic zero, which embeds
+into $\C$ by choosing a transcendence basis and extending algebraically.
+The images of the constant slots define $(F,G)$ satisfying~\eqref{eq:complex}.
+\end{proof}
+
+Thus failure of~\eqref{eq:complex} at budget $s$ forces failure of~\eqref{eq:record}
+for \emph{every sufficiently large modulus} $q$. Replacing the exact
+first user by a user at a modulus coprime to $q$ destroys the descent,
+since coordinatewise CRT puts both answers into $h$ integers at zero
+decoding cost.
+
+\section{A Fourier price for arbitrary nonlinear records}\label{sec:fourier}
+
+Let $N=2^a$, $h=JN$, and let $T$ be a direct sum of $J$ unnormalized
+Walsh matrices of order $N$ (with entries $(-1)^{u\cdot v}$ for
+$u,v\in\F_2^a$). External input $\mathbf{F}$~\cite[Theorem 1.2]{fft}
+states that over any field of characteristic $\neq 2$, decomposing $T$
+as a unique-solution binary linear feedback computation plus a matrix of
+rank at most $\beta h$ and a matrix supported on at most
+$\eta h\cdot 2^{\sqrt{\log_2 N}/8}$ entries requires at least
+$c h\sqrt{\log_2 N}$ feedback states ($c,\beta,\eta>0$ absolute).
+
+\begin{lem}[From a parametrized relation to feedback]\label{lem:feedback}
+Over an algebraically closed field, suppose a circuit of size $s$ on
+$m=h+r$ scalar inputs computes $F,G$ with $h$ outputs each. Suppose on
+an irreducible variety $W$ of names one has $G=AF$ for a fixed matrix
+$A$, and $F|_W$ is dominant with surjective differential at a smooth
+point $v_0\in W$. Then
+\[
+ A = M + B,\qquad \rk B \le r,
+\]
+where $M$ has a unique-solution binary linear feedback realization with
+at most $s+O(h+r)$ states. The same holds when $W$ is presented with
+internal gate coordinates adjoined by their defining equations.
+\end{lem}
+\begin{proof}
+At $v_0$, put $P=dF_{v_0}$ and $Q=dG_{v_0}$ on the ambient space. Since
+$F|_W$ has surjective differential at $v_0$, $\dim T_{v_0}W\ge h$,
+$\rk P=h$, and $(Q-AP)(T_{v_0}W)=0$, so $\rk(Q-AP)\le m-h=r$. Choose $h$
+columns $I$ with $P_I$ invertible, and set $M=Q_I P_I^{-1}$. Then
+$M-A=(Q_I-A P_I)P_I^{-1}$ has rank at most $\rk(Q-AP)\le r$.
+
+Linearize the circuit around $v_0$ with all name increments outside $I$
+set to $0$: each addition/subtraction remains linear and each product
+$g=u\cdot w$ linearizes to $dg = w(v_0)du + u(v_0)dw$ (a binary weighted
+sum). Prescribing the $h$ increments at the outputs of $F$ as external
+inputs yields a square linear system in the $h$ unknown name increments
+$(dv_i)_{i\in I}$ and the $s$ gate increments with unique solution
+(since $P_I$ is invertible) and at most three terms per equation. Using
+a nonzero term in the determinant expansion to bijectively match
+equations with unknowns and solving each equation for its matched
+unknown puts the system in binary linear feedback form with $s+O(h+r)$
+states computing $M$. Adjoining internal gate values replaces the name
+space by an isomorphic graph, preserving the tangent calculation.
+\end{proof}
+
+\begin{thm}[A common record with a linear fraction to spare]\label{thm:walsh}
+Assume $\mathbf{F}$. Even with $r\le\beta h$ spare integers,~\eqref{eq:record}
+for the batched Walsh transform requires $\Omega(h\sqrt{\log N})$
+arithmetic gates for all sufficiently large moduli (and for large $N$),
+even if $T$ is modified by an arbitrary fixed integral matrix of the
+allowed sparse support. Moreover, for every odd prime $p$, the cost at
+modulus $p$ alone satisfies
+\begin{equation}\label{eq:primebound}
+ s \ge \min\big\{\log_2 p,\; c h\sqrt{\log_2 N} - O(h+r)\big\}.
+\end{equation}
+\end{thm}
+\begin{proof}
+For unbounded moduli, apply Lemma~\ref{lem:descent}. Since the closed
+set $\{G=AF\}$ covers the Zariski-dense integer grid $\Z^h$ under $F$,
+some irreducible component $W$ maps dominantly to $\C^h$. Generic
+smoothness in characteristic zero gives a smooth point with surjective
+differential, and Lemma~\ref{lem:feedback} plus $\mathbf{F}$ yield the
+first assertion.
+
+For~\eqref{eq:primebound} at an odd prime $p$, assume $p>2^s$ (otherwise
+the first term holds) and reduce both circuits modulo $p$ over
+$\overline{\F}_p$. Adjoin all $s$ internal gate coordinates; the gate
+equations have degree at most $2$ and $G=AF$ is linear. By successive
+affine B\'ezout (retaining components already contained in each new
+hypersurface), the sum of degrees of all irreducible components of this
+locus is at most $2^s$. If no component mapped dominantly under the
+linear projection $F$ to $\mathbb{A}^h$, then each component image
+closure of dimension $d<h$ would project generically to a hypersurface
+in $\mathbb{A}^{d+1}$ of degree at most its source degree, so their
+union would lie in a nonzero hypersurface of degree at most $2^s<p$,
+contradicting coverage of the entire grid $\F_p^h$ (by univariate
+interpolation in succession).
+
+Take a dominant component $W$ of dimension $h+e$, and slice it by $e$
+general affine hyperplanes (over the infinite field $\overline{\F}_p$)
+intersecting the generic fiber finitely. A dominant component $W'$ of
+the slice has dimension $h$ and generic fiber degree at most
+$\deg(W')\le 2^s < p$. Since the field extension degree is strictly less
+than $p$, it is separable, so the differential $dF|_{W'}$ is surjective
+at a general smooth point. Applying Lemma~\ref{lem:feedback} and
+$\mathbf{F}$ over $\overline{\F}_p$ proves~\eqref{eq:primebound}.
+\end{proof}
+
+\subsection*{Two digits of precision are enough}
+
+At modulus $p^2$, differentiation is licensed directly by first
+differences without any degree bound or algebraic geometry, and even
+with exponentially small success fraction.
+
+\begin{thm}[A bound on the number of successful inputs modulo $p^2$]\label{thm:twodigits}
+Let $p$ be prime, $m=h+r$ ($r\ge 0$), and let $F,G$ be arbitrary
+polynomial circuits over $\Z/p^2\Z$ of joint size $s$. For an
+$h\times h$ matrix $A$ over $\Z/p^2\Z$, let $H$ be the set of
+$x\in(\Z/p^2\Z)^h$ for which some $v\in(\Z/p^2\Z)^m$ satisfies
+$F(v)=x$ and $G(v)=Ax$. If $|H|\ge p^{2h-b}$ ($b\ge 0$), then over
+$\F_p$,
+\[
+ A\bmod p = M + B,\qquad \rk B \le 3r + 2b,
+\]
+where $M$ has a unique-solution binary linear feedback computation of
+size at most $s+O(h+r)$. No bound on the degrees of $F,G$ is required.
+\end{thm}
+\begin{proof}
+Pick one witnessing record $v(x)\in(\Z/p^2\Z)^m$ for each $x\in H$.
+Since there are $p^m=p^{h+r}$ residue classes for $v\bmod p$, by the
+pigeonhole principle some class contains at least
+$|H|/p^{h+r}\ge p^{h-r-b}$ inputs $x\in H$. Fix one base pair
+$(v_0,x_0)$ in this class, and write every other pair in the class as
+$(v_0+pz, x_0+pu)$ with $z\in\F_p^m$ and $u\in\F_p^h$. Expanding $F$ and
+$G$ in Taylor series modulo $p^2$ (where every term containing $p^2$
+vanishes) gives
+\[
+ Pz = u,\qquad Qz = \bar A u \qquad \text{in }\F_p^h,
+\]
+where $P=dF_{v_0}$, $Q=dG_{v_0}$, and $\bar A=A\bmod p$. Distinct inputs
+in the class yield distinct vectors $u\in\F_p^h$, so their $\F_p$-linear
+span $U\subseteq\F_p^h$ has $|U|\ge p^{h-r-b}$ and hence dimension
+$d=\dim U \ge h-r-b$. By linearity, every $u\in U$ has a lift
+$z\in\F_p^m$ solving both $Pz=u$ and $Qz=\bar A u$.
+
+Let $l=\rk P$; since $U\subseteq\operatorname{im}P$, we have $l\ge d$.
+Choose $l$ rows $D$ and $l$ columns $I$ such that the submatrix
+$P_{D,I}$ is invertible (taking $M=0$ if $l=0$). Given any $u\in\F_p^h$,
+set $z'_j=0$ for $j\notin I$ and solve $P_{D,I} z'_I = u_D$, then set
+$Mu = Qz'$. By matching in the linearized circuit as in
+Lemma~\ref{lem:feedback}, $M$ has a unique-solution binary linear
+feedback circuit of size at most $s+O(h+r)$.
+
+For every $u\in U$, both $Pz'$ and $u$ lie in $\operatorname{im}P$ and
+agree on the row basis $D$, so $Pz'=u$ on all rows. Picking any $z$ with
+$Pz=u$ and $Qz=\bar A u$ gives $z'-z\in\ker P$, hence
+$(M-\bar A)u = Q(z'-z)\in Q(\ker P)$. Thus
+$\dim\big((M-\bar A)(U)\big)\le \dim(\ker P) = m-l$. Since
+$\operatorname{codim}(U) = h-d$, we conclude
+\[
+ \rk(M-\bar A) \le (m-l) + (h-d) \le (h+r-d) + (h-d) = r + 2(h-d)
+               \le r + 2(r+b) = 3r + 2b. \qedhere
+\]
+\end{proof}
+
+\begin{cor}[One fixed modulus]\label{cor:nine}
+Assume $\mathbf{F}$ and fix any odd prime $p$ (for example, $p=3$). For
+batched Walsh (including the allowed sparse changes), even two modular
+users at $p^2$ with $r\le\beta h/6$ need $\Omega(h\sqrt{\log N})$
+arithmetic gates to succeed on a fraction at least $p^{-\beta h/4}$ of
+inputs. In particular,~\eqref{eq:record} obeys this lower bound at
+modulus $9$ and every multiple of $9$.
+\end{cor}
+\begin{proof}
+Set $b=\beta h/4$ in Theorem~\ref{thm:twodigits}, so
+$3r+2b\le \beta h/2 + \beta h/2 = \beta h$, and apply $\mathbf{F}$.
+For~\eqref{eq:record}, pick one integer lift per residue vector modulo
+$9$ and reduce both decoders modulo $9$.
+\end{proof}
+
+\paragraph{Charging non-arithmetic interventions.}
+If the machine modulo $9$ may also make arbitrary non-arithmetic
+interventions or branch choices depending on the data, producing at most
+$3^a$ distinct transcripts such that freezing any transcript leaves an
+arithmetic decoder pair of size at most $s$, then on an overall success
+fraction $3^{-b}$ some single frozen pair succeeds on a fraction at
+least $3^{-a-b}$. The rank defect becomes $3r+2a+2b$; thus under
+$\mathbf{F}$, any exact solver with $s=o(h\sqrt{\log N})$ must satisfy
+$3r+2a > \beta h$ for large $N$. Notice that ordinary ring circuits
+preserve congruence modulo $p$, whereas bit circuits can compute the
+carry readout $a\mapsto\lfloor a/p\rfloor$ at constant cost, so
+Theorem~\ref{thm:twodigits} does not imply a Boolean lower bound for
+Walsh.
+
+\section{The cost of the last missing scalar}\label{sec:last}
+
+We now determine the exact storage threshold for independent hard
+nonlinear changes. For $k\ge 1$, take $k$ independent $n\times n$
+matrices $X_i$ and $k$ scalars $y_i$, put $x=(X_i,y_i)_{i=1}^k$,
+$h=k(n^2+1)$, and define the triangular automorphism
+\begin{equation}\label{eq:triangular}
+ T(x) = \big(X_i,\; y_i + f_i(X_i)\big)_{i=1}^k.
+\end{equation}
+Here we use external input $\mathbf{E}$ (Section~\ref{sec:intro}): if a
+complex polynomial system of circuit size $S$ (counting variables and
+equations) has an irreducible component dominating the input space $X$
+on which a distinguished coordinate equals a polynomial $f(X)$ of degree
+$d$, then $f$ has complex border size $\poly(S+d+1)$.
+
+\begin{thm}[Simultaneous extraction]\label{thm:extract}
+Assume $\mathbf{E}$. Suppose~\eqref{eq:complex} holds for~\eqref{eq:triangular}
+with the data range containing a Zariski-dense subset of $\C^h$, and put
+$r=m-h\ge 0$. Then there exists a subset $S\subseteq[k]$ of size at most
+$r$ such that for \emph{every} $i\notin S$, $f_i$ has complex border
+circuit size $\poly(s+h+r+\deg f_i+1)$. No polynomial bound on the
+degrees of $F,G$ is required.
+\end{thm}
+\begin{proof}
+Define the polynomial map
+$\Phi\colon\C^m\to\C^{h+k}$ by
+$\Phi(v) = (F(v),\, G_{y_1}(v)-F_{y_1}(v),\ldots,G_{y_k}(v)-F_{y_k}(v))$,
+and let $Y=\Phi(\C^m)$ be its actual constructible image. For each
+$S\subseteq[k]$, define $D_S\subseteq\C^{h+|S|}$ as the set of tuples
+$(x,(u_j)_{j\in S})$ such that inserting $u_j$ in slot $j\in S$ and
+$f_i(X_i)$ in slot $i\notin S$ lands in $Y$. By Chevalley's theorem,
+each $D_S$ is constructible, and $D_\varnothing$ is Zariski dense in
+$\C^h$ by hypothesis. Choose an inclusion-maximal $S\subseteq[k]$ with
+$D_S$ dense in $\C^{h+|S|}$. Because $D_S$ is a coordinate projection of
+a subset of $Y=\Phi(\C^m)$, we have $h+|S|=\dim D_S\le\dim Y\le m=h+r$,
+so $|S|\le r$.
+
+Fix any $i\notin S$. By maximality of $S$, the closure
+$\overline{D_{S\cup\{i\}}}$ is a proper closed subset of
+$\C^{h+|S|+1}$, while $D_S$ contains a dense open subset $U_S$ of
+$\C^{h+|S|}$. Pin all variables except $X_i$ and all $u_j$ ($j\in S$) to
+general complex constants so that the slice of
+$\overline{D_{S\cup\{i\}}}$ remains a proper closed subset of
+$\C^{n^2}\times\C$ (in $(X_i,u_i)$) and the slice of $U_S$ remains a
+dense open subset of $\C^{n^2}$. Every other constrained block $j\notin
+S\cup\{i\}$ now requires only a fixed constant value $f_j(X_j^{\mathrm{pin}})$.
+
+Impose on $(v,X_i,u_i)$ the decoder equations $F(v)=x^{\mathrm{pin}}(X_i)$,
+the constant answers $G_{y_j}(v)-F_{y_j}(v)=u_j^{\mathrm{pin}}$ ($j\in S$)
+and $G_{y_j}(v)-F_{y_j}(v)=f_j(X_j^{\mathrm{pin}})$ ($j\notin S\cup\{i\}$),
+and $u_i=G_{y_i}(v)-F_{y_i}(v)$. This system has size $O(s+h+r)$ and
+never mentions $f_i$. By construction, the closure of its projection to
+$(X_i,u_i)$ lies inside the proper closed slice of
+$\overline{D_{S\cup\{i\}}}$ and contains the graph $\{(X_i,f_i(X_i))\}$
+on a dense open set of $X_i$. Since the graph is irreducible of
+codimension $1$, it is an irreducible component of that closure; hence
+some irreducible component of the polynomial system dominates $X_i$ and
+satisfies $u_i=f_i(X_i)$. Applying $\mathbf{E}$ yields the border bound
+for $f_i$.
+\end{proof}
+
+\begin{cor}[Exact threshold for independent hard changes]\label{cor:threshold}
+Assume $\mathbf{E}$ and $\mathbf{O}$. Take $f_i=\mathrm{HC}_n$
+in~\eqref{eq:triangular} with $1\le k\le n^{O(1)}$. At width $m=h+k$,
+both users can decode in $O(k)$ gates uniformly in precision. At width
+$m\le h+k-1$, decoding~\eqref{eq:record} requires $\exp(\Omega(L(n)))$
+arithmetic gates for every sufficiently large modulus (and along powers
+of any single prime), even when the encoding changes freely with the
+modulus.
+\end{cor}
+\begin{proof}
+At width $h+k$, store $x$ and the $k$ increments $\mathrm{HC}_n(X_i)$;
+$F$ reads $x$ at zero cost and $G$ performs $k$ additions. Conversely,
+for $m\le h+k-1$ we have $r\le k-1$, so if a budget
+$s=\exp(c'L(n))$ (with $c'>0$ small) succeeded at arbitrarily large
+moduli, Lemma~\ref{lem:descent} and Theorem~\ref{thm:extract} would
+leave some $i\notin S$ with $\mathrm{HC}_n$ of border size below
+$\mathbf{O}$. (Width $m<h$ already fails by dimension.)
+\end{proof}
+
+\begin{prop}[An elementary exact version at minimum width]\label{prop:inverse}
+For $r=0$ ($m=h$), extracting $T$ from~\eqref{eq:complex} requires
+neither $\mathbf{E}$ nor border limits: if~\eqref{eq:complex} holds on a
+Zariski-dense subset of $\C^h$, then $T$ has an exact complex arithmetic
+circuit of size $\poly(s,h,\deg T)$.
+\end{prop}
+\begin{proof}
+Because $F\colon\C^h\to\C^h$ is dominant and the closed condition
+$G(v)=T(F(v))$ holds on a subset mapping densely to $\C^h$, we have
+$G=T\circ F$ identically on $\C^h$. In characteristic zero, choose
+$v_0\in\C^h$ where $J_0 = dF_{v_0}$ is invertible. Expanding
+$F(v_0+\Delta)=F(v_0)+X$ in formal power series in the total degree of
+$X$ through $d=\deg T$, the degree-$j$ homogeneous part $\Delta_j$ of
+$\Delta$ satisfies
+\[
+ J_0 \Delta_j = [X^j]\Big(X - \big(F(v_0+\Delta_{<j})-F(v_0)\big)\Big)
+\]
+for $j=1,\ldots,d$. Computing homogeneous parts through degree $d$ at
+every gate of $F$ takes $O(s d^2)$ operations per iteration, hence
+$\poly(s,h,d)$ gates overall to produce $\Delta_{\le d}(X)$. Evaluating
+$G(v_0+\Delta_{\le d}(X))$ through degree $d$ and translating back by
+$X\mapsto X-F(v_0)$ computes $T(X)$ exactly.
+\end{proof}
+
+Thus at minimum width $r=0$, polynomial decoder size for a single
+Hamiltonian block over unbounded moduli would place $\mathrm{HC}_n$ in
+complex $\VP$ (ruled out by $\mathbf{O}$, without $\mathbf{E}$).
+
+\begin{prop}[A finite grid and a success bound]\label{prop:finitegrid}
+In Theorem~\ref{thm:extract}, assume $\deg f_i\le d$ ($d\ge 1$), fix
+budget $s$, and give each of the $h$ coordinates a set of $B$ distinct
+integers. If more than
+\begin{equation}\label{eq:grid}
+ 2^s d^k B^{h-1}
+\end{equation}
+grid inputs admit successful common names at arbitrarily large moduli
+(even with the successful subset changing with the modulus), then the
+same extraction follows. For a linear map $T$, omit $d^k$ to obtain the
+characteristic-zero feedback bound.
+\end{prop}
+\begin{proof}
+Because the grid is finite, pass to an infinite sequence of moduli on
+which the same subset $X_0$ of more than $2^s d^k B^{h-1}$ grid points
+succeeds, and apply Lemma~\ref{lem:descent} to $X_0$. Adjoining the $s$
+internal gate coordinates of $(F,G)$ and imposing the $k$ degree-$d$
+equations $G_{y_i}-F_{y_i}=f_i(F_{X_i})$ yields an algebraic set whose
+components have total degree at most $2^s d^k$ by affine B\'ezout. If
+no component projected dominantly under $F$ to $\C^h$, the projection
+degree argument of Theorem~\ref{thm:walsh} would give a nonzero
+polynomial of degree at most $2^s d^k$ vanishing on $X_0$; by induction
+on $h$ (Schwartz--Zippel on a product grid), such a polynomial has at
+most $2^s d^k B^{h-1}$ zeros on the grid, a contradiction. Hence some
+component dominates $\C^h$, supplying the dense $D_\varnothing$ needed
+for Theorem~\ref{thm:extract}. For linear $T$, the matching equations
+have degree $1$, omitting $d^k$.
+\end{proof}
+
+On $\bits^h$, where $X_i^2=X_i$, no analogous dimension theorem follows
+from grid coverage alone: any easy Boolean permutation admits a linear
+arithmetization on the Boolean cube even if a chosen formal extension is
+hard.
+
+\section{Six values suffice}\label{sec:six}
+
+Returning to weighted moments on the $n\times n$ row and column
+instance, we now show that six values suffice to make the first three
+weighted moments cheap, by signing the \emph{failed} injections as well.
+
+\begin{lem}[Signing a first collision]\label{lem:first}
+On the $n\times n$ row and column instance, there exist functions
+$S_R, S_C\colon\bits^{n^2}\to\{0,1,-1\}$ satisfying $S_R^2 = R(1-C)$ and
+$S_C^2 = (1-R)C$ whose weighted polynomials $\wt(S_R)$ and $\wt(S_C)$
+have polynomial-size division-free integer circuits.
+\end{lem}
+\begin{proof}
+On a matrix passing the row test $R$, let $j_i\in[n]$ be the unique
+column chosen in row $i$. If it fails the column test $C$, there is a
+unique first repeated column index $l+1\in\{2,\ldots,n\}$ such that
+$j_1,\ldots,j_l$ are pairwise distinct and $j_{l+1}\in\{j_1,\ldots,j_l\}$.
+Define $S_R$ to be the sign of the permutation sorting $(j_1,\ldots,j_l)$
+into increasing order on such matrices, and $0$ elsewhere. Clearly
+$S_R\in\{0,1,-1\}$ and $S_R^2 = R(1-C)$. Define $S_C$ by transposing the
+matrix.
+
+Put $U_{ij} = z_{ij,1}\prod_{b\neq j} z_{ib,0}$ and
+$B'_i = \sum_{j=1}^n U_{ij}$. For any $l\times m$ matrix $A$, let $P(A)$
+be the sum of all $l\times l$ maximal minors of $A$ with column indices
+in increasing order ($P(A)=0$ if $m<l$). Letting $U_l$ be the first $l$
+rows of $U$ and $U_l^{\setminus j}$ the same rows with column $j$
+omitted, the difference $P(U_l)-P(U_l^{\setminus j})$ sums precisely
+over signed injections $(j_1,\ldots,j_l)$ whose image contains $j$.
+Summing over the first collision position $l+1$, the repeated column
+$j$, and unconstrained suffix rows $l+2,\ldots,n$ gives
+\begin{equation}\label{eq:collision}
+ \wt(S_R) = \sum_{l=1}^{n-1}\left(\prod_{a=l+2}^n B'_a\right)
+            \sum_{j=1}^n U_{l+1,j}\big(P(U_l) - P(U_l^{\setminus j})\big).
+\end{equation}
+
+For even $l$, let $K$ be the $m\times m$ skew-symmetric matrix with
+$K_{ab}=1$ for $a<b$ and $-1$ for $a>b$. By the Ishikawa--Wakayama
+minor summation formula~\cite{minor},
+\[
+ P(A) = \operatorname{Pf}(A K A^t).
+\]
+Directly, $\operatorname{Pf}(AKA^t)$ is alternating multilinear in the
+rows of $A$; on $l$ distinct standard basis rows in increasing order it
+equals the Pfaffian of the corresponding $l\times l$ principal submatrix
+of $K$, which is $1$ by induction via first-row expansion; repeated rows
+give $0$ and permuted rows multiply by the sorting sign. For odd $l$,
+replace $A$ by $A\oplus[1]$ (appending one row and column with $1$ on
+the corner).
+
+To compute $\operatorname{Pf}(B)$ division-free over $\Z$ for any
+$2k\times 2k$ skew matrix $B$, let $J_0$ be block diagonal with $k$
+copies of $\begin{psmallmatrix}0&1\\-1&0\end{psmallmatrix}$, and compute
+$\operatorname{Pf}(J_0+tB)$ truncated to degree $k$ in $t$. Eliminate
+the first pair of rows and columns by skew congruence: its upper-right
+pivot $a=1+O(t)$ has constant term $1$, so $a^{-1}=\sum_{r=0}^k(1-a)^r
+\bmod t^{k+1}$ is computed without divisions. Congruences preserve the
+Pfaffian and leave a smaller skew matrix of the same form $J_0'+tB'$,
+while the pivot contributes factor $a$. By homogeneity, $[t^k]
+\operatorname{Pf}(J_0+tB) = \operatorname{Pf}(B)$, costing
+$\poly(n)$ integer gates.
+\end{proof}
+
+\begin{thm}[Exact third-moment alphabet]\label{thm:sixanswer}
+The six-value integral lift
+\[
+\begin{array}{c|c|c}
+(R,C) & \text{record} & \text{possible integers} \\\hline
+00 & -6 & -6 \\
+10 & 3+6S_R & -3,\;9 \\
+01 & -2+6S_C & -8,\;4 \\
+11 & 7 & 7
+\end{array}
+\]
+has polynomial-size integer circuits for its first three weighted
+moments $A_1,A_2,A_3$, while its fourth moment $A_4$ linearly recovers
+$\per_n$ over $\Q$ at polynomial overhead. Under $\mathbf{O}$, the
+minimum alphabet size for three cheap weighted moments is therefore
+sharply six.
+\end{thm}
+\begin{proof}
+Every value satisfies~\eqref{eq:crt}: $-6\equiv(0,0)$, $-3,9\equiv(1,0)$,
+$-8,4\equiv(0,1)$, and $7\equiv(1,1)\pmod{(2,3)}$. On a two-valued cell
+$\{u,v\}$ selected by a sign $S\in\{-1,1\}$, every power splits as
+$a^d = \frac{u^d+v^d}{2} + \frac{v^d-u^d}{2} S$ (both coefficients are
+integers since $u\equiv v\pmod 2$). The signed terms are cheap by
+Lemma~\ref{lem:first}. For $d=1,2,3$, direct evaluation gives
+\[
+ 2\big((-6)^d + 7^d\big) = (-3)^d + 9^d + (-8)^d + 4^d,
+\]
+with common values $2, 170, 254$, so the four cell means have vanishing
+mixed difference for $d=1,2,3$, making $A_1,A_2,A_3$ linear combinations
+of $B_\varnothing, B_1, B_2, \wt(S_R), \wt(S_C)$. At $d=4$,
+$(-6)^4+7^4 = 3697$ while $\frac{(-3)^4+9^4}{2} + \frac{(-8)^4+4^4}{2}
+= 3321 + 2176 = 5497$, giving mixed difference $3697 - 5497 = -1800\neq 0$,
+which recovers $J$ and hence $\per_n$. Necessity of six values under
+$\mathbf{O}$ is Theorem~\ref{thm:five}. For $n\ge 3$, both prefix signs
+occur on each failed side.
+\end{proof}
+
+Notice a ceiling on this equal-weight two-sign mechanism: if every cell
+has one value or two values with equal unsigned means and cheap signs,
+duplicating singletons into pairs gives four entries on $\{00,11\}$ and
+four on $\{10,01\}$. If their first four power sums agreed, Newton's
+identities would force the two multisets to coincide, impossible since
+the four CRT residue classes are disjoint. Thus even with eight values,
+equal-weight signings cannot hide the fourth moment. Also, for
+$\mathrm{HC}_n$, no odd-integer signing of accepting assignments can
+have a small \emph{integer} weighted circuit under $\mathbf{O}$, because
+reducing it modulo $2$ would already yield a small circuit for
+$\mathrm{HC}_n$ over $\F_2$.
+
+\section{One integer total instead of a generating polynomial}\label{sec:total}
+
+We next compare the weighted-polynomial alphabet threshold with ordinary
+unweighted integer totals on a single actual input. On one list of $2^h$
+words of length $2h$ (Section~\ref{sec:short}), let the hidden index
+range over triples $(i,j,v)$ with $1\le i<j\le 2^h$ and $v\in\bits^{2h}$,
+and set $R=[x_i=v]$ and $C=[x_j=v]$. Both marginal totals equal
+$\binom{2^h}{2}$, and the joint total $\sum RC$ is the number of
+colliding pairs (zero iff the list is distinct). Fix a finite alphabet
+$E\subset\Z$ of legal representatives covering all four profiles, and
+request only the ordinary integer totals $\sum g_k(a)$ for fixed
+readouts $g_1,\ldots,g_b$ (for moments, $g_k(e)=e^k$).
+
+For $e\in E$, write $r(e)=e\bmod 2$ and $c(e)=e\bmod 3$ (excluding
+entries with $e\equiv 2\pmod 3$), and let $\mathcal{L}\subseteq\Q^E$ be
+the rational span of $1,r,c,g_1,\ldots,g_b$. A \emph{fixed local
+enlargement} replaces each index by $K\ge 1$ copies of its $(R,C)$ pair
+plus a fixed input-independent multiset of dummy profiles.
+
+\begin{thm}[A dichotomy for ordinary sums]\label{thm:sum}
+If $rc\in\mathcal{L}$, then under $\mathbf{V}$, every fixed local
+enlargement (including the original experiment) requires
+$\Omega(N(\log N)^\sigma)$ Boolean gates to compute the joint totals.
+If $rc\notin\mathcal{L}$, there is a fixed local enlargement for which
+every requested total is constant on all input lists, realized by a
+linear-size pointwise lift.
+\end{thm}
+\begin{proof}
+If $rc\in\mathcal{L}$, expressing $rc$ as a rational linear combination
+of $1,r,c,g_1,\ldots,g_b$ recovers $K\sum RC$ from the returned totals
+and known marginal and dummy constants. Because each total has $O(h)$
+bits, testing whether the cleared integer combination is zero costs
+$O(h)$ extra Boolean gates, deciding $D_h$ and invoking $\mathbf{V}$.
+
+If $rc\notin\mathcal{L}$, choose a rational vector orthogonal to
+$\mathcal{L}$ whose inner product with $rc$ is nonzero; clearing
+denominators and fixing its sign gives an integer vector $\lambda\in\Z^E$
+with $\lambda\cdot\mathcal{L}=0$ and $\lambda\cdot(rc)=K>0$. By
+orthogonality to $1,r,c$, the cell sums of $\lambda$ on
+$00,10,01,11$ are $K,-K,-K,K$, respectively. Pick one representative
+per cell with unit vector $\delta_{ij}\in\Z^E$, and put
+\[
+ \mu = \lambda - K(\delta_{11} - \delta_{10} - \delta_{01} + \delta_{00}).
+\]
+Then $\mu$ sums to $0$ inside every cell. Let $B\in\Z_{\ge 0}^E$ be the
+negative part of $\mu$ (so $B+\mu\ge 0$), and use the cell counts of $B$
+as the dummy profiles at each index. On profile $ij$, assign the
+histogram $H_{ij} = B + K\delta_{ij} + [ij=11]\mu \in \Z_{\ge 0}^E$.
+Each $H_{ij}$ has the exact required cell counts, and the mixed
+difference $H_{11}-H_{10}-H_{01}+H_{00}$ equals $\lambda$. Hence every
+$g\in\mathcal{L}$ has zero mixed difference across the four histograms,
+making its global sum depend only on the known marginals.
+\end{proof}
+
+\begin{cor}[A fourth power concealed by six values]\label{cor:fourth}
+For the unweighted sum problem, a fixed local enlargement admits
+constant totals through order $4$ with six integers. Order $5$ forces
+the Boolean lower bound for every six-value alphabet, and five values
+cannot hide order $3$ in any enlargement.
+\end{cor}
+\begin{proof}
+Take $E_1=(-6,-5,-2,0,3,4)$ and $\lambda=(-1,2,-3,3,-2,1)$. The cell
+profiles are $00,11,01,00,10,01$, so the cell sums of $\lambda$ are
+$(-1+3, -2, -3+1, 2) = (2,-2,-2,2)$, and direct arithmetic gives
+$\sum_{j=1}^6 \lambda_j e_j^d = 0$ for $d=0,1,2,3,4$ (while for $d=5$ it
+is $2160$). Theorem~\ref{thm:sum} gives the constant-total enlargement
+through order $4$. At order $5$, Lagrange interpolation puts $rc$ in the
+span of $1,e,\ldots,e^5$ for any six-point set. For five values, the
+proof of Theorem~\ref{thm:five} explicitly places $rc$ in the span of
+$1,r,c,e,e^2,e^3$.
+\end{proof}
+
+More generally, for order $d\ge 1$, at least $d+2$ values are needed to
+escape by interpolation, and $d+4$ values always suffice in an enlarged
+sum experiment (choose $d+1$ distinct integers of profile $00$ and one
+each of $10,01,11$: any degree-$\le d$ polynomial plus an affine
+function of $(r,c)$ equal to $rc$ must be constant on the $d+1$ points
+of $00$, forcing a contradiction on the other three cells). Unlike the
+weighted polynomial $\wt$, unweighted totals allow equal-weight slots to
+exchange multiplicities.
+
+\clearpage
+\section{The fourth use with six values}\label{sec:fourthnew}
+
+Return now to the paired-weight operator~\eqref{eq:weights} on $n\times n$
+bit matrices, where ``cheap'' means polynomial-size division-free
+circuits over $\Q$ (or over $\C$ for lower bounds). Write
+$P_{rc} = \wt([R=r,C=c])$, $U_e = \wt([a=e])$, and
+$\epsilon_{rc} = (-1)^{r+c}$. For any six-element set $E\subset\Z$ of
+legal representatives covering all four profiles, define
+\[
+ Q(T) = \prod_{e\in E}(T-e),\qquad
+ l_e = \frac{1}{Q'(e)},\qquad
+ l_{rc} = \sum_{e\in E_{rc}} l_e,
+\]
+where $E_{rc} = \{e\in E : (e\bmod 2, e\bmod 3) = (r,c)\}$. Call $E$
+\emph{exceptional} when there is a nonzero rational $\kappa$ such that
+\begin{equation}\label{eq:ann1}
+ l_{rc} = \kappa\epsilon_{rc} \qquad \text{for all } (r,c)\in\bits^2.
+\end{equation}
+
+\begin{thm}[Fourth-moment alternatives]\label{thm:classification}
+For every integral lift taking at most six values:
+\begin{enumerate}
+\item With fewer than six values, with a triple split ($3+1+1+1$), with
+two double splits in opposite corners ($2+1+1+2$ or $1+2+2+1$), or with
+both double splits sharing one column bit $C$ ($2+2+1+1$ or $1+1+2+2$),
+the first four weighted moments $A_1,A_2,A_3,A_4$ together with
+$B_\varnothing, B_1, B_2$ linearly recover $J$ over $\Q$.
+\item In the remaining arrangement, both cells of one fixed row bit $R$
+split ($2+1+2+1$ or $1+2+1+2$). Writing $a,b$ for the two singletons
+and $\{x,y\}, \{u,v\}$ for the two pairs, linear recovery still holds
+unless
+\begin{equation}\label{eq:ann2}
+ Q'(a) = -Q'(b),\qquad l_x + l_y = -l_e,
+\end{equation}
+where $e\in\{a,b\}$ is the singleton sharing the column bit of $\{x,y\}$.
+These two rational equations are necessary and sufficient for~\eqref{eq:ann1}.
+\item In the exceptional case, set $\theta_e = l_e / l_{rc}$ for each
+$e\in E_{rc}$. Given $B_\varnothing, B_1, B_2$, the four weighted
+moments $A_1,\ldots,A_4$ and the two colored deviation polynomials
+\begin{equation}\label{eq:deviations}
+ H_x = U_x - \theta_x P_{rc},\qquad
+ H_u = U_u - \theta_u P_{r,1-c}
+\end{equation}
+(where $x\in E_{rc}$ and $u\in E_{r,1-c}$) compute one another in
+$O(1)$ scalar operations over $\Q$. Each $H$ is supported strictly on
+its split cell with nonzero word coefficients in $\{1-\theta,-\theta\}$,
+and at least one of $\theta_x,\theta_u$ differs from $1/2$.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Smaller alphabets are settled by Theorem~\ref{thm:five}, and a triple
+split ($t=3$) is settled by Theorem~\ref{thm:delay} after complementing
+bits and centering, since $3\not\equiv -1\pmod 6$.
+
+For six distinct integers $E$, Lagrange interpolation shows that the
+$1$-dimensional annihilator in $\Q^E$ of the five power vectors
+$(1,e,e^2,e^3,e^4)$ is spanned by the Lagrange weights $l=(l_e)_{e\in E}$
+(since $\sum_{e\in E} e^j / Q'(e) = 0$ for $0\le j\le 4$ and $=1$ for
+$j=5$). Therefore, the indicator vector $rc$ lies in the span of
+$\{1,r,c,e,e^2,e^3,e^4\}$ if and only if $l$ fails to be orthogonal to
+$\{1,r,c\}$, or equivalently if and only if the four cell sums $l_{rc}$
+do not have zero row and column sums. Because at least one cell is a
+singleton $e$ with $l_e=1/Q'(e)\neq 0$, the four cell sums cannot all
+vanish; thus linear recovery fails if and only if $l_{rc}=\kappa\epsilon_{rc}$
+for some $\kappa\neq 0$, i.e.,~\eqref{eq:ann1}.
+
+We now establish the arithmetic restriction on the partition sizes. For
+$p\in\{2,3\}$, partition $E = A\sqcup B$ where $A=\{e\in E : e\equiv 0\pmod p\}$
+has size $k\in\{2,3,4\}$ and $B=\{e\in E : e\equiv 1\pmod p\}$ has size
+$6-k$. Put $f(T)=\prod_{b\in B}(T-b)^{-1}$ and $g(T)=\prod_{a\in A}(T-a)$.
+Every cross difference $a-b$ ($a\in A, b\in B$) is congruent to
+$-1\pmod p$ and is therefore a $p$-adic unit in $\Z_{(p)}$. By partial
+fractions over $\Q$, the Lagrange interpolant to $f$ on $A$ is
+\[
+ \sum_{a\in A} f(a)\frac{g(T)}{(T-a)g'(a)}
+ = \sum_{a\in A} l_a \frac{g(T)}{T-a},
+\]
+whose leading coefficient (of $T^{k-1}$) is precisely
+$S_A = \sum_{a\in A} l_a$. Equivalently, $S_A$ is the coefficient of
+$T^{k-1}$ in the unique polynomial remainder of $f(T)$ modulo $g(T)$ in
+the localized ring $\Z_{(p)}[T]/(g(T))$ (well-defined because $g(T)$ is
+monic and every $T-b$ is invertible modulo $g(T)$ in $\Z_{(p)}[T]$).
+
+Reducing modulo $p$, we have $g(T)\equiv T^k$ and
+$f(T)\equiv (T-1)^{-(6-k)} = (-1)^{6-k}(1-T)^{-(6-k)} \pmod p$. Expanding
+$(1-T)^{-(6-k)} = \sum_{j\ge 0} \binom{6-k+j-1}{j} T^j$, the coefficient
+of $T^{k-1}$ modulo $p$ is
+\[
+ S_A \equiv (-1)^{6-k}\binom{(6-k)+(k-1)-1}{k-1}
+     = (-1)^{6-k}\binom{4}{k-1} \pmod p.
+\]
+For $p=3$, the values of $(-1)^{6-k}\binom{4}{k-1}\bmod 3$ for
+$k=2,3,4$ are $4\equiv 1$, $-6\equiv 0$, and $4\equiv 1\pmod 3$. Since
+condition~\eqref{eq:ann1} requires $S_A = l_{00}+l_{10} = 0$, we must
+have $k=3$ for $p=3$: the two ternary classes must each have size $3$,
+which excludes both double splits sharing the same column bit $C$.
+
+For $p=2$, the values of $\binom{4}{k-1}\bmod 2$ for $k=2,3,4$ are
+$0,0,0$, so we lift the calculation to $\Z/4\Z$ to exclude $k=3$
+(opposite corners). Suppose $p=2$ and $|A|=|B|=3$, so every $a\in A$ is
+even and every $b\in B$ is odd. Set $s=\sum_{a\in A} a$ and
+$t=\sum_{b\in B}(b-1)$; note that both $s$ and $t$ are \emph{even}.
+Because every pairwise product of even integers is $0\pmod 4$, we have
+\[
+ g(T) = \prod_{a\in A}(T-a) \equiv T^3 - sT^2 \pmod 4,
+\]
+so in $(\Z/4\Z)[T]/(g(T))$, $T^3\equiv sT^2$ and
+$T^4\equiv sT^3\equiv s^2 T^2\equiv 0\pmod 4$ (as $2\mid s$). Similarly,
+writing $T-b = (T-1)-(b-1)$ and dropping pairwise products of the even
+numbers $b-1$,
+\[
+ \prod_{b\in B}(T-b) \equiv (T-1)^3 - t(T-1)^2
+                     = (T-1)^3\big(1 - t(T-1)^{-1}\big) \pmod 4.
+\]
+Since $T^4\equiv 0\pmod 4$, $(T-1)$ is a unit in $(\Z/4\Z)[T]/(g(T))$
+and $t^2\equiv 0\pmod 4$, so inverting gives
+\[
+ f(T) \equiv (T-1)^{-3} + t(T-1)^{-4} \pmod 4.
+\]
+Expanding $(T-1)^{-3} = -(1-T)^{-3} = -\sum_{j\ge 0}\binom{j+2}{2}T^j$
+and $(T-1)^{-4} = (1-T)^{-4} = \sum_{j\ge 0}\binom{j+3}{3}T^j$ modulo
+$T^4\equiv 0$ and substituting $T^3\equiv sT^2$ yields
+\begin{align*}
+ (T-1)^{-3} &\equiv -(1 + 3T + 6T^2 + 10T^3)
+             \equiv -(1 + 3T + (6 + 10s)T^2) \pmod 4,\\
+ t(T-1)^{-4} &\equiv t(1 + 4T + 10T^2 + 20T^3)
+              \equiv t(1 + 10T^2) \pmod 4.
+\end{align*}
+Extracting the coefficient of $T^2$ modulo $4$ gives
+\[
+ S_A \equiv -6 - 10s + 10t \equiv 2 - 2s + 2t \equiv 2 \pmod 4,
+\]
+since $s$ and $t$ are even! Thus $S_A = l_{00}+l_{01}\neq 0$, excluding
+$k=3$ for $p=2$ and hence excluding opposite-corner double splits.
+
+Consequently, every exceptional alphabet has both double splits at one
+fixed parity $R$ and opposite ternary bits $C$ ($2+1+2+1$ or $1+2+1+2$).
+Because $\sum_{e\in E} l_e = 0$, the four equations~\eqref{eq:ann1}
+reduce to the two conditions $l_a = -l_b$ (i.e., $Q'(a)=-Q'(b)$) and
+$l_x+l_y = -l_e$, proving~\eqref{eq:ann2}.
+
+Finally, in the exceptional case, for each split pair $\{x,y\}$ in cell
+$rc$ we have $\theta_x+\theta_y=1$ with $\theta_x,\theta_y\neq 0$ (since
+$l_x,l_y\neq 0$). The vector $\mathbf{1}_x - \theta_x\mathbf{1}_{rc}\in\Q^E$
+satisfies $l\cdot(\mathbf{1}_x - \theta_x\mathbf{1}_{rc}) = l_x -
+(l_x/l_{rc})l_{rc} = 0$, so it lies in the degree-$\le 4$ polynomial
+span on $E$. Applying $\wt$ computes $H_x$ (and likewise $H_u$) linearly
+from $B_\varnothing, A_1,\ldots,A_4$. Conversely, the $\theta$-weighted
+cell means $\mu_{rc}^{(j)} = \sum_{e\in E_{rc}} \theta_e e^j$ satisfy
+$\sum_{r,c} \epsilon_{rc}\mu_{rc}^{(j)} = \kappa^{-1}\sum_{e\in E} l_e e^j
+= 0$ for $0\le j\le 4$, so subtracting the corresponding affine
+combination of $B_\varnothing, B_1, B_2$ from $A_j$ leaves
+$(x^j-y^j)H_x + (u^j-v^j)H_u$, expressing $A_1,\ldots,A_4$ linearly from
+$H_x, H_u, B_\varnothing, B_1, B_2$. If both $\theta_x=\theta_u=1/2$,
+then the equal-mean two-sign Newton argument of Section~\ref{sec:six}
+would force a contradiction at degree $4$; hence at least one $\theta$
+differs from $1/2$.
+\end{proof}
+
+\subsection*{Two explicit exceptions and the height-$6$ uniqueness threshold}
+
+In profile order $(00, 10, 01, 11)$, two explicit exceptional alphabets are
+\[
+\begin{array}{c|cccc}
+ & 00 & 10 & 01 & 11 \\\hline
+ E_1 & (-6, 0) & 3 & (-2, 4) & -5 \\
+ \theta & (-1/2,\, 3/2) & 1 & (3/2,\, -1/2) & 1 \\[2pt]
+ E_2 & (-6, 6) & -3 & (-8, 4) & 1 \\
+ \theta & (3/4,\, 1/4) & 1 & (1/4,\, 3/4) & 1
+\end{array}
+\]
+Here $E_1$ is precisely the alphabet of Corollary~\ref{cor:fourth}.
+Choosing the element of weight $-1/2$ in each split cell of $E_1$ and
+scaling~\eqref{eq:deviations} by $2$ yields two polynomials taking
+strictly positive word coefficients in $\{1,3\}$ on their respective
+cells. Choosing the element of weight $1/4$ in $E_2$ and scaling by $4$
+yields word coefficients in $\{-1,3\}$.
+
+Testing~\eqref{eq:ann2} across all legal six-point sets in $[-6,6]$
+(when even cells split, pairs come from $\{-6,0,6\}$ and $\{-2,4\}$ and
+singletons from $\{-3,3\}$ and $\{-5,1\}$, giving $12$ candidates; when
+odd cells split, there are $6$ candidates) shows that no exception
+exists below height $6$, and at height $6$ the \emph{unique} exceptional
+alphabet is $E_1$.
+
+In every exceptional alphabet, one split cell is a failure of
+injectivity (passing $R$ or $C$ and failing the other). Setting all
+zero-weights to $1$, its deviation polynomial in~\eqref{eq:deviations}
+is (up to transposition)
+\begin{equation}\label{eq:failed}
+ \sum_{j_1,\ldots,j_n\text{ not distinct}}
+ \big(\chi(j_1,\ldots,j_n) - \theta\big)\, X_{1,j_1}\cdots X_{n,j_n}
+\end{equation}
+for an arbitrary bit coloring $\chi$. Computing both deviations
+in~\eqref{eq:deviations} cheaply for an exceptional alphabet is
+equivalent to achieving four cheap weighted moments.
+
+\section{The last contraction and its price}\label{sec:joincost}
+
+Write $\odot$ for the coefficientwise (Hadamard) product in the word
+basis, returning each monomial once. A \emph{filter} is any scalar
+function of the raw word; applying a product of one-site filters costs a
+single variable rescaling.
+
+\begin{thm}[One contraction for every coloring]\label{thm:onejoin}
+For every six-value lift, the first four weighted moments recover
+$\per_n$ with polynomial overhead and at most one $\odot$ operation on a
+single split cell. Furthermore, for any exceptional table, choose a
+split cell with $\theta\neq 1/2$ and partition its words by disjoint
+masks $M_j$ (extended arbitrarily outside the cell) such that on each
+piece the color indicator is constant or coincides with one sign of a
+signing $S_j\colon\text{cell}\to\{-1,1\}$. If each mask is a sum of
+$r_j$ products of one-site filters, each signed polynomial $\wt(S_j)$
+costs $s_j$ complex gates ($s_j=0$ on constant pieces), and the four
+moments cost $s$ gates altogether, then
+\begin{equation}\label{eq:masktradeoff}
+ L_\C(\per_n) \le O\!\left(n^2 + \sum_j r_j(s + s_j + n^2 + 1)\right).
+\end{equation}
+\end{thm}
+\begin{proof}
+If the table is nonexceptional, Theorem~\ref{thm:classification}
+recovers $J$ linearly without $\odot$. In the exceptional case, on a
+split cell with indicator polynomial $P$ and deviation $H$
+from~\eqref{eq:deviations}, each word on the cell satisfies
+$h\in\{-\theta, 1-\theta\}$, hence
+$h^2 = (1-2\theta)h + \theta(1-\theta)$. Therefore
+\[
+ H\odot H = (1-2\theta)H + \theta(1-\theta)P.
+\]
+Since $\theta\notin\{0,1\}$ (as $l_x,l_y\neq 0$), solving for $P$ and
+subtracting easy marginals recovers $\pm J$ and hence $\per_n$ using a
+single $\odot$.
+
+For~\eqref{eq:masktradeoff}, on a nonconstant piece $M_j$ the word
+coefficients of $H$ are $\frac{1}{2}-\theta \pm \frac{1}{2}S_j$ (for a
+fixed sign choice); subtracting $\pm\frac{1}{2}\wt(S_j)$ and dividing by
+the nonzero constant $\frac{1}{2}-\theta$ yields $P$ on that piece. On
+a constant piece, dividing $H$ by its nonzero constant value ($-\theta$
+or $1-\theta$) yields $P$. Applying each mask $M_j$ (a sum of $r_j$
+one-site variable rescalings) and summing over $j$ recovers $P$
+(since all terms already vanish off the cell) in the stated gate count.
+\end{proof}
+
+In particular, under $\mathbf{O}$, even an adaptive decision tree of
+product masks with polynomial-size signings at its leaves requires
+$\exp(\Omega(L(n)))$ leaves.
+
+\begin{prop}[One signing works on all four cells]\label{prop:allsigns}
+There exists a single function $S\colon\bits^{n^2}\to\{-1,1\}$ such that
+all four signed cell polynomials $\wt(S[R=r,C=c])$ have polynomial-size
+division-free integer circuits.
+\end{prop}
+\begin{proof}
+Read successive columns of a bit matrix as long as each column contains
+a unique $1$ and its row index has not appeared in earlier columns; let
+$S$ be the sorting sign of this maximal prefix of distinct rows (with
+the empty prefix having sign $1$).
+
+To compute $\wt(S)$ over the whole cube, sum over maximal prefix lengths
+$j\in\{0,\ldots,n\}$: count signed injections on the first $j$ columns
+multiplied by unconstrained suffix columns $j+1,\ldots,n$, and for
+$j<n$ subtract those extending one more column (summing over next-column
+row $i$, omitting row $i$ from the minor sum on the first $j$ columns,
+and multiplying by the singleton weight of row $i$ in column $j+1$ and
+unconstrained suffix after $j+1$). Each minor sum is a division-free
+Pfaffian as in Lemma~\ref{lem:first}. Restricting suffix columns to
+singletons gives $\wt(S\cdot C)$ by the same formula.
+
+For $\wt(S\cdot R)$, use row-choice weights $U_{ia}$ of
+Section~\ref{sec:six}. For a maximal prefix of length $j$, every unused
+row $i$ contributes suffix weight $w_i = \sum_{a>j} U_{ia}$, so the
+signed prefix sum is $(\prod_i w_i)$ times the maximal-minor sum of the
+transposed prefix whose column $i$ is divided by $w_i$ (a polynomial in
+the $w_i$ because each minor uses every column at most once, cleared
+division-free by treating $w_i$ as temporary indeterminates and using
+the truncation of Section~\ref{sec:base}). Subtracting one-step
+extensions to column $j+1$ gives $\wt(S\cdot R)$. Finally,
+$\wt(S\cdot RC)$ is the determinant $\wt(S_{\mathrm{det}})$, and
+inclusion--exclusion yields all four cells.
+\end{proof}
+
+\paragraph{Universal quadratic contraction and random colorings.}
+Over an array of $M$ coordinates, any degree-$\le 2$ polynomial rule
+accessing the coefficient vector via $t$ linear probes and recovering
+the support size on all arrays in $\{0,-\theta,1-\theta\}^M$ must equal
+$\big(\sum_i h_i^2 - (1-2\theta)\sum_i h_i\big)/(\theta(1-\theta))$ by
+grid interpolation; its Hessian has rank $M$ in characteristic zero,
+forcing $t\ge M$ (so $t\ge 2^m$ on $m$ bits for a universal oracle rule).
+Similarly, for a split cell of $M$ words ($M=n^n-n!$ for failed
+injections) colored independently by fair bits, a circuit shape of size
+$s$ has at most $2s+1$ scalar slots and each word coefficient has degree
+at most $2^s$ in those slots, so point-indicator products of degree at
+most $M 2^s$ bound the number of realized bit strings per shape by
+$\binom{M2^s+2s+1}{2s+1}$; multiplying by $(m+s+2)^{O(s+1)}$ shapes
+shows that almost every coloring requires $\Omega(\sqrt{M})$ complex
+gates already at the first moment.
+
+\subsection*{Signed cancellation after a full rewrite}
+
+We also record an exponential mass--decomposition tradeoff for arbitrary
+circuits approximating a fixed-support form, proved directly by
+homogeneous degree descent and Cauchy--Schwarz.
+
+\begin{prop}[Balanced-product cancellation tradeoff]\label{prop:cancel}
+Let $D = \sum_{x} a_x Y^x$ be a multilinear polynomial on $n$ sites
+(each with finite state set) with total mass $Z=\sum_x |a_x| > 0$ and
+normalized law $P(x)=|a_x|/Z$. For each split $A\sqcup B=[n]$, let $M_A$
+have entries $\sqrt{P(x_A,x_B)}$, and set
+$\rho = \max_{n/3\le |A|\le 2n/3} \|M_A\|_{\mathrm{op}}$. If an
+arithmetic circuit of size $s'$ over $\C$ computes a polynomial $G$ with
+$\sum_x |[Y^x]G - a_x| \le \delta Z$ ($0\le\delta<1$), then there is a
+decomposition $G_n = \sum_{i=1}^P U_i V_i$ of its degree-$n$ homogeneous
+part into $P = O((s'+n+1)(n+1)^2)$ products of homogeneous polynomials
+of balanced degrees $j\in(n/3, 2n/3]$ and $n-j$ such that
+\begin{equation}\label{eq:cancel}
+ P\,\frac{\sum_{i=1}^P \|U_i\|_1 \|V_i\|_1}{Z}
+ \ge (1-\delta)^2 \rho^{-2}.
+\end{equation}
+In particular, if $D$ is supported on permutations with all nonzero
+magnitudes in $[a,b]$ ($0<a\le b$), then $\rho^{-2}\ge (a/b)\binom{n}{\lfloor n/3\rfloor}$.
+\end{prop}
+\begin{proof}
+Homogenize the circuit through degree $n$ by convolution (size
+$O((s'+n+1)(n+1)^2)$). Starting from the degree-$n$ output gate, descend
+through both branches of every addition/subtraction and through a
+larger-degree child of every product, stopping as soon as a gate has
+degree at most $2n/3$ (hence strictly above $n/3$). Grouping all descent
+paths that terminate at each distinct stop gate $i$ expresses
+$G_n = \sum_{i=1}^P U_i V_i$, where $U_i$ is the stop gate polynomial
+and $V_i$ is the signed sum of products of bypassed factors along all
+paths to $i$.
+
+For any single term $U_i V_i$ of degrees $j$ and $n-j$, let $u_A(x_A)$
+and $v_B(x_B)$ be the magnitudes of the coefficients of words supported
+on $A$ in $U_i$ and on $B$ in $V_i$. Because every $n$-site word arises
+only from complementary subsets $A$ and $B=[n]\setminus A$, the
+triangle inequality, operator-norm duality for $M_A$, and
+Cauchy--Schwarz over $|A|=j$ give
+\begin{align*}
+ \sum_x \sqrt{P(x)|[Y^x](U_i V_i)|}
+ &\le \sum_{|A|=j}\sum_x \sqrt{P(x)\, u_A(x_A)\, v_{[n]\setminus A}(x_{[n]\setminus A})} \\
+ &\le \rho \sum_{|A|=j}\sqrt{\|u_A\|_1 \|v_{[n]\setminus A}\|_1}
+  \le \rho \sqrt{\|U_i\|_1 \|V_i\|_1}.
+\end{align*}
+Summing over $i=1,\ldots,P$ and applying subadditivity of $\sqrt{\cdot}$
+and Cauchy--Schwarz yields
+\[
+ \sum_x \sqrt{P(x)\,\frac{|[Y^x]G|}{Z}}
+ \le \frac{\rho}{\sqrt{Z}}\sum_{i=1}^P \sqrt{\|U_i\|_1 \|V_i\|_1}
+ \le \rho\sqrt{\frac{P\sum_{i=1}^P \|U_i\|_1 \|V_i\|_1}{Z}}.
+\]
+On the other hand, applying $\sqrt{uv}\ge \min(u,v)\ge u - |u-v|$
+termwise gives $\sum_x \sqrt{P(x)|[Y^x]G|/Z} \ge 1 - \delta$. Squaring
+both sides proves~\eqref{eq:cancel}. For permutation support with
+magnitudes in $[a,b]$, the uniform permutation flattening at $j$ rows
+splits into $\binom{n}{j}$ constant blocks of entry $1/\sqrt{n!}$ and
+size $j!\times(n-j)!$, each of operator norm $\binom{n}{j}^{-1/2}$, so
+entrywise comparison yields
+\[
+ \|M_A\|_{\mathrm{op}}
+ \le \sqrt{\frac{b}{a}}\,\binom{n}{j}^{-1/2}
+ \le \sqrt{\frac{b}{a}}\,\binom{n}{\lfloor n/3\rfloor}^{-1/2}. \qedhere
+\]
+\end{proof}
+
+Since even the determinant obeys~\eqref{eq:cancel}, this tradeoff
+bounds the product of $P$ and absolute cancellation mass rather than
+circuit size alone. Note also that the mask bound~\eqref{eq:masktradeoff}
+survives adversarial errors via random $k\times k$ block embedding
+($k=\lfloor n^\gamma\rfloor$): if the error probability on each embedded
+orbit of the chosen cell is below $1/k!$ (for permutations) or below
+$1/(k^k-k!)$ (for failed injections), a union bound isolates an
+error-free $k\times k$ sub-instance preserving~\eqref{eq:masktradeoff}.
+
+\subsection*{Every residual colored failure has exponential balanced-cut rank}
+
+\begin{thm}[All partitions of the raw sites]\label{thm:rawfailure}
+For every bit coloring $\chi$ in~\eqref{eq:failed} and every
+$\theta\notin\{0,1\}$, the original paired-weight tensor for that
+deviation has complex flattening rank $2^{\Omega(n)}$ across
+\emph{every} bipartition of the $n^2$ sites with at least $n^2/3$ sites
+on each side. In particular, no single read-once order and no single
+bounded-valence tensor tree can compute it at polynomial width.
+\end{thm}
+\begin{proof}
+Transpose so that the domain of the map indexes rows.
+
+\emph{Case 1: at least $n/12$ rows are split across the bipartition.}
+Reserve two rows (split or unsplit) and pin them to select the same
+column, guaranteeing that every completion is a failed injection
+(nonzero weight in $\{-\theta, 1-\theta\}$). In each of the remaining
+at least $n/12 - 2$ split rows, allow one site on the left side and one
+site on the right side to vary, pinning all other sites in that row to
+$0$; pin all unsplit rows to single legal choices. Then a matrix
+completion satisfies $R$ if and only if in each varying row the left
+bit and right bit are complementary. The resulting submatrix of the
+flattening is a permutation matrix scaled by nonzero entries from
+$\{-\theta,1-\theta\}$, of rank at least $2^{n/12-2}$.
+
+\emph{Case 2: fewer than $n/12$ rows are split.}
+Then each side owns at least $n/3 - n/12 = n/4$ complete rows. Put
+$k=\lfloor n/4\rfloor$, choose $k$ complete rows on the left and $k$
+complete rows on the right, and pin all other $n-2k$ rows to a fixed
+bijection onto columns outside a fixed $2k$-element column set $C_0$.
+Restrict left configurations to increasing injections from the $k$ left
+rows into $k$-subsets $I\subseteq C_0$, and right configurations to
+increasing injections from the $k$ right rows into complements
+$C_0\setminus J$ ($|J|=k$). The resulting $m\times m$ submatrix $H$
+(where $m=\binom{2k}{k}$) vanishes on the diagonal ($I=J$, where the
+combined map is a bijection) and takes nonzero values in
+$\{-\theta,1-\theta\}$ off the diagonal ($I\neq J$, where some column
+repeats).
+
+Let $r=\rk H$. Writing $H = \sum_{a=1}^r u_a v_a^t$, the entrywise
+square $H\odot H = \sum_{1\le a\le b\le r} c_{ab}(u_a\odot u_b)(v_a\odot v_b)^t$
+has rank at most $r(r+1)/2$. By the quadratic identity
+$H\odot H - (1-2\theta)H = \theta(1-\theta)(J_m - I_m)$ (where $J_m$ is
+the all-ones matrix and $\theta(1-\theta)\neq 0$), we obtain
+\[
+ m - 1 \le \rk(J_m - I_m) \le r + \frac{r(r+1)}{2},
+\]
+so $r = \Omega(\sqrt{m}) = \Omega\big(\sqrt{\binom{2k}{k}}\big) = 2^{\Omega(n)}$.
+The ROABP and bounded-valence tensor-tree bounds follow as in
+Theorem~\ref{thm:layout} (refining a bounded-degree vertex to a binary
+tree loses at most a constant power in width).
+\end{proof}
+
+\section{A transfer at a single prime digit}\label{sec:single}
+
+In~\eqref{eq:record}, even when the modular user only owes answers
+modulo a single prime $p$, the exact integer user still serves all
+second digits modulo $p^2$. This allows a one-digit transfer theorem
+under a degree bound on the formal discrepancy.
+
+Work modulo a prime $p$ with $m=h+r$. Lift the coefficients of $G$
+arbitrarily to $\Z$, and write $D = G - AF$ over $\F_p$ as a formal
+polynomial vector (measuring degrees after all cancellations). Call a
+name $v\in\F_p^m$ \emph{good} if $D(v)=0$, and put $P=dF_v$ and
+$Q=dG_v$ reduced modulo $p$.
+
+\begin{thm}[The defect of a one-digit program]\label{thm:digitdefect}
+Assume that for at least $p^{2h-b}$ inputs $x\in(\Z/p^2\Z)^h$ there
+exists $v\in(\Z/p^2\Z)^m$ such that $F(v)\equiv x\pmod{p^2}$ and
+$G(v)\equiv Ax\pmod p$ (this holds with $b=0$ under~\eqref{eq:record} at
+$q=p$). Suppose a subspace of codimension $u$ in the output dual gives
+linear combinations of $D$ of total degree at most $d$, with $1\le d<p$.
+Then $A$ over $\F_p$ equals a unique-solution binary linear feedback
+computation of size at most $s+O(h+r)$ plus a matrix of rank at most
+\begin{equation}\label{eq:onedigit}
+ u + \frac{r+b}{1-\log_p d}.
+\end{equation}
+More generally, one may replace those combinations by any system $E$ of
+degree-$\le d$ equations vanishing on all good names, provided
+$\rk(dD_v)\le u + \rk(dE_v)$ at every good name $v$.
+\end{thm}
+\begin{proof}
+Let $E$ be the specified combinations (so $\rk(dD_v)\le u+\rk(dE_v)$).
+Write $l(v)=\rk P(v)$ and $k(v)=\rk dE_v$. For each good first digit
+$v\in\F_p^m$, the Taylor expansion $F(v+pz)\equiv F(v)+p P(v)z\pmod{p^2}$
+produces at most $p^{l(v)}$ distinct values of $x\bmod p^2$, so
+\begin{equation}\label{eq:goodsum}
+ p^{2h-b} \le \sum_{v\text{ good}} p^{l(v)}.
+\end{equation}
+
+Over $\overline{\F}_p$, decompose the zero locus $V(E)$ into irreducible
+components $W$ of codimension $c_W$. We claim
+\[
+ \sum_W \deg(W)\, d^{-c_W} \le 1.
+\]
+This holds by induction on the number of equations in $E$: initially
+$V(\varnothing)=\mathbb{A}^m$ has one component of degree $1$ and
+codimension $0$. Intersecting an irreducible component $W$ with a
+hypersurface $\{f=0\}$ of degree at most $d$ either leaves $W$ intact
+(unchanged term) or replaces $W$ by components $W'$ of codimension
+$c_W+1$ whose degrees satisfy $\sum \deg(W')\le d\deg(W)$ by affine
+B\'ezout, so $\sum \deg(W') d^{-(c_W+1)}\le \deg(W)d^{-c_W}$.
+
+Next, any irreducible variety $W\subseteq\mathbb{A}^m$ of dimension $t$
+and degree $a$ satisfies $|W(\F_p)|\le a p^t$: for $t=0$, $|W(\F_p)|\le a$;
+for $t\ge 1$, pick a coordinate $x_i$ nonconstant on $W$, slice $W$ by
+the $p$ hyperplanes $x_i=\alpha$ ($\alpha\in\F_p$), and apply B\'ezout
+(each slice has sum of component degrees at most $a$ and dimension $t-1$)
+and induction. At every point $v\in W(\F_p)$, the Jacobian kernel
+$\ker(dE_v)$ contains the Zariski tangent space $T_v W$ of dimension at
+least $\dim W = m - c_W$, so $k(v)\le c_W$. Because $p/d > 1$,
+\begin{align*}
+ \sum_{v\text{ good}} (p/d)^{k(v)}
+ &\le \sum_W |W(\F_p)| (p/d)^{c_W}
+  \le \sum_W \deg(W)\, p^{m-c_W} (p/d)^{c_W} \\
+ &= p^m \sum_W \deg(W)\, d^{-c_W}
+  \le p^m = p^{h+r}.
+\end{align*}
+Suppose for contradiction that every good $v$ satisfied
+$h - l(v) + (1-\log_p d)k(v) > r+b$. Exponentiating base $p$ gives
+$p^{h-l(v)}(p/d)^{k(v)} > p^{r+b}$, i.e.,
+$p^{l(v)} < p^{h-r-b}(p/d)^{k(v)}$. Summing over all good $v$ yields
+\[
+ p^{2h-b} \le \sum_{v\text{ good}} p^{l(v)}
+          < p^{h-r-b}\sum_{v\text{ good}}(p/d)^{k(v)}
+          \le p^{h-r-b} p^{h+r} = p^{2h-b},
+\]
+a contradiction. Thus some good $v$ satisfies
+$h - l(v) + (1-\log_p d)k(v) \le r+b$. Since $1-\log_p d\in(0,1]$,
+we obtain
+\[
+ (h - l(v)) + k(v) \le \frac{h-l(v)}{1-\log_p d} + k(v)
+                   \le \frac{r+b}{1-\log_p d}.
+\]
+Solving the linearized program at $v$ on an invertible $l(v)$-minor of
+$P$ (as in Theorem~\ref{thm:twodigits}) yields a feedback map $M$ of
+size $s+O(h+r)$ such that on $\operatorname{im}P$ (of codimension
+$h-l(v)$), $(M-A)y = (Q-AP)z' = dD_v(z')$ has image dimension at most
+$\rk(dD_v)\le u+k(v)$. Adding the codimension $h-l(v)$ gives
+$\rk(M-A)\le u + k(v) + (h-l(v)) \le u + (r+b)/(1-\log_p d)$.
+\end{proof}
+
+For Walsh modulo $3$ at degree $d=2$, if $u+(r+b)/\log_3(3/2)\le\beta h$,
+external input $\mathbf{F}$ yields the full $\Omega(h\sqrt{\log N})$
+lower bound.
+
+\begin{prop}[Sharp failure of the degree argument at degree $p$]\label{prop:froberror}
+At degree $d=p$, no bound on the vanishing directions of the formal
+discrepancy follows from density, even at $r=0$ and $b=0$. For any
+$F,G$, rewriting $G$ with $O(h\log p)$ extra gates makes all modular
+output derivatives vanish identically while preserving every legal
+answer modulo $p$.
+\end{prop}
+\begin{proof}
+For $F_i=v_i$, $G_i=v_i^p$, and $A=I$, all names are good yet $dD=-I$.
+In general, replacing every output $G_i$ by $G_i^p$ (via repeated
+squaring in $O(\log p)$ gates) leaves all values on $\F_p$ unchanged by
+Fermat's little theorem while killing $dG$ identically over $\F_p$.
+\end{proof}
+
+\begin{prop}[Prime degree and formal powers]\label{prop:primepower}
+For fixed prime $p$, computing $Av$ correctly on $\F_p^h$ by an $\F_p$-circuit
+of formal output degree at most $p$ and computing the formal polynomial
+$A v^{[p]} = A(v_1^p,\ldots,v_h^p)^t$ have circuit sizes within a
+constant factor plus $O_p(h)$ (with no internal degree bound).
+
+At minimum width $m=h$ with an exact integer reader, if $F\bmod p$ has
+degree strictly less than $p$ and $D=G-AF$ has degree at most $p$, then
+a joint circuit of size $s$ computes the formal map $x\mapsto A x^{[p]}$
+at cost $O_p(s+h)$ using one initial unique-solution linear feedback
+system followed by ordinary arithmetic gates.
+\end{prop}
+\begin{proof}
+At minimum width every name is used. Any polynomial of degree at most
+$p$ vanishing on $\F_p^h$ is a scalar linear combination of $v_i^p-v_i$
+(reducing each pure $v_i^p$ by $v_i^p-v_i$ leaves individual degree
+$<p$, which vanishes on $\F_p^h$ only if identically zero). Hence
+$D = B(v^{[p]}-v)$ for a constant matrix $B$. Taking degree-$1$ and
+degree-$p$ homogeneous parts gives
+\[
+ G_1 = A F_1 - Bv,\qquad G_p = A F_p + B v^{[p]}.
+\]
+When $F=v$ ($F_1=v, F_p=0$), we obtain $G_p(v) + G_1(v^{[p]}) = A v^{[p]}$;
+conversely, evaluating $A v^{[p]}$ on $\F_p^h$ computes $Av$. Computing
+homogeneous parts through degree $p$ by truncation costs $O_p(s+h)$
+gates. For general $F$ with $\deg(F\bmod p)<p$, we have $F_p=0$, so
+$G_p(v)+G_1(v^{[p]}) = A F_1(v^{[p]}) = A(F_1(v))^{[p]}$ (since
+coefficients lie in $\F_p$). Since $F$ is a permutation modulo $p^2$,
+$F_1$ is invertible by~\eqref{eq:goodsum}, so inverting $F_1$ by linear
+feedback as in Lemma~\ref{lem:feedback} and substituting $v=F_1^{-1}x$
+computes $A x^{[p]}$.
+\end{proof}
+
+\subsection*{An unrestricted one-digit obstruction via $\mathbf{V}$}
+
+\begin{thm}[Unrestricted one-digit decoding]\label{thm:singledist}
+Fix $p=3$ and set $h=tN+1$ (with the parameters of
+Theorem~\ref{thm:realbits}). There is an explicit triangular polynomial
+automorphism of $\Z^h$ reducing to a permutation of $\F_3^h$ such that
+decoding~\eqref{eq:record} at $q=3$ and minimum width $m=h$ requires
+$\Omega(tN(\log N)^\sigma)$ arithmetic gates under $\mathbf{V}$ over
+$\F_3$ (even allowing arbitrary binary ternary-valued gates acting on
+first digits). Adding one spare entry ($m=h+1$) lowers the decoding
+cost to zero.
+\end{thm}
+\begin{proof}
+On the first $h-1=tN$ entries, let $f$ be the integral multilinear
+extension of the distinctness predicate $D_h^{\otimes t}$, and define
+$T(x,y)=(x, y+f(x))$. At width $m=h$, since $F\bmod 3$ surjects onto
+$\F_3^h$, it is a bijection on $\F_3^h$. Construct a tensor network over
+$\F_3$ by clamping the output of $F$ to $(x,0)$ (with $x\in\bits^{tN}$),
+clamping the last output of $G$ to $1$, and summing over the common name
+$v\in\F_3^h$ and all internal gate values using constraint indicators
+(encoding each ternary wire by two binary indices with the fourth code
+forbidden, and copying wires via binary trees of equality tensors). For
+each $x\in\bits^{tN}$, bijectivity of $F\bmod 3$ gives a unique
+consistent assignment before the last clamp, which passes the last clamp
+if and only if $D_h^{\otimes t}(x)=1$. The network volume is $O(s+h)$,
+so $\mathbf{V}$ gives $s=\Omega(tN(\log N)^\sigma)$. At width $h+1$,
+storing $(x, y, y+f(x))$ gives zero decoding cost.
+\end{proof}
+
+\section{What the weights themselves can ask}\label{sec:lookups}
+
+On the row and column instance, the original paired weights~\eqref{eq:weights}
+already encode a full-rank family of address-lookup queries at every
+positive power $d\ge 1$ and for every choice of lift, when the zero- and
+one-weights arrive sequentially.
+
+\begin{thm}[Fixed power, fixed answer degree]\label{thm:address}
+Fix \emph{any} integral lift of the row and column instance and any
+$d\ge 1$. Suppose a first user sets the zero-weights and retains a
+$b$-bit record (with arbitrary nonlinear preprocessing), after which a
+second user sets the one-weights and requests $A_d\bmod 2$. Even if an
+arbitrary polynomial of degree at most $D$ over $\F_2$ is allowed for
+each question, for all $1\le q\le n$ and $2\le M\le n$,
+\begin{equation}\label{eq:addr1}
+ \sum_{j=0}^{\min(D,b)} \binom{b}{j} \ge M^q.
+\end{equation}
+If questions are restricted to a single active row, then for
+$1\le D\le \log_2 M$,
+\begin{equation}\label{eq:addr2}
+ \sum_{j=0}^{\min(qD,b)} \binom{b}{j} \ge M^q,
+ \qquad
+ b \ge \frac{qD}{e}\, M^{1/D},
+\end{equation}
+and the latter order is sharp up to an absolute constant factor for the
+address subexperiment when $M$ is a power of two.
+\end{thm}
+\begin{proof}
+Choose $q$ addresses $y_1,\ldots,y_q\in[M]$. In each row $i\le q$, set
+$z_{i,y_i,0}=0$ and $z_{i,j,0}=1$ for $j\neq y_i$; in rows $i>q$, pin a
+fixed address in the same way. Because $a(x)^d\equiv R(x)\pmod 2$ for
+every $d\ge 1$, the zero-weights kill every row-valid matrix except the
+single matrix selecting column $y_i$ in row $i$. Setting all one-weights
+in rows $i>q$ to $1$ yields
+$A_d\bmod 2 = \prod_{i=1}^q z_{i,y_i,1}$.
+Restricting one-weights to unit vectors produces all $M^q$ point
+indicators on $[M]^q$ as functions of the $b$-bit record. Over $\F_2$,
+these $M^q$ functions are linearly independent and lie in the space of
+multilinear polynomials of degree at most $D$ on $\F_2^b$, whose
+dimension is $\sum_{j=0}^{\min(D,b)}\binom{b}{j}$, proving~\eqref{eq:addr1}.
+
+With questions restricted to a single active row, each individual row
+indicator $[y_i=\alpha]$ is computed by a degree-$\le D$ polynomial in
+the $b$ bits. Taking products of $q$ such polynomials gives all $M^q$
+point indicators in degree at most $qD$, yielding the first inequality
+of~\eqref{eq:addr2}. Injectivity of the encoding gives
+$b\ge q\log_2 M\ge qD$; applying the standard binomial bound
+$\sum_{j=0}^k \binom{b}{j}\le (eb/k)^k$ for $k=qD\le b$ gives
+$(eb/(qD))^{qD}\ge M^q$, hence $b\ge (qD/e)M^{1/D}$.
+
+Conversely, when $M$ is a power of two, split each $\log_2 M$-bit
+address into $D$ chunks of lengths differing by at most $1$ and store
+one-hot vectors for each chunk (at most $2 M^{1/D}$ bits per chunk,
+$2qD M^{1/D}$ bits total). Each address indicator is a degree-$D$
+product of $D$ stored bits, and linear combinations serve all one-row
+queries.
+\end{proof}
+
+Notice why this does not yield a fixed-degree Boolean circuit lower
+bound when both sets of weights are presented simultaneously: an
+unrestricted circuit seeing both zero- and one-weights together computes
+$A_d\bmod 2 = B_1\bmod 2$ in $O(n^2)$ Boolean gates by the row-prefix
+recurrence, bypassing the sequential information split.
+
+\section{How many occurrences may use the third digit?}\label{sec:guard}
+
+In Section~\ref{sec:short}, simple repetition handled only
+sublogarithmic counts of digit $2$. We now show why the original
+private-carry compiler admits a sparse escape, and how changing only
+the bounded-occurrence integer comparisons achieves a constant positive
+fraction $\delta_0 = 2/17$ without adding a single shared digit
+position.
+
+\begin{prop}[A sparse escape in the original compiler]\label{prop:escape}
+In the system~\eqref{eq:digitsys} with private carries for the collision
+verifier of Theorem~\ref{thm:realbits} ($h\ge 1$), a linear-size Boolean
+circuit produces on \emph{every} input (including negative inputs) a
+valid common solution using digit $2$ in at most $4h$ positions.
+\end{prop}
+\begin{proof}
+Modify the second $2h$-bit word of the first list to equal the first
+word, and evaluate the binary witness compiler with these two indices as
+witness. At most $2h$ input pins $v+o\equiv b\pmod 3$ (with unary row
+$o\equiv 0$ at another occurrence of $o$) now disagree with the true
+input bit $b$. At each disagreeing pin, replace $(v,o)=(0,0)$ by
+$(2,2)$ when $b=1$ (sum $4\equiv 1\pmod 3$), and replace $(1,0)$ by
+$(1,2)$ when $b=0$ (sum $3\equiv 0\pmod 3$). Both edits preserve parity
+of $v$ and $o$, so private edge carries still satisfy all path equations
+while every other row and the acceptance pin remain untouched. At most
+$2\cdot 2h = 4h$ positions use digit $2$.
+\end{proof}
+
+\subsection*{Achieving any fixed fraction $\delta<1$ with extra positions}
+
+Keep disjoint modulo-$3$ rows, digits $\{0,1,2\}$, constant
+coefficients, and exact linear integer equations (still separately
+solved by $z=0$), charging all shared digit positions.
+
+\begin{thm}[A prescribed positive fraction]\label{thm:protected}
+For any fixed $0<\delta<1$ and any layout of Theorem~\ref{thm:digits}
+with $L$ shared positions, one can construct a bounded-occurrence layout
+with $L'=O(L/(1-\delta))$ shared positions such that every common
+solution with at most $\lfloor\delta L'\rfloor$ occurrences of $2$
+projects to an original binary solution, every original binary solution
+extends, and without the quota a linear-size common solution still
+exists. Under $\mathbf{V}$, the $\Omega(tN h^\sigma)$ unrestricted
+Boolean and quantified-proof lower bounds survive for every fixed
+$\delta<1$.
+\end{thm}
+\begin{proof}
+Retain all original equations, and add a mode bit $g\in\bits$ copied
+along an equality tree with bounded occurrence. At every original
+position $i$, add exact integer equations with fresh private bits
+$e_i, f_i, d_i\in\bits$:
+\[
+ z_i = e_i + 2f_i,\qquad f_i + d_i = g.
+\]
+When $g=0$ this forces $f_i=0$ and hence $z_i\in\bits$; when $g=1$ all
+digits $\{0,1,2\}$ are allowed. Append $B$ new shared positions grouped
+into disjoint triples, where $B$ is the least multiple of $3$ strictly
+exceeding $\delta L/(1-\delta)$, and require each new position to equal
+$2g$ by an integer equation (using a dedicated copy of $g$). Each new
+triple sums to $0$ or $6\equiv 0\pmod 3$, preserving disjoint modular
+rows. For $L'=L+B$, we have $B > \delta L'$. Hence any common solution
+with at most $\lfloor\delta L'\rfloor$ twos cannot have $g=1$ (which
+would put $2$ on all $B$ new positions), forcing $g=0$ and therefore a
+binary original solution. Conversely, every binary solution extends with
+$g=0$, and the local even solution extends with $g=1$. Checking the
+original binary part yields $s+O(L')=\Omega(tN h^\sigma)$ under
+$\mathbf{V}$ (superlinear in $L'$ for fixed $\delta$, and even for
+$(1-\delta)^{-1}=o(h^\sigma)$). For quantified proofs~\eqref{eq:qbf},
+adding a linear-size carry-save threshold counter for the quota inside
+the matrix yields the same lower bound via Proposition~\ref{prop:qbf}.
+\end{proof}
+
+\subsection*{Positive fraction $2/17$ with zero additional digit positions}
+
+\begin{thm}[Propagation through the existing tests]\label{thm:propagate}
+In the compiler of Theorem~\ref{thm:digits}, there exists an absolute
+constant $\delta_0 = 2/17$ and an augmentation of the integer system by
+bounded-occurrence linear equations with private bit slack, leaving
+\emph{all} $L$ shared digit positions and \emph{all} modular rows
+unchanged, such that every common solution is either binary everywhere
+or contains at least $\frac{2}{17}L$ occurrences of $2$. Both every
+binary solution and the local even solution survive, and under
+$\mathbf{V}$ the unrestricted Boolean and quantified-proof lower bounds
+follow for every quota strictly below $\frac{2}{17}L$ with no
+repetition.
+\end{thm}
+\begin{proof}
+At every shared digit position $i$, write $z_i = e_i + 2f_i$ with
+private bits $e_i, f_i\in\bits$ and exact integer equation
+$e_i + f_i + s_i = 1$ ($s_i\in\bits$ private slack), which uniquely
+encodes $z_i\in\{0,1,2\}$ with $f_i = [z_i=2]$ and $e_i = [z_i=1]$.
+
+Let $B\ge 1$ be the number of wire complement rows $v+\bar v\equiv 1\pmod 3$
+in the compiler of Theorem~\ref{thm:digits} (retaining one unused
+source wire if needed so $B\ge 1$). Over $\{0,1,2\}$, the solutions to
+$x+y\equiv 1\pmod 3$ are precisely $(0,1)$, $(1,0)$, and $(2,2)$.
+Hence a complement row has both low bits equal to zero ($e_j=e_k=0$)
+if and only if both positions equal $2$ ($z_j=z_k=2$, i.e.,
+$f_j=f_k=1$).
+
+Order the $B$ complement rows in a directed cycle $R_0,R_1,\ldots,R_{B-1}$
+(indices modulo $B$). Assign both positions of $R_r$ to the next row
+$R_{r+1}$, and distribute all remaining $L-2B$ shared positions as
+evenly as possible among $R_0,\ldots,R_{B-1}$. For every position $i$
+assigned to a complement row $R_r = \{j,k\}$, impose two exact integer
+equations with private slack bits $p_i, q_i\in\bits$:
+\[
+ f_i + e_j + p_i = 1,\qquad f_i + e_k + q_i = 1
+ \qquad\text{(i.e., } f_i + e_j \le 1,\;\; f_i + e_k \le 1\text{)}.
+\]
+If any position $i$ takes value $z_i=2$, then $f_i=1$, forcing
+$e_j=e_k=0$ on its assigned complement row $R_r$, which forces
+$z_j=z_k=2$ and hence $f_j=f_k=1$. Propagating around the $B$-cycle
+forces every position in every complement row $R_0,\ldots,R_{B-1}$ to
+take value $2$, producing at least $2B$ occurrences of $2$. Conversely,
+every binary solution has $f_i=0$ everywhere (satisfying all
+inequalities), and the local even solution has $e_j=0$ everywhere (also
+satisfying all inequalities).
+
+Finally, we bound $L$ in terms of $B$. In the compiler of
+Theorem~\ref{thm:digits}, every logical wire name (input, witness,
+constant, or AND output; NOT gates reuse the complement name) receives
+one complement row, so $g_{\mathrm{AND}}\le B$ and $g_{\mathrm{pin}}\le B$.
+Counting all shared positions across the four row types:
+\begin{itemize}
+\item $2B$ positions in the $B$ complement rows;
+\item $9g_{\mathrm{AND}} \le 9B$ positions in the AND gadgets (three
+length-$3$ rows per AND gate);
+\item $3g_{\mathrm{pin}} \le 3B$ positions in the source and constant
+pins (one length-$2$ row and one unary row per pin);
+\item $3$ positions in the acceptance pin ($3\le 3B$ since $B\ge 1$).
+\end{itemize}
+Summing gives $L = 2B + 9g_{\mathrm{AND}} + 3g_{\mathrm{pin}} + 3 \le 17B$,
+so each complement row receives at most $\lceil 17\rceil = 17$ assigned
+positions (bounded occurrence), and $2B \ge \frac{2}{17}L$. Checking
+whether the returned vector is binary recovers collision detection on
+any quota strictly below $\frac{2}{17}L$, yielding the Boolean and
+quantified-proof lower bounds under $\mathbf{V}$.
+\end{proof}
+
+\section{Discussion and open problems}\label{sec:reassessment}
+
+The results of this paper clarify precisely which obligations survive
+arbitrary redesign of gates and representations, and where the exact
+boundaries lie.
+
+For weighted moments on bit matrices, the minimum alphabet sizes for
+the first three moments are sharply $4$, $5$, and $6$ under $\mathbf{O}$,
+and Theorem~\ref{thm:classification} reduces the fourth-moment six-value
+problem completely to a single concrete obstruction: the simultaneous
+existence of cheap circuits for the two biased deviation polynomials
+in~\eqref{eq:deviations} on an exceptional alphabet (uniquely the
+$\{1,3\}$ alphabet $E_1$ at height $6$). A single coefficientwise square
+$\odot$ always recovers $\per_n$, and Theorem~\ref{thm:rawfailure}
+rules out every single tensor tree and read-once order for every
+coloring on failed injections, leaving open the unrestricted circuit
+complexity of~\eqref{eq:failed}.
+
+For shared records decoded by an exact integer user and a modular user,
+two digits of precision (modulus $9$) already force the full
+$\Omega(h\sqrt{\log N})$ Walsh cost under $\mathbf{F}$ even with linear
+surplus, exponentially small success fraction, and non-arithmetic
+transcripts; for $k$ independent Hamiltonian blocks, $h+k$ scalars is
+the exact storage threshold under $\mathbf{E}$ and $\mathbf{O}$ (and
+without $\mathbf{E}$ at $r=0$). At one prime digit ($q=3$),
+Theorem~\ref{thm:singledist} gives an unrestricted superlinear bound at
+minimum width for a permutation under $\mathbf{V}$, while
+Theorem~\ref{thm:digitdefect} covers Walsh up to formal discrepancy
+degree $2$, hitting the sharp Frobenius barrier at degree $3$.
+
+For single-input Boolean computation, the coupled integer/modulo-$3$
+system with bounded-occurrence propagation comparisons forces
+$\Omega(tN h^\sigma)$ unrestricted Boolean gates under $\mathbf{V}$
+even with any positive fraction of twos below $2/17$, and separates
+three-block semantic quantified proofs by digit ceiling alone. Because
+the underlying collision language lies in $\mathsf{P}$, reaching
+superpolynomial Boolean lower bounds requires moving beyond $\mathbf{V}$.
+
+\subsection*{Open problems}
+
+\begin{enumerate}
+\item \emph{The unique exceptional height-$6$ alphabet for unrestricted circuits.}
+Determine whether the pair of biased polynomials~\eqref{eq:deviations}
+for $E_1$ (coefficients $\{1,3\}$) or $E_2$ (coefficients $\{-1,3\}$),
+and in particular the failed-injection coloring~\eqref{eq:failed} with
+$\theta\neq 1/2$, can be computed by polynomial-size unrestricted
+arithmetic circuits.
+\item \emph{Degree-$3$ ternary Walsh and unrestricted one-digit decoding.}
+Bound the arithmetic circuit complexity over $\F_3$ of computing the
+formal cubed Walsh transform $A(v_1^3,\ldots,v_h^3)^t$ (settling
+Proposition~\ref{prop:primepower}), and determine whether the
+$\Omega(h\sqrt{\log N})$ Walsh lower bound holds modulo $3$ without
+degree restrictions. Also sharpen the rank defect constant $3r+2b$ in
+Theorem~\ref{thm:twodigits}.
+\item \emph{Beyond permutation signs.}
+Characterize which verifier languages admit cheap signed weighted sums
+whose entrywise square recovers the unsigned acceptance indicator. For
+$\mathrm{HC}_n$, every cycle has the same permutation sign, so the
+determinant mechanism of Section~\ref{sec:sign} does not carry over.
+\item \emph{Positive quota with pure parity paths and two-block proofs.}
+Determine whether a positive fraction of twos can be resisted using
+only private parity-copy equations~\eqref{eq:digitsys} (without the
+cross-path comparisons of Theorem~\ref{thm:propagate}), and whether a
+two-block quantified formula can force superlinear strategy cost without
+the final existential block in~\eqref{eq:qbf}.
+\item \emph{Actual Boolean reuse and finite precision with charged encoders.}
+Find a natural obligation on an unrestricted Boolean computation that
+forces simultaneous bounded-congestion routing (beyond the terminal
+cut-packing barrier of Theorem~\ref{thm:packing}), and obtain a
+manageable precision threshold for Corollary~\ref{cor:threshold} when
+$r>0$ or when encoder cost is also charged.
+\end{enumerate}
+
+\begin{thebibliography}{20}\small\setlength{\itemsep}{2pt}
+\bibitem{arith} OpenAI, \oa{Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry}, 11 December 2026.
+\bibitem{hodge} OpenAI, \oa{Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026}{Adelic comparison for tensors and Hodge filtrations}, 11 December 2026.
+\bibitem{adelic} OpenAI, \oa{Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026}{Simultaneous adelic comparison and arithmetic tensor geometry}, 14 December 2026.
+\bibitem{circuit} OpenAI, \oa{Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026}{Circuit lower bounds for Hamiltonian cycle and the permanent}, 24 November 2026.
+\bibitem{volume} OpenAI, \oa{The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026}{The matrix multiplication exponent is nine fourths}, 24 November 2026.
+\bibitem{fft} OpenAI, \oa{The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026}{The logarithmic exponent of finite Fourier transforms}, 24 November 2026.
+\bibitem{valiant} L.~G. Valiant, Completeness classes in algebra, STOC, 1979.
+\bibitem{berkowitz} S.~Berkowitz, On computing the determinant in small parallel time using a small number of processors, \emph{Information Processing Letters} 18 (1984).
+\bibitem{expander} S.~Hoory, N.~Linial, and A.~Wigderson, Expander graphs and their applications, \emph{Bull.\ AMS} 43 (2006).
+\bibitem{bova} S.~Bova and F.~Slivovsky, On compiling structured CNFs to OBDDs, \emph{Theory Comput.\ Syst.} 61 (2017).
+\bibitem{atlas} A.~Vergari et al., \href{https://arxiv.org/abs/2102.06137}{A compositional atlas of tractable circuit operations for probabilistic inference}, NeurIPS, 2021.
+\bibitem{dnnf} S.~Bova, F.~Capelli, S.~Mengel, and F.~Slivovsky, \href{https://arxiv.org/abs/1411.1995}{A strongly exponential separation of DNNFs from CNF formulas}.
+\bibitem{ips} J.~Grochow and T.~Pitassi, \href{https://arxiv.org/abs/1404.3820}{Circuit complexity, proof complexity, and polynomial identity testing}, \emph{JACM} 65 (2018).
+\bibitem{natural} A.~Razborov and S.~Rudich, Natural proofs, \emph{JCSS} 55 (1997).
+\bibitem{braulov} G.~Braulov et al., \href{https://arxiv.org/abs/2612.22834}{Explicit lower bounds on multiplicative complexity}, 14 December 2026.
+\bibitem{minor} M.~Ishikawa and M.~Wakayama, \href{https://doi.org/10.1080/03081089508818403}{Minor summation formula of Pfaffians}, \emph{Linear and Multilinear Algebra} 39 (1995).
+\bibitem{schaefer} T.~Schaefer, The complexity of satisfiability problems, STOC, 1978.
+\end{thebibliography}
+
+\end{document}

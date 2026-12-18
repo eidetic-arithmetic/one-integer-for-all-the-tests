@@ -1,0 +1,60 @@
+import OneIntegerComplexity
+
+-- Module 1: Congruence, CRT Compatibility, Answer-Only Lifts, and Algebraic Identities
+#print axioms OneIntegerComplexity.two_bit_cube_expansion
+#print axioms OneIntegerComplexity.mixedDiff_sq_of_mixedDiff_eq_zero
+#print axioms OneIntegerComplexity.four_value_second_moment_nonzero
+#print axioms OneIntegerComplexity.signed_lift_square_identity
+#print axioms OneIntegerComplexity.crt_idempotent_exists_coprime
+#print axioms OneIntegerComplexity.no_integer_simultaneous_2_3_idempotent
+#print axioms OneIntegerComplexity.idempotent_pretender_height_bound
+#print axioms OneIntegerComplexity.booleanity_gate_propagation
+#print axioms OneIntegerComplexity.ips_quadratic_and_linear_identities
+
+-- Module 2: Weighted Moments, Delay Congruences, Mod-3/Mod-4 Classification, and Height-6 Uniqueness
+#print axioms OneIntegerComplexity.five_value_det_cancellation
+#print axioms OneIntegerComplexity.five_value_third_moment_obstruction
+#print axioms OneIntegerComplexity.sign_ansatz_height_ge_eight
+#print axioms OneIntegerComplexity.vandermonde_three_nodes_kernel
+#print axioms OneIntegerComplexity.delay_congruence_mod_prime
+#print axioms OneIntegerComplexity.six_value_pfaffian_moments
+#print axioms OneIntegerComplexity.dividedDiff_sum_33_eq
+#print axioms OneIntegerComplexity.six_value_mod4_opposite_corner_exclusion
+#print axioms OneIntegerComplexity.dividedDiff_sum_24_eq
+#print axioms OneIntegerComplexity.six_value_mod3_two_four_nonzero
+#print axioms OneIntegerComplexity.six_value_mod3_four_two_nonzero
+#print axioms OneIntegerComplexity.deviation_quadratic_identity
+#print axioms OneIntegerComplexity.height_six_exceptional_E1
+#print axioms OneIntegerComplexity.height_eight_exceptional_E2
+#print axioms OneIntegerComplexity.height_six_E1_unique
+
+-- Module 3: Witness Compiler, Even-Digit Local Solution, and 2/17 Carry Propagation
+#print axioms OneIntegerComplexity.binary_carry_parity_iff_eq
+#print axioms OneIntegerComplexity.ternary_carry_parity_iff_mod2
+#print axioms OneIntegerComplexity.and_gadget_unique_binary
+#print axioms OneIntegerComplexity.even_local_solution_valid
+#print axioms OneIntegerComplexity.sparse_pin_edit_valid
+#print axioms OneIntegerComplexity.complement_row_ternary_classification
+#print axioms OneIntegerComplexity.TernaryBits.f_eq_one_iff
+#print axioms OneIntegerComplexity.complement_row_low_bits_zero_forces_twos
+#print axioms OneIntegerComplexity.cycle_propagation_all_or_nothing
+#print axioms OneIntegerComplexity.propagated_system_two_seventeenth_quota
+#print axioms OneIntegerComplexity.prescribed_fraction_quota_forces_mode_zero
+
+-- Module 4: Decoding Rank Defects, Weighted Averaging, Address Storage, and Width Thresholds
+#print axioms OneIntegerComplexity.expander_balanced_cut_split
+#print axioms OneIntegerComplexity.two_digit_rank_defect_bound
+#print axioms OneIntegerComplexity.two_digit_pigeonhole_fiber
+#print axioms OneIntegerComplexity.two_digit_walsh_parameters
+#print axioms OneIntegerComplexity.minimum_width_storage_threshold
+#print axioms OneIntegerComplexity.hadamard_square_rank_lower_bound
+#print axioms OneIntegerComplexity.one_digit_weighted_averaging
+#print axioms OneIntegerComplexity.binomial_sum_chernoff_bound
+#print axioms OneIntegerComplexity.address_storage_lower_bound
+
+-- Module 5: Headline Theorems A--E
+#print axioms OneIntegerComplexity.theorem_A
+#print axioms OneIntegerComplexity.theorem_B
+#print axioms OneIntegerComplexity.theorem_C
+#print axioms OneIntegerComplexity.theorem_D
+#print axioms OneIntegerComplexity.theorem_E

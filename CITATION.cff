@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use these results, please cite the paper."
+title: "One Integer for All the Tests: Common Witnesses, the Cost of the Last Missing Scalar, and the Freedom to Change the Computation"
+type: software
+authors:
+  - family-names: Gray
+    given-names: Jason
+version: "0.1"
+preferred-citation:
+  type: manuscript
+  title: "One Integer for All the Tests: Common Witnesses, the Cost of the Last Missing Scalar, and the Freedom to Change the Computation"
+  authors:
+    - family-names: Gray
+      given-names: Jason
+  year: 2026
