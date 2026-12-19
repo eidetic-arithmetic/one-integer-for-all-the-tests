@@ -1,0 +1,33 @@
+import OnePower
+
+#print axioms OnePower.leading_unique
+#print axioms OnePower.leading_exists
+#print axioms OnePower.one_pow
+#print axioms OnePower.pow_ge_one
+#print axioms OnePower.terminal_digit
+#print axioms OnePower.recover
+#print axioms OnePower.seven_iff
+#print axioms OnePower.one_iff_phi
+#print axioms OnePower.seven_bounded
+#print axioms OnePower.ten_bounded
+#print axioms OnePower.padding_exists
+#print axioms OnePower.bounded_iff_phi
+#print axioms OnePower.increasing
+#print axioms OnePower.successive
+#print axioms OnePower.read_term
+#print axioms OnePower.pair_iff
+#print axioms OnePower.same_queries
+#print axioms OnePower.ten_iff
+#print axioms OnePower.sums_iff_bounded
+#print axioms OnePower.compiler_primrec
+#print axioms OnePower.one_compiled
+#print axioms OnePower.bounded_compiled
+#print axioms OnePower.sums_compiled
+#print axioms OnePower.theorem_A
+#print axioms OnePower.theorem_B
+#print axioms OnePower.theorem_C
+#print axioms OnePower.one_hard
+#print axioms OnePower.bounded_hard
+#print axioms OnePower.sums_hard
+#print axioms OnePower.zero_remainder
+#print axioms OnePower.example_readout

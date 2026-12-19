@@ -1,0 +1,13 @@
+name = "OnePower"
+defaultTargets = ["OnePower"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "PresburgerPowers"
+git = "https://github.com/sean-reid/PresburgerPowers.git"
+rev = "19f244f447760466f5bf8e8b3aa16d25bc7480f0"
+
+[[lean_lib]]
+name = "OnePower"

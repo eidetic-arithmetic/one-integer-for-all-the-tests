@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using these results or the accompanying software."
+type: software
+title: "One power witness in Presburger arithmetic"
+authors:
+  - family-names: Etz
+    given-names: Nick
+  - family-names: Gray
+    given-names: Jason
+preferred-citation:
+  type: manuscript
+  title: "One power witness in Presburger arithmetic"
+  authors:
+    - family-names: Etz
+      given-names: Nick
+    - family-names: Gray
+      given-names: Jason
+  year: 2026

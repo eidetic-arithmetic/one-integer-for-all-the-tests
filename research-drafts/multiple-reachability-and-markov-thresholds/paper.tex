@@ -1,0 +1,292 @@
+% Research draft. See README.md and PROOF-AUDIT.md for verification scope.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Multiple Reachability in Nine Dimensions and Threshold Visits in Rapidly Mixing Markov Chains},pdfauthor={Jason Anthony Gray}}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\SA}{\mathsf{IntSA}}\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parskip}{0.11em}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\title{\vspace{-1.1em}Multiple Reachability in Nine Dimensions\\and Threshold Visits in Rapidly Mixing\\Markov Chains}
+\author{Jason Anthony Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.55em}
+\begin{abstract}
+Can a single orbit from a prescribed source visit a fixed target at nine distinct points? We prove undecidability for an integral unipotent matrix in dimension nine, a smooth quadric, and a source specified by one polynomial equation. A hyperplane suffices in dimension ten. The central construction realizes prescribed visit times as roots of a normalized quadratic observation.
+
+For Markov chains, we fix a positive doubly stochastic matrix on 20 states that contracts total variation by a factor below $1/4$. Given a compact convex semialgebraic set of initial distributions, asking whether one distribution puts the first state above its equilibrium probability $1/20$ on nine distinct days is recursively enumerable complete. For the same matrix, the problem is decidable on polytopes. For a related continuous process with a rational day map, the question is decidable at real times separated by at least one day and undecidable on integer days.
+
+The underlying degree-$k$ polynomial threshold problem for $m$ visits is equivalent to semialgebraic integer feasibility in $\min(m,\lfloor k/2\rfloor)$ variables. We also give an exact algorithm for rational real-spectrum Markov chains with polyhedral uncertainty.
+\end{abstract}
+
+\section{Two notions of a visit}
+A rational matrix $A$ acts on column vectors. Multiple reachability asks whether
+\[
+      \exists v\in S:\quad |\{A^n v:n\ge0\}\cap T|\ge m
+\]
+Here $S$ is the source and $T$ the target. A semialgebraic input is a finite Boolean combination of polynomial sign tests with rational coefficients. Real algebraic constants may be supplied by defining equations and isolating intervals. We write $\N=\{0,1,\ldots\}$ and take all prescribed radii to be positive rationals. A smaller rational ball suffices inside any prescribed neighborhood.
+
+Multiple reachability counts \emph{distinct points}. A fixed point contributes at most one. Our Markov question counts \emph{distinct times} at which one trajectory of probability distributions satisfies a strict inequality. Equality contributes nothing. The event concerns the distribution at a time, as opposed to a return along an individual sample path. In the hard instances the counted states are distinct. The same hardness reductions apply if counting begins at $n=1$.
+
+Karimov, Kelmendi, Ouaknine, and Worrell \cite[Thms.~I.1, I.2, and III.6]{multiple} proved undecidability with nine visits to a hyperplane in dimension ten for a semialgebraic source and in dimension nineteen for an algebraic source. They proved decidability in the plane for halfspace targets or for rotations. We use their translation of a polynomial with integer roots. Taking a symmetric product removes the root labels from the source. A quadratic measurement then replaces one polynomial coefficient by a scale. In the stochastic problem we encode the integer variables in separate intervals of strict positivity.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Dynamics and dimension & Input initial uncertainty & Fixed test, nine visits\\\midrule
+Integral translation, 9 & algebraic zero set & smooth quadric, undecidable\\
+Integral translation, 10 & algebraic zero set & hyperplane, undecidable\\
+Positive Markov chain, 20 states & compact convex body & $\mu_1>1/20$, undecidable\\
+Real-spectrum Markov chain, any size & polytope & strict marginal threshold, decidable\\\bottomrule
+\end{tabular}
+\end{center}
+The first two dimensions are upper bounds. Their optimality and the general planar problem remain open. We use Jones's nine-unknown universal Diophantine representation over the positive integers \cite{jones}. Shifting the variables gives the nonnegative convention. In particular, one recursively enumerable complete set has a representation by a fixed polynomial with one input parameter and nine existential unknowns. We use computable many-one reductions throughout.
+
+\section{A quadratic observation with prescribed integer times}\label{sec:quad}
+Let $U_{d-1}$ act on the $d$ ordinary coefficients of $q(t)$, $\deg q\le d-1$, by $q(t)\mapsto q(t+1)$, where $d\ge2$. Its matrix is upper unitriangular with entries $\binom ji$ in rows and columns numbered from zero. Write $a=[t^{d-1}]q$ and
+\[
+       L_q(t)=q^{(d-2)}(t)/(d-1)!=at+b/(d-1),\qquad b=[t^{d-2}]q.
+\]
+Both translation and this linear observation commute with the time shift. Take the fixed target $q(0)L_q(0)=1$. For $d\ge3$ this is a smooth irreducible hyperbola times affine space. In the plane it consists of two parallel lines.
+
+\begin{lemma}[Inverse observation]\label{le:inverse}
+Let $p(t)=\prod_{i=1}^d(t-r_i)$ with distinct real $r_i$, and $s=d^{-1}\sum r_i$. If $p(s)<0$, take $a=(-p(s))^{-1/2}$ and set
+\[
+             q(t)=a\frac{p(t)-p(s)}{t-s}.
+\]
+Then $q(t)L_q(t)-1=a^2p(t)$. Conversely, whenever $a\ne0$, the monic polynomial $(qL_q-1)/a^2$ has root mean $s=-b/(a(d-1))$, with value $-1/a^2$ there. Thus the sign and normalization conditions are exact.
+\end{lemma}
+\begin{proof}
+The quotient is monic of degree $d-1$ and its next coefficient is $-(d-1)s$. Thus $L_q=a(t-s)$, giving the identity by substitution. In reverse, the second-highest coefficient of the normalized product is $db/(a(d-1))$ and $L_q(s)=0$. The coefficient-mean relation also holds with complex roots.
+\end{proof}
+
+\begin{lemma}[Finite relabelling of nonnegative inputs]\label{le:label}
+There is an effective finite family of coordinate substitutions $u_i=b_i r_i+c_i$ with $b_i,c_i$ nonnegative integers such that every $u\in\N^d$ (here $0\in\N$) is obtained from some distinct positive integer times with $p(s)<0$. Every nonnegative integer time tuple under any substitution gives nonnegative integers.
+\end{lemma}
+\begin{proof}
+Put $B=4d$ and $C=B(2d+2)$. Allow slopes $0,1$, and $B$ and offsets $0,\ldots,C$. Choose a coordinate $a$ of maximum value. If $u_a\le C$, take $r_a=4d^2$ with a constant substitution. Otherwise put $r_a=u_a$ with slope one and offset zero. For $i\ne a$, numbered from $1$ to $d$, use
+\[
+   r_i=\begin{cases}
+       i & u_i\le C,\\
+       d\bigl(\lfloor u_i/(Bd)\rfloor-1\bigr)+i & u_i>C .
+   \end{cases}
+\]
+Use the constant substitution in the first case. In the second case $r_i>d$, $r_i\le u_i/B$, and $0\le u_i-Br_i<2Bd\le C$, so slope $B$ works. These times have distinct residues modulo $d$. Each is strictly less than $r_a/d$. Their mean together with $r_a$ is greater than every smaller time and strictly less than $r_a$. Exactly one factor in $p(s)$ is negative.
+\end{proof}
+
+\begin{theorem}[Fixed quadratic and hyperplane targets]\label{th:quad}
+For each $d\ge2$, existence of a nonnegative integer zero of an arbitrary $d$-variable integer polynomial reduces to $d$ distinct visits in dimension $d$, with the fixed translation and quadric above and a single polynomial equation defining the source. There is also a reduction in dimension $d+1$ with an algebraic source and a fixed hyperplane. In particular the two stated restrictions are undecidable for $d=9$.
+\end{theorem}
+\begin{proof}
+Given $F$, form the product
+\[
+ H(r)=\prod_{(b,c)}\prod_{\sigma\in\mathfrak S_d}
+ F(b_1r_{\sigma(1)}+c_1,\ldots,b_dr_{\sigma(d)}+c_d)
+\]
+over the finite substitutions of Lemma~\ref{le:label} and all root permutations. It is a symmetric integer polynomial. Express it in elementary symmetric functions, then use Vi\`ete's identities to obtain an integer polynomial $H_{\rm coeff}$ in the lower coefficients of a monic degree-$d$ polynomial. This step is effective even by enumerating polynomials in the elementary symmetric functions and testing identities. The fundamental theorem of symmetric polynomials ensures termination. At nonnegative integer roots, a vanishing product supplies a zero of $F$ in $\N^d$. Conversely every zero of $F$ is represented by an admissible time tuple. The product can be large. Only computability is required.
+
+For the quadric, substitute the lower coefficients of $(qL_q-1)/a^2$ into $H_{\rm coeff}$ and clear denominators. Concretely, use the polynomial $(d-1)(qL_q-1)$ with leading coefficient $(d-1)a^2$ and multiply through by a sufficient power of this leading coefficient. The resulting single integer equation defines the source. Lemma~\ref{le:inverse} gives a source point for every yes input. When $a\ne0$, translation by $n$ changes the next coefficient from $b$ to $b+(d-1)an$, so the orbit points are distinct. Conversely $d$ visits exhaust the roots of the normalized observation, and the product condition gives a zero of $F$.
+
+If $a=0$, $L_q$ is constant and the residual has degree less than $d$. Its only way to vanish at $d$ times is to vanish identically. Then $qL_q=1$ forces $q$ constant, so the trajectory has only one point. Thus clearing denominators introduces no spurious $d$-point witness.
+
+For the hyperplane, use the $d+1$ coefficients of a degree-at-most-$d$ polynomial $q$, the target $q(0)=0$, and the source
+\[
+ ([t^d]q-1)^2+H_{\rm coeff}(q)^2=0.
+\]
+The equation enforces monicity and the root test. A yes instance has an integral coefficient witness. For fixed times, real quantifier elimination decides source membership, target membership, and pairwise distinctness jointly. Enumerating time tuples semidecides the yes instances in both constructions. Jones's representation supplies hardness at $d=9$.
+\end{proof}
+There is a rational variant in dimension $d$. Use the smooth graph $q(0)L_q(0)+a=0$ and impose $a\ne0$ on the source. For $p(s)\ne0$ take $a=1/p(s)$ in the quotient in Lemma~\ref{le:inverse}. Then $qL_q+a=a^2p$. Integral times now produce rational coefficients. If $a=L_q=0$, the new observation vanishes identically, which explains the restriction on the source. In dimension two the fixed target is the single parabola $q(0)^2+a=0$. Thus even two visits of one fixed shear to one fixed parabola are at least as hard as deciding bivariate integral polynomial feasibility. This does not settle that Diophantine problem. To decide one visit under a unipotent translation, eliminate the real initial coordinates at a symbolic time, then test a univariate semialgebraic set for a nonnegative integer.
+
+\subsection*{An open target in the same nine dimensions}
+Exact equality can also be removed in the rational graph construction, at the cost of a higher-degree guard. Fix a degree bound $D\ge1$ and put $h=D+1$. Use the fixed open target
+\[
+     a<0,\qquad |q(0)L_q(0)+a|<|a|^{2+h}.
+\]
+For a given $F$ of degree at most $D$, take an integer $K$ sufficiently large as specified below. Encode $u$ into ordered times by $z_1=K+u_1$, $z_j=z_{j-1}+K+u_j$ for $2\le j<d$, and $z_d=2d z_{d-1}+K+u_d$. For $d=2$ the middle range is empty. Denote this integer affine isomorphism by $G$. The open source requires $a<0$, the normalized polynomial $(qL_q+a)/a^2$ to have $d$ simple real roots $z_1<\cdots<z_d$, and $u=G^{-1}(z)$ to satisfy $u_i>-1/4$, $|F(u)|<1/4$. These are effective semialgebraic conditions. Integer zeros supply rational source witnesses by the preceding quotient construction.
+
+To exclude false visits put $N=z_d$. Every earlier root is less than $N/(2d)$. Their mean with $N$ stays at least $N/(2d)$ from each root. At this mean the monic polynomial $p$ has value $1/a$, whence $|a|\le(2d/N)^d$. At any accepted integer time $n$, $|p(n)|<|a|^h$, so some root is within $(2d/N)^h$ of $n$. For $K$ large this is less than $1/4$, and $d$ distinct hits must match all the roots in order. The decoded tuple $u'=G^{-1}(n_1,\ldots,n_d)$ is integral and differs from $u$ by less than $(2d+1)(2d/N)^h$ in maximum norm. Both tuples and their joining segment have coordinates of absolute value at most $(4d+4)N$ for large $K$. Thus
+\[
+  |F(u')-F(u)|\le D\|F\|_1((4d+4)N)^{D-1}(2d+1)(2d/N)^h .
+\]
+Here $\|F\|_1$ is the sum of absolute coefficients. Choose $K$ so the error in $u$ and the displayed error are each below $1/4$ for $N\ge K$. The chosen chart ensures $N>K$. Then $u'$ is nonnegative and $F(u')=0$ by integrality. At a constructed solution the coefficients of $q$ are $O_d(N^{-1})$, since the quotient coefficients of orders $j$ are $O_d(N^{d-1-j})$ before multiplication by $a$. Translating to any of the designed times has the same bound by the binomial formula. Hence the source and target may additionally be intersected with the open unit ball by increasing $K$. A nine-witness universal polynomial has fixed degree in its unknowns as its parameter varies \cite{jones}. This proves undecidability with a fixed bounded open target and input bounded open sources in dimension nine. The target width shrinks near $a=0$, so no uniform measurement tolerance follows.
+
+\section{Exactly how many integer times a strict threshold can test}\label{sec:windows}
+Let $\SA_r$ ask whether a rational semialgebraic predicate holds at some tuple in $\N^r$. A finite disjunction of instances can be put into one instance by disjoining their predicates and padding unused variables. In the coefficient problem $\mathcal W(k,m)$ a source $S$ of real polynomials of degree at most $k$ is given by a rational semialgebraic formula in the $k+1$ coefficients. We ask whether one $q\in S$ has $q(n)>0$ at $m$ distinct nonnegative integer times.
+
+\begin{theorem}[Integer variables per positive excursion]\label{th:windows}
+For $k\ge0$ and $m\ge1$, the problems $\mathcal W(k,m)$ and $\SA_r$ are computably many-one equivalent for $r=\min(m,\lfloor k/2\rfloor)$. The hard direction uses open coefficient sets invariant under positive scaling, and every yes instance of the construction admits a rational witness. Intersecting these sets with a prescribed open ball about zero preserves the answer and allows scaling down. For $r=0$ the assertion means decidability, with fixed yes and no instances available.
+\end{theorem}
+\begin{proof}
+First test by real quantifier elimination whether $S$ contains an eventually positive polynomial (inspect its leading nonzero coefficient). If so the answer is yes. An eventually negative polynomial has finitely many bounded positive intervals on $[0,\infty)$. At most $\lfloor k/2\rfloor$ of them omit zero. Each such interval uses two root endpoints, counted with multiplicity. A root shared by positive intervals on both sides has even multiplicity. A left endpoint at zero with $q(0)=0$ counts as a root. The zero polynomial contributes nothing. In an interval the positive integer times are consecutive. A component containing zero can be used starting exactly at zero. Distribute $m$ visits among an optional block anchored at zero and at most $r$ further blocks of consecutive integer times. For each ordered list of positive lengths with that sum, introduce just one integer starting variable per free block. Require ordered disjoint blocks and strict positivity at all the indicated times of one common $q\in S$. Eliminate the real coefficients. Conversely any feasible block list witnesses $m$ visits, whether or not its blocks are maximal. Taking the finite disjunction proves the upper reduction.
+
+For the reverse suppose $r\ge1$. From an integer predicate $\Phi$ produce a real open predicate $O$ with the same integer points. Clear positive denominators and push negations to the atoms. Replace $P=0$ by $|P|<1/2$, $P>0$ by $P>1/2$, and use the corresponding open tests for negative signs and finite unions of signs. Include $u_i>-1/2$. Choose lengths $h_1=m-r+1$ and $h_j=1$ otherwise. Encode a tuple by the integer affine change
+\[
+        z_j=j(m+3)+\sum_{i\le j} u_i .
+\]
+Its inverse has integer coefficients. Let $O'$ be the image of $O$ under this map. Prescribe ordered disjoint positive intervals $(l_j,b_j)$ with
+\[
+ h_j-1<b_j-l_j<h_j,\qquad
+              \prod_{j=1}^r [l_j,b_j-h_j+1]\ \subset O'.
+\]
+Take polynomials of degree $k$ with strictly negative leading coefficient, precisely these $2r$ positive simple roots, and $k-2r$ further distinct negative roots. Their positive intervals on the nonnegative axis are exactly the specified ones. These conditions are effective semialgebraic conditions in the coefficients by real quantifier elimination. They are open because simple real roots vary continuously, and a compact box inside an open set has positive clearance. The root conditions are homogeneous under positive scaling of the polynomial.
+
+An interval of length less than $h_j$ can contain at most $h_j$ integers. If the total reaches $m$, each interval must supply its full quota, necessarily consecutively. The tuple of first integers lies in the closed box, so the inverse integer affine change yields a solution of $\Phi$. Conversely, from an integer solution choose the intervals $(z_j-\epsilon,z_j+h_j-1+\epsilon)$ for sufficiently small positive rational $\epsilon$. Their first-integer box lies in $O'$, all roots can be chosen rational, and the positive visits are exactly those prescribed. Scaling gives an arbitrarily small rational coefficient vector. This also proves the open-source assertion. If $r=0$ the upper test and any two elementary yes/no examples suffice for equivalence.
+\end{proof}
+The equivalence transfers the corresponding arithmetic decision problem. It leaves separation of successive integer-variable levels open. For $k\le3$ it gives an algorithm for arbitrary semialgebraic sources and input multiplicity by univariate root isolation. For $k=18$ and $m=9$ it gives recursive enumerability and completeness.
+
+\subsection*{Convex uncertainty still carries independent integer times}
+In a convex combination, different signals may contribute gains on different days. This can introduce spurious schedules. The following construction prevents that mixing effect by charging a single missed window more than all the possible gains.
+
+\begin{theorem}[Convex uncertainty at degree twice the visit count]\label{th:convex}
+For every $r\ge1$, testing $r$ strict visits for degree $2r$ is many-one equivalent to $\SA_r$ even on nonempty full-dimensional open convex semialgebraic coefficient sets in an arbitrarily small ball about zero. The conclusion also holds for their compact convex closures. All yes instances of the reduction admit rational interior witnesses.
+\end{theorem}
+\begin{proof}
+Use the open predicate $O'$ of the preceding proof with $m=r$. For ordered positive centers $y_1<\cdots<y_r$, choose $0<\eta<1/4$ with successive gaps greater than one and $\prod_j[y_j-\eta,y_j+\eta]\subset O'$. Include as generators the positive multiples of
+\[
+      g_y(t)=1-A\prod_{j=1}^r(t-y_j)^2,\qquad A>(r+1)\eta^{-2r}.
+\]
+Every generator before scaling has value at most one everywhere. Outside the windows $|t-y_j|<\eta$ it has value less than $-r$. Consequently, for any $r$ distinct nonnegative integers $n_i$,
+\[
+             \sum_{i=1}^r g_y(n_i)>0
+       \quad\Longrightarrow\quad
+             \text{each window contains exactly one of the }n_i .
+\]
+Indeed one miss would make the sum negative, and no window of width $2\eta<1$ can accommodate two integers. Sorting the times yields a tuple in $O'$ and hence an integer solution of the original predicate.
+
+Let $G$ consist of these generators, and let $B$ consist of degree-$2r$ polynomials with negative leading coefficient that are strictly negative throughout $[0,\infty)$. The latter is an open convex cone. Near any one of its members the leading term controls a common tail, and negativity on the remaining compact interval persists. Form
+\[
+            S=B+\operatorname{conv}(G\cup\{0\}).
+\]
+The set $S$ is nonempty, open, convex, invariant under positive scaling, and effectively semialgebraic. Indeed, $B$ contains $-1-t^{2r}$, and adding any set to an open set gives an open set. Carath\'eodory's theorem requires at most $2r+2$ terms in coefficient space. Real quantifier elimination handles negativity and the box condition.
+
+If one member of $S$ is positive on the $r$ days, the functional $q\mapsto\sum_i q(n_i)$ forces some generator to have positive sum. That generator gives an integer solution. Conversely an integer solution gives integer centers in $O'$ with ample gaps. Choose rational $\eta,A$ and add $-\epsilon(1+t^{2r})\in B$ for sufficiently small rational $\epsilon>0$. The resulting signal stays positive at every center. Scaling places this rational interior witness in any prescribed ball about zero.
+
+Intersect $S$ with that open ball. The intersection remains open and convex. Its closure is compact, convex, and effectively semialgebraic. A strict finite schedule attained in the closure persists on a neighborhood and hence in the open set. The same proof works for balls in the sup norm. The reverse decision reduction is Theorem~\ref{th:windows}.
+\end{proof}
+For the hard nine-variable family one may fix a universal Diophantine predicate and vary its integer parameter. All real formulas in the construction then have a fixed format, including after uniform elimination with the parameter left free. The input does not require an increasing number of inequalities or unbounded polynomial degrees. The supplied compiler writes an explicit real-arithmetic membership formula for the open or compact convex initial set of the Markov realization below, starting with a sparse integer polynomial.
+
+\section{A fixed rapidly mixing Markov chain}\label{sec:markov}
+We use column-stochastic matrices. Put $s=k+2$, $\pi=\one/s$, and $J=\one\one^\top/s$. Define $E:\R^{s-1}\to\one^\perp$ by $Ec=(c_0,\ldots,c_k,-\sum c_i)$ and $D=[I\ 0](I-J)$. Then $DE=I$ and $ED=I-J$. Let $U=U_k$ be the degree-$k$ translation matrix, with $U_0=(1)$. Set
+\[
+   B=EUD,\qquad
+   \rho=\frac1{4s(1+\lceil\|B\|_1\rceil)},\qquad
+   M=J+\rho B .
+\]
+The matrix norm is the maximum absolute column sum. This specifies a rational matrix independently of the input initial set. Both row and column sums of $B$ vanish. Every entry of $M$ exceeds $3/(4s)$. The chain is positive, irreducible, aperiodic, and doubly stochastic, with uniform stationary distribution. Since $ME=\rho EU$,
+\begin{equation}\label{eq:sign}
+    (M^n(\pi+Ec))_1-1/s=\rho^n q(n),\qquad q(t)=\sum_{i=0}^k c_it^i .
+\end{equation}
+The restriction of $M$ to zero-sum deviations has operator $1$-norm at most $\rho\|B\|_1<1/4$. Hence total variation contracts at each step. On that subspace the only eigenvalue is $\rho$, with a single Jordan block since $U-I$ lowers each positive degree by exactly one. The matrix is invertible. A nonstationary distribution therefore never reaches equilibrium, and strict contraction prevents repetition.
+
+\paragraph{A trajectory with nine isolated visits.}
+For $k=18$ one obtains $\|B\|_1=4718593/10$ and $\rho=1/37748880$. The entries of $M$ have common denominator $754977600$. Set
+\[
+ R=\{2,4,7,11,16,22,29,37,46\},\qquad
+ f(t)=-\prod_{r\in R}\bigl(16(t-r)^2-1\bigr).
+\]
+If $v$ is the coefficient vector of $f$, use $c=v/(80(1+\|v\|_1))$. Then $\pi+Ec$ is an interior distribution. Each factor is negative at its center and positive at every other integer. By \eqref{eq:sign}, the first-state probability is above $5\%$ exactly on the days in $R$. This example uses a single given distribution. The decision question below allows a set of distributions as input.
+
+\begin{theorem}[Repeated marginal threshold]\label{th:markov}
+For this fixed $M$ and fixed $m$, the existence of an initial distribution in an input semialgebraic set whose first-state probability exceeds $1/s$ at $m$ distinct times is many-one equivalent to $\SA_{\min(m,\lfloor k/2\rfloor)}$. For $k=18,m=9$ this yields a fixed 20-state chain and a fixed strict threshold with a recursively enumerable complete decision problem. For the 20-state chain the input sets may all be compact, convex, full-dimensional in the probability hyperplane, and contained in any prescribed ball about stationarity in the simplex interior. Their relatively open interiors also give hard instances. Allowing only rational initial distributions gives the same answers on these instances.
+\end{theorem}
+\begin{proof}
+Pull the initial formula back under $c\mapsto\pi+Ec$ and use Theorem~\ref{th:windows} for the upper reduction. In reverse, intersect the open hard source with a small ball about zero and map it into the simplex. Small positive scaling preserves each finite rational witness. Equation~\eqref{eq:sign} reads all signs exactly. For the convex construction apply Theorem~\ref{th:convex} with $r=9$. A coefficient sup-norm radius $\delta\le1/760$ suffices for strict positivity since every coordinate of $Ec$ has absolute value at most $19\delta\le1/40$. Shrinking $\delta$ further fits the closed affine image into any prescribed neighborhood of $\pi$. The affine isomorphism preserves closures and relative interiors. Rational interior witnesses work for both variants. Enumerating integer times and applying real quantifier elimination gives semidecidability.
+
+For a single specified rational initial distribution in this chain, the problem reduces to counting integers in the positive intervals of one rational polynomial by real-root isolation.
+\end{proof}
+Aghamov et al.\ and Vahanwala \cite{markov,vahanwala} study distribution-transformer verification and stochastic embeddings of linear dynamics with specified initial data. Here the matrix, stationary distribution, observation, threshold, and visit count are fixed. Only the uncertainty set varies. Section~\ref{sec:poly} gives a decision procedure for polytopes under the very same dynamics.
+
+Consequently no algorithm can replace each such convex body by a rational polytope preserving the nine-visit answer. A small inner polytope always exists. Fix a rational full-dimensional simplex inside the common image of $B$ from the convex construction, intersected with the coefficient ball. In a no instance this simplex suffices. In a yes instance adjoin one rational interior witness and take the convex hull. A uniform procedure for finding an answer-preserving polytope would decide the hard problem.
+
+The same sign argument in coefficient space yields a strictly contractive rational linear system in dimension $19$ with a single fixed open halfspace test, by taking a sufficiently small positive multiple of $U_{18}$. It also works with the single open Euclidean ball $\{y:\|y-e_1\|_2<1\}$, tangent at the attracting origin (here $e_1$ selects the constant coefficient). Ball membership implies $y_1>0$. Conversely for any finite list of states with positive first coordinate a sufficiently small common positive rescaling puts all of them in the ball, since $\|ty\|^2<2t y_1$. The hard initial sets allow exactly this rescaling even after intersecting with an open ball about zero.
+
+\paragraph{An externally specified margin.}
+For a rational $\delta>0$, the test $\mu_1>1/s+\delta$ has a uniform computable horizon. Indeed $\|M^n\mu-\pi\|_{\rm TV}\le4^{-n}$, and the difference on a single event is bounded by total variation. Inspect only $n$ with $4^{-n}>\delta$, testing schedules with a common initial distribution. Every finite strict yes witness at zero margin also works at some positive rational margin. If a total algorithm could choose an answer-preserving positive margin for every input source, the finite-horizon test would decide Theorem~\ref{th:markov}.
+
+\subsection*{Sampling the clock changes decidability for one Markov process}
+Let $N$ be the coefficient matrix of differentiation on polynomials of degree at most $18$. Thus $N_{i,i+1}=i+1$, and $\exp(tN)$ sends $q(X)$ to $q(X+t)$. In the same 20-state coordinates set
+\[
+    C=END,\qquad \gamma=400\log 2,\qquad Q=\gamma(J-I)+C .
+\]
+
+\begin{theorem}[Real-time and sampled verification of the same flow]\label{th:clock}
+The generator $Q$ is irreducible and doubly conservative, meaning both its row and column sums are zero. Its day map $\exp Q$ is rational. For this one process, one observed state, and threshold $1/20$, an input semialgebraic initial set admits a decision procedure for any finite semialgebraic constraints on nonnegative real reading times and signs relative to equilibrium. In particular, one can decide whether nine strictly positive deviations occur with consecutive gaps of at least one day. Requiring nine distinct nonnegative \emph{integer} days gives a recursively enumerable complete problem even for the nonempty compact convex uncertainty sets of Theorem~\ref{th:markov}.
+\end{theorem}
+\begin{proof}
+The first $19$ rows of $C$ subtract the row mean from the corresponding rows of $[N\ 0]$. The last is their negative sum, with entries $171/20-j$ at $0\le j\le18$ and $171/20$ in the final column. Thus the minimum off-diagonal entry of $C$ is $-189/20$. Since $\log 2>1/2$ (integrate $1/x$ on $[1,2]$), every off-diagonal entry of $Q$ is positive. Both sums vanish. More precisely $Q=(\gamma-189)(J-I)+Q'$ with $Q'$ a doubly conservative Markov generator. These commuting generators show total-variation contraction by at most $\exp[-(\gamma-189)t]$. The splitting into the stationary line and deviations gives
+\[
+    \exp(tQ)=J+e^{-\gamma t}E\exp(tN)D,\qquad
+    (\exp(tQ)(\pi+Ec))_1-1/20=e^{-\gamma t}q(t).
+\]
+At $t=1$ this is $J+2^{-400}E U_{18}D$, a rational stochastic matrix. For real reading times every sign of the deviation is the sign of a polynomial jointly in $t$ and $c$. Real quantifier elimination handles the shared initial vector, the real times, and all asserted gaps or sign changes. At distinct integer times the same sign is exactly the predicate in Theorem~\ref{th:convex}. The affine transport of its compact convex source is identical for the two questions. Choosing $\gamma=200$ instead gives a rational generator with the same dichotomy. Its day map contains $e^{-200}$. Conversely one can make the time-one contraction arbitrarily small while retaining a rational day map by increasing the integer $400$ in the first construction.
+\end{proof}
+For the real-time question one may insist that the positive readings are separated by intervening negative readings. These are further real variables and polynomial inequalities. The decision uses the signs at the equilibrium level, where the positive exponential factor cancels. Continuous Skolem reachability for more general exponential polynomials has different arithmetic difficulties \cite{continuous}.
+
+\section{Deciding visits under polyhedral uncertainty}\label{sec:poly}
+Here the matrix and threshold are input data. Let $M$ be any rational stochastic matrix all of whose eigenvalues are real, $h$ a real algebraic linear observation, and $b$ a real algebraic threshold. In particular any finite reversible chain with a strictly positive reversible distribution has real spectrum, by conjugating to a symmetric matrix. Let $S$ be semialgebraic in the simplex and suppose $P=\operatorname{conv}(\overline S)$ is a polytope. This includes closed and relatively open polytopes. Emptiness of $S$ is decided first.
+
+\begin{theorem}[Last possible visit and exact multiple reachability]\label{th:poly}
+For every such input one can decide whether one $\mu\in S$ has $h^\top M^n\mu>b$ at $m$ distinct times. Either arbitrarily late visits are possible and every finite $m$ is attained by some common initial distribution, or one can compute the exact last possible visit (or certify none), decide each feasible simultaneous schedule, and determine the maximum number of strict visits. Witnesses in $S$ for a prescribed feasible multiplicity can be recovered.
+\end{theorem}
+\begin{proof}
+Compute the vertices $v$ of $P$. If only a formula for $S$ is supplied, closure and convex hull have effective real closed field descriptions by limits and Carath\'eodory's theorem, and extreme points by the absence of a nontrivial midpoint representation. A zero-dimensional semialgebraic extreme-point set is finite and effectively enumerable. Conversely a compact convex set with finitely many extreme points is their convex hull. Every vertex lies in $\overline S$ by the same finite-dimensional convex hull description and extremality.
+
+For each vertex compute the eventual sign of $z_v(n)=h^\top M^n v-b$ on both parities, with an effective starting index. In detail, discard a finite nilpotent prefix and write the sequence on $n=2t+j$ as $\sum_\ell P_{j\ell}(t)\beta_\ell^t$, with distinct positive real algebraic $\beta_\ell$, combining equal bases and including the constant threshold. This is ordinary Jordan decomposition over the real algebraic numbers. Remove every term with zero coefficient polynomial. The identically zero case has no strict visit. Otherwise the leading coefficient in the largest base controls the sign. For large $t$, bound the absolute leading polynomial below by half the absolute leading coefficient times $t^{\deg P}$, using a rational threshold. The smaller-base contribution divided by this bound is bounded by $Ct^D r^t$ for a computable rational $0<r<1$. Beyond $t$ with $r(1+1/t)^D<1$ the bound decreases. Search until it is less than one. This gives a stopping rule also with repeated eigenvalues and negative modes.
+
+If any vertex is eventually positive on either parity, choose $m$ such times. Strict inequalities persist in a neighborhood of that vertex, which meets $S$. Quantifier elimination supplies an actual witness. Otherwise compute the positive time lists of every vertex up to its sign cutoff. Their union is \emph{exactly} the list of individually possible times. A positive value of a linear functional on the convex hull requires a positive vertex, and near such a vertex there is an element of $S$. Search joint subsets using the original source formula and all the strict inequalities for each subset. This last common-source check is essential. Finite list search gives the exact maximum and the last time. The argument with an open $S$ proves attainability for each finite $m$ in the first case. It need not produce one member of $S$ attaining infinitely many visits.
+\end{proof}
+For a closed input polytope given by its vertices the common-source check is a linear program. Maximize a common slack over the simplex of convex weights. Positive optimal slack is necessary and sufficient. This theorem uses only the eventual-sign algorithm for individual vertices and strictness. It works verbatim for other dynamics supplying the same effective individual sign information. Reporting the convex hull alone for a nonconvex source can give spurious joint witnesses.
+
+\paragraph{Two windows in practice.}
+After removal of a positive common factor, consider vertex signals $3-4(t-1)^2$ and $3-4(t-2)^2$. Each has one strict positive time. Their midpoint has two, at $1$ and $2$. For $1-(t-1)^2$ and $1-(t-5)^2$, the last possible time is $5$, but no mixture realizes both visits. Both pairs are genuine transients in \eqref{eq:sign} after a common scale places the vertices in the simplex.
+
+The supplied program takes a rational stochastic matrix with real spectrum, a rational observation and threshold, and a polytope given by rational vertices. It returns an exact finite maximum and a witness, or an infinite arithmetic progression at a vertex. The algorithm for implicit hulls and algebraic inputs is given in the proof above.
+
+\paragraph{An exact certificate for tail signs.}
+On each parity $j\in\{0,1\}$, discard the first $s+1$ terms of $h^\top M^{2t+j}v-b$, retaining them for the prefix count. This removes every zero mode of the augmented matrix $\operatorname{diag}(M^2,1)$. Denote the remaining sequence by $x$. Its generating series $X(z)$ satisfies
+\[
+       D(z)=(1-z)\det(I-zM^2), \qquad D(z)X(z)=N(z),\qquad \deg N<\deg D .
+\]
+Indeed, after the shift, the state belongs to the direct sum of the nonzero generalized eigenspaces. On that subspace the resolvent has denominator $D$ and each cofactor has degree less than $\deg D$. Compute $N$ from the first $\deg D$ coefficients of $X$. Divide $D$ by $\gcd(D,N)$ and normalize to constant term one. Reversing its coefficients gives the monic minimal recurrence polynomial, since any recurrence supplies a denominator divisible by the reduced one. A constant reduced denominator means a zero tail.
+
+For a nonzero tail, list the roots $0<\beta_1\le\cdots\le\beta_e$ with multiplicities. Let $T$ be the forward shift. Put $x_0=x$ and $x_i=(T-\beta_i)x_{i-1}$. We have $x_e=0$ and
+\[
+ x_i(t+1)=\beta_{i+1}x_i(t)+x_{i+1}(t) \quad (0\le i<e).
+\]
+If $x_0(t),\ldots,x_{e-1}(t)$ have one common strict sign, the recurrence preserves it. Such a time exists. Removing a smaller base multiplies the leading coefficient at the dominant base by a positive factor. Differencing at the dominant base lowers the polynomial degree with a positive leading factor until the last nonzero layer. Minimality rules out premature extinction. Increase the inspected prefix and the root precision together. Rational point roots can be used exactly. Shrinking intervals eventually certify the strict signs at some fixed time. This argument gives termination, with no small bound on the cutoff.
+
+\paragraph{Independent certificate verification.}
+The checker advances the original integer numerators, reconstructs the characteristic polynomial from traces, and counts real roots. For each asserted recurrence, $s+1$ consecutive zero residuals suffice by Cayley--Hamilton on the augmented matrix. A nonsingular $e$-by-$e$ Hankel matrix of the shifted sequence excludes smaller order. Conversely the matrix for the minimal recurrence is nonsingular, since a dependence among its columns would give a lower-order residual whose first $e$ terms vanish and which satisfies the same recurrence. Square-free factorization and Sturm counts verify the root intervals and multiplicities. The checker recomputes the difference enclosures and the finite positive prefix using rational arithmetic.
+
+\paragraph{Maximization without enumerating schedules.}
+On a polytope of affine dimension $d$ with $V$ supplied vertices and $N$ individually possible times, the implementation handles the joint optimization in polynomially many rational operations in $V,N$ for fixed $d$. Every feasible distribution belongs to a simplex of $p=d+1$ affinely independent supplied vertices by Carath\'eodory and basis extension. On each such simplex use weights $w$ and one common slack $z$. A nonempty schedule of maximum cardinality has positive optimal slack on some simplex. The feasible slack polyhedron there is pointed, bounded above in $z$, and its optimal face has a vertex. Besides $\sum w_i=1$ this vertex has $p$ independent active rows, taken from the $p$ weight faces and the $N$ threshold equations $h^\top M^n\mu-b=z$. Enumerate these bases, discard negative weights or nonpositive slack, and count the actual strict hits at each resulting distribution. Every candidate counted is a genuine witness even if some other times fail their thresholds. One candidate attains the optimum, and an arbitrary vertex handles the empty schedule. There are at most $\binom Vp\binom{N+p}p$ bases to test, each followed by $N$ scalar sign checks. This bound starts after the finite time list has been determined.
+
+The independent checker instead tries every subset of one more day than the claimed maximum. For each subset it eliminates the weights by strict Fourier--Motzkin elimination. A feasible finite strict schedule remains feasible after sufficiently small mixing with the uniform vector of weights, so every weight may be required to be positive. Homogeneity then allows normalization after elimination. Checking the witness and excluding every subset of cardinality one greater proves optimality. This independent check can be exponential in the time-list size.
+
+\section{A semisimple comparison and the exact scope}
+The semisimple matrix $J+\rho(I-J)$ has the same characteristic polynomial and equilibrium as the hard 20-state matrix. It satisfies the same upper bound on contraction. For every initial distribution, each marginal deviation has constant sign from time zero. The Jordan block in the hard example provides the polynomial dependence on time.
+
+More generally, let $A$ have effectively specified real algebraic entries and be diagonalizable over $\R$. Suppose the eigenvalues lie in $\{0\}\cup\{\pm\alpha^j:j\in\Z\}$ for a given real algebraic $\alpha>1$ and specified integer weights. Multiple reachability for arbitrary semialgebraic sources and targets is then decidable in any dimension. In fact, for each given multiplicity, feasible distinct-point schedules are effectively Presburger definable.
+
+Split times by parity and by zero versus positive time. Spectral projection expresses each entry of $A^{n_i}$ as a Laurent polynomial in $\alpha^{n_i}$ with algebraic coefficients. Use real quantifier elimination on the common initial point, including pairwise distinctness of the visited states. Each remaining sign test concerns $\sum_j c_j\alpha^{L_j(n)}$ with affine integer forms and real algebraic coefficients. Partition by the order of the exponents, combining equal powers and discarding zero coefficients. For the two largest remaining exponents, a computable lower bound on their gap ensures that the largest term dominates the sum of all others. For smaller gaps branch on the finitely many integer values and combine the two terms exactly. Each combination decreases the term count. The empty and one-term cases are immediate. This constructs a finite Boolean combination of linear integer conditions. Existing decision results for a single power predicate also give decidability \cite{powers}. Here the construction describes the schedule set explicitly. Independent spectral bases and general planar multiple reachability remain outside this conclusion.
+
+\paragraph{Proof status.}
+The supplement gives Lean proofs of the solution-to-visit equivalences for the nine-dimensional quadric, the ten-dimensional hyperplane, and the compact convex construction for the specified 20-state matrix. They cover the finite substitutions, symmetric polynomial argument, denominator clearing, missed-window estimate, closure, and exact readout at every integer time. The Markov formalization uses the coefficient sup norm. The general decision arguments, effectiveness of the input descriptions, real-time comparison, and complexity bounds are proved in the text. They use the published Diophantine representation and real quantifier elimination. The accompanying proof map records the scope of each formal statement.
+
+\begin{thebibliography}{9}\small
+\bibitem{multiple} T. Karimov, E. Kelmendi, J. Ouaknine, and J. Worrell, Multiple reachability in linear dynamical systems, \emph{LICS} (2025). \href{https://doi.org/10.1109/LICS65433.2025.00055}{Article}. \href{https://arxiv.org/abs/2403.06515v2}{Preprint}.
+\bibitem{jones} J. P. Jones, Universal Diophantine equation, \emph{J. Symbolic Logic} 47 (1982), 549--571. \href{https://doi.org/10.2307/2273588}{Article}.
+\bibitem{markov} R. Aghamov, C. Baier, T. Karimov, J. Nieuwveld, J. Ouaknine, J. Piribauer, and M. Vahanwala, Model checking Markov chains as distribution transformers, \emph{arXiv:2406.15087} (2024). \href{https://arxiv.org/abs/2406.15087}{Preprint}.
+\bibitem{vahanwala} M. Vahanwala, Skolem and Positivity completeness of ergodic Markov chains, \emph{Information Processing Letters} 186 (2024), 106481. \href{https://people.mpi-sws.org/~mvahanwa/publications/MarkovChains.pdf}{Author's copy}.
+\bibitem{continuous} V. Chonev, J. Ouaknine, and J. Worrell, On the Skolem problem for continuous linear dynamical systems, \emph{ICALP} (2016), article 100. \href{https://doi.org/10.4230/LIPIcs.ICALP.2016.100}{Article}.
+\bibitem{powers} J. Gallego-Hern\'andez and A. Mansutti, On the existential theory of the reals enriched with integer powers of a computable number, \emph{STACS} (2025). \href{https://doi.org/10.4230/LIPIcs.STACS.2025.37}{Article}.
+\end{thebibliography}
+\end{document}

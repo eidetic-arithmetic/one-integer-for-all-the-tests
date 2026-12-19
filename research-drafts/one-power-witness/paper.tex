@@ -1,0 +1,264 @@
+% Research draft. See README.md and PROOF-AUDIT.md for verification scope.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{194E63}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\Pow}[1]{P_{#1}}
+\newcommand{\Det}{\operatorname{det}}
+\newcommand{\dom}{\mathcal U}
+\newcommand{\pat}{\operatorname{pat}}
+\newcommand{\sig}{\Sigma^0_1}
+\newcommand{\pii}{\Pi^0_1}
+\title{One power witness in Presburger arithmetic\\[-1pt]
+\large A bounded universal block and a single recurrence range}
+\author{Nick Etz and Jason Gray\thanks{Assisted by OpenAI Astra and Anthropic Claude.}}
+\date{}
+\hypersetup{pdftitle={One power witness in Presburger arithmetic},pdfauthor={Nick Etz and Jason Gray}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Sean Reid encodes a halting computation by two powers of one base. His
+terminal digit observation lets us eliminate the first power. One
+existential power of $b$ followed by seven universal powers of $b$ and
+three of $a$ gives a $\sig$-complete truth problem for any multiplicatively
+independent integers $a,b>1$. Every universal variable can be bounded by
+the witness. For $a>b$, the range of $a^n+b^n$ alone gives the same
+complexity with one existential and 21 bounded universal range members.
+The matrices use only addition, order, zero, and one.
+\end{abstract}
+
+\section{The three prefixes}
+Write $\N=\{0,1,\ldots\}$ and $\Pow c=\{c^n:n\in\N\}$. Variables range
+over values. For example, $\forall y\in\Pow b$ abbreviates a universal
+integer quantifier with guard $y\in\Pow b$. The rest of the matrix is an
+arbitrary quantifier-free formula over $\{0,1,+,<\}$ with equality.
+All bases are fixed. The truth problem takes the matrix as input.
+Completeness is under computable many-one reductions.
+
+Karimov, Luca, Nieuwveld, Ouaknine, and Worrell \cite[Theorem~1]{klnow}
+proved decidability for the existential fragment with both power
+predicates. Reid \cite[Theorem~A and Corollary~3.1]{reid} proved
+$\sig$-completeness with two existential powers and seven universal
+powers. He asks in \cite[\S8]{reid} whether a single outer universal
+power with an existential block inside suffices for undecidability.
+Negating Theorem~\ref{t:a} gives an affirmative answer.
+
+\begin{theorem}\label{t:a}
+Let $a,b>1$ be integers with $a^i=b^j$ for $i,j\in\N$ only when $i=j=0$.
+The set of true sentences with prefix
+\[
+   \exists F\in\Pow b\quad
+   \forall (x_1,\ldots,x_7)\in\Pow b^7\quad
+   \forall (z_1,z_2,z_3)\in\Pow a^3
+\]
+is $\sig$-complete. The dual prefix has a $\pii$-complete truth problem.
+\end{theorem}
+
+\begin{theorem}\label{t:b}
+The same conclusions hold when all ten inner variables are bounded
+above by the single outer power.
+\end{theorem}
+
+\begin{theorem}\label{t:c}
+Under the same independence hypothesis, take $a>b$ and put
+$\dom=\{a^n+b^n:n\in\N\}$. Truth for the prefix
+$\exists z\in\dom\ \forall u_1,\ldots,u_{21}\in\dom\cap[0,z]$
+is $\sig$-complete. Truth for its dual is $\pii$-complete.
+\end{theorem}
+
+All statements apply on either $\N$ or $\Z$. Every sorted variable is
+positive, and clearing a negative coefficient moves a term to the other
+side of an inequality.
+
+\newpage
+\section{Recovering the first power}
+For an $R$-state two-counter machine $M$, use Reid's specific sentence
+\cite[(2)]{reid}. Rename $Y_0,Y_s$ as $U,F$ and write it as
+\[
+ \Phi_M=\exists U,F\in\Pow b\ \forall\mathbf v\quad
+      \varphi_M(U,F,\mathbf v).
+\]
+Here $\mathbf v=(Y,C,D_1,D_2,C_2,A,A_2)$ has five entries in $\Pow b$
+and two in $\Pow a$. The sentence is computable from $M$ and is true
+exactly when $M$ halts from state zero with empty counters. Its truth
+problem is $\sig$-hard by the reduction in \cite[Corollary~3.1]{reid}.
+The following two clauses of (2) determine the needed scale. Put
+$k=R+2$ and write
+\[
+ \Det(Y,A,C)\ \Longleftrightarrow\
+       Y<A\le aY\quad\land\quad C\le A-Y<bC .
+\]
+The first clause requires $b^k\le U<F$. The second requires, whenever
+$Y=F$ and $\Det(F,A,C)$ holds,
+\begin{equation}\label{eq:digit}
+       S\le A-F-C<2S,\qquad S=U/b^k .
+\end{equation}
+This is the state test at the halt state $R-1$.
+
+\begin{lemma}\label{l:lead}
+For each $F\in\Pow b$ there is a unique $(B,E)\in\Pow a\times\Pow b$
+with $\Det(F,B,E)$. If $U,F$ witness $\Phi_M$, the difference
+$D=B-F-E$ is at least one, and its leading power of $b$ equals $U/b^k$.
+\end{lemma}
+\begin{proof}
+Take the least $a$-power greater than $F$ and then the greatest $b$-power
+at most $B-F$. The two half-open intervals give uniqueness. Since $U$ is
+a power at least $b^k$, $S\in\Pow b$. Applying \eqref{eq:digit} at this
+pair gives $1\le S\le D<2S\le bS$. This is precisely the characterization
+of the leading power. Reid uses this observation in the search following
+Remark~7.2 of \cite{reid}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:a}]
+Use only $F\in\Pow b$ existentially. Query $B\in\Pow a$, $E,T\in\Pow b$,
+and $\mathbf v$ universally. With $D=B-F-E$, take the matrix
+\begin{equation}\tag{G}\label{eq:guard}
+ \Det(F,B,E)\ \Longrightarrow\
+ \left[1\le D\ \land\
+ \bigl(T\le D<bT\ \Longrightarrow\ \varphi_M(b^kT,F,\mathbf v)\bigr)\right].
+\end{equation}
+Every old witness pair passes by Lemma~\ref{l:lead}. Conversely, instantiate
+the unique $B,E$ and first take $T=1$. The conjunct $1\le D$ ensures
+the existence of a leading power. Set $T$ to that power. Now $U=b^kT$
+works for every $\mathbf v$, so $\Phi_M$ holds. The coefficient $b^k$
+is computed from the machine. There is no variable exponent in the matrix.
+
+For membership, enumerate $F$. At each trial, the existence of a
+counterexample is an existential question decided by \cite[Theorem~1]{klnow}.
+Negation exchanges truth and falsity under the dual prefix.
+\end{proof}
+
+For $(a,b,F)=(3,2,1)$ one has $(B,E)=(3,2)$ and $D=0$. Putting
+$1\le D$ inside the implication guarded by $T$ would accept this $F$
+for every machine, since no $T$ could trigger the implication.
+
+\newpage
+\section{A finite universal search}
+The next bound uses the shapes of the antecedents in Reid's equation~(2).
+It applies at a fixed endpoint even if that endpoint fails the test.
+
+\begin{lemma}\label{l:bound}
+For $U,F\in\Pow b$ and $X\ge (b^2+b+1)aF$, the test
+$\forall\mathbf v\ \varphi_M(U,F,\mathbf v)$ is unchanged by restricting
+every entry of $\mathbf v$ to be at most $X$. The same restriction on
+all ten variables in \eqref{eq:guard} also preserves its universal truth
+at $F$.
+\end{lemma}
+\begin{proof}
+Each violation belongs to one conjunct. Set each variable unused in
+that conjunct to $1$. The size test uses no universal variables. The
+terminal state test uses $Y=F$ and $\Det(Y,A,C)$, giving $C\le A\le aF$.
+
+In the terminal pattern test the same conditions hold. With
+$r=A-F-C-U/b^k$ and $\rho=br+1-D_1$, the antecedent includes
+\[
+ r<D_1\le br+1,\qquad \rho<D_2\le b\rho+1 .
+\]
+Since $r\le A$ and $D_1>0$, one has
+$D_1\le baF+1$ and $D_2\le b^2aF+b+1$. Both bounds are at most $X$.
+
+In a transition clause for state $q$, the antecedent includes
+$U<Y\le F$, $\Det(Y,A,C)$, and $\Det(C,A_2,C_2)$. The pattern test in
+that antecedent gives
+\[
+ U\le C<Y,\qquad D_1+D_2\le A-Y-C-U/b^{3+q}.
+\]
+Thus $C_2\le A_2\le aC\le aF$, and $D_1,D_2\le A\le aF$.
+These are all conjuncts of (2). A violation survives the restriction.
+The converse follows by inclusion.
+
+Finally $\Det(F,B,E)$ gives $E\le B\le aF$. Test $1\le D$ using $T=1$.
+When $T\le D<bT$, one also has $T\le B$. Apply the first part to
+$U=b^kT$. This accounts for all three added variables.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:b}]
+Choose a fixed integer $h\ge0$ with $b^h\ge(b^2+b+1)a$.
+Replace the only witness by $X=b^hF$. Require $X\ge b^h$ and use
+$F=X/b^h$ throughout \eqref{eq:guard}, clearing denominators.
+Every $X\in\Pow b$ satisfying this lower bound decodes to a member of
+$\Pow b$. Lemma~\ref{l:bound} gives both directions. Each trial for $X$
+now checks a finite product of computable sets. Enumeration gives the
+upper bound, and negation gives the dual.
+\end{proof}
+
+\paragraph{Example.}
+For the instruction that increments the first counter and halts,
+$R=2$. With $a=3,b=2$, Reid's example \cite[Remark~7.2]{reid} has
+$F=2^{339}$. Here $B=3^{214}$, $E=2^{336}$, and
+$2^{332}\le D<2^{333}$. The formula recovers $U=2^{336}$.
+Taking $h=5$ gives the single bounded witness $X=2^{344}$.
+
+\newpage
+\section{Reading two powers from one range}
+Let $W_i=a^i+b^i$ with $a>b>1$. This increasing sequence satisfies
+$W_{i+2}=(a+b)W_{i+1}-abW_i$.
+
+\begin{lemma}\label{l:pair}
+For $u,v\in\dom$, the relation $u<v<au$ holds exactly for
+$(u,v)=(W_i,W_{i+1})$. On such a pair,
+\begin{equation}\label{eq:pair}
+     \frac{v-bu}{a-b}=a^i,\qquad \frac{au-v}{a-b}=b^i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The strict upper inequality holds for consecutive terms since $b<a$.
+A skipped index gives a value at least
+$W_{i+2}\ge a^2a^i\ge 2aa^i\ge aW_i$. The two identities follow by
+subtraction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:c}]
+Use $z=W_{n+1}$ for the witness $X=b^n$ of Theorem~\ref{t:b}.
+The requirement $z\ge W_{h+1}$ is equivalent to $n\ge h$, and guarantees
+a predecessor. Universally query $u\in\dom$ bounded by $z$. Under the
+guard $u<z<au$ recover $X$ by the second expression in \eqref{eq:pair}.
+Exactly one $u$ triggers this test.
+
+For each of the ten bounded power variables query two members of $\dom$
+at most $z$. Guard the pair by the inequalities in Lemma~\ref{l:pair}
+and require the appropriate expression in \eqref{eq:pair} to be at most
+$X$ before testing the old formula. Every needed power $c^i\le b^n$,
+$c\in\{a,b\}$, has $i\le n$, so its pair lies within the bound.
+Conversely each guarded pair supplies such a power. The upper check
+on the extracted value matters because $a^n$ can exceed $b^n$.
+
+These are universal tests over nonempty sets. Moving them to the front
+through the implications gives $1+2\cdot10$ variables. All denominators
+are positive constants. Each trial is decidable by enumerating $W_i\le z$.
+Hardness follows from Theorem~\ref{t:b}, and the dual follows by negation.
+\end{proof}
+
+\paragraph{Scope of the formalization.}
+The Lean library uses Reid's definitions and proves the three translations.
+Its halting equivalences take Reid's lower bound for linear forms in
+logarithms as a hypothesis. The many-one hardness results also take his
+two-counter universality hypothesis. The upper bounds and the syntactic
+expansion of the displayed guards are written arguments. No claim of
+minimality is made for the inner blocks.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{klnow}T.~Karimov, F.~Luca, J.~Nieuwveld, J.~Ouaknine, and
+J.~Worrell. \emph{On the Decidability of Presburger Arithmetic Expanded
+with Powers}. SODA 2025, 2755--2778.
+\href{https://doi.org/10.1137/1.9781611978322.89}{doi:10.1137/1.9781611978322.89}.
+\bibitem{reid}S.~Reid. \emph{The $\exists\forall$ fragment of Presburger
+arithmetic with two power predicates is undecidable}.
+\href{https://arxiv.org/abs/2612.19489v3}{arXiv:2612.19489v3}, 2026.
+\href{https://github.com/sean-reid/PresburgerPowers}{Lean formalization}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using these results or the accompanying software."
+type: software
+title: "Multiple Reachability in Nine Dimensions and Threshold Visits in Rapidly Mixing Markov Chains"
+authors:
+  - family-names: Gray
+    given-names: Jason Anthony
+preferred-citation:
+  type: manuscript
+  title: "Multiple Reachability in Nine Dimensions and Threshold Visits in Rapidly Mixing Markov Chains"
+  authors:
+    - family-names: Gray
+      given-names: Jason Anthony
+  year: 2026
