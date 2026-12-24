@@ -1,0 +1,845 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\lab}{\mathcal A}
+\newcommand{\dx}{\Delta}
+\newcommand{\alphac}{\mathcal L}
+\DeclareMathOperator{\TV}{TV}
+\setlength{\emergencystretch}{2em}
+\title{What should a success say about its time?\\[3pt]
+\large Sampling a growing record before the horizon is known}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+One probability can encode a growing list of population counts.
+How many independent trials must we see to recover the list?
+For rapidly decreasing time weights and any fixed noisy time label
+we reduce the minimax sample size to two comparisons, a final
+increment and a possible carry. Ignoring the carry can underestimate
+the cost by an unbounded factor. We solve the design problem with a
+fixed alphabet and a menu of label rules, uniformly in both sizes.
+Randomization buys a square root on some intervals of times and
+nothing on others. A single bit per success, with its question
+chosen from past answers, always attains the full-time rate when
+the menu is unrestricted. Without that feedback an apparatus
+prepared for every confidence level can lose a factor proportional
+to the number of possible horizons.
+\end{abstract}
+
+\section{The record and the instrument}
+
+The population encoding in \cite[HC80]{HC} explicitly leaves
+aside the price of estimating a probability by independent
+sampling. The encoding there is essentially optimal for
+\emph{precision}. Sampling also depends on the amount of unrelated
+mass against which the observer must detect a change.
+
+Fix a positive integer $H$ and positive known weights
+$w_1,\ldots,w_{H+2}$ satisfying
+\begin{equation}\label{fast}
+ w_1\le1/8,\qquad w_{i+1}\le \min\{w_i/8,w_i^{3/2}\}.
+\end{equation}
+At horizon $1\le n\le H$ the unknowns are integers
+\[
+ 0\le m_i\le L_i=\left\lfloor\frac{w_i}{w_{i+1}+4w_{i+2}}\right\rfloor
+ \quad(1\le i\le n),\qquad d_i=w_i/L_i.
+\]
+Each trial independently chooses time $i$ with probability $w_i$,
+then succeeds with probability $m_i/L_i$. Unused probability and
+times beyond $n$ give failure. Thus the total success probability
+is $\sum_{i\le n}d_i m_i$. The integer grid and weights are those
+of HC80. The power bound in \eqref{fast} is additional. It holds
+on the arithmetic tail in that theorem.
+
+On failure the observer sees only failure. On success the observer
+gets a label in $[K]$ sampled from the row $a_i$ of a fixed
+stochastic matrix $A$ given time $i$. The random draw is fresh
+and private to the labeler. For the first result $A$ is known
+and fixed. The vector of success probabilities and its coordinate
+upper bounds are
+\[
+     P(m)=\sum_{i\le n} d_i m_i a_i,\qquad
+     M=\sum_{i\le n} w_i a_i .
+\]
+Use $\langle u,v\rangle_M=\sum_{\ell:M_\ell>0}u_\ell v_\ell/M_\ell$
+and its norm on the used coordinates. Suppress the dependence of
+$M$ on $A,n$. The minimax sample size is the least number of trials
+sufficient for probability of any count error at most $\epsilon$
+on every record, $0<\epsilon\le1/4$. The decoder knows $n$.
+All comparison constants below are absolute.
+
+\begin{theorem}[Two possible sources of error]\label{gap}
+The minimax sample size for $A$ at $n$ is
+\begin{equation}\label{price}
+             \asymp \dx_n(A)^{-2}\log(1/\epsilon),
+\end{equation}
+where
+\begin{equation}\label{twod}
+ \dx_n(A)^2=\min\left\{
+ d_n^2\|a_n\|_M^2,\quad
+ \min_{0\le r\le L_n,\ r\in\mathbb Z}
+       \|d_{n-1}a_{n-1}-r d_n a_n\|_M^2
+                      \right\}.
+\end{equation}
+Omit the second term if $n=1$. This is exactly the minimum squared
+distance between distinct success vectors in the displayed norm.
+The second minimum requires only rounding one real number and
+clipping it to the indicated interval. For rational inputs the
+designated decoder uses rational arithmetic polynomial in the
+input bit length, including the observed label counts per batch.
+\end{theorem}
+
+In particular, let $W_n=\sum_{i\le n}w_i$ and
+\[
+                   S_n=\frac{w_n}{d_n^2}.
+\]
+With no label, the price is of order
+$(W_n/d_n^2)\log(1/\epsilon)$. With time fully observed on
+success, it is of order $S_n\log(1/\epsilon)$.
+A bit distinguishing time $n$ from all others already attains
+the latter order if the labeler knows $n$. In these three cases
+the first term of \eqref{twod} suffices. It corresponds to a pair
+of adjacent last counts in the interior of the population, with
+the earlier counts also in the interior. A test beside the all-zero
+record can be far easier.
+
+\subsection{Choosing the apparatus first}
+
+Install a menu of at most $B$ matrices, each with $K$ labels,
+before learning $n$. Each trial uses one of the matrices. Its
+identity can depend on public information available before this
+trial, never on the fresh time. Thus the decoder knows which
+matrix was used. The menu itself never changes. A fixed apparatus
+with just one rule has $B=1$. We compare three arrangements.
+\begin{itemize}
+\item With \emph{feedback}, choose the next rule from the history
+of failures and success labels and the trial number. The chooser
+knows neither the horizon nor the desired error probability.
+\item A \emph{fixed schedule} chooses the rules before seeing
+any data. It can be designed for a specified $\epsilon$.
+\item A \emph{single fixed schedule} must work at every $\epsilon$.
+\end{itemize}
+A schedule may use public randomness independent of the data.
+In the last arrangement a single infinite sequence must serve
+all sample sizes by taking prefixes. In all three, the decoder
+can use $n$ and $\epsilon$ to decide how long a prefix to take.
+
+Measure the worst ratio of required trials to $S_n\log(1/\epsilon)$
+over all $n$ and, where applicable, all $\epsilon$. Optimize the
+ratio over allowed designs. The following whole problem in
+statistics reduces to covering a list of real numbers.
+
+Put $D=\min\{H,1+B(K-1)\}$. Partition $[H]$ into at most $D$
+successive nonempty intervals $[a,b]$. Give an interval the price
+\begin{equation}\label{interval}
+ \begin{cases}
+   w_a/w_b & \text{on the first interval},\\
+   \sqrt{w_a/w_b} & \text{on every later interval}.
+ \end{cases}
+\end{equation}
+Let $R$ be the minimum of the maximum price. If only deterministic
+label matrices are allowed, use $w_a/w_b$ on \emph{every} interval
+and write $R_{\rm det}$. Both quantities are at least one.
+
+\begin{theorem}[The cost of deciding what to observe]\label{menu}
+The optimal worst ratios in the three arrangements are
+\[
+\begin{array}{lcc}
+ \toprule
+  &\text{arbitrary label rows}&\text{deterministic rows}\\
+ \midrule
+ \text{Feedback at all confidence levels}&\asymp R&\asymp R_{\rm det}\\
+ \text{Fixed schedule at specified confidence}&\asymp R&\asymp R_{\rm det}\\
+ \text{Single fixed schedule at all confidences}
+        &\asymp R+H/K&\asymp R_{\rm det}+H/K\\
+ \bottomrule
+\end{array}
+\]
+The first two lower bounds hold even if the rule chooser is
+told the horizon and the confidence level after the menu is fixed.
+The upper bounds use the same menu for all three arrangements
+in each column. All constants are independent of $H,B,K$,
+the weights and the confidence level.
+\end{theorem}
+
+For example with two labels and enough menu entries we can ask
+a different binary question on each trial. On the first two lines
+one bit per success attains the full-time rate. On the third it
+costs a factor of order $H$. The change of quantifiers is essential.
+The horizon-specific budgets for a common error probability are
+well separated. At varying error probabilities all horizons may
+compete for the same initial segment of the schedule.
+
+\begin{corollary}[Two speeds]\label{speeds}
+Suppose $1<D<H$, put $e=H-D$ and take $w_1\le 1/8$.
+For $w_{i+1}=w_i^2$ the two costs are exactly
+\[
+        R=1/w_e,\qquad R_{\rm det}=w_1/w_{e+1}.
+\]
+For $w_{i+1}\le w_i^3$ they are both $w_1/w_{e+1}$.
+For either clock, $D=H$ gives both costs one and $D=1$
+gives both costs $w_1/w_H$.
+\end{corollary}
+\begin{proof}
+One can use exactly $D$ intervals by splitting. There are $e$
+merged consecutive pairs. Merging just the first $e$ pairs
+costs $w_1/w_{e+1}$. Every other partition merges some pair
+$i,i+1$ with $i\ge e+1$. This costs at least $1/w_i$ for
+deterministic labels on either clock and for arbitrary labels
+on the faster clock. On the squared clock it costs at least
+$1/\sqrt{w_i}\ge1/w_e$ even allowing randomization. The first
+partition costs at least $1/w_e$ too. Use $[1,e]$, $[e+1,e+2]$
+and singletons thereafter to attain $1/w_e$.
+\end{proof}
+
+The comparison arose in a small test of whether two incomplete
+proofs could be combined. For $B=1$, $K=2$ on the squared clock
+the informative label need only be sent with probability of
+order $\sqrt{w_{H-1}}$ one date before the end. At the final date
+send it always. Sending it too often at the earlier date drowns
+the very observation it is meant to protect.
+
+\section{Distance and sampling}\label{fixed}
+
+We first prove Theorem~\ref{gap}. Directly from the floor
+definition $L_i\ge5$ and
+\begin{equation}\label{digit}
+     w_{i+1}+4w_{i+2}\le d_i\le2w_{i+1}.
+\end{equation}
+For the upper bound the unfloored ratio is at least $16/3$
+and its floor at least five sixths of it. At a first difference
+$i<n$ the total success probabilities differ by at least
+\begin{equation}\label{gapold}
+       d_i-\sum_{j=i+1}^n w_j
+         \ge (4-8/7)w_{i+2}.
+\end{equation}
+This is the separation calculation of \cite[HC80]{HC}.
+The right side for $i\le n-2$ exceeds $2w_n$.
+Also $\|a_n\|_M^2\le 1/w_n$, since $M_\ell\ge w_n a_{n\ell}$.
+Thus the candidate distance $d_n\|a_n\|_M$ is at most $2w_n$
+by \eqref{fast}. The norm of any difference dominates its
+absolute sum divided by $\sqrt{W_n}$, with $W_n\le 1/7$.
+Consequently no first difference through $n-2$ can lower the
+candidate. A difference of at least two penultimate units leaves
+at least $w_n$ in absolute sum, again too large. The same holds
+for a penultimate change reinforced by the final one. The
+remaining cases are exactly \eqref{twod}. All its candidates are
+realizable. Project $d_{n-1}a_{n-1}$ onto the line of $d_n a_n$
+to perform the stated rounding.
+
+\subsection{Testing near the middle}
+
+For any signed difference $z_i$ with $|z_i|\le L_i$ realize
+the pair by
+\[
+            m_i=\lfloor (L_i+z_i)/2\rfloor,\qquad m_i'=m_i-z_i .
+\]
+Both counts are allowed and their sum is at least $L_i-1$.
+Hence the two success laws $P,Q$ have
+$P_\ell+Q_\ell\ge(4/5)M_\ell$. The two failure probabilities
+are at least $6/7$. The sum of squared differences of the square
+roots of the full laws is therefore at most $2\|P-Q\|_M^2$.
+Indeed $(\sqrt p-\sqrt q)^2\le(p-q)^2/(p+q)$ and the squared
+difference on failure is bounded by $W_n\|P-Q\|_M^2$.
+
+Let $\rho$ denote the affinity, the sum of the products of
+corresponding square roots. For the minimizing difference we
+have $\rho\ge1-\dx_n^2$ and $\dx_n\le2w_n\le1/4$.
+Affinities multiply in independent experiments. By
+Cauchy--Schwarz on the difference and sum of square roots,
+the total variation of two laws with affinity $\rho'$ is
+at most $\sqrt{1-(\rho')^2}$. Thus after $N$ trials errors
+at most $\epsilon$ on both records require
+\begin{equation}\label{testing}
+       \rho^{2N}\le4\epsilon(1-\epsilon).
+\end{equation}
+This gives the lower bound in \eqref{price}. The testing step
+is also used in \cite[sharp sample and amplitude scales]{spatial}.
+Here the small difference and the background against which to
+measure it must both be constructed for the observed labels.
+
+\subsection{Only two directions of sampling noise}
+
+Take empirical success frequencies $Y$ divided by the number
+of \emph{all} trials. The covariance of $Y$ is bounded above
+as a quadratic form by $\operatorname{diag}(M)/N$. In coordinates
+divided by $\sqrt{M_\ell}$ the covariance is bounded by $I/N$.
+The expectation of the squared norm of the noise projected in
+this metric onto the span of the last two rows is therefore at
+most $2/N$. In one dimension use the last row only.
+
+For $N\ge 512/\dx_n^2$ we have with probability at least $3/4$
+both of the following events.
+\begin{enumerate}
+\item The sum of the noise has magnitude less than $w_n/4$.
+\item Its projection onto that span has norm less than $\dx_n/2$.
+\end{enumerate}
+Indeed the respective bad probabilities are at most
+$16/(Nw_n^2)$ and $8/(N\dx_n^2)$, and $\dx_n\le2w_n$.
+
+Recover the counts through $n-2$ in order from the total.
+After subtracting earlier contributions choose the closest
+of the interval midpoints
+\[
+            m d_i+\tfrac12\sum_{j=i+1}^n w_j
+                \qquad (0\le m\le L_i).
+\]
+By \eqref{gapold} and the first event these choices are correct.
+At the penultimate place divide the residual total by $d_{n-1}$
+and take the floor and its two neighbors, clipped to the legal
+range. The true penultimate count is included since the last
+contribution lies in $[0,w_n]$ and $d_{n-1}\ge w_n$.
+For each candidate use orthogonal projection in the stated
+metric and integer rounding for the best last count. Keep the
+pair minimizing the residual norm. All differences between
+these possibilities lie in the indicated span, so the second
+event guarantees exact recovery. At $n=1$ round in just that
+direction. This uses no loop of length $L_i$. Independent
+batches and a majority of whole records give the confidence
+factor, proving Theorem~\ref{gap}.
+
+\subsection{An arbitrarily expensive carry}\label{counter}
+
+At $n=3$ take $u=2^{-b}$, $b\ge9$, $v=u^2$, $r=v^2$ and
+\[
+ d=v+4r,\qquad (w_1,\ldots,w_5)=(1/8,d/u,v,r,r^2).
+\]
+These satisfy \eqref{fast}. We have $L_2=1/u$, $d_2=d$.
+Send label B at the respective times with probabilities
+$0,v/d,1$, using A otherwise. Then $M_B=u+v$ and $M_A=1/8+4r/u$.
+The first squared distance is $d_3^2/(u+v)$. Increase the second
+count by one and decrease the last from full to empty. The
+B probabilities coincide exactly. The squared distance is
+$(4r)^2/M_A$. The carry uses the nearest integer in \eqref{twod}
+since its B discrepancy is zero, and A is independent of the final
+count. The ratio of the first to the second squared distance
+is asymptotic to $2^{b-7}$. Even the correct information for
+every pair of adjacent \emph{last} counts is insufficient to
+price this channel.
+
+\section{What every menu must distinguish}\label{necessary}
+
+For any one matrix define the fraction of the full-time
+squared separation on the final increment by
+\[
+                J_i(A)=w_i\|a_i\|_{M(i)}^2\le1,\qquad
+                M(i)=\sum_{j\le i}w_j a_j .
+\]
+A carry may impose an additional restriction. We first discard
+that restriction for a lower bound.
+
+\begin{lemma}\label{testmenu}
+Set $\eta=\min_{i\le H}\max_{A\in\lab}J_i(A)$ for the installed
+menu $\lab$. Every arrangement has worst ratio at least $c/\eta$
+for an absolute $c>0$.
+\end{lemma}
+\begin{proof}
+At each horizon $i$ take the centered pair differing by one last
+unit. This pair is the same for all matrices. Every conditional
+next observation has affinity at least
+$1-\max_A J_i(A)/S_i$ on the two hypotheses at the same public
+history. Include independent public coins in the history. Summing
+over the last observation first shows by induction that the path
+affinity is at least the $N$th power of this bound. Apply the test
+\eqref{testing}. The bound did not require ignorance of $i$ or
+$\epsilon$.
+\end{proof}
+
+\subsection{How many separated scales fit one matrix?}
+
+For deterministic rows, if $J_i\ge\eta$, the total weight through
+$i$ assigned its label is at most $w_i/\eta$. Thus among weights
+below $\eta w_1$ and successively decreasing by a factor strictly
+greater than $1/\eta$, at most $K-1$ can achieve this score.
+None can use the first label and no two can use the same one.
+
+The next lemma gives the square in the scale ratio for randomized
+rows. Bounding the largest summand of $J_i$ by its average would
+lose a factor depending on the alphabet.
+
+\begin{lemma}\label{separated}
+Fix a stochastic matrix with $K$ columns and $0<\eta\le1$.
+Put $D_0=64/\eta$. Among weights $x_1,\ldots,x_s$ drawn in
+order from $w_1,\ldots,w_H$ with
+\[
+       x_1<w_1/D_0,\qquad x_{j+1}<x_j/D_0^2,
+\]
+at most $K-1$ can have $J_i\ge\eta$ at their dates.
+\end{lemma}
+\begin{proof}
+Suppose we have $K$ such weights, deleting others and renumbering.
+For a column of full mass $z=\sum_{i\le H}w_i a_{i\ell}$ its
+contribution at weight $x=w_i$ is bounded by
+\begin{equation}\label{envelope}
+   \frac{x a_{i\ell}^2}{M(i)_\ell}\le
+       2\min\{z/x,x/z\}.
+\end{equation}
+Use zero at $z=0$. The contribution is at most $a_{i\ell}$
+and hence at most $z/x$. When $z\ge2x$ the omitted future
+weighs at most $x/7$, so $M(i)_\ell\ge z/2$.
+For $x\le z<2x$ use the bound one.
+
+Let $L=16/\eta$ and take the disjoint windows
+$[x_j/L,Lx_j]$. Suppose $m$ are empty of column masses.
+Choose one column in each occupied window. At any empty window's
+date the sum from these representatives is at most
+$4L/(D_0^2-1)$, by the geometric series in either direction.
+There remain $m$ columns. Each lying in a window contributes
+at most $4L/(D_0^2-1)$ in total over the empty dates.
+Each outside every window contributes at most
+$4/[L(1-D_0^{-2})]$ over those dates, summing separately
+above and below its mass in \eqref{envelope}. Thus if $m>0$
+the total is strictly less than $m\eta$, a contradiction.
+
+All $K$ windows must now have one column apiece. But their
+total mass is at most $Lx_1/(1-D_0^{-2})<w_1$. This misses
+even the weight at time one.
+\end{proof}
+
+At a prescribed bound on the interval price, greedily take the
+longest permissible first interval, then the longest possible
+next interval and so on. This minimizes the number of intervals.
+Inductively the greedy right endpoint is no earlier than that
+of any other feasible partition after the same number of pieces,
+since moving a left endpoint right only helps.
+
+Use the threshold $64/\eta$. Starting with the second interval
+the initial weights of the greedy pieces obey the separation in
+Lemma~\ref{separated}. Each has score at least $\eta$ for
+\emph{some} matrix. Assign it to such a matrix. There are at most
+$B(K-1)$ of them. Hence $R\le64/\eta$. The deterministic argument
+with threshold $1/\eta$ gives $R_{\rm det}\le1/\eta$. Together
+with Lemma~\ref{testmenu} these prove the interval lower bounds.
+
+\subsection{An extra price for all confidence levels}
+
+For any matrix,
+\begin{equation}\label{sum}
+                      \sum_{i=1}^H J_i(A)\le 5K .
+\end{equation}
+For each column split the sum in \eqref{envelope} at $z$.
+The eightfold drop gives at most $2(8/7)$ on each side.
+Let $T$ be a worst ratio for a single schedule fixed independently
+of the replies, horizon and confidence. For any sufficiently
+large common length $N$, use on horizon $i$ the required error
+$\epsilon_i=\exp(-N/(2TS_i))$. All the observations needed are
+in this prefix. For the centered adjacent pair at $i$, conditional
+on a public schedule $A_1,\ldots,A_N$ the affinity is at least
+\[
+          \exp\left(-2\sum_{t=1}^N J_i(A_t)/S_i\right).
+\]
+The public seed has the same law on both inputs, so Jensen's
+inequality gives the same bound with the expected sum in the
+exponent. By \eqref{testing} we need
+$\sum_{t\le N}\EE J_i(A_t)\ge c N/T$ for every $i$. Sum in $i$
+and use \eqref{sum}. This proves $T\gtrsim H/K$. The argument
+compares different confidence requirements at exactly the
+same prefix of the same observation plan.
+
+\section{Constructing the menu}\label{sufficient}
+
+Write $R_*$ for $R$ or $R_{\rm det}$ as applicable. Use the
+greedy partition at this price. For $K=1$ the single channel
+price follows directly from Theorem~\ref{gap} and \eqref{digit},
+since the total mass lies between $w_1$ and $8w_1/7$.
+In this case $H/K\le R_*$. The case of a single interval
+can always use the same constant label. Otherwise group the
+intervals after the first into consecutive bundles of at most
+$K-1$, filling each before starting the next. Include the first
+interval in the first bundle as well. We have at most $B$
+bundles. Denote their consecutive ranges by $I_s$.
+
+Give each bundle one matrix. Reserve label zero for earlier
+times and the initial interval. In the matrix for $I_s$ every
+interval $[a,b]$ of this bundle other than the initial interval
+gets its own positive label. At time $i\in[a,b]$ send that
+label on success with probability
+\begin{equation}\label{soft}
+        \beta_i=\frac{8}{\lceil8\sqrt{w_i/w_b}\rceil}
+        \quad\text{or}\quad
+        \beta_i=1\quad\text{for deterministic labels}.
+\end{equation}
+Send zero otherwise. Beyond the bundle, always use the first
+positive label. This last instruction is for probing from
+another bundle. Inside a randomized interval,
+\[
+       (8/9)\sqrt{w_b/w_i}\le\beta_i\le\sqrt{w_b/w_i}.
+\]
+These rational choices are particularly convenient with the very
+large populations of the arithmetic clock.
+
+\begin{lemma}\label{works}
+For $n\in I_s$ the matrix $A_s$ of that bundle has
+\[
+           \dx_n(A_s)^2\gtrsim \frac{1}{R_* S_n}.
+\]
+If $n$ is in a singleton interval with a positive label,
+one may omit $R_*$.
+\end{lemma}
+\begin{proof}
+For the initial interval use the total success probability and
+\eqref{gapold}. Its comparison factor is at most $(8/7)w_1/w_n$.
+Otherwise let $[a,b]$ be the interval containing $n$, and
+let $z$ be its positive label's mass up to $n$. In the randomized
+case
+\[
+        z\le\sum_{i=a}^b\sqrt{w_b w_i}
+              \le 2\sqrt{w_a w_b},\qquad
+        \frac{w_n\beta_n^2}{z}\gtrsim\sqrt{w_b/w_a}.
+\]
+In the deterministic case $z\le 8w_a/7$ and $w_n/z\gtrsim w_b/w_a$.
+These give the required estimate on the first term of \eqref{twod}.
+
+For a carry with $r d_n\le7w_n/8$, the total discrepancy is at
+least $w_n/8$. Since $d_n/\sqrt{w_n}\le2w_n$, this already
+suffices even without $R_*$. Otherwise if $n=a$, the penultimate
+time contributes nothing to the positive label, so its discrepancy
+has size $r d_n\beta_n$. Within a deterministic interval the
+discrepancy is at least $d_{n-1}-w_n\ge4w_{n+1}\ge2d_n$.
+Finally within a randomized interval,
+\[
+       d_{n-1}\beta_{n-1}
+            \le 2w_n\frac{9}{8\sqrt8}\beta_n
+            <(7/8)w_n\beta_n .
+\]
+The gap between the two numerical coefficients is absolute.
+In each of these cases the positive label discrepancy is at least
+a constant times $d_n\beta_n$. Divide its square by $z$ as above.
+\end{proof}
+
+The lemma also proves the two full-time comparisons following
+Theorem~\ref{gap} up to constants. For the claim that the final
+increment itself minimizes in those cases, at full time or with
+the last time isolated a carry has a separate penultimate
+contribution of size at least $w_n/\sqrt{W_n}>2w_n$. With time
+hidden, use $d_{n-1}-w_n\ge 2d_n$.
+
+\subsection{A fixed confidence}
+
+The full-time sample scales grow at least geometrically. Indeed
+\begin{equation}\label{geometric}
+       \frac{S_{i+1}}{S_i}
+       \ge\frac{w_{i+1}^3}{4w_iw_{i+2}^2}
+       \ge\frac1{4w_i}\ge2 .
+\end{equation}
+In order $i=1,\ldots,H$, devote a block of
+$\lceil C R_* S_i\log(1/\epsilon)\rceil$ trials to the matrix
+serving horizon $i$. The decoder at $n$ needs just block $n$
+by Lemma~\ref{works} and Theorem~\ref{gap}. Its ending time has
+the right order by \eqref{geometric}.
+
+\subsection{A single schedule at every confidence}
+
+At most the first three greedy intervals can have more than one
+date. Indeed set $l_i=-\log w_i$, $r=\log R_*$. For $r=0$ it is
+immediate. The second interval starts at $l>r$. With randomized
+rows the third starts at $l>3r$ and the fourth at $l>5r$ if
+they exist. Successive gaps there are at least $l/2>2r$ by
+\eqref{fast}. With deterministic rows the third starts above
+$2r$ and subsequent gaps exceed $r$.
+
+Thus allocating a fixed positive fraction of trials to each of
+the first three matrices suffices for every nonsingleton.
+For example use three slots of each six, repeating the first
+matrix if fewer than three are present. In the other three
+slots cycle through all the matrices in order. There are at most
+$1+H/(K-1)$ matrices for $K\ge2$. At every remaining horizon
+the singleton estimate in Lemma~\ref{works} applies. Taking the
+needed number of trials of the designated matrix from this
+schedule costs a factor $O(R_*+H/K)$.
+
+\subsection{A single feedback rule at every confidence}\label{feedback}
+
+Keep a public index $s$ starting at one.
+\begin{itemize}
+\item On a data trial use matrix $s$.
+\item On the alternating probe trials, if there is a next matrix,
+use $s+1$. Advance the index by one precisely on a success with
+a positive label. At the final matrix stay there.
+\end{itemize}
+The procedure knows neither $n$ nor $\epsilon$. It can run forever.
+
+Fix a record and let $j$ be its last nonzero count, using $j=1$
+for the empty record. Let $s_*$ be the index serving $j$. The
+rule cannot advance past $s_*$ since earlier times get label zero
+at the next matrix. While it is below $s_*$, each probe advances
+with conditional probability at least $(8/9)d_j/R_*$.
+Indeed a success at $j$ alone has probability at least $d_j$.
+If $j$ lies beyond the probed bundle its label is positive.
+If it lies inside, \eqref{soft} and the interval price suffice.
+
+Take $N=\lceil C R_* S_n\log(1/\epsilon)\rceil$. In the first half
+there are at least $\lfloor N/4\rfloor$ probes. Until reaching
+$s_*$ the progress dominates independent Bernoulli trials of the
+stated probability, by coupling to uniform numbers. The comparison
+mean is at least a constant times
+\[
+ C S_n d_j\log(1/\epsilon)
+      \ \ge\ C S_j d_j\log(1/\epsilon)
+      \ =\ C L_j\log(1/\epsilon).
+\]
+Here $L_j\ge1/(2\sqrt{w_j})\ge 8^{j/2}/2\ge j$.
+Fewer than $j$ advances are needed. A binomial lower tail bound
+shows the chance of failing to reach $s_*$ by halfway is at most
+$\epsilon/2$ for a sufficiently large absolute $C$.
+
+Use the public state at halfway. Decode from the data trials
+in the second half as if this were the final state, at horizon
+$n'$ equal to the smaller of $n$ and the end of its bundle.
+Append zeros up to $n$. Conditional on having arrived, all later
+counts beyond $n'$ really are zero, the state stays fixed, and
+the data trials are fresh with the stated law. Also $n'$ is in
+the designated bundle and $S_{n'}\le S_n$. Lemma~\ref{works}
+and the batch argument give conditional failure probability at
+most $\epsilon/2$. This proves the last upper bound and completes
+Theorem~\ref{menu}.
+
+\paragraph{One bit on an unbounded run.}
+With no menu restriction take one time per bundle and two
+labels. Use the bit $1_{\{i\ge s\}}$ on a success at time $i$
+in a data trial and $1_{\{i>s\}}$ on a probe trial. This version
+uses one threshold per bundle, with the next threshold used on
+probes. The same argument works for every finite horizon in an
+infinite sequence satisfying \eqref{fast}. The first threshold
+can equally well be constant one. The decoder needs only the
+last nonzero time reached and the aggregate for earlier counts.
+
+\paragraph{What does the decoder have to know?}
+If the target is padded by zeros and only the accuracy of the
+values matters, the decoder can also do without $n$. Given the
+sample size and $\epsilon$, use the largest horizon supported
+by the guarantee at that size, or by the maximum available
+horizon if smaller. Shorter records with trailing zeros have
+exactly this observation law. The length of an unobserved tail
+of zeros cannot itself be reconstructed.
+
+\section{Sharp constants and the arithmetic clock}\label{constants}
+
+The orders hide one difference between seeing the time on success
+and seeing it on every trial. We give the limiting minimax error,
+the infimum over decoders of the worst probability of a wrong
+record. Take an infinite sequence as in \eqref{fast}, set
+$W=\sum_i w_i$, and let $\Phi$ denote the standard normal
+distribution function. All limits below are at fixed $c>0$.
+
+\begin{theorem}\label{limits}
+As $n\to\infty$, the minimax errors have the following limits.
+\[
+\begin{array}{lcc}
+ \toprule
+ \text{Observation}&\text{Trial count }N &\text{Error limit}\\
+ \midrule
+ \text{Success alone} &N d_n^2\to c&
+     2\Phi\!\left(-\frac{\sqrt c}{2\sqrt{W(1-W)}}\right)\\
+ \text{Time on success}&N/S_n\to c&2\Phi(-\sqrt c/2)\\
+ \text{Time on every trial}&N/S_n\to c&2\Phi(-\sqrt c)\\
+ \bottomrule
+\end{array}
+\]
+The second line is attained by a single schedule of binary questions
+independent of the horizon and $c$, even without feedback. In the third
+line the time draw is independent of the unknown counts and
+the time of an unsuccessful draw is available as well.
+\end{theorem}
+
+\begin{proof}
+We use two elementary facts for an ordered list of $m$ binomial
+laws $P_1,\ldots,P_m$ with a common number of trials and
+increasing parameters. The best average probability of correct
+classification under equal priors is
+\begin{equation}\label{adj}
+          \frac1m\left(1+\sum_{j<m}\TV(P_j,P_{j+1})\right).
+\end{equation}
+Indeed for each count the likelihood in the parameter is unimodal.
+Its maximum is the first value plus all the positive increments.
+Sum over counts. Also if the two count variances tend to infinity,
+their ratio tends to one and the mean gap in standard deviations
+tends to $s\ge0$, their total variation tends to
+\[
+                        G(s)=2\Phi(s/2)-1 .
+\]
+The likelihood ratio is monotone in the count, so take the
+largest difference of the two distribution functions. Apply the
+binomial central limit theorem, with uniform distribution function
+error, and maximize the limiting difference at the midpoint.
+These arguments apply along any sequence with the stated
+properties and hence uniformly over families satisfying them
+uniformly.
+
+With hidden time use the nearest legal total probability.
+The gap is at least $d_n$ by \eqref{gapold}. Along any sequence
+of records pass to a subsequence of probabilities converging
+to $p\in[0,W]$. At $p>0$ the normal limit bounds the error by
+$2\Phi(-\sqrt c/(2\sqrt{p(1-p)}))$. At zero use Chebyshev's
+inequality. Since $W<1/2$ the worst bound is at $W$. Conversely
+fix all earlier counts at their maxima and vary the last count.
+The $L_n+1$ probabilities are equally spaced in
+$[W_n-w_n,W_n]$, and $L_n\to\infty$. Apply \eqref{adj} there.
+
+On seeing time only at success, count successes at the final
+time and round its empirical frequency in units of $d_n$.
+Along $m_n/L_n\to p>0$ the variance of the count is asymptotic
+to $cL_n^2p$ and the mean gap to $c L_n$. At $p=0$ use Chebyshev
+again. The worst bound is at $p=1$. At each $i<n$ the rounding
+error is at most $4S_i/N$ by Chebyshev's inequality. Their sum
+tends to zero by \eqref{geometric}, since
+$S_{n-1}/S_n\le4w_{n-1}\to0$.
+For a matching lower bound set the earlier counts to zero and
+take the last $\lfloor\sqrt{L_n}\rfloor$ successive final counts.
+Then the entire observation depends only on the count of
+successes at $n$ up to ancillary information, and \eqref{adj}
+applies with $s=\sqrt c$.
+
+For the binary schedule put $T_0=0$ and
+$T_i=\lfloor\sqrt{S_i S_{i+1}}\rfloor$ for $i\ge1$. On trials
+$T_{i-1}<t\le T_i$ ask whether a success is at time $i$.
+At $N\sim c S_n$ the fraction spent asking about $n$ tends to
+one by \eqref{geometric}. The preceding block asked about $n-1$
+for a number of trials growing faster than $S_{n-1}$. Thus
+the last digit has the same upper bound and the penultimate
+one is correct with probability tending to one. Subtract the two
+decoded mean contributions from the empirical total over all
+trials. The remaining grid has gap at least $d_{n-2}\ge w_{n-1}$,
+and $Nw_{n-1}^2\to\infty$ since
+$S_n\ge1/(4w_n^2)$ and $w_n/w_{n-1}\to0$. The chance of an
+earlier error tends to zero uniformly. This use of the preceding
+block avoids assuming that $Nw_n^2$ itself tends to infinity.
+Here $c$ is fixed as $n$ grows. The guarantee for arbitrarily
+small errors at each of many fixed horizons is different.
+
+With time on every trial condition on the numbers sampled at
+each time. At $n$ this number divided by $L_n^2$ tends in
+probability to $c$. Use the empirical success fraction among
+these draws. The largest limiting variance of the fraction
+times $L_n^2$ is $1/(4c)$, at a half. For fractions tending
+to zero or one use Chebyshev on the event that the number of
+draws is at least $cL_n^2/2$. The earlier digits can be treated
+as before. For the lower bound apply \eqref{adj} conditionally
+to a run of $\lfloor\sqrt{L_n}\rfloor$ successive counts at a
+half. The distribution of the time draws is common to all
+hypotheses. The conditional bound tends in probability to
+$G(2\sqrt c)$ for success and is bounded by one, so it gives
+the desired unconditional lower bound.
+\end{proof}
+
+\subsection{How well could a different single probability do?}
+
+The precision lower bound in HC80 counted possible readings.
+For independent trials we need angles.
+
+\begin{proposition}\label{angles}
+For $q\to\infty$ possible messages and $N/q^2\to c>0$, choose
+one number in $[0,1]$ per message. Observe $N$ independent
+coin tosses with that parameter. The least possible worst
+decoding error tends to $2\Phi(-\pi\sqrt c/2)$.
+\end{proposition}
+\begin{proof}
+Write $p=\sin^2(\theta/2)$, $0\le\theta\le\pi$.
+Sort the angles and apply \eqref{adj}. Neighboring angles at
+distance $h$ have single-trial affinity $\cos(h/2)$. Thus
+their variation distance after $N$ trials is at most
+$\sqrt{1-\cos^{2N}(h/2)}\le\sqrt N h/2$.
+
+Fix $0<b<\pi/2$. The sum of the variations for pairs wholly
+in the two end intervals of length $b$ is at most $\sqrt N b$.
+At most two pairs cross a boundary. In the interior the variation
+is at most $G(\sqrt N h)+o(1)$ uniformly. To see this take
+any subsequence, then one on which $\sqrt N h$ converges in
+$[0,\infty]$. At infinity use the bound one. At finite limits
+use $dp/d\theta=\sqrt{p(1-p)}$ and the count comparison after
+\eqref{adj}. Now $G$ is increasing and concave on the positive
+half-line. The sum of all the $h$ is at most $\pi$. Jensen's
+inequality in \eqref{adj} gives limiting upper bound
+$G(\pi\sqrt c)+b\sqrt c$ for mean success. Let $b$ decrease to zero.
+
+For attainment use equally spaced angles in $[b,\pi-b]$
+and choose the closest angle to $2\arcsin\sqrt{\widehat p}$
+with $\widehat p$ the empirical frequency. Uniformly in this
+compact interval, the angular error times $\sqrt N$ tends in
+distribution to a standard normal by the same derivative and
+the binomial limit. The limiting upper bound on worst error is
+$2\Phi(-(\pi-2b)\sqrt c/2)$. Again let $b$ decrease to zero.
+\end{proof}
+
+\subsection{Return to the orbit}\label{arithmetic}
+
+Use the positive rational trajectory of \cite[HC79]{HC}, with
+$k\ge2$ and the arithmetic input there. Take $w_i=(1+y_i)^{-1}$
+on a sufficiently late tail, renumbering the indices. Its
+asymptotics give
+\[
+       -\log w_i=C\mu^i+O(i+1),\qquad
+       \mu=\frac{2k+1+\sqrt{(2k+1)^2-4}}{2}>4.
+\]
+In particular $w_{i+1}\le w_i^3$ on a tail. The factor
+$Q_n=\prod_{i\le n}(L_i+1)$ counts possible complete records.
+By \cite[HC80]{HC}, $Q_n\asymp1/w_{n+1}$, with constants here
+depending on the trajectory and initial index. Consequently
+at fixed confidence
+\[
+\begin{array}{ll}
+ \text{hidden time}&
+       \Theta(Q_n^2)\text{ trials},\\
+ \text{time on success}&
+       \Theta(w_n Q_n^2)= Q_n^{\,2-1/\mu+o(1)}\text{ trials}.
+\end{array}
+\]
+Proposition~\ref{angles} shows that no choice of a single
+coin for each record can improve the first order of growth.
+The hardest adjacent records there can lie near the top of the
+grid. The first positive reading above zero occurs with
+probability $d_n$, so its comparison with zero takes only
+order $1/d_n$ trials at fixed confidence.
+
+For fixed $H$ the factor for a menu of $B$ matrices and $K$
+labels with feedback is of order $w_1/w_{H-D+1}$, attained
+already by a partition. Thus randomizing the labels brings no
+unbounded gain on this clock. Changing the rate of decay
+to squaring reverses this conclusion. At the smallest nontrivial
+alphabet this reversal was the issue in the two-draft experiment.
+
+\enlargethispage{3\baselineskip}
+\section{Finite checks and scope}
+
+The companion \texttt{clock.py} computes the price and decodes.
+The script \texttt{check.py} compares \eqref{twod} with every
+difference up to sign in 16 small experiments, 23,895 tests.
+It exercises the closest-pair proof, the interval calculation
+and the carry example. On the original trajectories at $k=2$,
+starting at index 3 and stopping at index 8, the base-two
+logarithms of $1/\dx_n^2$ for hidden time and time on success
+are respectively 66930.299 and 59948.830 from $(1,1,1)$,
+126310.220 and 113135.379 from $(1,2,1)$.
+The companion \texttt{menu.py} switches between matrices using
+public replies. The finite checks in \texttt{menu\_check.py}
+test 672 menus and 224 synthetic transcripts. They test
+the implementation, leaving the probability estimates to
+the proofs.
+
+The trials here use independent population draws. The time
+distribution is given. If the observer can choose the time of
+a trial or the labeler can store earlier unreported times,
+the testing arguments have different hypotheses. In particular
+the menu lower bound assumes that at a common public history
+the next rule is the same on the two hypotheses.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{HC} Jason Gray mathematics programme,
+\emph{Observation, Realization, and Arithmetic}, Chapter 25,
+HC79--HC80,
+\href{https://github.com/Jason1649/Math/blob/c4e4ed41a43f1e75753ecf460ad18da9e5372d04/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/Unified-Conversation-Proofs-and-Rescues-Turns-12-50.md\#L17497-L17574}{When new primes give a clock}.
+\bibitem{spatial} J. Gray, \emph{What an Exact Schur Norm Forgets:
+Reconstruction, Intervention, and Precision}, 19 December 2026,
+\href{https://github.com/Jason1649/Math/blob/e9084c4997ace7b61a5ac27403c3b72202fa1879/research/schur-idempotent-norms/reconstruction.tex\#L434-L470}{testing argument}.
+\end{thebibliography}
+\end{document}

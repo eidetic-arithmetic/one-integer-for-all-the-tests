@@ -1,0 +1,13 @@
+a54ddaac4c0fdfec4337bc9fda948796c0aaf8186d950a3837d64ce8bb1fce1b  ./time-of-a-success.tex
+779dc3e274fa94932705c530b273a40bf3c0c6e0f223dadd7da2dca32a112e28  ./time-of-a-success.pdf
+dfde97905de512818f25accd5f3e80fdcb93a0dd0e8b53f08ab668f5e04734f2  ./clock.py
+14eebaad94f00cd3445a845a5135a7890096de449b836625cc10c1aff2b5e204  ./check.py
+042e9aca02f7433b623d71d123c8bf7cedeb73c66b81da062bf1de96bca8f2e1  ./menu.py
+956df8fc0e61a1cf7fbe83b477b08825aecb9ce207d103a8cb8153900bf019e7  ./menu_check.py
+df467336ed1c81c53bd8fffd94ef9b3186b6674822a457d68d72bb21c42adedb  ./risk_check.py
+a1cfcdc691b3fa5d1133c0290ff89efa195ba69ddb0496c00db6b69b92c61ccc  ./check_orbit_record.py
+4580f3ee367f0edd857eba41bbc3ab11a62c84242657002261fe569e50daca95  ./dependencies/HC79-HC80.md
+d69df8c836cc713a474d8720531111a0aff0f96152638b2cc7e625d4f1bf4ab5  ./dependencies/schur-testing.tex.txt
+c7187bfd85b2a17bf961c100b0df4b5db40802d83f1e0d6c18e04ded7c21cd07  ./README.md
+37292ed0542f192e1a85bef687e32feac4bbad9dcda61100bf7012fac23a7eb0  ./SOURCE-BLOBS.tsv
+eee4e071b3ab29daab19d88da966ef35d45ae38b3614f29901762204077a2934  ./CHECKS.txt

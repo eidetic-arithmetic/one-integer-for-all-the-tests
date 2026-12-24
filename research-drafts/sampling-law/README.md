@@ -22,3 +22,7 @@ The sharpness example stores the entire matrix label, using unrestricted dimensi
 ## Source record
 
 See [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv). The mathematical statements, proof, and example in the main note are preserved; two proof links target the local excerpt, and an internal attribution link in the ternary example is omitted (the example itself is unchanged). The Fourier proof is a mathematical-only excerpt. The checker is byte-identical to its original. The source revision is `20a36a5f8ab46c467188c760e1e5083ebbe077b6`. No operational data or trial transcripts are included.
+
+## Further sampling research
+
+[What should a success say about its time?](time-of-a-success/README.md) addresses the separate independent population-draw recovery experiment, including noisy time labels, menus and minimax sample counts. It has its own exact manuscript, source provenance, mathematical dependencies and verification checks.

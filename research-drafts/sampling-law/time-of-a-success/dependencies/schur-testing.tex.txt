@@ -1,0 +1,54 @@
+\begin{theorem}[Sharp sample and amplitude scales]\label{th:sample-sharp}
+For every fixed $0<\delta_0<1/2$, the minimax number of independent
+labeled samples required to recover $n$ bits on $K_t$ with error
+at most $0<\delta\le\delta_0$ is
+\begin{equation}\label{eq:minimax}
+                \Theta\!\left(\mu_n^{-1}\log(1/\delta)\right).
+\end{equation}
+For an arbitrary amplitude record $z$ with
+$\|z-\sqrt p\|_2\le\eps$, the sharp worst-case order of the
+admissible error for the same task is $\sqrt{\mu_n}$.
+The constants may depend on the fixed family and $\delta_0$.
+In particular, $\log K=\Theta(n)$ at fixed confidence.
+\end{theorem}
+
+\begin{proof}
+The upper sample bound follows from Theorem~\ref{th:sample-upper}
+and $m_n\ge l\mu_n$. For the lower bound choose a member
+minimizing $m_{n-1}$ and another input with the same first
+$n-1$ choices but opposite next bit. Write
+\[
+ \rho=\sum_v\sqrt{p_vq_v}=1-\HH(p,q)^2/2.
+\]
+The affinity of the product distributions is $\rho^K$.
+Cauchy--Schwarz applied to
+$|\sqrt P-\sqrt Q|(\sqrt P+\sqrt Q)$ gives
+\[
+ \TV(P,Q)\le\sqrt{1-\left(\sum\sqrt{PQ}\right)^2}.
+\]
+Thus the equal-prior testing error from $K$ samples is at least
+$(1-\sqrt{1-\rho^{2K}})/2$. Error at most $\delta$ on both
+inputs requires
+\begin{equation}\label{eq:testing}
+ K\ge
+ \frac{\log(1/[4\delta(1-\delta)])}{-2\log\rho}.
+\end{equation}
+For large $n$, \eqref{eq:prefix-geometry} gives
+$-2\log\rho\le C\mu_n$. This proves the lower bound; changing
+constants handles finitely many small depths.
+
+For amplitude data an absent leaf has $|z_{j^*}|\le\eps$, while
+a present leaf of mass $\lambda$ has
+$z_{j^*}\ge\sqrt\lambda-\eps$. Thresholding at $\eps$ is
+correct when $\lambda>4\eps^2$. Within the bounded spatial
+interval containing the first $n$ gaps, their required leaves
+have mass at least $c\mu_n$. Take the $n$ smallest retained
+leaf positions beyond the anchor; later retained leaves cannot
+displace them. This proves sufficiency. The two
+inputs used above have distance at most $C\sqrt{\mu_n}$;
+their midpoint is a common noisy amplitude record at half that
+distance. This proves necessity up to constants. Allowing only
+normalized records changes constants, not the order. Finally
+$c l^{n-1}\le\mu_n\le C h^{n-1}$ gives the exponential
+sample order.
+\end{proof}
