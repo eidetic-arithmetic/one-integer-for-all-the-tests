@@ -1,0 +1,396 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\U}{\mathcal U}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\diff}{\mathbin{\backslash}}
+\setlength{\emergencystretch}{2em}
+\title{How many adverse records must we keep?\\[3pt]
+\large Certificates of failure with doubtful observations and exceptions}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Mathematical excerpt from the companion paper. Only the exact-certificate
+bound (Theorem 1.1) and its proof are included here.
+\end{abstract}
+
+\section{A decision from one report}
+
+Suppose an unfinished argument is given a first reading. Someone
+grades that attempt. Can we use the grade to choose which of several
+written answers should take its place? On a disputed grade we may
+want a rule that works whichever opinion we receive. We may also
+want our negative conclusion to survive correction of a few entire
+records. These are two different kinds of uncertainty.
+
+Let $X$ be a finite set of tasks and $I$ a set of $q$ possible
+reports. At report $i$ there are $r_i$ options, $1\le r_i\le r$.
+Write $F_{ia}\subseteq X$ for those tasks that can give report $i$
+and on which option $a$ then fails. A rule chooses one option
+$\sigma_i$ at each report. Define
+\begin{equation}\label{model}
+       C(\sigma)=\bigcup_i F_{i\sigma_i},\qquad
+       v(Y)=\min_\sigma |Y\cap C(\sigma)|\quad(Y\subseteq X).
+\end{equation}
+Each missed task is charged once, even if missed several ways.
+A task occurs at at most $b$ reports if it belongs to
+$\bigcup_a F_{ia}$ for at most $b$ indices $i$. Additional reports
+at which every option works can be ignored.
+
+The assertion $v(Y)\ge t$ means that even after any $t-1$
+arbitrary row corrections some failure is unavoidable. For necessity
+one may simply declare all the missed rows successful. Changes to a
+single shared premise affecting many rows must be priced accordingly.
+We use $t\ge1$. A certificate is a subset $Y$ with $v(Y)\ge t$.
+One is \emph{minimal} if deleting any task destroys the assertion.
+It then has $v(Y)=t$. We ask for the largest possible size
+$M(r,q,b,t)$ of a minimal certificate. This is also the least
+universal size guarantee for extracting a certificate, since we can
+always keep deleting and a minimal example allows no proper subset.
+
+\begin{theorem}\label{main}
+For positive integer parameters, each of $q\le2$, $r\le2$ and
+$b=1$ implies $M=rt$. For fixed $r\ge3$, uniformly in the other
+parameters,
+\begin{equation}\label{scale}
+ M(r,q,b,t)=\Theta_r\!\left(
+          t\min\{b,\ q^{(r-2)/(r-1)},\ t^{r-2}\}\right).
+\end{equation}
+All lower bounds in this theorem hold with the same $r$ options
+at every report, each task rejecting only one fixed option wherever
+it appears.
+\end{theorem}
+
+For example, with three replies the price is of order
+$t\min\{b,\sqrt q,t\}$. Many possible grades do little if each
+row can get only two of them. To force quadratic size requires both
+order $t$ reports on some rows and order $t^2$ distinct reports
+overall. A fixed complete account of which grades are possible is
+part of the hypothesis. No number of unsuccessful readers proves
+that a passage can never supply a proof.
+
+\subsection{Relation to tolerant Helly theorems}
+
+For each report choose a task from each $F_{ia}$ at that report
+when possible, and take their set as an edge. Do this in all ways.
+The resulting hypergraph has rank at most $r$. A set of tasks $C$
+meets every edge exactly when every report has some $F_{ia}$
+contained in $C$. Thus $v(X)$ is the minimum transversal size.
+The $q$ reports describe whole families of edges by products.
+
+The general reduction from a hereditary property with small
+obstructions to its version with exceptions is the tolerant Helly
+theorem of Montejano and Oliveros \cite[Theorem 1.2]{KL}. With no
+report bound, any rank-$r$ hypergraph can be encoded by giving one
+report to each edge and using singleton options. The maximum then
+equals the Erd\H os--Gallai number $\eta(r,t)$, the largest order
+of an edge-critical $r$-uniform hypergraph of transversal number
+$t$ without isolated vertices. Indeed shrink an obstruction family
+to an edge-minimal one of transversal number $t$. In a minimal
+certificate no vertex can disappear. Pad shorter edges to $r$ with
+private vertices, which preserves all transversal numbers on
+subfamilies by replacing private choices by original ones. Conversely
+removing any vertex of such a critical hypergraph removes a critical
+edge. Empty edges never arise in our reduction.
+
+Gy\'arf\'as, Lehel and Tuza \cite[Theorem 2]{GLT} obtained the
+order $t^{r-1}$ for fixed $r$. Their proof follows minimum
+transversals to see which points of an edge can be avoided. Bai
+\cite[Theorems 1.1 and 1.2]{Bai} gives the leading term
+$t^{r-1}/(r-1)!$ for fixed $r\ge3$ and an exact result for $r\ge4$
+and sufficiently large $t$. We need a different count because
+passing to individual edges can lose both $q$ and $b$. We follow
+successive minimum transversals but retain entire options. A random
+set certifies the first transversal it misses. This pays separately
+for the number of reports and the number of times an option can
+first become available.
+
+\section{When the price is exactly linear}\label{lin}
+
+Call the union of the failure sets of all optimal rules $U$,
+and suppose $v(X)=t$. A row is in $U$ just when its deletion lowers
+the value. Hence $U=X$ in a minimal certificate. We will bound $|U|$
+even without minimality. In all cases $rt$ is attained on one report
+with $r$ disjoint failure sets of size $t$.
+
+If $b=1$, the values of different reports add. At each report
+only the smallest options can occur in an optimum, so the bound
+$rt$ follows. The case $r=1$ is immediate.
+
+For $r=2$ remove first the forced singleton edges in the hypergraph
+description, deleting every edge they hit. We have paid for these
+tasks once. In the remaining graph on $n$ vertices, the complement
+of a minimum vertex cover is a maximum independent set, of size
+$\alpha$. For any nonempty collection of maximum independent sets,
+\[
+          \card{\bigcup A}+\card{\bigcap A}\ge2\alpha .
+\]
+To see this inductively, adjoining $A$ loses some vertices from
+the old intersection $D$. The independent set consisting of $D$
+and the portion of $A$ in the old union has size at most $\alpha$.
+Every vertex of $D$ coexists with each point of that union in some
+old set. Hence the new contribution to the union is at least
+$|D\diff A|$. The displayed inequality gives the bound $2(n-\alpha)$
+on the union of minimum covers. Adding the forced vertices proves
+$|U|\le2t$.
+
+For $q=2$ draw a bipartite graph of options. Join a pair when
+the union of their failure sets has size $t$. Discard isolated
+vertices. Cover the remaining $a$ and $b'$ vertices on the two
+sides by an inclusion-minimal set of $h$ edges. Each selected edge
+has an endpoint of degree one among the selected edges, since
+otherwise we could drop that edge. Thus each component of the
+cover is a star, possibly just one edge. Let $x,y$ be the least sizes
+of the participating options on the two sides. Then $x+y\ge t$
+since every pair is a rule. The selected edges cover $U$ by sets
+of size $t$. Within a star the center's tasks are common. Counting
+those once saves at least
+\[
+                  (h-a)x+(h-b')y\ge(h-\max(a,b'))t .
+\]
+Consequently $|U|\le rt$. A single report is already covered by
+the $b=1$ case.
+
+Three reports can behave differently. Use three core tasks. For
+each pair of them make a report with the two singleton options
+and $r-2$ private singletons. The value is two. Any two core
+tasks suffice, or choose one core and a private task at the
+opposite report. Every task occurs in an optimum, so $3r-3$
+tasks are necessary. This exceeds $2r$ for $r\ge4$. Here a core
+task may change the name of its forbidden option between reports.
+
+\section{Charging only the first use of an option}\label{upper}
+
+Suppose $v(X)=t$. List optimal failure sets $C_1,\dots,C_m$
+covering $U$ in any order, omitting any that add nothing.
+Each has size $t$. Just before $C_j$, $j>1$, write
+$Z=C_1\cup\cdots\cup C_{j-1}$, $C=C_j$, $h_j=|C\diff Z|$.
+At a report call an option old if $F_{ia}\subseteq Z$.
+There is always an old option since $C_1$ is present.
+
+Let $I_j$ consist of the reports for which no old option is
+contained in $C$. For each $i\in I_j$ there are
+$1\le k_{ji}\le r_i-1$ old options, and the sets
+\[
+              D_{jia}= F_{ia}\diff C\qquad(a\ \text{old})
+\]
+are nonempty. At least one more option becomes old at this step,
+since $C$ contains some option for every report. In particular
+the pair $(i,k_{ji})$ never recurs. Given any one old option
+$a_i$ at each $i\in I_j$,
+\begin{equation}\label{repair}
+               h_j\le\left|\bigcup_{i\in I_j}D_{ji a_i}\right| .
+\end{equation}
+Indeed $C\cap Z$ contains an option at all other reports, and
+adding the displayed union supplies the choices at $I_j$.
+This costs at least $t$ by minimality of the value.
+
+For each $i$ fix one option inside $C_1$. It stays old and
+can be used on the right of \eqref{repair} at most $r-1$ times.
+The sum of their sizes is at most $bt$. Thus
+\begin{equation}\label{freq}
+                       |U|\le [1+(r-1)b]t .
+\end{equation}
+
+\subsection{A marking argument}
+
+For fixed $j$, from each set $D_{jia}$ reserve $w_{ji}$ elements,
+the same number for all old options at that report. Reservations
+at different reports must be disjoint, but at the same report
+they can overlap. We can do this with integers satisfying
+\begin{equation}\label{reserve}
+ h_j\le\sum_{i\in I_j} k_{ji} w_{ji},
+             \qquad \sum_{i\in I_j} w_{ji}\le h_j .
+\end{equation}
+Process the reports in any order. Take the minimum remaining set
+size at that report, reserve that many in each, and remove their
+union from all later sets. At the end some whole original set at
+each report lies in the total reserved union. By \eqref{repair}
+the union has size at least $h_j$. This gives the first inequality.
+If necessary reduce the numbers and trim the reservations until
+their sum is $h_j$. The first inequality still holds since every
+$k_{ji}\ge1$. We only need the two inequalities after trimming.
+The original sets need no longer be covered.
+
+\begin{lemma}\label{mark}
+With these choices,
+\[
+               \sum_{j>1}\sum_{i\in I_j}
+                     (w_{ji}/(2t))^{k_{ji}}\le 6 .
+\]
+\end{lemma}
+
+\begin{proof}
+Mark each task of the original $X$ independently with probability
+$1/(t+1)$. Consider the event that $C_j$ is missed and for some
+$i\in I_j$ every old option at that report has a mark in its
+reservation. Fix this one $i$. For every $l<j$, let $a_l$ be the
+action at $i$ of the rule giving $C_l$. Then
+\[
+             F_{i a_l}\subseteq C_l\subseteq Z .
+\]
+So $a_l$ is old and the mark in its reservation lies in $C_l$.
+The event hits \emph{every} earlier $C_l$ while missing $C_j$.
+Thus the events for different $j$ are disjoint.
+
+The chance to miss $C_j$ is $(t/(t+1))^t\ge e^{-1}$.
+Reservations lie outside $C_j$. A set of size $w\le t$ is hit
+with probability at least $w/(t+w)\ge w/(2t)$ by Bernoulli's
+inequality. For several reservations at the same report,
+the chance of hitting all of them is at least the product, by
+positive association of increasing events. This last elementary
+inequality follows by conditioning on the last independent bit.
+Apply induction to two events and use that both conditional
+probabilities increase with the bit. Then iterate.
+
+At different reports the reserved unions are disjoint, so the
+chance to hit all reservations of at least one report is at least
+$1-e^{-z_j}$ where $z_j=\sum_i(w_{ji}/(2t))^{k_{ji}}$.
+By \eqref{reserve}, $z_j\le1/2$. Thus the event for $j$ has
+probability at least $z_j/(2e)$. Sum and use $2e<6$.
+\end{proof}
+
+Let $q_k$ be the number of reports with at least $k+1$ options.
+Each report contributes at most once to a fixed $k=k_{ji}$.
+By H\"older and Lemma~\ref{mark},
+\[
+ \sum_{j,i:\,k_{ji}=k}w_{ji}
+     \le 2t\,6^{1/k} q_k^{1-1/k}.
+\]
+Also the sum is at most $6(2t)^k$ by integrality.
+With empty terms omitted this gives the explicit bound
+\begin{equation}\label{q}
+ |U|\le t+\sum_{k=1}^{r-1} k
+        \min\{2t\,6^{1/k} q_k^{1-1/k},\,6(2t)^k\}.
+\end{equation}
+Together with \eqref{freq} it proves the upper estimate in
+Theorem~\ref{main}. The count retains the distribution of menu
+sizes. Even a huge number of binary menus contributes only $O(t)$.
+
+\subsection{An error exposed by checking the proof}
+
+One cannot generally replace $X$ by $U$ before starting.
+For example, take this array of failure sets, writing 15 for
+$\{1,5\}$ and similarly for other strings.
+\[
+\begin{array}{c|ccc}
+\text{report}&A&B&C\\ \hline
+1&15&3&4\\
+2&0&3&4\\
+3&4&2&012\\
+4&05&13&2
+\end{array}
+\]
+The only optimal sets are $23$ and $24$. Yet on $\{2,3,4\}$
+the rule $AABA$ misses only task 2. Each deleted row was
+individually dispensable. Deleting all of them at once opened
+a new possibility. It is essential in \eqref{repair} that we
+still pay for using rows outside the union. Once the reservations
+are made, the marks outside $U$ play no role in Lemma~\ref{mark}.
+
+
+\section{A lower bound with the same replies everywhere}\label{lower}
+
+Set $p=r-1\ge2$. Use an $r$-partite $r$-uniform hypergraph with
+the tasks as vertices and one report per edge. A task forbids its
+own part as the reply. Thus the options are the singleton vertices
+of an edge, and a set of tasks pays for a rule exactly when it
+covers the edges, possibly with unnecessary vertices included.
+We will construct a hypergraph with
+\begin{align}
+ v(X)&=2p(n-1)+1,\qquad |U|\ge n^p, \notag\\
+ q&=n^p+p(4n-5),\qquad b\le n^{p-1}+2,\quad n\ge2 .
+                                                    \label{example}
+\end{align}
+Unlike the complete construction attaching one new vertex to
+every $(r-1)$-subset \cite[Remark 1]{GLT}, every edge here must
+use distinct parts. We first make a group in one part behave
+as if at most one member could be kept without an extra expense.
+
+\subsection{A chain with one free position}
+
+An edge written $(u,v)$ means that its two specified vertices
+are in different parts. Fill each remaining part by a fresh
+private vertex, different at every edge. Thus neglecting both
+endpoints costs one. In a group take $n$ vertices $x_1,\ldots,x_n$
+in a single part. For $1\le i<n$ use vertices $z_i,w_i$ in two
+other parts respectively, distinct from one another. Take the edges
+\[
+ (z_i,w_i),\quad (x_i,z_i),\quad (x_{i+1},w_i)\quad(1\le i<n),
+ \qquad (w_i,z_{i+1})\quad(1\le i<n-1).
+\]
+To pay for a task means to include it in the cover. With every
+$x_i$ paid, the least cost is $2n-1$, paying also one member
+of each flag pair $(z_i,w_i)$, for instance all $z_i$.
+If any nonempty set of $x_i$ is unpaid the least cost is $2n-2$.
+
+Indeed pay for the other $x_i$, and allow one unit per flag
+pair to cover its edge. Between successive unpaid positions
+$a<b$ one extra unit is needed. Without it, $z_a$ and $w_{b-1}$
+must be paid to avoid leaving exposed ends. The intervening
+edges propagate payment of $z_i$ to payment of $z_{i+1}$.
+One member per pair cannot suffice. This argument also covers
+$a+1=b$ and the intervals of flag indices $[a,b)$ are disjoint.
+If an internal flag edge used its private vertex, replace that
+vertex by one of the two flags at no extra cost before arguing.
+With $s$ unpaid positions the lower bound is therefore
+$(n-s)+(n-1)+(s-1)=2n-2$. For equality put $w_i$ before the first
+unpaid position and $z_i$ thereafter. Pay a private vertex on
+$(x_j,w_{j-1})$ for every later unpaid $x_j$.
+
+\subsection{Make each tuple indispensable}
+
+Use $p$ disjoint such groups with their $x$'s in distinct parts.
+For every tuple with one $x$ from each group add a full edge on
+those vertices and a new private vertex in the last part.
+The chains together cost at least $2p(n-1)$. To achieve this cost
+at least one position must be unpaid in every group, exposing
+at least one tuple. Thus one further unit is necessary. Leave
+exactly the positions of a desired tuple unpaid in the groups.
+Only its private vertex must now be paid in addition. This proves
+that each of the $n^p$ private vertices belongs to an optimum.
+Counting edges and incidences gives \eqref{example}.
+
+Take a positive integer $d$ and replace every task by $d$ identical
+copies at the same reports. The cost and every optimal failure set
+scale by $d$. For additional integer cost $s\ge0$, add $s$ fresh
+tasks to each of the $r$ options at a single existing report, with
+separate tasks for different options. Every rule pays exactly
+$s$ more. Every previously necessary row remains necessary.
+Take $d=\lfloor t/(2p(n-1)+1)\rfloor$ when this is positive and
+use the remainder for $s$. One may now delete rows one at a time
+while preserving the threshold. Each private copy survives because
+it already lies in an optimal failure set and deleting it would
+lower the value even on the full family.
+
+Choose $n$ a sufficiently small constant times
+$\min(t,b^{1/(p-1)},q^{1/p})$, rounded down. This respects all
+bounds in \eqref{example}. When the minimum is bounded in terms
+of $r$, the one-report example suffices. Otherwise $d n^p$
+is at least a constant times $t n^{p-1}$. This proves the lower
+bound in \eqref{scale}.
+
+
+\begin{thebibliography}{9}
+\bibitem{ABPS} A. Abu-Khazneh, J. Bar\'at, A. Pokrovskiy and
+T. Szab\'o, \href{https://arxiv.org/abs/1605.06361}{A family of
+extremal hypergraphs for Ryser's conjecture}.
+\bibitem{Bai} X. Bai, \href{https://www.alphaxiv.org/abs/2612.order-of-tau-critical-r-uniform-hypergraphs.pdf}{The order of $\tau$-critical $r$-uniform hypergraphs},
+22 December 2026, Theorems 1.1 and 1.2.
+\bibitem{GLT} A. Gy\'arf\'as, J. Lehel and Zs. Tuza,
+\href{https://users.renyi.hu/~gyarfas/Cikkek/15_GyarfasLehelTuza_UpperBoundOnTheOrderofTauCriticalHypergraphs.pdf}{Upper bound on the order of $\tau$-critical hypergraphs},
+Journal of Combinatorial Theory B 33 (1982), Remark 1 and Theorem 2.
+\bibitem{KL} M. Kim and A. Lew, \href{https://arxiv.org/pdf/2109.03030}{Leray numbers of tolerance complexes},
+Theorem 1.2, reporting L. Montejano and D. Oliveros, Tolerance in
+Helly-type theorems, Theorem 1.1.
+\end{thebibliography}
+\end{document}

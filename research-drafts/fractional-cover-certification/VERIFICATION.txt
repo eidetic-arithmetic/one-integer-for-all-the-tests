@@ -1,0 +1,39 @@
+Fresh default mathematical replay (assertions enabled): exit 0.
+
+== fiber_check.py ==
+certified margins 0.8221477604255939 0.090527665317079
+sign vectors 4 live 4 checks 0
+sign vectors 16 live 8 checks 1
+sign vectors 256 live 16 checks 15
+linear forms 16 dimension 256
+linear forms 32 dimension 320
+linear forms 64 dimension 384
+triangle gadget 216
+
+== fraction_check.py ==
+hypergraphs {'games': 16522, 'rule': 24371, 'rounds': 6787, 'longest': 2, 'evidence': 41192, 'excused': 42, 'recharged': 0}
+tables {'games': 800, 'evidence': 2370, 'rounds': 1859, 'longest': 9, 'rule': 1842, 'excused': 1291, 'recharged': 996, 'wide': 24}
+copies {'games': 29, 'rounds': 268, 'max batch': 4}
+cube 944 projections, 512 private rows, cost 216
+
+== fiber_check.py --lp ==
+NumPy 2.3.5, SciPy 1.17.0; exit 0. All 15 finite LPs passed.
+16 0.258 0.092780565 0.81195165 0.089708895
+16 0.259 0.091548965 0.81195165 0.090527665
+16 0.260 0.090317364 0.81195165 0.091351351
+28 0.258 0.091979673 0.81902154 0.089708895
+28 0.259 0.090758704 0.81902154 0.090527665
+28 0.260 0.089537735 0.81902154 0.091351351
+51 0.258 0.091592690 0.82248194 0.089708895
+51 0.259 0.090376858 0.82248194 0.090527665
+51 0.260 0.089161025 0.82248194 0.091351351
+64 0.258 0.091667953 0.82180665 0.089708895
+64 0.259 0.090451122 0.82180665 0.090527665
+64 0.260 0.089234291 0.82180665 0.091351351
+103 0.258 0.091593943 0.82247069 0.089708895
+103 0.259 0.090378094 0.82247069 0.090527665
+103 0.260 0.089162245 0.82247069 0.091351351
+
+The preceding check is diagnostic, not a proof of the measure theorem or any asymptotic rate. Default checks verified only finite identities and examples.
+
+Mathematics-only PDFs rebuilt twice from the stated edited sources using pdfTeX 1.40.26, no undefined references in the final logs: keeping-a-fraction.pdf 8 pages, exact-certificate-excerpt.pdf 6 pages. Text extraction confirmed titles and excerpt scope.

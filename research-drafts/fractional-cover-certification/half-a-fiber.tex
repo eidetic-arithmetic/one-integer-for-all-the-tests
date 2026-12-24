@@ -1,0 +1,540 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\vol}{\mu}
+\newcommand{\core}{\mathcal V}
+\newcommand{\vect}[1]{\langle #1\rangle}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\tr}{\mathcal T}
+\newcommand{\Rea}{\operatorname{Re}}
+\setlength{\emergencystretch}{2em}
+\title{More than half a fiber\\[3pt]
+\large From dependent random variables to sum-free sets\\
+and the cost of certifying a minimum cover}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A measurable subset of a torus of density at least $0.259$
+either contains many additive triples or occupies more than half
+of sufficiently many fibers of one primitive character. The proof
+uses a sharp inequality for fractional sum-free functions obtained
+by coupling three random variables of prescribed marginal density.
+We use the result to force different nearly optimal choices of a
+cover to pay for different induced matchings. In rank three, keeping
+ninety per cent of a transversal number $t$ can require
+$t^{1+\Omega(1/\log\log t)}$ vertices. With maximum degree $b$
+the order is $tb$ over a growing range of $b$. For ordinary graphs
+we obtain an edge lower bound of the same form for preserving
+the minimum vertex cover number up to a fixed additive fraction of
+the order.
+\end{abstract}
+
+\section{A question about evidence}
+
+Suppose each possible report on an argument permits at most
+three replies. For each reply there is a known set of cases
+in which it fails. A choice of replies is charged for the union of
+its failures. Every choice fails on at least $t$ cases. How many
+cases must we retain to certify at least $9t/10$ failures?
+
+Take one failed case for each reply at a report and form an edge
+of those cases. Do this in every possible way, allowing repeated
+cases to coincide. A set meets every edge if and only if it
+contains the entire failure set of some reply at each report.
+Thus the cost is the transversal number $\tau$ of a hypergraph
+of rank at most three, and retaining cases means taking an induced
+subhypergraph. Even one report per edge with singleton failure sets
+suffices to express all hypergraphs of this rank without empty edges.
+We give bounds already for these singleton options.
+
+\begin{theorem}\label{retention}
+There are absolute $c,c'>0$ such that for all sufficiently large
+integers $t$ and all integers
+\[
+               1\le b\le \exp(c\log t/\log\log t)
+\]
+there is a hypergraph $H$ of rank at most three, maximum degree
+at most $b$ and $\tau(H)=t$ with the following property:
+\[
+            \tau(H[Y])\ge 0.9t\quad\Longrightarrow\quad
+                           |Y|\ge c'tb .
+\]
+\end{theorem}
+
+This is sharp in $b$ in the indicated range. The $O(tb)$ upper
+bound holds even without slack and with sets in place of singletons
+if at most $b$ reports apply to each task \cite{exact}. For
+hypergraphs alone the bound follows at once by listing the at most
+$tb$ edges that meet an optimum. The unrestricted bound now exceeds
+$t$ times every fixed power of $\log t$. Our companion
+paper \cite{fraction} gives a universal upper bound $o(t^2)$ and
+an elementary lower bound $\Omega(t\log^2 t)$ from two Boolean cubes.
+
+\begin{theorem}\label{ordinary}
+For some absolute $c_1>0$ there are arbitrarily large simple
+graphs $G$ of order $n$ for which every spanning subgraph $J$
+satisfies
+\[
+       \tau(J)\ge \tau(G)-10^{-17}n\quad\Longrightarrow\quad
+       |E(J)|\ge n\exp(c_1\log n/\log\log n).
+\]
+\end{theorem}
+
+In Theorem~\ref{ordinary} the price counts edges. Induced
+\emph{vertices} in rank two obey a linear bound even for exact
+preservation. The small constant in this graph theorem pays for
+a separate reduction.
+
+The construction needed a way to ensure that the full system
+really costs more than every one of a long list of cheap
+alternatives. A density calculation on the circle supplied it.
+The threshold at which this works for ninety per cent is $7/27$.
+The difference between this number and $0.259$ matters.
+
+\section{What the numerical experiment asked}\label{experiment}
+
+Use Haar probability everywhere and $\T=\R/\Z$.
+For a function $0\le g\le1/2$ on $\T$, consider the inequalities
+\begin{equation}\label{constraints}
+              g(x)+g(y)+g(x+y)\le1.
+\end{equation}
+We want to bound the negative real part of its first Fourier
+coefficient at fixed mean $\alpha$. Averaging \eqref{constraints}
+at independent uniform arguments gives only $3\alpha\le1$.
+
+We solved the linear program on cyclic grids, counting every
+position in \eqref{constraints} even if two coincide. If the
+largest negative cosine coefficient is $B$, look at
+$(1/3-\alpha)/B$. At $\alpha=0.259$ we obtained
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Grid order&16&28&51&64&103\\
+\midrule
+$B$&.091549&.090759&.090377&.090451&.090378\\
+Ratio&.811952&.819022&.822482&.821807&.822471\\
+\bottomrule
+\end{tabular}
+\end{center}
+The comparison value needed for $B$ was
+$\alpha^2/(1-\alpha)=0.0905276\ldots$. The two smallest grids
+are on the wrong side. On the even grids the computed solution
+was affine in distance from zero. The limiting ratio suggested
+$\pi^2/12$. The calculations are reproducible with
+\texttt{python3 -B fiber\_check.py --lp}. No rounding or
+extrapolation from these grids is used in the proof.
+
+\begin{theorem}\label{mix}
+If $g\ge0$ is bounded, measurable and satisfies
+\eqref{constraints} almost everywhere, then for every nonzero
+integer $a$,
+\[
+     \int_{\T} g(x)\big(1-\tfrac{\pi^2}{12}\cos 2\pi ax\big)\,dx
+                 \le \tfrac13 .
+\]
+The cosine multiplier is best possible even under the extra cap
+$g\le1/2$. In fact for each $\alpha\in[1/4,1/3]$ the best
+upper bound on $-\Rea\widehat g(a)$ at mean $\alpha$ is
+$(4-12\alpha)/\pi^2$.
+\end{theorem}
+
+\begin{proof}
+Write $c_0=\pi^2/12$. On $[0,1]$ the density
+$1+c_0\cos\pi u$ is positive and decreasing. Its mean is
+$1/2-2c_0/\pi^2=1/3$. The monotone-density theorem of
+B.~Wang and R.~Wang \cite[Theorem 2.4]{WW}, including its
+boundary case, gives three variables $U_i$ of this very density
+whose sum is identically one.
+
+Put $V_i=(1-U_i)/2$. Their sum is again one. Give all three
+the same independent fair sign and reduce modulo one. Now
+the sum is zero in $\T$ and every marginal has density
+$1-c_0\cos 2\pi x$. Two variables and the negative of the third
+would already test \eqref{constraints} with exactly the desired
+weight if it held everywhere. The coupling could be singular,
+so we do one more operation.
+
+For $0<\eta<1$ take independent uniform $R_i$ on $[0,\eta]$,
+independent of the preceding variables, and add
+$R_i-R_{i+1}$ cyclically to the signed triple. The sum stays zero.
+Any two entries now have joint density at most $\eta^{-2}$
+by conditioning on the shared noise. Each marginal has density
+\begin{equation}\label{coeff}
+       1-c_\eta\cos 2\pi x,\qquad
+       c_\eta=c_0\left(\frac{\sin\pi\eta}{\pi\eta}\right)^2 .
+\end{equation}
+For frequency $a$, lift the first two variables independently and
+uniformly under multiplication by $a$ and set the third equal
+to minus their sum. Its lift too is uniform in the fiber. The same
+joint density bound holds and all three marginal cosines acquire
+frequency $a$. Use the first two and the negative of the third
+in \eqref{constraints}, then send $\eta$ to zero.
+
+For equality let $d(x)$ be distance to zero in the unit circle.
+Then $d(x)+d(y)+d(x+y)\le1$ by taking the three circular
+distances between $0,x,x+y$. They are bounded by the three
+consecutive gaps after ordering the points. The function
+$d(ax)$ has mean $1/4$ and cosine coefficient $-1/\pi^2$
+at $a$. Interpolating it with the constant $1/3$ gives the entire
+claimed segment.
+\end{proof}
+
+\section{A dense slice or many additive triples}\label{slice}
+
+For measurable $A\subseteq G=\T^m$ write $\alpha=\vol(A)$
+and
+\[
+   \tr(A)=\int_{G^2} \ind_A(x)\ind_A(y)\ind_A(x+y)\,dx\,dy .
+\]
+For a primitive integer vector $w$ let $g_w(t)$ be the density of
+$A$ in the fiber $w\cdot x=t$, measured with translated Haar
+probability on the kernel. Define
+\[
+             E_w=\int_{\T}(g_w(t)-1/2)_+\,dt.
+\]
+This measures the total excess, including the sizes of the sets
+of levels where it is positive. For every $v$ in the kernel
+$\vol(A\cap(A+v))\ge2E_w$ by inclusion-exclusion in each fiber.
+
+\begin{theorem}\label{density}
+Suppose $\alpha\ge259/1000$. Then either
+$\tr(A)>10^{-14}$ or some primitive $w$ has $E_w>10^{-5}$.
+If $\tr(A)=0$ and all $E_w=0$, then
+\begin{equation}\label{root}
+       \alpha+\frac{\pi^2}{12}\frac{\alpha^2}{1-\alpha}
+                         \le \frac13 .
+\end{equation}
+The positive root at equality is between $0.25892$ and $0.25893$.
+\end{theorem}
+
+The bound \eqref{root} is a consequence of the sharp functional
+inequality. We do not assert sharpness for sets.
+
+\begin{proof}
+We first prove for each primitive $w$, each integer $a\ne0$,
+and $0<\eta<1$,
+\begin{equation}\label{robust}
+ \alpha-c_\eta\Rea\widehat{\ind_A}(aw)
+ \le\frac13+\frac{2\sqrt{\tr(A)}}{3\eta}+2E_w .
+\end{equation}
+The group splits into the circle and the kernel of $w$ by a
+unimodular change of variables. In particular the kernel is
+connected. Put $g=g_w$, $f=\min(g,1/2)$ and fix levels $x,y,x+y$
+with corresponding clipped densities $u,v,z$. Write $T(x,y)$
+for the triple integral on the kernel with those three fibers.
+Then
+\begin{equation}\label{fiber}
+          (u+v+z-1)_+\le2\sqrt{T(x,y)} .
+\end{equation}
+Indeed if $e=u+v+z-1>0$ then $e\le\min(u,v,z)$.
+Apply the truncated convolution inequality on a compact connected
+abelian group \cite[Theorem 1.1]{Tao} to the first two
+\emph{actual} fibers, at level $e/2$. It gives an integral of
+the truncated convolution at least
+$(e/2)\min(u+v-e/2,1)$. Outside the third fiber at most
+$(e/2)(1-z)$ is lost. Since $u+v\le1$, the difference is
+$e^2/4$. This proves \eqref{fiber}, even for a trivial kernel.
+
+Now use the smoothed law in the proof of Theorem~\ref{mix}
+at frequency $a$. The expectation of $T(x,y)$ is at most
+$\eta^{-2}\tr(A)$. The weighted integral of the clipped-off
+part is at most $2E_w$. Averaging \eqref{fiber} gives
+\eqref{robust}. Passing to the primitive direction before lifting
+the frequency is essential. A general multiple can have a
+disconnected kernel.
+
+For $0<\alpha<1$, Parseval and the convolution identity give
+\[
+ \tr(A)=\alpha^3+\sum_{\xi\ne0}
+   |\widehat{\ind_A}(\xi)|^2\Rea\widehat{\ind_A}(\xi),
+ \qquad
+ \sum_{\xi\ne0}|\widehat{\ind_A}(\xi)|^2=\alpha(1-\alpha).
+\]
+Thus there is a nonzero frequency $\xi=aw$ with
+\begin{equation}\label{negative}
+      -\Rea\widehat{\ind_A}(\xi)\ge
+      \frac{\alpha^2}{1-\alpha}
+                      -\frac{\tr(A)}{\alpha(1-\alpha)} .
+\end{equation}
+This and \eqref{robust} prove \eqref{root} by letting
+$\eta\downarrow0$ when both errors vanish, with $\alpha=0$
+immediate. For the quantitative assertion assume all $E_w$
+are at most $10^{-5}$ and $\tr(A)\le10^{-14}$. Then
+$0.259\le\alpha\le0.50001$. At $\eta=1/100$,
+$c_\eta>0.822$ by $\sin x\ge x-x^3/6$ and
+$3.1415<\pi<22/7$. With $a_0=259/1000$ one has
+\[
+  a_0+0.822\left(\frac{a_0^2}{1-a_0}-6\cdot10^{-14}\right)
+                          >1/3+8\cdot10^{-5}.
+\]
+This is a lower bound for the left side of \eqref{robust} at
+\eqref{negative}. The right side is less than
+$1/3+3\cdot10^{-5}$, a contradiction.
+\end{proof}
+
+\section{Making every possible direction pay}\label{directions}
+
+A label will be a sign vector $u\in\{-1,1\}^m$ with first
+entry $+1$. It offers the large set
+\[
+            S_u=\{x:u\cdot x\in(1/3,2/3)\}.
+\]
+It contains no additive triple. We want many such alternatives.
+For each label we shall add pairs that prevent a set from
+occupying more than half of any of its fibers. These pairs must
+avoid lying in any \emph{other} alternative. We must also control
+all the directions that do not label an alternative.
+
+\begin{lemma}\label{labels}
+For all sufficiently large $m$ there is a binary linear subspace
+$C\subset\F_2^m$ of dimension $\lfloor m/64\rfloor$ with
+first bit zero, such that every nonzero member has weight between
+$m/3$ and $2m/3$. Consequently the $M=2^{\lfloor m/64\rfloor}$
+labels
+$\mathcal L=\{((-1)^{c_j})_{j=1}^m:c\in C\}$ satisfy
+$|u\cdot u'|\le m/3$ for distinct labels.
+\end{lemma}
+\begin{proof}
+Take a linear map out of the required dimension, with zero first
+coordinate and independent uniform linear forms elsewhere. For
+each fixed nonzero input the sum of the signs is one plus a sum
+of $m-1$ fair independent signs. The probability its magnitude
+exceeds $m/3$ is at most
+$2\exp(-(m/3-1)^2/(2(m-1)))$ by the exponential moment bound.
+The union bound works and also gives injectivity. Apply the weight
+condition to differences.
+\end{proof}
+
+Use all coordinates modulo one. A displacement $v$ is safe for
+a label $u$ if $u\cdot v\in[1/3,2/3]$. Then no two points of
+$S_u$ differ by $v$. Consider the following three families.
+\begin{enumerate}
+\item \emph{Coordinate displacements.} All $\theta e_j$ for
+ $1/3\le\theta\le2/3$ are safe for all labels. If an integer
+ vector $w$ has an entry $a$ with $|a|\ne1$, one of these
+ displacements lies in its kernel. Take $\theta=1/2$ for $a$
+ even and $(|a|-1)/(2|a|)$ for odd $|a|\ge3$.
+\item \emph{Parity displacements.} Take a basis of
+ $(C+\vect{\mathbf1})^\perp$ over $\F_2$, using $\mathbf1$
+ for the all-ones vector and angle brackets for its span.
+ Each basis vector $h$ has positive even weight. On its support
+ assign signs $r_j$ with sum $2\bmod 4$, taking zero elsewhere.
+ Use $v=r/4$. For $w_j=(-1)^{z_j}$ the integer $w\cdot r$ is
+ $2-2z\cdot h\bmod4$. Thus $v$ is safe for all labels, and every
+ sign vector other than a label or its negative vanishes on
+ at least one of these displacements.
+\item \emph{One displacement per label.} Put
+ \begin{equation}\label{shift}
+             v_u=e_1/2-u/(2m).
+ \end{equation}
+ Then $u\cdot v_u=0$ and every other label is safe by
+ Lemma~\ref{labels}. The translation has order $2m$ for $m\ge2$.
+\end{enumerate}
+
+This covers all nonzero integer vectors. The first two families
+will cost no private tasks. The third will be used only on a
+matching in each direction. Without the parity displacements we
+would have no reason to exclude concentrations on unrelated signs.
+
+\section{A finite construction}\label{finite}
+
+Take $L=12000m$ and use the $N=L^m$ half-open boxes of side
+$1/L$ partitioning $\T^m$ as core vertices. For each label $u$
+let $B_u$ be the set of boxes wholly inside $S_u$. The density
+of these boxes satisfies
+\begin{equation}\label{slice-cost}
+                   |B_u|/N\ge 1/3-m/L.
+\end{equation}
+Indeed the infimum of the linear form on a box before reduction
+modulo one is an integer multiple of $1/L$, uniformly distributed
+modulo one as the box varies. The length of the range is $m/L$.
+Both endpoints strict would cost one extra grid unit. At least one
+endpoint of each range is missing: the supremum is never attained
+since the first coefficient is positive. Thus infima strictly
+greater than $1/3$ and at most $2/3-m/L$ suffice, giving
+\eqref{slice-cost} exactly as stated.
+
+\paragraph{Pairs.}
+Add every pair of boxes containing two points differing by
+a coordinate displacement. There are at most $mL$ neighbors per
+box this way. Add the box pairs given by the parity displacements,
+which preserve the grid. These add at most $2m$ neighbors per box.
+No pair lies in any $B_u$.
+
+For each $u$, the translation $v_u$ permutes the boxes in orbits
+of length $2m$ because $L$ is a multiple of $2m$. On each orbit
+pair consecutive boxes in alternating order, giving a perfect
+matching $P_u$ on the core. It is harmless to keep the pairs also
+outside $B_u$. Only $P_u$ can have pairs inside $B_u$.
+For now keep each pair as a two-element edge.
+
+If $I$ is an independent set of boxes for all these pairs, let
+$A$ be their union in the torus. Then $E_w=0$ for every primitive
+$w$. For the first two families of displacements the set and its
+translate by the relevant kernel element are disjoint. For a
+label, exchange the two matched boxes by translating one by $v_u$
+and the other by $-v_u$. This involution preserves Haar measure
+on each $u$-fiber and sends $A$ off itself. The same holds for
+the opposite direction. These conclusions are statements about
+the full boxes, without replacing an integral by a grid value.
+
+\paragraph{Triples.}
+Independently $Q=10^{15}N$ times, take uniform independent
+$x,y\in\T^m$ and add the set of boxes of $x,y,x+y$. In each
+trial all three marginals are uniform. No resulting edge can be
+inside any $B_u$. A fixed independent family for the pairs of size
+at least $0.259N$ avoids all sampled triples with probability at most
+$\exp(-10N)$ by Theorem~\ref{density}. Even summing over all $2^N$
+families this tends to zero. The incident trial count at a fixed
+box is dominated by a binomial of mean $3\cdot10^{15}$. For
+all sufficiently large $m$, the probability that any count exceeds
+$M$ tends to zero, by the bound $N(3e\cdot10^{15}/M)^M$.
+Fix a sample satisfying both conclusions. Repetitions in an edge
+may be identified. We can keep repeated trials separately.
+
+Write $H_0$ for the resulting hypergraph on the core. In summary,
+\begin{equation}\label{gap}
+        \tau(H_0)>0.741N,\qquad
+        |\core\setminus B_u|\le(2/3+1/12000)N,\quad
+        \core=\{\text{core boxes}\}.
+\end{equation}
+Every edge in $B_u$ comes from its one designated matching.
+The constants give positive room even after reducing the full
+price to ninety per cent:
+\[
+       0.9\cdot0.741-2/3-1/12000=3/20000.
+\]
+
+\paragraph{Private evidence.}
+Append one fresh vertex to each pair of each $P_u$, making a
+triple. All other edges are unchanged. Write $H_1$ for this
+hypergraph. Each private vertex used in a transversal can be
+replaced by a core endpoint without increasing its size. Thus
+$t_0=\tau(H_1)=\tau(H_0)\le N$. The maximum degree of $H_1$
+is at most $2M+mL+2m\le3M$ for sufficiently large $m$.
+
+For any sample $Y$ the complement of $B_u$ in the core, together
+with all remaining private vertices of $P_u$, covers $H_1[Y]$
+after intersection with $Y$. Average over the labels to get
+\begin{equation}\label{average}
+         \tau(H_1[Y])\le(2/3+1/12000)N+|Y|/M .
+\end{equation}
+In particular preserving ninety per cent needs at least
+$3MN/20000$ vertices, in a system with $N+MN/2$ vertices.
+
+\paragraph{All large costs and the degree parameter.}
+For large $b$ choose $m$ a multiple of 64 with $3M\le b<6M$.
+We may assume $m$ is large enough for the preceding argument by
+setting a fixed lower cutoff on $b$. Since
+$m\le(64/\log 2)\log b$, taking the constant $c$ of
+Theorem~\ref{retention} sufficiently small ensures $N\le\sqrt t$
+for all large $t$ in the stated range. Take $l=\lfloor t/t_0\rfloor$
+disjoint copies and add $s=t-lt_0$ disjoint singleton edges.
+The value is exactly $t$ and the maximum degree is at most $b$.
+By additivity and \eqref{average}, any sample as in the theorem
+must satisfy
+\[
+                |Y|/M\ge (3/20000)lN -s/10 .
+\]
+Here $s\le\sqrt t$ and $lN\ge t-s$. This proves the order $tb$.
+For $b$ below the cutoff use $t$ disjoint singleton edges and
+reduce $c'$ once. This proves Theorem~\ref{retention}.
+
+\section{An edge lower bound for ordinary graphs}\label{graph}
+
+Return to $H_0$ on the core, before appending private vertices.
+Keep the pair edges. For each of the $Q$ trials with positions
+$(a,b,c)$ introduce a new triangle and connect its three vertices
+respectively to $a,b,c$. The formula works also with coincident
+positions. This gives a simple graph $G$ of order $n=N+3Q$.
+
+For fixed selected core vertices each triangle costs two if
+some position is selected, and three otherwise. In the former
+case one may leave out the vertex linked to a selected position.
+In the latter one must take all three. For a core choice meeting
+all the pair edges, one can repair each wholly missed triple at
+a cost of at most one core vertex. Conversely a cover of $H_0$
+meets all trials. Thus
+\[
+                 \tau(G)=2Q+\tau(H_0).
+\]
+For a spanning subgraph $J$, choose the core outside $B_u$ and
+one endpoint of every edge of $P_u$ within $B_u$ retained by $J$.
+Every trial already has a selected core position, so two vertices
+per triangle suffice. The edges of $P_u$ inside $B_u$ are in
+no other matching, since the other displacements are safe for $u$.
+Averaging gives
+\[
+       \tau(J)\le 2Q+(2/3+1/12000)N+|E(J)|/M .
+\]
+As $10^{-17}n<0.031N$, \eqref{gap} forces
+$|E(J)|>0.04MN$ under the hypothesis of
+Theorem~\ref{ordinary}. Now $\log n\sim m\log m$ and
+$\log M\sim m(\log 2)/64$. This proves that theorem.
+
+This conclusion concerns edge deletion with the ordinary unweighted
+vertex cover objective. It imposes no bound on computation. A
+matching-size guarantee on every induced bipartite subgraph
+addresses a different preservation question. Here even preserving
+the \emph{one} full-graph integral cover value to fixed additive
+accuracy can cost superlinearly many edges.
+
+\section{Which parts can be reused?}
+
+The triangle function in Section~\ref{experiment} determines the
+sharp multiplier for the fractional inequality. Its proof points
+back to a question in probability. Can one arrange the variables
+of integration to have specified marginal laws while keeping the
+identity that allows the proof to run? Merely changing the measure
+on each integral separately would break the identity.
+The small cyclic perturbation is needed too, as a statement valid
+almost everywhere need not hold on a chosen coupling.
+
+In Section~\ref{directions} a different issue arises. A long list
+of special linear forms gives many cheap covers. The analytic
+theorem can find a form quite outside this list. The coordinate
+and parity displacements keep that possibility from invalidating
+the argument. This is a general limitation on extracting a lower
+bound from a list of known successes.
+
+The precise density threshold in Theorem~\ref{density} is open
+here. So is the order of the largest necessary sample beyond the
+range of Theorem~\ref{retention}. The scale $\exp(\Omega(\log
+n/\log\log n))$ of the number of linear-sized induced matchings
+is familiar from the constructions in \cite[Chapter 4]{SR}.
+The further requirement in these problems is that all their
+endpoint sets be competitive choices for the same optimization.
+In a bipartite graph, for example, a single maximum matching
+already preserves the exact integral cover value.
+
+\begin{thebibliography}{9}
+\bibitem{exact} Jason Gray mathematics programme,
+\emph{How many adverse records must we keep?}, 2026.
+\bibitem{fraction} Jason Gray mathematics programme,
+\emph{How many failures prove ninety per cent of the loss?},
+2026, Theorems 1.1 and 3.1.
+\bibitem{SR} S.~Raskhodnikova,
+\href{https://cs-people.bu.edu/sofya/pubs/phd.pdf}{Property
+Testing: Theory and Applications}, PhD thesis, MIT, 2003.
+\bibitem{Tao} T.~Tao, \href{https://arxiv.org/abs/1711.04337}
+{An inverse theorem for an inequality of Kneser}, Theorem 1.1.
+\bibitem{WW} B.~Wang and R.~Wang,
+\href{https://sas.uwaterloo.ca/~wang/papers/2011Wang-Wang-JMVA.pdf}
+{The complete mixability and convex minimization problems with
+monotone marginal densities}, Theorem 2.4, J.\ Multivariate
+Anal.\ 102 (2011), 1344--1360.
+\end{thebibliography}
+\end{document}

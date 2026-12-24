@@ -1,0 +1,570 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,mathtools}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Qq}{\mathcal Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\diff}{\mathbin{\backslash}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ellog}{\operatorname{L}}
+\newcommand{\R}{\mathbb R}
+\setlength{\emergencystretch}{2em}
+\title{How many failures prove ninety per cent of the loss?\\[3pt]
+\large Ordered matchings on a set of unbounded size}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every choice rule for a disputed report fails on at least $t$ tasks.
+How few of the tasks can still force $(1-\epsilon)t$ failures?
+Equivalently, how small an induced subhypergraph preserves that
+fraction of the transversal number? For fixed rank $r\ge3$ and fixed
+$\epsilon>0$ the exact-certificate bound of order $t^{r-1}$
+drops by an unbounded factor. There is a corresponding saving in
+the number of possible reports. The key is an ordered matching
+bound in which the total number of vertices is unrestricted. Only
+the size of a cover used against earlier matchings is bounded.
+For three choices and ten per cent slack, even a constant times
+$t$ examples can be insufficient. We give a lower bound of order
+$t\log^2 t$.
+\end{abstract}
+
+\section{Which evidence survives deletion?}\label{intro}
+
+A paper has a gap. A colleague reports where it might be. You
+have a choice of next steps for each possible report. If the same
+problem can elicit several reports, count it as a failure whenever
+one of those reports can lead you astray. In a finite comparison
+we know the outcomes of the alternatives. In open research one
+unsuccessful attempt never rules out an unforeseen correct argument.
+
+Formally there are $q\ge1$ reports and at most $r$ options at each,
+at least one. Option $a$ at report $i$ fails on the tasks
+$F_{ia}\subseteq X$, with $X$ finite. For a rule $\sigma$ and a
+restriction to tasks $Y$ put
+\[
+    C(\sigma)=\bigcup_i F_{i\sigma_i},\qquad
+    v(Y)=\min_\sigma |Y\cap C(\sigma)|.
+\]
+One task costs one however many times it fails. The parameter $b$
+bounds the number of reports in which one task occurs. A report
+supplies an edge by taking one task from each option's failure set
+and forgetting repetitions. A set meets every edge if and only if
+it includes a whole option at each report. In particular $v(Y)$
+is the transversal number of the hypergraph \emph{induced} on $Y$.
+Every hypergraph with nonempty edges of size at most $r$ occurs
+by making one report per edge and taking singleton options.
+
+Write $\ellog_j(x)$ for $j$ iterations of $u\mapsto
+\max(1,\log_2 u)$, starting from $x\ge1$. We give a bound for a
+particular way of collecting the evidence. The repeated logarithm is
+used to state an asymptotic saving. Its constants are large.
+
+\begin{theorem}\label{main}
+Fix $r=k+1\ge3$ and $0<\epsilon<1$. Suppose $v(X)\ge t\ge1$ with
+$t$ integral. There is a set $Y$ with $v(Y)\ge(1-\epsilon)t$ and
+\begin{equation}\label{target}
+  |Y|\le C t\min\left\{ b,\,
+  \frac{t^{k-1}}{\ellog_j(t)},\,
+  \frac{q^{(k-1)/k}}{\ellog_j(q)^{1/k}}\right\}
+\end{equation}
+for some $C,j$ depending only on $k,\epsilon$.
+For fixed $k$ the number of iterations $j$ can be taken polynomial
+in $1/\epsilon$.
+\end{theorem}
+
+Without the slack the answer is of order
+$t\min\{b,t^{k-1},q^{(k-1)/k}\}$ by \cite[Theorem 1.1]{exact}.
+The theorem saves an unbounded factor in the two terms that come
+from counting combinations. For $r=2$ the exact bound is $2t$.
+In that case $2\lceil(1-\epsilon)t\rceil$ suffices and is attained
+by disjoint pairs.
+
+\begin{theorem}\label{obstruct}
+For all sufficiently large $t$ there are three-option tables of
+value $t$ for which any $Y$ with $v(Y)\ge 9t/10$ has
+$|Y|\ge c t\log^2 t$. One can take all options to be singletons.
+\end{theorem}
+
+We first describe the obstruction. Then we prove the upper bound,
+including the reason the total size of the ambient set can be left
+out. The two arguments meet in an ordered version of the
+Ruzsa--Szemer\'edi problem.
+
+\section{Many different ways to be almost right}\label{cube}
+
+Let $d\ge4$ and let the core consist of the $N=2^{2d}$ ordered
+pairs of subsets of $[d]$. Add as edges all lists of three core
+vertices with empty intersection in \emph{some} coordinate.
+Repetition is allowed and the resulting edge is a set.
+For each $i,j\in[d]$ the set
+\[
+      S_{ij}=\{(A,B):i\in A,\ j\in B\}
+\]
+has size $N/4$ and contains no such edge. On $S_{ij}$ pair each
+vertex with
+\[
+       (([d]\diff A)\cup\{i\},\;([d]\diff B)\cup\{j\}).
+\]
+This is a perfect matching. No pair of this matching is inside a
+different $S_{uv}$, since its two coordinate intersections are
+exactly $\{i\},\{j\}$. Append a \emph{different private vertex}
+to every matching edge, and include these triples. The matching
+idea is related to the cube constructions in
+\cite[Lemmas 4.6 and 4.7]{SR}. Private coordinates also appear in
+the inverse table construction of \cite{inverse}.
+
+For the full transversal number we can suppress the private
+vertices, turning the triples back into pairs. Any use of a
+private vertex can be replaced by an endpoint. The largest
+independent set on the core with these pairs has size precisely
+$5N/32$. Indeed each coordinate projection is three-wise
+intersecting. Each has density at most $1/2$ by complementation.
+If a projection has no common point, its density is at most
+$5/16$ by Brace and Daykin \cite{BD}. The product bound gives
+$5N/32$. If both have a common point the set is in some $S_{ij}$,
+where the matching leaves at most $N/8$. For equality require
+at least three of the first four elements in the first coordinate
+and the element 1 in the second. The first projection has all
+pair intersections of size at least two, so no matching pair
+occurs.
+
+The full cost is therefore $t_0=27N/32$. For a sample $Y$, use as
+cover the core outside $S_{ij}$ and those private vertices of
+matching $ij$ still present. If the latter number is $a_{ij}$,
+\[
+                   v(Y)\le 3N/4 + a_{ij}.
+\]
+In particular ninety per cent of $t_0$ requires at least
+$3N/320$ private vertices \emph{in each matching}. This accounts
+for the square of the logarithm. Here is where the other triples
+are essential. Merely constructing the induced matchings would
+give the cheap covers without the lower bound on the full price.
+
+To get every large $t$, take $d$ maximal with $t_0\le t/100$,
+take $\lfloor t/t_0\rfloor$ disjoint copies and make up the
+remainder with singleton edges. Their values add. Choosing a
+uniform matching separately in each copy gives
+\[
+          v(Y)\le (8/9)t + t/900 + |Y|/d^2 .
+\]
+This proves Theorem~\ref{obstruct}. The same construction works
+for any fixed retained fraction greater than $8/9$, by making the
+remainder sufficiently small. With $s$ independent coordinates the
+slice has density $p=2^{-s}$ and the largest independent core
+has density $5p/8$. The lower bound becomes $\Omega_s(t\log^s t)$
+for retained fractions above $(1-p)/(1-5p/8)$. Repeating a
+singleton option lets us use exactly three replies at every report.
+
+\section{Covering the earlier matchings}\label{ordered}
+
+We work on an arbitrary finite set $V$. In round $i$ a set $D_i$
+of at most $n$ vertices is paid for. The round also supplies a
+matching $M_i$ of at least $\beta n$ nonempty sets of size at most
+$k$, all disjoint from $D_i$. We require
+\[
+  D_i\text{ meets every member of every }M_l\text{ for }l<i .
+\]
+Here $0<\beta\le1$ is fixed. The point of allowing unrestricted
+$V$ is that each failed attempt to compress can bring new tasks
+into view.
+
+\begin{theorem}\label{orderedthm}
+For $k\ge2$ the number $m$ of rounds satisfies
+\[
+             m=O_{k,\beta}(n^{k-1}/\ellog_j(n)),
+   \qquad j\le (C_k/\beta)^{C_k}.
+\]
+The same conclusion holds if, in each round, at most $n$ earlier
+members in total can escape its payment. Count occurrences, including
+any repetitions in different rounds.
+\end{theorem}
+
+In the graph case on $n$ vertices, paying for the complement of
+the current endpoints gives the prefix convention for ordered
+induced matchings. Behnezhad and Ghafari \cite[Theorem 2]{BG}
+prove the repeated-log bound in that setting.
+Here the sets $D_i$ can be much smaller than those complements.
+The proof below uses an energy increment on the \emph{time}
+coordinate. The other coordinate can have unbounded total measure.
+
+\subsection{Two reductions}
+
+To remove exceptions, sample each round independently with
+probability $p=\beta/8$. Whenever a sampled round misses an
+earlier sampled member, discard the earlier member. The expected
+number discarded is at most $p^2mn$. Discard a sampled round
+if it loses more than half its members. The expected number left
+is at least $pm-2p^2m/\beta$. Thus we retain a constant fraction
+with no exceptions and matching sizes at least $\beta n/2$.
+
+Next restrict to a common size $s\le k$ of the members, losing
+at most a factor $k$ in both number of rounds and matching
+size. Indeed at each round a most frequent size accounts for at
+least a $1/k$ fraction, then take a most frequent choice across
+rounds. Trim each remaining matching to the same size $h\ge c n$,
+where $c$ depends only on $k,\beta$ and is at least $\beta/(2k)$.
+In what follows $m$ counts these remaining rounds.
+
+\begin{lemma}\label{codeg}
+For $1\le a\le s$ a fixed $a$-set belongs to at most
+$\binom{n+s-a}{s-a}$ members. There are at most
+$\binom{n+s-1}{s-1}$ rounds containing any one vertex.
+\end{lemma}
+\begin{proof}
+At most one member containing the fixed set occurs at each time.
+Remove the fixed set from all these members. The resulting
+$(s-a)$-sets are each disjoint from their own payment but meet
+every later payment, which must avoid the fixed set. Pad payments
+to size $n$ with fresh symbols. Assign general-position real vectors
+in dimension $n+s-a$ to all symbols, for instance on the moment
+curve. The exterior products for the reduced members are linearly
+independent in degree $s-a$. Wedge a dependence with the payment
+at the last time with nonzero coefficient. Every earlier product
+vanishes and the last one survives. This is the skew set-pairs
+argument. The second assertion uses $a=1$.
+\end{proof}
+
+In fact $m=O_{k,c}(n^{s-1})$ since all earlier members meet the
+last payment, which has size at most $n$, and there are $h\ge cn$
+members per round. This suffices if $s<k$. Henceforth $s=k$.
+
+\subsection{The two measures}
+
+Take time uniform on $[m]$ and give each vertex mass $1/n$ under
+a measure $\mu$. Let $D(x,i)=\ind_{x\in D_i}$. Each time column
+has both $L^1(\mu)$ norm and squared $L^2(\mu)$ norm at most one.
+Choose a uniform time $I$, then a uniform member of $M_I$, ordering
+its vertices in any fixed way as $X_1,\ldots,X_k$. We will use
+three different bounds.
+\begin{enumerate}
+\item Each $D(X_a,I)$ vanishes.
+\item Given $I$, the density of each $X_a$ against $\mu$ is at
+most $1/c$ by disjointness.
+\item Without conditioning on $I$, \emph{every} nonempty subtuple
+of length $a$ has density against $\mu^a$ at most
+\begin{equation}\label{dens}
+        H=\max(1,C_k n^{k-1}/(cm)).
+\end{equation}
+Indeed divide the codegree bound by $mh$ and multiply by $n^a$.
+This last estimate holds for subprobabilities obtained by restricting
+$I$ to some set of times, without dividing by the probability of
+that set.
+\end{enumerate}
+If $J>I$, the product $\prod_{a=1}^k(1-D(X_a,J))$ is zero. We
+will show this is impossible when $m$ is too large compared with $H$.
+
+\subsection{A partition of time at two accuracies}
+
+For a partition $\Pp$ of the times, let $D_{\Pp}$ denote averaging
+within each time cell, separately at every vertex. The same column
+bounds hold after averaging. Write $\|R\|_{\rm op}$ for the norm
+of $f\mapsto\int R(x,i)f(x)\,d\mu(x)$ from vertex $L^2$ to time
+$L^2$, and $\|R\|_2$ for the product-space norm.
+
+\begin{lemma}\label{energy}
+Given $0<\rho<1$ and a positive decreasing tolerance $\eta(K)\le1$,
+there are partitions $\Pp,\Qq$ with $\Qq$ refining $\Pp$,
+$K=|\Pp|$, and
+\[
+     \|D_{\Qq}-D_{\Pp}\|_2\le\rho,\qquad
+     \|D-D_{\Qq}\|_{\rm op}\le\eta(K).
+\]
+Starting at 1, iterating $u\mapsto u\,2^{1+4/\eta(u)^4}$ at most
+$1+\lceil\rho^{-2}\rceil$ times bounds $K$.
+\end{lemma}
+\begin{proof}
+Start a fine partition at the current coarse partition, initially
+trivial. While the second bound fails, choose a unit vector $f$
+with $\|g\|_2>\eta(K)$ for $g=(D-D_{\Qq})f$. Its absolute value
+is at most two by the column bounds. Refine by its sign. The
+scalar product of the increment of the averaged kernel with
+$f(x)\operatorname{sgn}g(i)$ equals $\E|g|>\eta(K)^2/2$.
+Thus the squared norm of that increment exceeds $\eta(K)^4/4$.
+These increments are orthogonal and the total energy is at most one.
+When the second bound holds, either the first also holds or we
+restart with the fine partition as the new coarse one. Each restart
+spends more than $\rho^2$ energy.
+\end{proof}
+
+\subsection{The same edge a little later}\label{future}
+
+Set $\delta=c/(100k)$ and $\lambda=\delta^k$. Take
+\[
+      \rho=c\lambda/(100k),\qquad
+      \eta(K)=\frac{\lambda}{100 k2^k K\sqrt H}.
+\]
+In each coarse cell $B$ of size at least two let $B^-$ consist
+of its first $\lfloor|B|/2\rfloor$ times and $B^+$ of the rest.
+Keep only draws with $I\in B^-$ for some such $B$, without
+renormalizing the probability. Then draw $J$ uniformly in $B^+$.
+For a kernel $U$ in $[0,1]$ put
+\[
+            T(U)=\E\prod_{a=1}^k(1-U(X_a,J))
+\]
+under this subprobability. We know $T(D)=0$. Suppose $m\ge 4K$,
+so the mass retained is at least $1/4$.
+
+For any $a$ the original probability of
+$D_{\Pp}(X_a,I)>1-\delta$ is at most
+\[
+   c^{-1}\int\E_i (1-D(x,i))
+                  \ind_{\{D_{\Pp}(x,i)>1-\delta\}}\,d\mu(x)
+       \le \frac{\delta}{c(1-\delta)}.
+\]
+Indeed average the first factor on each cell and use
+$\int D_{\Pp}(\cdot,i)\,d\mu\le1$.
+Since $I,J$ are in the same cell, it follows that
+$T(D_{\Pp})\ge\lambda/5$.
+The marginal of $J$ is dominated by the original uniform law and
+conditional on $J$ the one-vertex densities are still at most
+$1/c$. By telescoping and Cauchy--Schwarz,
+\[
+     |T(D_{\Pp})-T(D_{\Qq})|\le k\rho/\sqrt c .
+\]
+For clarity, the density of $(X_a,J)$ has integral at most one
+and supremum at most $1/c$ for the product measure.
+
+The final replacement must allow dependence among the vertices.
+Expand the product by subsets and telescope each nonconstant
+monomial. Fix one replacement $R=D-D_{\Qq}$ and one cell $B$.
+Write $x$ for its vertex and $z$ for the other vertices of that
+monomial. The density $f_B(x,z)$ of their subtuple with
+$I\in B^-$ has sup norm at most $H$ by \eqref{dens} and mass at
+most $p_+=|B^+|/m$. The remaining product $W(z,J)$ uses only $D$
+and $D_{\Qq}$. For each $J$, its squared integral over $z$ is at
+most one, including the empty product. The absolute error for this
+cell is bounded by
+\begin{align*}
+  &\frac1{p_+}\left|\int \E_J\ind_{B^+}(J)
+      W(z,J)\bigg(\int R(x,J) f_B(x,z)\,d\mu(x)\bigg)
+             \,d\mu^{\otimes |z|}(z)\right|\\
+  &\hspace{12mm}\le
+    \frac{\sqrt{p_+}}{p_+}\,\|R\|_{\rm op}\,\|f_B\|_2
+    \le \eta(K)\sqrt H ,
+\end{align*}
+where the displayed expectation uses a fresh uniform time on all
+of $[m]$. This use of the densities of \emph{subtuples} is important
+when $\mu(V)$ is arbitrarily large. Summing gives
+$|T(D)-T(D_{\Qq})|\le k2^k K\eta(K)\sqrt H$. The two errors
+together are smaller than $\lambda/5$, a contradiction.
+
+Thus $m<4K$. For fixed $c,k$ the iteration in Lemma~\ref{energy}
+is bounded by at most $2+2\lceil\rho^{-2}\rceil$ iterated
+exponentials starting at $C_{c,k}(1+H)$, increasing the constant
+if necessary. Indeed a step is at most
+$2^{C_{c,k}H^2 u^4}$, and for $v\ge\max(u,H,C'_{c,k})$ this
+is at most $2^{2^v}$. If $m<\sqrt n$ the desired result is
+immediate. Otherwise applying one extra logarithm gives
+$\ellog_j(n)\le O_{c,k}(1+H)$ for a suitable $j$ of the stated
+order. Equation~\eqref{dens} and the elementary bound
+$m=O_{k,c}(n^{k-1})$ prove Theorem~\ref{orderedthm}.
+
+\section{Collecting the evidence}\label{extract}
+
+Here is a gap algorithm. Give it integers $1\le g\le t$. It returns
+either a set still forcing $g$ failures or a rule missing fewer
+than $t$ tasks on the full table. Both outcomes can be valid.
+When $v(X)\ge t$ only the first can occur. In Theorem~\ref{main}
+use $g=\lceil (1-\epsilon)t\rceil$.
+
+Pack disjoint edges greedily up to $t$. If we reach $t$, their
+union suffices. If we stop earlier the support meets every edge,
+so choose a rule with all its failures in this support. Return it
+if its cost is below $t$. Otherwise let $Y$ start at its failure
+set, a transversal of size at most $rt$. Repeat the following.
+\begin{enumerate}
+\item Find a rule $\sigma_j$ whose payment
+ $D_j=Y\cap C(\sigma_j)$ has size below $g$. If none exists,
+ return $Y$.
+\item Outside $D_j$ pack
+ \[
+             h=1+\lfloor(t-g)/r\rfloor
+ \]
+ disjoint edges. If the packing gets stuck earlier, its support
+ together with $D_j$ meets every edge and has size at most
+ $g-1+r(h-1)<t$. Choose and return a rule supported there.
+\item Add all vertices of the $h$ edges to $Y$.
+\end{enumerate}
+
+One can pack a single report at a time. At that report, while
+each option still has an unused task outside the payment, take
+one such task per option and mark the resulting set used. If an
+option becomes exhausted, the report needs no further consideration
+in this packing. Save the tuple with its repetitions. No expansion
+into a product of all choices is needed. The search in the first
+step may of course be expensive.
+
+Each packed tuple from report $i$ in step 2 has one distinguished
+entry, the task taken from $F_{i\sigma_j(i)}$. This entry must be
+new, since every old task in this set is in $D_j$. All distinguished
+entries are therefore different across rounds, and the process
+terminates. The tuple also meets the initial transversal. Delete
+the distinguished \emph{position}, retaining all other positions,
+and regard what remains as a set. It is nonempty and has size at
+most $k$. This gives $h$ disjoint sets outside $D_j$.
+
+Every later payment hits the whole tuple. If it misses what is
+left after deletion, it pays the distinguished task. At most $t$
+earlier sets in total can be missed this way in a round.
+Thus Theorem~\ref{orderedthm}, with $n=t$ and $h\ge\epsilon t/r$,
+bounds the number $m$ of completed enlargements by
+$O_{r,\epsilon}(t^{k-1}/\ellog_j(t))$. Each costs at most $rh$ rows.
+This gives the $t$ term of~\eqref{target}.
+
+\paragraph{Report frequency.}
+For each report choose a fixed option entirely inside the initial
+transversal. It contributes one entry to every tuple of that
+report. At a later use of the same distinguished option, the
+payment includes all its previous distinguished entries.
+Grouping by report and distinguished option, count only tuples
+of the \emph{last} round in each group. Their total number is
+at most $r$ times the sum of the sizes of the fixed options,
+hence at most $r^2bt$. To bound the total, we count a few more
+of the last rounds for each choice.
+
+\subsection{How much does a frequently reused report cost?}\label{repeat}
+
+Call the tuples from one report at one round a bundle. Write $w$
+for their number. A bundle has one distinguished option, and all
+$w$ entries in its corresponding position are new. At a later
+round using the same report and distinguished option the current
+payment contains all $w$ entries. Each earlier distinguished entry
+can be charged at most once to a particular later payment.
+Consequently
+\begin{equation}\label{reuse}
+       \sum_{\text{bundles }B} w(B)
+       \cdot\#\{\text{later uses of its report and distinguished option}\}
+       \le tm .
+\end{equation}
+Keep the last $L=\lceil8r/\epsilon\rceil$ bundles for each
+(report, distinguished option) pair, or all when fewer. By
+\eqref{reuse} the discarded weight is at most $tm/L\le hm/8$.
+The retained weight is at most $Lr^2bt$ by the fixed-option
+count. This proves the $b$ term. The retained bundles number
+at most $Lrq$, regardless of the number of rounds.
+
+\subsection{A second scale for the same obstruction}\label{sample}
+
+We can now thin the vertices for the purpose of bounding $m$.
+There is nothing to do if $m=0$. Otherwise take
+\[
+      p=\min\{1,Aq/(mt)\},\qquad n=\lceil 16pt\rceil ,
+\]
+where $A$ is a sufficiently large constant depending only on
+$r,\epsilon$. The argument will give a sequence as in
+Theorem~\ref{orderedthm} with a constant fraction of the $m$
+rounds and matchings of size $\Omega_{r,\epsilon}(n)$.
+If $p=1$ simply use the unthinned sequence already constructed.
+
+For $p<1$ put $B_0=512r$ and discard also all retained bundles
+with $w<B_0/p$. Their total weight is at most
+$LrqB_0/p\le hm/8$ for $A\ge 8 Lr^2B_0/\epsilon$.
+Thus at least half the rounds still have weight at least $h/2$.
+Sample every vertex independently with probability $p$,
+using the same sample in all rounds. The following two events
+hold simultaneously with probability at least $1/2$ at any
+particular such round.
+\begin{enumerate}
+\item The sampled payment has size at most $n$, by Markov's inequality.
+\item Bundles of total weight at least $h/4$ have at least
+ $pw/2$ sampled entries in \emph{every} position, using their own
+ weight $w$. Within a position the entries are distinct. For
+ each bundle the failure probability is at most
+ $4r/(pw)\le1/128$ by the variance bound and a union bound.
+ Apply Markov's inequality to the total weight that fails.
+\end{enumerate}
+Fix a sample with at least $m/4$ such rounds. Keep only those rounds.
+
+For each successful bundle form $\lfloor pw/(2r)\rfloor$
+disjoint tuples by recombination. Choose this many sampled entries
+in each position, successively avoiding every already used vertex.
+There are at least $pw/2$ candidates in each position, so this
+works even with overlaps. Different bundles in a round were
+disjoint to start with. Each recombined tuple is again an edge
+of that report. Its distinguished entry still belongs to the
+globally disjoint supply and the whole edge was already inside
+the sample of tasks collected by the algorithm after the original
+round. Thus every later sampled payment meets it. Deleting the
+distinguished entry gives the same exception count as before,
+now at most $n$. There are at least $ph/(16r)$ tuples per retained
+round. This is $\Omega_{r,\epsilon}(n)$ since a successful bundle
+has $pw\ge B_0$ and $w\le h\le t$.
+
+We conclude
+\[
+     m\le C_{r,\epsilon}\, n^{k-1}/\ellog_j(n),
+       \qquad n\le 1+16A q/m.
+\]
+The case $n$ bounded gives bounded $m$. Otherwise
+$m^k\ellog_j(n)=O_{r,\epsilon}(q^{k-1})$.
+If $m\le q^{(k-1)/(2k)}$ this already suffices. In the other
+case $n\gg_{r,\epsilon} q^{1/(2k)}$, so that
+$\ellog_j(n)\gg_{r,\epsilon}\ellog_j(q)$.
+This proves the remaining term of~\eqref{target} and completes
+the proof of Theorem~\ref{main}.
+
+\section{What to keep from a disagreement}
+
+The two extractions in this argument have different jobs.
+The algorithm keeps a set of actual tasks. The proof bounds its
+size by discarding rounds and even recombining examples
+\emph{inside the analysis}. No recombined judgment is needed in
+the returned set. Recombination works only because each option
+has its own failure set and all options at a report are tested
+against a single common payment. If a report names several actions
+that must use the same mathematical witness, a table of their
+separate outcomes cannot be substituted for the joint outcome.
+
+The independent
+checks in \texttt{fraction\_check.py} include every labelled
+hypergraph of rank at most three on one through four vertices.
+They also check the two-coordinate obstruction at $d=4$. Of the
+$65{,}536$ possible projection families, $944$ satisfy the triple
+condition and five are maximal. Inside each product of maximal
+projections the remaining pairs form a matching, possibly empty.
+The largest independent set has 40 vertices, giving value 216 on
+256 core tasks and 512 private ones.
+None of these finite computations establishes a universal
+asymptotic rate.
+
+The main quantitative gap is already present with three options.
+Is there a fixed positive slack for which a power of $t$ beyond
+linear is necessary? A large collection of induced matchings alone
+does not answer this. One must also make each of their endpoint
+sets a competitive alternative to an optimum. In the other
+direction, a bound for matchings solely in terms of the size of
+the ambient vertex set would leave a gap in the extraction.
+
+\begin{thebibliography}{9}
+\bibitem{BG}
+S.~Behnezhad and A.~Ghafari,
+\href{https://arxiv.org/abs/2404.06069}{Fully dynamic matching
+and ordered Ruzsa--Szemer\'edi graphs}, Theorem 2, 2024.
+\bibitem{BD}
+A.~Brace and D.~E.~Daykin,
+\href{https://doi.org/10.1017/S0004972700047067}{A finite set
+covering theorem}, Bull.\ Austral.\ Math.\ Soc.\ 5 (1971), 197--202.
+Apply the covering theorem to the complementary sets with $t=3$.
+\bibitem{inverse}
+J.~Gray, \emph{Eidetic Calculus of Methods}, \emph{Finding the
+selection problem inside a polynomial}, example after the inverse
+table theorem for unrestricted congruences, 2026.
+\bibitem{exact}
+Jason Gray mathematics programme, \emph{How many adverse records
+must we keep?}, companion paper in this directory, 2026.
+\bibitem{SR}
+S.~Raskhodnikova,
+\href{https://cs-people.bu.edu/sofya/pubs/phd.pdf}{Property
+Testing: Theory and Applications}, PhD thesis, MIT, 2003.
+\end{thebibliography}
+\end{document}
