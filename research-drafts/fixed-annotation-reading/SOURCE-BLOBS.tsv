@@ -10,3 +10,8 @@ safe-exits.tex	bc768749efa834cb8cc56cf73454da0acbcd8457	ops/repo-map-2026-12/reu
 safe-exits.pdf	bc768749efa834cb8cc56cf73454da0acbcd8457	ops/repo-map-2026-12/reusable-mathematics/continuations/safe-exits.pdf	15f93acfebcf8e452004d7c7937d949428bc171e
 profiles.py	bc768749efa834cb8cc56cf73454da0acbcd8457	ops/repo-map-2026-12/reusable-mathematics/continuations/profiles.py	a25f99a31c0516c567f0375dcb6c9b9ab64cadee
 exits.py	bc768749efa834cb8cc56cf73454da0acbcd8457	ops/repo-map-2026-12/reusable-mathematics/continuations/exits.py	97538e85bfc3983be153f3d01f326a2b93a5cfcd
+alphabet.tex	21c18ac2d9376eafd206db82a98bcc4a0b42fabb	ops/repo-map-2026-12/reusable-mathematics/continuations/alphabet.tex	63d1b89608dcf60f7363fac4c88492b26e51b5e9
+alphabet.pdf	21c18ac2d9376eafd206db82a98bcc4a0b42fabb	ops/repo-map-2026-12/reusable-mathematics/continuations/alphabet.pdf	d6d3001c17d5702d475b734faeab0ba9c2b9b561
+alphabet_check.py	21c18ac2d9376eafd206db82a98bcc4a0b42fabb	ops/repo-map-2026-12/reusable-mathematics/continuations/alphabet_check.py	212faad42f4f360006f1afb3bcc20a8a76da73de
+six.py	21c18ac2d9376eafd206db82a98bcc4a0b42fabb	ops/repo-map-2026-12/reusable-mathematics/continuations/six.py	a2d2497fc9fc30ef10d1a510325831042f71197e
+insertions.py	21c18ac2d9376eafd206db82a98bcc4a0b42fabb	ops/repo-map-2026-12/reusable-mathematics/continuations/insertions.py	91e4b321d84f7ac1db064d3593320e97cef1461a

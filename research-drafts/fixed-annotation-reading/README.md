@@ -35,3 +35,23 @@ For binary fixed annotations and four purchases from six pages, the new written 
 Run `python3 -B exits.py` in this directory with assertions enabled, using the existing unchanged `fixed.py` and the newly included `profiles.py`. The fresh exact replay completed successfully: all 134 six-page deletions, two five-page examples (37 and 26 tasks), 2,769 triple assignments and 59,387 top covers, the 21 initial prices and maximum weighted expression 2009, maximum incidence expression 6479 over the local checks, 271 signatures with minimum star slack 0, all eleven graph orbit rows, and the seven-page construction and both eight-page obstructions. The replay supports the finite certificates, not an independent review of all mathematical reasoning or Lean formalization.
 
 The exact PDF, TeX and checkers are identified in the updated provenance manifest. The earlier mathematical note and fixed-page paper referenced in the continuation are available alongside it; the surrounding private research operations and methodological logs are not included. The manuscript's observations on retrieval architecture describe a model and certificate conditions, not demonstrated real-world performance.
+
+## Continuation: How many symbols preserve every reading order?
+
+**Research draft, December 24, 2026.** [Manuscript PDF](alphabet.pdf) · [LaTeX source](alphabet.tex) · [Paired-exit checker](alphabet_check.py) · [Six-purchase certificate](six.py) · [Negative-case enumerator](insertions.py) · [Cited insertion criterion](adaptive-insertion-excerpt.md).
+
+For all sufficiently large purchase depths $d$, uniformly over **every** library size $n\ge d+1$, the draft obtains the full ordered-task count $M(n,d,q)=(n)_d$ with an alphabet of size $q=d/\mathrm e+O(d^{2/3}(\log d)^{1/3})$, against the counting lower bound $(d!)^{1/d}$. The construction must both recover purchase orders by unique deletion and guarantee a safe next page after every unexpected reply. It uses typed pages, two candidate escape pages, spacing between repeated letters, and a probabilistic common-prefix estimate. This is a written asymptotic proof, not a measured operating characteristic of an actual retrieval system. At small depth the separate insertion criterion proves that the *limiting* threshold first drops below depth at $a(6)=5$; exact finite-library attainment at six purchases with five symbols is still open in the manuscript.
+
+### Replay
+
+With Python 3.10+ and assertions enabled, run:
+
+```sh
+python3 -B insertions.py
+python3 -B six.py
+python3 -B alphabet_check.py
+```
+
+Fresh exact-script replays passed, with the unchanged `fixed.py` and the new `insertions.py` imported. The exhaustive negative checks give 5 third levels at three symbols, none extending through four; 208 at four symbols, 180 extending through four and none through five. The positive five-symbol certificate checks all 720 sixth-level gaps (274 with one choice, 331 with two, 109 with three and six with four). The paired-exit tests check depths 2–5 including repeated page types: all (6,20), (24,120), (120,840) and (720,6720) constructed tasks are indispensable in the corresponding two library sizes; the unpaired controls exhibit strict deficits. These finite replays support the local combinatorics, not independent verification of the asymptotic proof or Lean formalization.
+
+The exact PDF, TeX and three scripts are identified in the provenance manifest. The earlier `fixed-pages.tex` and `safe-exits.tex` are the exact cited versions already in this folder; the mathematical insertion excerpt supplies the cited later section without releasing surrounding private operations. Optional `six.py --find` requires OR-Tools and is not needed for verification. The published paper and tags are unchanged.

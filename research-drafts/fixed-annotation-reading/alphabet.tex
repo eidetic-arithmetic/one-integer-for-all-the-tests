@@ -1,0 +1,678 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[margin=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,booktabs,xcolor}
+\definecolor{sea}{HTML}{175962}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\U}{\mathcal U}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\setlength{\emergencystretch}{1.5em}
+\title[How many symbols preserve every reading order?]{How many symbols preserve every reading order?}
+\date{}
+\begin{document}
+\begin{abstract}
+A selector buys $d$ distinct pages in sequence, seeing on
+each a fixed symbol of the hidden task. The reader then sees
+the task and wins or loses on the unordered purchase set.
+A minimal obstruction to every selector has at most one task
+per ordered purchase. We show that the least alphabet
+attaining this bound is asymptotic to $d/\ee$,
+uniformly over every library size $n\ge d+1$. The additive error
+is $O(d^{2/3}(\log d)^{1/3})$. The lower bound counts
+words. The upper bound must also make the words extend
+online and provide a winning exit after every wrong reply.
+The construction counts shared initial segments of competing
+histories while reserving distinct symbols for recent choices.
+For six purchases we give a five-symbol insertion scheme,
+the first saving in the limiting problem.
+\end{abstract}
+\maketitle
+
+\section{Information fixed before reading}\label{s:intro}
+There are $n$ pages and a hidden task. Each task has a fixed
+answer in an alphabet of size $q$ on each page, and a collection
+of failing $d$-sets of pages. The selector chooses $d$ distinct
+pages, one by one, and may use all preceding answers. Only
+the final unordered set and the task matter for success.
+A family of tasks loses if no selector wins on all of them.
+Write $M(n,d,q)$ for the largest size of an inclusion-minimal
+losing family. All guarantees are worst case. We may even
+allow each task an arbitrary nonempty set of possible complete
+answer vectors, requiring success on every one.
+
+A failing task can stand for an unfinished argument. The
+selector must decide where to look using the information
+available so far. The reader at the end has the actual
+argument in hand. If deleting any one task permits a winning
+strategy, a test on smaller subfamilies cannot detect the
+obstruction. The number studied here is this worst necessary
+test size. It makes no assumption that the successful reading
+lists of real problems are known.
+
+Put $\fall nd=n(n-1)\cdots(n-d+1)$. The elementary bounds are
+\begin{equation}\label{bounds}
+            M(n,d,q)\le \min\{\fall nd,\binom nd q^d\}.
+\end{equation}
+The first bound holds even if the answers depend on the
+preceding purchases. For fixed answers, \cite[Theorem 3.1]{fixed}
+attains $\fall nd$ for $q=d\ge3$ and $n$ sufficiently large
+depending on $d$. We determine the leading alphabet cost.
+
+\begin{theorem}\label{t:main}
+For all sufficiently large $d$ and every $n\ge d+1$,
+\begin{equation}\label{main}
+ \left(d!\right)^{1/d}\le
+      \min\{q:M(n,d,q)=\fall nd\}
+     \le d/\ee+O\big(d^{2/3}(\log d)^{1/3}\big).
+\end{equation}
+The implied constant is absolute. With exactly $d$ pages
+one failing task suffices.
+\end{theorem}
+
+In particular the counting lower bound is asymptotically sharp
+even for exact equality in the first part of \eqref{bounds}.
+The limit of $M(n,d,q)/\binom nd$ as $n\to\infty$ exists
+by \cite[Theorem 2.1]{fixed}. Write $a(d)$ for the least $q$
+giving limit $d!$.
+
+\begin{corollary}\label{c:limit}
+One has
+\[
+      a(d)=d/\ee+O\big(d^{2/3}(\log d)^{1/3}\big).
+\]
+The first strict saving below $d$ occurs at $a(6)=5$.
+\end{corollary}
+
+The asymptotic part follows from Theorem~\ref{t:main},
+\eqref{bounds} and Stirling's formula.
+Section~\ref{s:six} gives the finite calculation at six.
+
+\subsection{Proof strategy}\label{s:strategy}
+Each ordering of a page set will produce a word on that set.
+Writing another symbol must leave all earlier ones untouched.
+We need two simultaneous properties.
+\begin{enumerate}
+\item In a word on $S$, just one page can be erased to leave
+a word of the construction on the remaining pages. This page
+was purchased last.
+\item For each word outside the construction on $S$, there is
+a page $i$ outside $S$ such that \emph{no} word on $S\cup\{i\}$
+restricts to it.
+\end{enumerate}
+The second requirement can fail even in a template with as
+many private words as possible, as in \cite[Section 3]{safe}.
+It is where the guarantee against \emph{all} other answers
+enters. The new estimates treat the requirements together.
+
+We make choices on a tree of orders. A short history near the
+end can branch very little when its visible symbols must
+agree with a specified word. At an earlier fork, each new
+path must pay for many fresh symbols to follow that word.
+Counting paths one at a time would pay repeatedly for their
+common beginning. We charge only what is new, irrespective
+of how the earlier choices affect the current menu. Finally
+we reuse page types to handle libraries of unbounded size.
+
+\section{A sufficient local criterion}\label{s:criterion}
+Split a task into copies indexed by one failing set and one
+complete allowed vector. A minimal losing subfamily after
+splitting contains a copy of every original task, since
+deleting all copies of even one allows a win. One copy
+matters only via its word on its failing set, giving the
+second bound in \eqref{bounds}. For the first, use a fixed
+adversary preserving a loss. At each purchase it chooses a
+reply for which the remaining tasks still defeat all
+continuations. Such a reply exists by backward induction.
+Play each deletion-winning policy against this adversary.
+Only the deleted task can fail on the resulting path. An
+ordered purchase determines the replies, so two deletions
+cannot give the same order. This proves \eqref{bounds}.
+
+For each ordered list $P$ of fewer than $d$ distinct pages
+and each page $i$ outside it, choose a letter $c(P,i)$.
+For an ordering of $S$ write on each page its letter given
+the strict prefix before that page. Let $\U(S)$ be the set
+of all words so obtained, including the empty word at the
+root. We view words as functions on their page sets. For
+$S$ nonempty call a deletion legal if the remaining word is
+in $\U$ on the remaining set.
+
+\begin{lemma}\label{l:suff}
+Suppose every constructed word has exactly one legal deletion
+and
+\begin{equation}\label{exit}
+  |S|<d,\quad v\notin\U(S)
+   \quad\Longrightarrow\quad
+   \exists i\notin S:\ v\notin \U(S\cup\{i\})|_S .
+\end{equation}
+Then $M(n,d,q)=\fall nd$.
+\end{lemma}
+\begin{proof}
+The legal deletion is always of the last page. Recursively
+the word recovers its entire order. On each $d$-set make one
+task for each constructed word, failing only on this set,
+and assign arbitrary symbols off it. Answering by $c$ forces
+a loss. At a word outside $\U$ a selector can win by using
+\eqref{exit} repeatedly, since every next reply stays outside
+and the final set then has no matching failure.
+
+Delete one task and buy its pages in their recovered order.
+On an unintended reply the prefix word is outside $\U$.
+Indeed the earlier prefix is in $\U$, forcing this last
+page and then its precise letter. Escape as above.
+With no unintended reply the only matching task is gone.
+This proves minimality.
+\end{proof}
+
+\section{Just two candidate pages per state}\label{s:rules}
+Use $d+1$ types of pages, all represented. Order pages by
+type, breaking ties by any fixed order within type. Describe a
+nonempty ordered history by the types in purchase order and
+the rank of each purchase among pages bought through that
+step. Call this its \emph{record}. It determines every earlier
+record by truncation. It also determines the relative order
+of its pages and hence the word in increasing page order
+once the letters are given. Use one choice of letter per
+record, including the most recent purchase in that record.
+Thus on each page set only the sorted list of types matters.
+We may work first with abstract sorted lists allowing repetitions.
+
+For each $S$ with $|S|<d$, take pages $x,y$ of the two least
+types absent from $S$. It suffices for \eqref{exit} to require
+\begin{equation}\label{pair}
+   \U(S\cup\{x\})|_S \ \cap\ \U(S\cup\{y\})|_S
+                                 \ \subseteq\ \U(S).
+\end{equation}
+A reverse inclusion always holds by extension. The choices
+of representatives do not matter since each new type is
+absent from $S$.
+
+\begin{lemma}[One partner for all the deletions]\label{l:partner}
+Fix a set $E$ of size at most $d$. For every test \eqref{pair}
+involving $E=S\cup\{x\}$ as one side, the type of the other
+new page $y$ is the least type missing from $E$.
+\end{lemma}
+\begin{proof}
+Removing from the missing types of $S$ either of their first
+two leaves the other as the least. In particular $x$ is the
+only page of its type in $E$.
+\end{proof}
+
+The point is that a single extra page suffices to describe
+all the possible opposing orders when writing a new letter
+on $E$. We need an estimate with just two unspecified letters,
+even when $|E|=d$ and $n=d+1$.
+
+\subsection{The random choices}\label{s:random}
+Set
+\begin{equation}\label{par}
+ H=\lceil d^{2/3}(\log d)^{1/3}\rceil,\qquad
+ l=\lceil d/H\rceil,\qquad Q=d/\ee+H,\qquad
+ q=\lceil Q+(10+B)H\rceil.
+\end{equation}
+Here $B$ will be a sufficiently large absolute constant.
+For every fixed such constant, $q\le d$ eventually. Assume
+$d$ large enough that $1\le l<H$ and $4H<d$.
+
+Process records in increasing length, and at each length
+by lexicographic order of their \emph{sorted} lists of
+types, completing all records on one such list before
+starting another. Break remaining ties arbitrarily.
+When adding page $i$ to history $P$, form $E=P\cup\{i\}$,
+using $P$ also for its underlying set. First exclude
+the following letters.
+\begin{enumerate}
+\item Exclude letters on pages of $P$ at distance at most
+$4H$ from $i$ in the increasing order on $E$.
+\item For each strict prefix $P'$ of $P$ omitting at most
+$H$ final pages, exclude $c(P',i)$.
+\end{enumerate}
+These use at most $9H$ letters. The first rule preserves
+spacing between equal letters since insertion never decreases
+distances. The second has the following consequence. If a
+currently available page would answer as prescribed and we
+skip that page, it cannot give the prescribed answer within
+the next $H$ purchases.
+
+Write $w(a)$ for the word on $E$ resulting from choosing
+$c(P,i)=a$. Form a further forbidden set $\mathcal B(P,i)$
+by these two tests.
+\begin{enumerate}
+\item Forbid $a$ if deleting any $x\in P$ from $w(a)$
+leaves a word in $\U(E\setminus\{x\})$.
+\item For any $x\in P$ for which $E$ is a side of
+\eqref{pair} at $S=E\setminus\{x\}$, consider the opposite
+set $S\cup\{y\}$. If its sorted type list precedes that
+of $E$, forbid $a$ when $w(a)|_S$ occurs as a projection of
+any word on that opposite set.
+\end{enumerate}
+All these comparisons use earlier records. In the second
+test the two lists are different since the two types were
+absent from $S$. The record specifies all ranks needed
+for the test, also within repeated types.
+
+If $|\mathcal B(P,i)|\le BH$, exclude all these further
+letters. Otherwise ignore the further set at this step.
+Choose uniformly from the remaining letters. The probability
+of any letter conditional on the entire preceding calculation
+is at most $1/Q$. For any $u$ distinct records the probability
+of prescribed letters at them is therefore at most $Q^{-u}$
+by successive conditioning. Independence of letters is
+unnecessary.
+
+\begin{lemma}\label{l:enough}
+If the further set is never ignored then the two conditions
+of Lemma~\ref{l:suff} hold.
+\end{lemma}
+\begin{proof}
+The first test leaves only the last deletion legal. In
+\eqref{pair} consider the side written later. For an order
+ending at its new page the projection is in $\U(S)$.
+For any other ending, the second test excludes every
+projection on the earlier side. Thus \eqref{pair} holds.
+\end{proof}
+
+\section{How many beginnings can fit one reading?}\label{s:count}
+Fix an increasing list of typed pages of length at most
+$d+1$. One or two positions are distinguished. Prescribe
+a word $v$ on the remaining, ordinary, pages with equal
+letters at distances at least $3H$ in the full list.
+Omit one ordinary page and read all the others, including
+the distinguished pages, in some order. The resulting
+path has length $s$, one less than the list length.
+Call it fitting if on the ordinary pages read it agrees
+with $v$. There is no requirement on the answers at the
+distinguished positions. If there are no ordinary pages
+there are no paths of this kind.
+
+For $a\le s$ count the distinct records of length $s-a$
+among fitting paths. Combine all choices of the omitted
+page and all orders. When $a>s$ use the root alone as
+an upper bound.
+
+\begin{lemma}[Counting common beginnings]\label{l:prefix}
+With probability tending to one, simultaneously on all
+these lists and prescribed words, the counts are at most
+\[
+        T=O(d\log d/H) \quad(a=H),\qquad
+        T'=O(H) \quad(a=l).
+\]
+The constants can be chosen independently of $B$.
+\end{lemma}
+
+\begin{proof}
+First count placements of a specified record with its
+letters on the list. Its sorted word must embed in the
+prescribed word, possibly using one or both distinguished
+positions. Specify which indices, if any, use those
+positions. Partition the full list into intervals of
+length at most $H$, so the ordinary letters are distinct
+in each interval. Specify the number of ordinary indices
+used in each interval. This gives at most one embedding,
+since each letter in an interval specifies its position.
+The total is at most
+\begin{equation}\label{embed}
+                    E=(d+1)^{2+\lceil(d+1)/H\rceil}.
+\end{equation}
+For a record leaving at most $2H$ places unassigned we
+can use the smaller bound $25$. Indeed the possible sorted
+indices assigned to one particular distinguished position
+differ by at most three. If two differed by four or more,
+some intermediate index would have to be ordinary in both
+embeddings, since the other distinguished position uses
+at most one index in each. Its two images are on opposite
+sides of the given position but at distance at most $2H$,
+contradicting the spacing of $v$. Thus there are at most
+four possible indices, and the option of not using that
+position. Once the indices are chosen, every other index
+has at most one possible image by the same distance bound.
+
+To have $t$ different records of length $s-a$, exhibit $t$
+fitting paths, one for each. Count ordered descriptions of
+such paths, including guesses for the letters at the
+distinguished positions. Assume $t\le d^2$. When adding
+a path choose its longest initial record shared with any
+previous path, possibly empty. For the first path use the
+root. Let $b$ denote the number of steps left on this path.
+Distinctness requires $b\ge a$. The shared record already
+has its letters specified. Place it as above. There are
+at most $(b+1)!$ ways to omit one and order the remaining
+$b$ of the $b+1$ places. Every record after the shared
+part is new. For each fixed consistent description we may
+therefore charge $Q^{-b}$ for these records, using the
+joint probability bound of Section~\ref{s:random}. We
+do not condition on later letters of previously described
+paths. Inconsistent descriptions have probability zero.
+
+The choices of previous path, shared length and guessed
+letters together cost at most $d^{O(1)}$. Thus for one
+list and prescription the probability in question is at
+most the $t$th power of
+\begin{equation}\label{price}
+       d^{O(1)}\max_{a\le b\le d}
+            E_b\,\frac{b!}{Q^b},
+       \qquad E_b=\begin{cases}
+                    25& b+1\le2H,\\
+                    E& b+1>2H .
+                  \end{cases}
+\end{equation}
+The polynomial factor absorbs $b+1$ and its degree is
+uniform once $q\le d$.
+
+We give the estimates since the factor $\ee$ in the answer
+depends on keeping the factorial. The successive ratios of
+$b!/Q^b$ increase, so its maximum on an interval is at an
+endpoint. Stirling's formula gives
+\[
+ \begin{split}
+    \log(d!/Q^d)&=-d\log(1+\ee H/d)+O(\log d)
+                        =-(\ee+o(1))H,\\
+    \log(H!/Q^H)&=-(1/3+o(1))H\log d,\\
+    \log(l!/Q^l)&=-(2/3+o(1))l\log d .
+ \end{split}
+\]
+We have $\log E=O((d/H)\log d)=o(H)$. For $a=H$ the
+expression \eqref{price} is at most $\exp(-c H)$ for
+some $c>0$. For $a=l$ the range $b\ge H$ is covered
+already, and below $H$ all extra factors are polynomial.
+Thus \eqref{price} is at most $\exp(-c' l\log d)$ for a
+$c'>0$.
+
+There are $\exp(O(d\log d))$ choices of sorted type lists,
+distinguished positions and prescriptions. This count is
+independent of $n$. Taking $t$ sufficiently large constant
+multiples of $d\log d/H$ and $d/l$, respectively, gives
+the simultaneous result by a union bound.
+\end{proof}
+
+\section{The price of skipping one opportunity}\label{s:last}
+The count in Lemma~\ref{l:prefix} permits many endings for
+one initial record. We next work with concrete page orders,
+including the actual embedding of each record.
+
+\begin{lemma}[One omission]\label{l:skip}
+For any of the lists of Section~\ref{s:count}, on the
+event of Lemma~\ref{l:prefix} the total number of fitting
+paths is at most
+\begin{equation}\label{paths}
+                     25\big(2T'+(4l+2)T\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+In the final $H$ steps of a fitting path, or throughout
+if shorter, call an unread ordinary page ready if it
+would now give its prescribed letter. A ready page passed
+over at this step must be omitted altogether, by the
+exclusion for recent prefixes. Moreover it cannot be
+ready again in this interval. There is just one omitted
+page, so at most one such pass is possible in the whole
+interval.
+
+Fix the relative order of the remaining distinguished pages,
+in at most two ways. At a step with no pass the continuation
+is forced if possible. With one ready page take it. With none
+take the next distinguished page. Two ready pages already
+require a pass. At the step of a pass there are at most
+two choices. With two ready pages take one, and with one
+take the next distinguished page. A step with three ready
+pages cannot occur.
+
+If the pass occurs before the last $l$ steps, use the record
+just before these $l$ steps. Each of the at most $T'$ records
+has at most $25$ embeddings by the short-placement argument
+in Lemma~\ref{l:prefix}, since only $l+1$ places are unassigned.
+A record and an embedding fix the concrete purchase order.
+No pass remains, leaving at most two continuations.
+If there is no pass or it occurs within the last $l$ steps,
+start instead at the at most $T$ records just before the
+final $H$ steps. Again there are at most $25$ embeddings,
+or use just the root for a short path. Choose the order of
+the distinguished pages, and either make no pass or choose
+its step and one of at most two options there. This gives
+at most $2(1+2l)$ endings per embedding, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Apply the preceding count at the choice of $c(P,i)$.
+For the first test in Section~\ref{s:random} take the
+ordinary pages $P$ with their constructed letters, and
+distinguish $i$. An opposing order omits just one ordinary
+page $x$ and prescribes the letter at $i$. For the second
+test also distinguish $y$, the single partner supplied by
+Lemma~\ref{l:partner}. Again each opposing order omits just
+one ordinary page, now on the enlarged list. The inserted
+pages only increase the spacing among the ordinary letters.
+The simultaneous nature of the estimate allows this random
+prescription, even though the opposing records share choices
+with the prescribed history itself.
+
+Consequently the further forbidden set has size at most
+twice \eqref{paths}. Since
+\[
+       lT=O(d^2\log d/H^2)=O(H),\qquad T'=O(H),
+\]
+fix an absolute $B$ large enough for both counts. With
+probability tending to one no further set is ignored.
+Lemma~\ref{l:enough} and then Lemma~\ref{l:suff} prove
+attainment. The same choices work for any multiplicities
+of the $d+1$ represented types. The lower bound follows
+from \eqref{bounds}.
+\end{proof}
+
+\section{The first strict saving}\label{s:six}
+The proof at six has a different form, concerning $a(d)$.
+We recall the insertion criterion of \cite{log}. Start with
+the empty word. At level $r$ choose one letter to insert
+in each of the $r$ gaps of every word of level $r-1$.
+Require that deleting that insertion is the only way to
+return to a word of level $r-1$. Two different deletions
+giving the very same word are also forbidden.
+
+\begin{lemma}\label{l:criterion}
+Such families through level $d$ exist on $q$ symbols
+if and only if $a(d)\le q$.
+\end{lemma}
+\begin{proof}
+For sufficiency use the same family on every set of the
+same size in increasing order, on $n$ original pages.
+There are $r!$ words at level $r$ by the unique deletion.
+Supply $d-1$ extra pages. On each final set of size $d$
+take the words of its original subset and extend by zeros
+on the extra pages. Each word gives a task failing only on
+that set. Answer by the insertion rule on originals and
+zero on extras to force a loss. After deleting any task
+on $d$ original pages follow its order. A changed answer
+gives a prefix outside the prescribed family and from
+there one can finish using only extras. Thus all these
+$\fall nd$ tasks survive minimization. Let $n$ grow.
+
+Conversely, by the finite template bound of
+\cite[Theorem 2.1]{fixed}, attainment of the limit forces
+every finite template optimum to equal the bound by orders.
+Here a template gives families of retained words extending
+each retained word at the preceding level on each new page.
+One can shrink to minimal covers successively from the root,
+preserving all unique paths. Each retained word must then
+lie alone on some required line, a line fixing a retained
+parent. There are at most $r!$ lines on an $r$-set by
+induction. Equality at the top forces equality on every
+smaller set, since a missing parent decreases the line
+count on every immediate superset. Each line is therefore
+private to one word and each word has exactly one legal
+deletion. Order the pages. Color each $r$-set by its retained
+word family in that order. Starting with sufficiently many
+pages, finite Ramsey applied successively at the finitely
+many sizes gives $d$ pages homogeneous at every size. Their
+families satisfy exactly the insertion criterion.
+\end{proof}
+
+Normalize the first symbol to zero. At two purchases a second
+symbol is necessary. With two symbols the second level must
+be $01,10$, leaving no middle insertion between distinct
+letters. For $q=3,4$, the second level is $01,10$ or $01,20$
+up to renaming. The enumeration in \texttt{insertions.py}
+of \cite{log} gives the following totals over the two cases.
+\[
+\begin{array}{c|rrr}
+ q&\text{third families}&\text{extend through four}
+                       &\text{extend through }q+1\\\hline
+ 3&5&0&0\\
+ 4&208&180&0
+\end{array}
+\]
+For each third family make a basket of all legal fourth
+letters per parent and gap. An empty basket is fatal.
+For $q=4$ choose one word from each basket, branching in
+order of fewest remaining choices. Require that each chosen
+word at each gap still has a fifth insertion with no other
+deletion into the words chosen so far. Violating this
+condition is permanent. This explains the exhaustive
+negative check. Inserting a fresh letter at each level
+gives the matching upper bounds through five.
+
+For $q=5$ here is a positive certificate. Visit the preceding
+words in lexicographic order and within each word visit
+its gaps from left to right. Insert the digits below in
+this order, wrapping the fifth row once.
+\begin{center}\small
+\begin{tabular}{cl}
+\toprule
+Level & Letters\\\midrule
+1&\texttt{0}\\
+2&\texttt{31}\\
+3&\texttt{230213}\\
+4&\texttt{423214023142302444221424}\\
+5&\texttt{142101444321444321444244441024041444403313230014431432410320}\\
+ &\texttt{014231404201441024000231040342104240414300214212420144100210}\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the sixth level take the least legal letter. The numbers
+of gaps with one, two, three and four choices are respectively
+$274,331,109,6$. The following loop verifies the certificate,
+with ordered positions counted separately.
+\begin{quote}\small
+At every level, for each resulting word $w$, list all pairs
+$(u,i)$ where deleting position $i$ gives a preceding word
+$u$. Check list length one. Across that level check that the
+pairs occur exactly once each over the Cartesian product of
+preceding words and positions.
+\end{quote}
+The executable version is \texttt{six.py} in \cite{six}.
+This proves Corollary~\ref{c:limit}.
+
+\subsection{What the trial changed}\label{s:trial}
+In 1,000 seeded trials choosing each next letter uniformly
+among currently legal ones, 351 first encountered an empty
+basket at level five and 649 at level six. In the next
+experiment choose freely only through four. For each legal
+fifth word use a selection variable, requiring exactly one
+per basket. If selected, then at every gap at least one
+sixth letter must have \emph{all} competing fifth words
+unselected. The second trial found the displayed certificate.
+The solver was used only for discovery. The failed samples
+provide no impossibility proof. The construction leaves
+open whether all orders at depth six are simultaneously
+attainable with five symbols in every sufficiently large
+\emph{finite} library.
+
+Two schemes on disjoint alphabets concatenate. After the
+first ends, take every shuffle of a final word of the first
+with a current word of the second. A deletion in the first
+alphabet leaves too few letters there. A gap specifies
+exactly one gap of the second subsequence. Hence
+$a(d+e)\le a(d)+a(e)$. The six-level certificate alone
+would give $a(d)\le d-\lfloor d/6\rfloor$. Theorem~\ref{t:main}
+saves a larger fraction and supplies actual exits.
+
+\clearpage
+\section{The role of a checked continuation}\label{s:meaning}
+A deletion argument has to do two jobs. It must reconstruct
+the intended reading and still give a strategy on the branch
+where that reading changes. The difference is observable on
+a single word. Recover a candidate order by erasing pages
+backwards. Then replace one of its answers and ask which
+\emph{one} next page prevents every remaining explanation.
+The second calculation is exactly \eqref{exit}. A list of
+different pages, one for each explanation, need not contain
+any such page.
+
+For example, on three pages take two purchases and write
+zero on the first page and one on the second, for every
+order. Each pair has exactly the words $01,10$ with unique
+legal deletions. Yet if the first reply is one, \emph{either}
+second page can still end in a failure. In fact after deleting
+any one word the adversary can answer first so as to avoid
+the deletion, and can still fail the final pair. Assigning
+one and two, in opposite orders for the two possible first
+pages preceding each given last page, repairs this. A nonzero
+first reply can now have come from at most one other page
+preceding it. Choose the other page to escape.
+
+\subsection{A direct comparison}\label{s:comparison}
+Run \texttt{alphabet\_check.py} beside \texttt{fixed.py}.
+At small depths we use separate choices of $(q,H)$, keep
+all exclusions without a cutoff and sample with seed seven.
+Construct on all nondecreasing lists of the $d+1$ types,
+including repetitions. Compare the same procedure omitting
+only the second test in Section~\ref{s:random}. For each
+run, verify all legal deletions. In the paired run also
+check \eqref{pair} directly at every smaller list. Finally
+compute from the resulting tasks how many single deletions
+permit a winning policy. Use one page of every type, then
+add a second copy of each extreme type.
+\[
+\begin{array}{c|rr|rr|rr}
+ &&&\multicolumn{2}{c|}{n=d+1}&\multicolumn{2}{c}{n=d+3}\\
+ d&q&H&\text{first test}&\text{both}&\text{first test}&\text{both}\\\hline
+ 2&4&1&2&6&12&20\\
+ 3&7&1&8&24&104&120\\
+ 4&10&1&54&120&796&840\\
+ 5&15&2&606&720&6648&6720
+\end{array}
+\]
+All runs have $\fall nd$ distinct tasks. The columns using
+both tests reach this count in indispensable tasks too.
+On at most five pages an independent policy search checks
+the loss and every deletion. These finite checks test the
+construction and the distinction between the two conditions.
+They do not estimate the asymptotic alphabet threshold.
+
+For proof retrieval this distinguishes an example of a useful
+reading from evidence that it was indispensable. Both the
+task family and the legal annotations matter. No inference
+about necessity follows merely from the fact that a particular
+search returned the right source. Nor does the size of a worst
+obstruction measure how often a policy works.
+
+The dependence on library size disappears from the leading
+alphabet cost as soon as there is a choice of purchase sets.
+What is the next term? Stirling's formula already requires
+a logarithmic correction to $d/\ee$. The proof here pays a
+larger price for keeping all competing beginnings under
+control at once.
+
+\begin{thebibliography}{9}
+\bibitem{fixed}
+\emph{How many tasks can it take to rule out a reading policy?}
+\href{https://github.com/Jason1649/Math/blob/82bb12bed/ops/repo-map-2026-12/reusable-mathematics/continuations/fixed-pages.tex}{\texttt{fixed-pages.tex}}.
+\bibitem{log}
+\emph{How many failed tasks prove that reading cannot work?}
+\href{https://github.com/Jason1649/Math/blob/82bb12bed/ops/repo-map-2026-12/reusable-mathematics/continuations/adaptive.md\#can-all-orders-be-necessary-in-the-limit}{Insertion criterion}
+and \href{https://github.com/Jason1649/Math/blob/82bb12bed/ops/repo-map-2026-12/reusable-mathematics/continuations/insertions.py}{\texttt{insertions.py}}.
+\bibitem{safe}
+\emph{Safe exits in a fixed reading game}.
+\href{https://github.com/Jason1649/Math/blob/82bb12bed/ops/repo-map-2026-12/reusable-mathematics/continuations/safe-exits.tex}{\texttt{safe-exits.tex}}.
+\bibitem{six}
+\emph{Five symbols suffice for six purchases}.
+\href{https://github.com/Jason1649/Math/blob/82bb12bed/ops/repo-map-2026-12/reusable-mathematics/continuations/six.py}{\texttt{six.py}}.
+\end{thebibliography}
+\end{document}
