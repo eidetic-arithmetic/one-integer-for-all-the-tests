@@ -87,7 +87,7 @@ Part of the `eidetic-arithmetic` release series.
 ## Related research drafts
 
 - [How many trials reveal what one action can do?](research-drafts/anonymous-trial-complexity/README.md): adaptive versus nonadaptive recovery of partial-partition catalogues, and two-batch monotone Boolean membership bounds. Written research proof with finite diagnostic checks; no full Lean verification claimed.
-- [The two prices of exact exchange can conflict](research-drafts/two-prices-exact-exchange/README.md): exact alphabet versus common-mass rate tradeoff for persistent triples, with the finite joint information region; written research draft and finite checker, no full Lean replay.
+- [The two prices of exact exchange can conflict](research-drafts/two-prices-exact-exchange/README.md): exact alphabet versus common-mass rate tradeoff for persistent triples, including both optimal endpoints (reverse alphabet factor 8.51377736…), an explicit linear boundary segment and the finite joint information region; written draft with a reproducible integer interval certificate.
 
 - [Can values certify a gap?](research-drafts/interval-gap-certification/README.md): an exact interval-emptiness test from the differential point defect, sharp critical sampling cost for a truncated cubic, and the joint asymptotic price of sample count and noisy values. Written research draft with exact rational and numerical regressions; no new Lean verification.
 - [How many tasks can it take to rule out a reading policy?](research-drafts/fixed-annotation-reading/README.md): finite-template fixed-annotation extremal theory, sharp asymptotic binary triple rate and exact depth-three threshold; written draft with reproducible policy checks.

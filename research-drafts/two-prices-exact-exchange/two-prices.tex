@@ -25,7 +25,9 @@ whose conflict persists. Pair conflicts admit a simultaneous optimum
 in exponential rate. We show that a single persistent triple can
 prevent it. In an eight-case example the separate growth factors
 are $7$ and $4$. At alphabet growth $7$ the least possible reciprocal
-common mass has growth $4(3/2)^{3/7}$. The proof uses a finite
+common mass has growth $4(3/2)^{3/7}$. At the best common mass
+rate the alphabet needs growth $8.51377736\ldots$. We determine
+a linear part of the boundary. The proof uses a finite
 description of the entire joint region when the legal boxes are
 specified one coordinate at a time. A box chosen for a whole tuple
 must also be charged to each of its slots.
@@ -76,6 +78,7 @@ In this example
 \]
 In particular no sequence attains both separate minima. At the
 least alphabet rate the loss in common mass is exponential.
+For the opposite endpoint see Theorem~\ref{t:reverse}.
 \end{theorem}
 
 These minima allow all joint readings and arbitrary real probabilities.
@@ -312,7 +315,8 @@ Row I contains four permutations with $\st$ in a specified slot,
 of total weight at most $2v$. Row II has at most three such
 permutations and one all-color triple, of weight at most
 $3v/2+1/24\le 2v$. Row III has one permutation for each location
-of $\st$, of weight $1/2$. This also proves the label count.
+of $\st$ and one all-color triple, of total weight
+$1/2+1/24\le 2v$. This also proves the label count.
 \end{proof}
 
 By Theorem~\ref{t:types} any achievable pair has a channel from
@@ -444,6 +448,194 @@ whole demand, which can be accounted for with polynomially many
 covers. No single distinguished slot need work for all demands.
 \hfill$\square$
 
+\section{How much alphabet buys back the optimal load?}\label{s:reverse}
+Here is an exact answer and part of the tradeoff curve.
+Put $d_*=\log(3/2)/\log 2$ and define
+\[
+ A_d(\nu)=(4\nu)^{-3d},\qquad
+ B_d(\nu)=\left[\frac32\left(\frac{3}{4(1-\nu)}\right)^2\right]^d,
+ \qquad
+ N_*=\min_{0<\nu<1}\big(A_{d_*}(\nu)+6B_{d_*}(\nu)\big).
+\]
+The minimum is unique by strict convexity. Denote the minimizer by
+$\nu_*$. In particular $8.51377736<N_*<8.51377737$.
+
+\begin{theorem}\label{t:reverse}
+For $0\le r\le (\log N_*-\log(41/5))/(3d_*)$,
+\[
+ \min\{R:(R,\log4+r)\text{ achievable}\}=\log N_*-3d_*r.
+\]
+\end{theorem}
+
+\subsection{The lower bound}
+Give probability $1-w$ to a uniform ordered triple of distinct
+colors and $w$ to a uniform permutation of a star and two distinct
+colors, all six pairs equally likely. Let $Y$ be the unique label
+among $A,B_{ij}$ covering this input. Consider
+\[
+       \Phi(X)=H(X)+d_*\sum_{j=1}^3 H(X\mid X_j).
+\]
+By Theorem~\ref{t:types}, $R+3d_* S$ bounds from above the drop
+in $\Phi$ upon revealing a containing maximal box, averaging the
+new value over the revealed box. On $A$ the largest possible value
+is $\log24+3d_*\log6$. On each $B_{ij}$ it is
+$\log6+3d_*\log2$. Both follow by concavity and symmetry on their
+respective supports. Every remaining box meets at most four input
+points by the count in Lemma~\ref{l:pack}. Subadditivity gives
+\[
+ \Phi(X)\le (1+2d_*)H(X)
+       \le (1+2d_*)\log4=\log6+3d_*\log2
+\]
+on each such box. This equality between the two bounds explains
+the slope. Box $A$ can occur with probability at most $1-w$.
+Thus the drop is at least the one from revealing $Y$ itself.
+
+Take $w=6B_{d_*}(\nu_*)/N_*$. The derivative at the minimum gives
+$\nu_*=(1-w)/(1-w/3)$. This is just the conditional probability
+of $A$ given a specified color in a specified slot. Given that color
+the other three labels are equally likely. Given a star the six
+pairs are equally likely. Consequently
+\begin{align*}
+ R+3d_*(S-\log4)
+   &\ge H(Y)+d_*\sum_j\big(H(Y\mid X_j)-\log4\big)\\
+   &= (1-w)\log\frac{A_{d_*}(\nu_*)}{1-w}
+          +w\log\frac{6B_{d_*}(\nu_*)}{w}=\log N_*.
+\end{align*}
+The converse has to cope with arbitrary input laws. Even restricting
+attention to the formulas (R), equal weights on the three slots alone
+would not establish achievability.
+
+\subsection{Paying for unequal emphasis on the slots}
+Normalize the weights on total count and slots to
+$(1,\beta_1,\beta_2,\beta_3)$ and put
+$3d=\sum_j\beta_j$, $t=(1+3d)^{-1}$. This covers all directions by
+continuity. Suppose the local tables $q_j$ have row sums one and the
+unconditional table $q_0$ has sum at most $C(d)$. It will suffice to
+have for every demand $x$
+\[
+ \sum_{b\ni x}\left(q_0(b)\prod_{j:\beta_j>0}
+            (4q_j(b\mid x_j))^{\beta_j}\right)^t\ge1.        \tag{T}
+\]
+Indeed normalizing $q_0$ makes the required weighted rate at most
+$\log C(d)+3d\log4$ by (R).
+
+Use three parameters $\nu,a,b$ strictly between zero and one. The
+table below gives the mass \emph{per compatible label}. Blank entries
+are zero. The label $C$ must have the star in the correct slot if a
+star was seen. If a color was seen there are six compatible $C$'s.
+\[
+\begin{array}{c|ccc}
+ q_j & A & B_{ik} & C\\\hline
+ \text{color} & \nu & u=(1-\nu)a/3 & v=(1-\nu)(1-a)/6\\
+ \st & & b/6 & (1-b)/6
+\end{array}
+\]
+Write
+\[
+ L=\log(6u/b),\quad M=\log(6v/(1-b)),\quad
+ x(s)=a e^{-t L(s-d)}.
+\]
+Assign $q_0$ as follows, again per label, using all eighteen $C$'s.
+\begin{align*}
+  A&\longmapsto (4\nu)^{-3d},&
+  B_{ik}&\longmapsto a^{1/t}(4u)^{-3d} e^{dL},\\
+  C\text{ with star in slot }j&\longmapsto Q(\beta_j),&
+  Q(s)&=\left(\frac{1-x(s)}2\right)^{1/t}(4v)^{-3d}e^{sM}.
+\end{align*}
+We shall arrange for all $0\le s\le 3d$ that
+\begin{equation}\label{eq:curvature}
+  1/3\le x(s)<1,\qquad
+  \big(x(s)+(M/L)(1-x(s))\big)^2\le t x(s),\qquad L>0.
+\end{equation}
+An all-color triple gets one from $A$ in (T). A star in slot $j$
+and two different colors get $x(\beta_j)$ from their pair and
+$(1-x(\beta_j))/2$ from each of two other boxes of type $C$.
+For stars and at most one color, at least three pairs each give
+$x(s)$ with $s$ the sum of the weights at stars. This proves (T).
+
+The second inequality in \eqref{eq:curvature} says exactly that $Q$
+is concave, by differentiating twice. Hence the eighteen entries cost
+at most $18Q(d)$. Adding the seven others gives the bound
+\begin{equation}\label{eq:total}
+ C(d)=A_d(\nu)+\left(\frac3{4(1-\nu)}\right)^{3d}
+          (6a e^{dL}+9(1-a)e^{dM}).
+\end{equation}
+It remains to show that one can take
+\[
+                 C(d)\le N_* e^{3(d-d_*)r}.                  \tag{U}
+\]
+
+\subsection{Two ranges of weights}\label{s:bounds}
+\paragraph{First, $0\le d\le 2/3$.}
+Use $\nu=\nu_*$ and take $a=b=3/5$ up to $d_*$, then $a=b=41/100$
+from $d_*$ to $2/3$. Now $L=\log(2(1-\nu_*))$ and $M=L-\log2$,
+with $-.535<M/L<-.533$. Since $td\le2/9$, we have
+\[
+     .41e^{-4L/9}\le x(s)\le .6 e^{2L/9},\qquad
+     1/3\le x(s)\le .665.
+\]
+On the first interval $t>.36$. On the second, $t\ge 1/3$ and
+$x(s)\le .41 e^{2L/9}<.46$. Each rectangle satisfies the middle
+inequality in \eqref{eq:curvature}. Check the two endpoints in $x$
+and the two endpoints in $M/L$ at the least allowed $t$, by separate
+convexity.
+On each interval \eqref{eq:total} is log convex in $d$, a sum of
+exponentials. At $0$ it is $41/5$. At $d_*$ it is $N_*$ for either
+choice since $2^{d_*}=3/2$. At $2/3$ it is less than $8.513$.
+These three values give (U).
+
+\paragraph{Next, $d\ge 2/3$.}
+Now $0<t\le1/3$. Keep the smallest contribution of a pair equal to
+$1/3$ while adjusting the two star probabilities toward their limiting
+values. Use
+\begin{align*}
+ \ell&=\tfrac75(1-t/8), & m&=-\ell(1/2+t/8), &
+ L&=t\ell,\qquad M=tm,\\
+ a&=e^{2(1-t)L/3}/3,&
+ W&=\tfrac34(2a e^{-L}+(1-a)e^{-M}),&
+ 1-\nu&=3/(4W),\qquad b=2(1-\nu)a e^{-L}.
+\end{align*}
+Then $1-b=(1-\nu)(1-a)e^{-M}$ as required. The enclosure below
+gives $W>3/4$. We have $1/3\le x(s)\le e^{(1-t)L}/3$ and
+$x(s)-1/3\le t/2$. Indeed use $e^z-1\le ze^z$ for $z\ge0$ and
+\[
+ (1-t)e^{1.4t(1-t)}\le e^{.4t-1.4t^2}<1.03 .
+\]
+Consequently
+\[
+ -t/12\le \tfrac32(x(s)-1/3)-\tfrac t8(1-x(s))\le 3t/4.
+\]
+Its square is at most $t/3$, giving \eqref{eq:curvature}.
+
+\paragraph{Closing the numerical inequalities.}
+We give details of a short rational certificate, implemented in
+\texttt{endpoint\_check.py}. It uses no numerical minimization.
+Write $E(z)=(e^z-1)/z$ and $G(z)=\log(1+z)/z$, both extended at
+zero. Put $h=2(1-t)\ell/3$. Compute $K=(W-1)/t$ without division by $t$,
+\[
+ K=\tfrac34\big(hE(th)/3-2a\ell E(-t\ell)-(1-a)m E(-tm)\big).
+\]
+Since $4\nu=(1+4tK)/(1+tK)$, the bound in \eqref{eq:total} becomes
+\[
+ e^{(1-t)K G(tK)}
+ \left(e^{-4(1-t)K G(4tK)}
+       +6a e^{(1-t)\ell/3}+9(1-a)e^{(1-t)m/3}\right).
+\]
+Bisect $[0,1/3]$ until, on every subinterval, $|4tK|<1/4$, $K<0$
+and this expression is less than $8.513$. The certificate terminates
+with 384 subintervals. The strict upper bound proves (U) for every
+$r$ in the stated range.
+
+All interval operations round out to multiples of $10^{-24}$.
+Evaluate the Taylor polynomials of $E,G$ through degrees $26,48$
+by Horner's rule on $|z|\le1,1/3$ respectively. The tail radii
+$2/28!$ and $2/3^{49}$ follow by geometric comparison. The script
+checks the argument ranges, the preceding small-$d$ estimates and
+the opposite signs of $3(1-\nu)A_{d_*}(\nu)-12\nu B_{d_*}(\nu)$ at
+$.2143336616328$ and $.2143336616329$. Substitution on that interval
+gives the enclosure of $N_*$. This proves Theorem~\ref{t:reverse}.
+\hfill$\square$
+
 \section{How large can the conflict be?}
 Keep just one persistent triple. For a fixed $k$ replace $U$ by
 $U^k$. Forbid any set of ordinary letters projecting in any inner
@@ -461,9 +653,9 @@ these fixed conflict sizes as the case space grows.
 \medskip
 The finite companion \texttt{two\_prices\_check.py} enumerates legal
 boxes directly and checks the covers and the packing, independently
-of the classification. Formula (R) describes the full region. The
-exact least alphabet rate at the other endpoint $S=\log4$ remains
-between $\log(7.23)$ and $\log9$.
+of the classification. Formula (R) describes the full region. An
+explicit description of the intervening arc and the maximal extent
+of the linear segment in Theorem~\ref{t:reverse} remain open.
 
 \begin{thebibliography}{9}
 \bibitem{work}

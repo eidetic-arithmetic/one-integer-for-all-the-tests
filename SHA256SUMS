@@ -15,7 +15,7 @@ ca7d2e22d7417a11de76280ca256dd04798cad5620d2fc40dd1f9ea2e7475c53  ./Lean/OneInte
 3959fe322955f9eda463f7991e1b6b945ef2eed6e086e010f71546d75b6bf6de  ./Lean/lake-manifest.json
 a89f7497b3e259210ca86f05192bd8e40ec5a92391efd76700a9b57eb5767916  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-5bd25a0eb63c3f3acad6a6495afbf5db62b776bab16ab2a884922406af5fdc24  ./README.md
+b4ed9365b1fae11d97d1abcaf42083e072b1aba3982e5abc95a1571739f53672  ./README.md
 b24dd2378b9e1e08707e5c7bb2bfee85673b973346eb6c945371555223226fe9  ./papers/one-integer-for-all-the-tests/One-Integer-for-All-the-Tests.pdf
 ff9a617c0d6e9eb4b6afae987610dd7091e3cba2151b5aca6851d138fe83c033  ./papers/one-integer-for-all-the-tests/One-Integer-for-All-the-Tests.tex
 369afa9c419ffd062a6173b68fdcabc486d53000ed426c4d9f717fff4ef7028a  ./papers/one-integer-for-all-the-tests/PROOF-AUDIT.md
