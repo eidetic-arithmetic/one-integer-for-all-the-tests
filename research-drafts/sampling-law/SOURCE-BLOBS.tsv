@@ -1,0 +1,4 @@
+public_path	private_revision	private_path	private_blob_sha	transfer
+sampling-law.md	20a36a5f8ab46c467188c760e1e5083ebbe077b6	research/forced-computation/sampling-law.md	9cad3ada7fcae9b5d906ab66ed1d7a3bda19a7b1	math-only edition; local proof links and private attribution omitted
+sampling_check.py	20a36a5f8ab46c467188c760e1e5083ebbe077b6	research/forced-computation/sampling_check.py	c19941d86bb7e02675a1efc292c01e1195cd069a	exact
+fourier-moment.md	20a36a5f8ab46c467188c760e1e5083ebbe077b6	research/forced-computation/README.md	a8feb2b6d19a6879ec25fb872e5e003616ee7b29	mathematical excerpt of model and ordered Fourier proof, with introductory note
