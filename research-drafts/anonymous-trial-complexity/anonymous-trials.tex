@@ -1,0 +1,445 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.78in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\live}{\mathcal P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\U}{\mathcal U}
+\newcommand{\oo}{\mathrm o}
+\DeclareMathOperator{\Var}{Var}
+\title[The number of anonymous trials]{How many trials reveal what one action can do?}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+A trial reports whether a list of words admits one common preparation
+that keeps all the words alive and distinguishes them. We determine
+the asymptotic number of trials to recover an unknown catalogue of
+partial partitions at fixed maximum rank. At the minimum sufficient
+copy width the price falls from the full count of rank-$r$ demands
+to the size of its largest domain layer when trials can be chosen
+adaptively. Testing individual demands adaptively costs twice as much.
+For this last oracle two batches suffice to leading order. The proof
+also gives a two-batch bound for learning an arbitrary monotone Boolean
+function, with an explicit certificate for the cost of a first batch.
+\end{abstract}
+\maketitle
+
+\section{What one bit buys}
+
+Use the experiment of \cite[Chapter 2]{III}. On $s$ named inputs
+an action has a live domain and a partition of that domain into
+output blocks. A finite catalogue keeps every input alive somewhere.
+Its largest block count is a known $r\ge2$. An action dominates a
+demand if it keeps the entire demanded domain live and separates
+every pair in different demanded blocks. We want exactly the
+undominated partitions, ignoring names and duplicates. Equivalently
+we want the downset of dominated demands.
+
+A trial chooses a list of distinct words in $[s]^w$. It gets one bit.
+Can a tuple of $w$ catalogue actions, one per position and common to
+the whole list, keep every word alive and give distinct output words?
+The choices can repeat. Allow all widths up to
+\[
+ w_*=\begin{cases}
+ 1+\lceil\log_2 s\rceil & r=2,\\
+ 1+\lceil\log_r\lfloor s^2/4\rfloor\rceil&r\ge3 .
+ \end{cases}
+\]
+We take $r$ fixed and $s>r$ tending to infinity. This is the sharp
+width by \cite[Theorem 2.1]{III}. We count every trial including a
+negative answer. Computation is free.
+
+Write $S(d,r)$ for a Stirling number of the second kind. Put
+\[
+ N_d=\binom sd S(d,r),\qquad N=\sum_d N_d,\qquad W=\max_d N_d .
+\]
+Here $d$ counts live inputs and $r$ counts blocks.
+\begin{theorem}\label{t:main}
+The minimum worst-case numbers of trials for exact identification are
+as follows, with each entry asymptotic to the quantity given.
+\[
+\begin{array}{ll}
+\toprule
+\text{Allowed trials} &\text{Cost}\\
+\midrule
+\text{All lists fixed in advance} & N\\
+\text{Arbitrary adaptive lists} & W\\
+\text{Single demand membership, even fully adaptive} & 2W\\
+\text{Single demand membership in two batches} & 2W\\
+\bottomrule
+\end{array}
+\qquad
+\begin{aligned}
+ N&\sim\frac{(r+1)^s}{r!},\\[3pt]
+ W&\sim\frac{r+1}{\sqrt{2\pi r s}}N .
+\end{aligned}
+\]
+Every membership trial used in the upper bounds is realizable at
+the stated width, allowing a negligible setup cost. Even the
+two-batch construction needs only two batches of actual lists.
+The first two lower bounds permit unbounded width.
+\end{theorem}
+
+For the asymptotics, counting maps to $r$ named blocks with an
+extra symbol for omission gives
+\[
+ A_d=\binom sd r^d/r!,\qquad
+ 0\le\sum_d(A_d-N_d)\le r\,r^s/r!.
+\]
+Apply Stirling's formula to the largest term of the binomial law
+with parameter $r/(r+1)$. All demands of lower rank together
+number $O_r(r^s)$.
+
+\section{One test for many alternatives}\label{s:list}
+An $r$-set $Z$ which some action separates supplies $r^{w_*-1}$
+jointly distinguishable tags in $Z^{w_*-1}$. Give one distinct tag
+to each of a collection of groups of inputs and test all the tagged
+rows together. As in \cite[Theorem 2.1]{III}, success means one
+first action keeps every group alive and is injective in each.
+Equal tags force this. Distinct tags separate different groups.
+
+There is a useful way to dispense with prior calibration. If one
+group is itself $Z$, use it for tags. A first action meeting all
+the constraints supplies the separating tag action as well, and
+the reverse implication still follows from equality of tags.
+
+\begin{lemma}\label{l:or}
+On one fixed domain of size $d$ use $r$ fixed representatives with
+distinct labels. Fix the label of each other input except on
+disjoint sets $U_1,\ldots,U_k$. On each $U_i$ allow a prescribed
+assignment to labels 1 and 2 using both labels, or its reversal.
+One list trial tests if \emph{any} of these $2^k$ demands is
+dominated. The same holds after fixing any subset of the choices.
+\end{lemma}
+\begin{proof}
+Require the representatives as one group. For each fixed
+nonrepresentative use one group with it and the representatives
+of every label except its own. Since there are at most $r$ blocks
+this forces its label relative to the representatives.
+On $U_i$ take a spanning tree of the complete bipartite graph
+of the two prescribed classes. Use each edge as a group together
+with representatives $3,\ldots,r$. Each endpoint must use label
+1 or 2 and each edge must change label. A connected tree allows
+precisely the two assignments. In all there are
+$1+d-r-k\le s$ groups, within the tag budget for $s\ge4$.
+Use the first group for tags. The case of a fixed choice just
+moves its inputs to the fixed part.
+\end{proof}
+
+In particular each single rank-$r$ membership costs one
+uncalibrated trial. For lower ranks use the single-demand
+construction of \cite[Theorem 2.1]{III}. To make it nonadaptive
+run it for every possible choice of $Z$ and include every
+one-copy $r$-set test, reading only results for a successful $Z$.
+These additional tests cost $O_r(s^r r^s)=o(W)$.
+
+\section{How large a disjunction must be available?}\label{s:box}
+Let $\live$ denote all the rank-$r$ demands, a partially ordered set
+under domination. At this rank comparability just means restriction
+to a smaller domain, up to renaming.
+
+\begin{lemma}\label{l:box}
+For $s$ sufficiently large, every subset of $\live$ of size at least
+$N/s$ contains all the demands in a family of Lemma~\ref{l:or} with
+$k=\lceil (2/3)\log_2 s\rceil$.
+\end{lemma}
+\begin{proof}
+Restore the $r!$ names on each demand. The resulting density among
+all $(r+1)^s$ strings is at least $1/(2s)$. Fix the positions of
+the omitted inputs and of labels $3,\ldots,r$. Some such fiber
+has at least $s/(r+1)$ remaining binary positions and density at
+least $1/(3s)$, by the exponential binomial lower tail bound.
+Among the binary positions fix one representative each of 1 and 2
+by pigeonholing an ordered pair, leaving density at least
+$1/(3s^3)$ in the resulting binary cube. Use any representatives
+for the already fixed other labels.
+
+Split the remaining positions into $k$ chunks of sizes differing
+by at most one. In each chunk take two independent uniform binary
+strings. With probability at least $(3s^3)^{-2^k}$ all $2^k$
+concatenations are in the family. Indeed starting with the density,
+duplicating the variable in one chunk squares the conditional mean
+of the current product of indicators, so the expectation is at least
+the square of its previous value. The probability of some pair
+having no change in one of the two directions is at most
+\[
+               2k(3/4)^{\lfloor (s/(r+1)-2)/k\rfloor}.
+\]
+This is smaller for large $s$ since $2^k\log s=o(s/k)$.
+Thus there is a choice with both directions of change in
+each chunk. Take $U_i$ to be the changed positions. The fixed
+representatives make all resulting demands distinct even
+after forgetting names.
+\end{proof}
+
+\begin{lemma}\label{l:chain}
+A subset $\U$ of $\live$ in which every member has fewer than
+$s^{2/3}$ strict predecessors in $\U$ has size at most $(1+o(1))W$.
+\end{lemma}
+\begin{proof}
+Drop domains of size below $s/3$, costing $o(W)$ by the binomial
+tail. Choose a uniform random ordering of the $s$ inputs and
+independent uniform labels in $[r]$. Read successive prefixes,
+forgetting names and keeping only partitions of rank $r$.
+A specified rank-$r$ demand on $d$ inputs occurs with probability
+$1/A_d$. Conditional on it, a specified strict predecessor
+on $j\ge r$ inputs occurs with probability $1/\binom dj\le1/d$.
+If the chain meets $\U$ in $Y$ places, then
+\[
+        \E Y-1 \le \E\binom Y2\le 3s^{-1/3}\E Y .
+\]
+Here the last inequality counts pairs from the larger domain.
+Multiply by $\max A_d\sim W$ to obtain the claim.
+\end{proof}
+
+\section{The price of adaptation}\label{s:price}
+For any $d>r$ install all partitions of rank at most $r$ on fewer
+than $d$ inputs, and independently include any subset of the $N_d$
+rank-$r$ demands on exactly $d$ inputs. All these catalogues are
+viable, have rank $r$ and have different maximal families.
+A binary decision tree thus needs at least $N_d$ trials in the
+worst case. Take $d$ maximizing $N_d$ to get the lower bound $W$.
+
+There is also a disjointness between the experiments for different
+$d$. For a list let $b$ be the largest number of distinct inputs in
+any one position. If $b>d$ it fails for every catalogue in this
+family. If $b<d$, restrict each witnessing action to the inputs
+actually used at its position. All these restrictions are already
+installed. Thus only $b=d$ can reveal any of the $N_d$ bits. A
+fixed list of trials must contain at least $N_d$ tests of each
+such type, for a total of at least $N-\binom sr$. Testing every
+demand using Section~\ref{s:list} matches this to leading order.
+
+This also gives very close pairs of answer sheets. On each of
+these layers start with every option present and delete one.
+For any distribution of list trials, a pair among these
+neighbors disagrees with probability at most
+$w_*/(N-\binom sr)$ at allowed widths. Indeed only one layer
+can be affected. A successful list keeps a witness after every
+deletion outside one chosen tuple of at most $w_*$ actions.
+Average over the deletions. For exact identification with
+randomized trials and error at most $\gamma<1/2$ per catalogue,
+the adaptive counting lower bound is at least
+$W+\log_2(1-\gamma)$ by averaging over a largest layer.
+For fixed-in-advance randomized lists the lower bound is
+$(1-\gamma)(N-\binom sr)-o(1)$. On the uniform layer family, given
+the coins and $b=d$ trial count $q_d$, success has probability
+at most $\min(1,2^{q_d-N_d})$. This is at most
+$q_d/N_d+2^{-N_d}$ by convexity on $[0,N_d]$, giving the
+stated bound up to an additive $o(1)$.
+
+For the adaptive upper bound, maintain the still unknown elements
+of $\live$. Call an element heavy when at least $s^{2/3}$ strict
+predecessors are still unknown. While there are at least $N/s$
+heavy elements, apply Lemma~\ref{l:box} among them and ask the
+single disjunction. If it fails, discard $2^k\ge s^{2/3}$ negatives.
+If it succeeds, locate one positive by at most $k$ more trials
+fixing one bit at a time. A successful half can be kept, and a
+failed half leaves a successful other half. Discard the positive
+and all its predecessors as known. Every iteration settles at
+least $s^{2/3}$ statuses, hence costs in total
+\[
+                 O(Ns^{-2/3}\log s)=o(W).
+\]
+At the end fewer than $N/s=o(W)$ heavy elements remain.
+The other unknown elements satisfy Lemma~\ref{l:chain}.
+Test each remaining demand separately. This proves the second
+line of Theorem~\ref{t:main}. The procedure uses no premise that
+joint list tests can realize arbitrary Boolean functions.
+
+For membership queries alone consider the catalogue containing
+all lower-rank demands and all rank-$r$ demands through size $d$.
+Each rank-$r$ demand of size $d$ can be deleted separately, and
+each of size $d+1$ added separately. In each case exactly one
+membership bit changes. For $d$ maximizing $N_d$ this forces
+$N_d+N_{d+1}\sim2W$ queries even adaptively, using Stirling's
+formula or successive binomial ratios. We next match this with
+a single opportunity to adapt.
+
+\section{A certificate for a first batch}\label{s:batch}
+Here is a way to limit the cost of asking for \emph{every} still
+unknown bit after one batch. It works for any finite partially ordered
+set with edges directed from an element to its immediate successors.
+Choose a first batch $S$ of elements.
+
+\begin{lemma}\label{l:exact}
+On the unasked vertices order $x$ strictly below $y$ when
+$x<z<y$ for some $z\in S$. The exact worst-case number of
+second-batch questions given this first batch is the width
+of that order. Thus the total worst-case cost is the size of
+the original poset minus the maximum bipartite matching size
+for this new strict relation.
+\end{lemma}
+\begin{proof}
+The relation is transitive. Two comparable vertices in it cannot
+both remain undecided, whatever answer is returned at the
+intervening probe. Conversely given any antichain $A$ in this
+order, answer yes on the probes below some element of $A$ and
+no on the others. This is consistent, and no element of $A$ is
+decided. Indeed a positive probe above one would witness a
+comparison with another. For each undecided $x$ the downset
+generated by the positive probes and all strict predecessors of
+$x$ excludes $x$ and every negative probe. Adding $x$ alone gives
+another consistent downset. So the second batch has to ask every
+undecided element, and this suffices. The matching formula is the
+chain cover form of Dilworth's theorem, using two copies of the
+unasked vertices.
+\end{proof}
+
+The next certificate avoids the matching calculation.
+Write $d^+(v),d^-(v)$ for the
+numbers of successors and predecessors in $S$, counting only neighbors.
+Let $B$ count vertices for which either number vanishes. For $v\in S$
+put
+\[
+ R(v)=\sum_{u:\,v\to u}\frac{1}{d^-(u)}
+                    -\sum_{u:\,u\to v}\frac{1}{d^+(u)} .
+\]
+Both sums run over all neighbors on their side. All denominators
+are positive.
+
+\begin{lemma}\label{l:flow}
+For every unknown downset, its membership answers on $S$ leave at most
+\[
+                         2B+\sum_{v\in S} R(v)_+
+\]
+undetermined elements.
+\end{lemma}
+\begin{proof}
+Send a unit from each vertex having a sampled successor, split
+equally among its sampled successors. Also bring a unit into
+each vertex having a sampled predecessor, split equally among
+its sampled predecessors. Add the two flows. If an undetermined
+nonexceptional vertex lies in the downset, all its sampled
+successors are outside it. If outside, all its sampled predecessors
+are inside. Either way a whole unit crosses the cut. These charges
+are disjoint because each charged flow has its other endpoint sampled.
+
+All crossings go out of the downset. Sum the outgoing minus incoming
+flow over its vertices. The divergence at $v$ is
+\[
+      \one_{d^+(v)>0}-\one_{d^-(v)>0}+\one_{v\in S}R(v),
+\]
+interpreting the last summand as zero off $S$. The first two terms
+contribute at most $B$ together. Allow another $B$ undetermined
+exceptional vertices.
+\end{proof}
+
+\begin{theorem}\label{t:batch}
+On the rank-$r$ poset $\live$ there exists a fixed first batch of
+$o(W)$ membership questions after which at most $(2+o(1))W$ bits
+remain undetermined, uniformly over the answers. This holds also
+for $r=1$, the Boolean lattice of nonempty domains.
+\end{theorem}
+\begin{proof}
+Select each element independently with probability $p=s^{-2/3}$.
+We bound the expectation of the certificate itself, with no union
+bound over downsets. The expected size of the batch is $pN=o(W)$.
+Restrict estimates to typical sizes
+\[
+                   cs\le d\le(1-c)s,\qquad c=1/(3r+3).
+\]
+Atypical vertices give $o(W)$ even at cost $O_r(s)$ per vertex,
+by the exponential binomial tail. The outdegree at size $d$ is
+$r(s-d)$, the indegree is $d$ minus the number of singleton
+blocks. Thus $\E B=o(W)$.
+
+Fix a typical vertex $v$ and condition on $v\in S$. For a neighbor
+with $m$ possible contributors to its denominator the reciprocal
+has distribution $Z=1/(1+\operatorname{Bin}(m-1,p))$ with
+\[
+              \E Z=\frac{1-(1-p)^m}{mp},\qquad
+                       \Var Z=O((mp)^{-3}).
+\]
+The first formula follows by integrating the binomial generating
+function from zero to one. For the second compare to $1/(mp)$,
+using the binomial second moment about $mp$ and discarding the
+lower tail below $mp/2$ at exponentially small cost. Here
+$m$ has order $s$ uniformly.
+
+Within either sum in $R(v)$ these reciprocal variables are
+conditionally independent. Distinct successors have no other
+common predecessor. If they add different inputs a common
+predecessor has the original domain, and if they add the same
+input in different blocks, retaining it while deleting a different
+input still distinguishes the assignments unless both blocks
+disappear, impossible with one deletion. In the other direction,
+two predecessors remove different inputs. The common restriction
+retains at least $r-1$ blocks, since each removal separately
+preserves rank. Thus it uniquely aligns the two sets of $r$
+block names, and any common successor is $v$. These arguments
+include rank one. Independence between the two sums is unnecessary.
+
+Consequently the conditional standard deviation of $R(v)$ is
+$O_r(\sqrt{s}/(sp)^{3/2})$. Its conditional mean multiplied by
+$p$ is
+\[
+             \frac{r(s-d)}{d+1}
+              -\frac{d}{r(s-d+1)}+O_r(1/s).
+\]
+Indeed the successor indegrees differ from $d+1$ by at most $r$,
+and the predecessor outdegrees are exactly $r(s-d+1)$.
+Using the Lipschitz bound for the positive part gives
+\[
+ \E\sum_{v\in S}R(v)_+
+ \ \le\ \sum_d (A_{d+1}-A_{d-1})_+
+       + O_r\!\left(\frac{N}{s\sqrt p}\right)+o(W).
+\]
+Here $A_d$ is zero outside $[0,s]$. We used $N_d\le A_d$ and
+the ratios of consecutive $A_d$. Unimodality bounds the first
+sum by $2\max A_d$. The error is $o(W)$. The expectation of
+the batch size plus the certificate is at most $(2+o(1))W$.
+Before receiving answers, minimize the certificate plus $s^{1/12}|S|$. The added expected
+cost is still $o(W)$ and forces $|S|=o(W)$.
+\end{proof}
+
+For Theorem~\ref{t:main}, use the weighted minimization in the last
+sentence, adding the nonadaptive lower-rank tests in the first
+batch. The second batch tests the unresolved elements of $\live$.
+No assumption on the consistency of independent random trials
+is used. Randomness in the proof selects a deterministic first batch.
+
+\begin{cor}\label{c:bool}
+The worst-case membership cost of recovering an arbitrary monotone
+Boolean function on $s$ bits in two batches is
+$(2+o(1))\binom{s}{\lfloor s/2\rfloor}$. One batch requires $2^s$.
+\end{cor}
+\begin{proof}
+Use rank one, allowing also a query at the empty set. At a
+middle threshold each element in two consecutive levels is
+separately flippable. With a fixed query list, every point must
+be tested since its principal ideal and strict principal ideal
+differ there alone.
+\end{proof}
+
+Hansel's exact fully adaptive bound is the sum of the two largest
+levels \cite[\S2.1]{H}. In particular a first approach to the
+anonymous problem is to label the blocks, pair omission with label
+1 and freeze every other letter. The pieces are Boolean cubes.
+The sum of the resulting query bounds is at most
+\[
+ \sum_{j=0}^s\binom sj(r-1)^{s-j}2\binom{j}{\lfloor j/2\rfloor}
+                         = O_r((r+1)^s/\sqrt{s}).
+\]
+Indeed membership decreases as absent inputs become live in that
+block. Divide by $(r+1)^s$ and use the binomial law with parameter
+$2/(r+1)$ and the central binomial estimate. This route gets the
+order. The flow proof works directly on unnamed partitions, and
+the disjunction proof uses the extra freedom in lists to halve
+the single-demand price.
+
+\begin{thebibliography}{III}
+\bibitem{III} J.~Gray,
+\href{https://github.com/Jason1649/Math/blob/85e40d1b0/research/incident-recovery/volume-iii/inverse.tex}{Keeping Information Usable}, Chapter 2.
+\bibitem{H} \href{https://www.informatica.vu.lt/journal/INFORMATICA/article/1320/read}{Shadow Minimization Boolean Function Reconstruction},
+\emph{Informatica}, \S2.1 and references there to Hansel and Korobkov.
+\end{thebibliography}
+\end{document}

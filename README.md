@@ -83,3 +83,7 @@ Assisted by OpenAI Astra and Anthropic Claude.
 ---
 
 Part of the `eidetic-arithmetic` release series.
+
+## Related research draft
+
+- [How many trials reveal what one action can do?](research-drafts/anonymous-trial-complexity/README.md): adaptive versus nonadaptive recovery of partial-partition catalogues, and two-batch monotone Boolean membership bounds. Written research proof with finite diagnostic checks; no full Lean verification claimed.

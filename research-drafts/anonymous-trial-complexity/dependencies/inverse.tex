@@ -1,0 +1,173 @@
+\chapter{Can repeated failures identify the available actions?}\label{inv}
+\section{Anonymous preparations}
+
+Chapter 26 of \emph{Observation, Realization, and Arithmetic} ends
+by asking whether a supply of copies can identify the instructions
+without naming them first. IF2 accumulates comparisons before testing
+for return. IF8 correlates lattice domains to read an integral ring.
+Here the apparatus gives us neither addition nor a central register.
+It can only tell us whether one advance label can serve a proposed
+list of inputs. We know how to present the same input to a copy,
+but we do not see the action or even the output alphabet.
+
+Keep the finite channel of Chapter~\ref{cap:chapter}. Write $s=|X|$.
+An action determines a partition of its surviving domain into its
+output fibres. Say that $b$ dominates $a$ if it keeps every input
+surviving under $a$ alive and separates every pair separated by $a$.
+Its partition on that domain then refines the old one. Delete
+dominated partitions and duplicates. We seek this antichain, with
+no claim about names, probabilities or implementation.
+
+At width $w$ the experiment supplies a bit for each $T\subseteq X^w$.
+Can some single tuple of actions survive and distinguish \emph{all}
+of $T$? Actions in different positions can differ. Within a position
+all rows must share the same one. Let $r$ be the largest number of
+distinct surviving outputs of one action, read off as the largest
+successful list at width one. Assume $2\le r\le s$.
+
+\begin{theorem}[Sharp width of anonymous action recovery]\label{inv:width}
+The least worst-case width determining the maximal partitions for
+fixed $s,r$, even with access to all smaller widths, is
+\[
+ w(s,r)=
+ \begin{cases}
+  1,&r=s,\\
+  1+\lceil\log_2 s\rceil,&r=2<s,\\
+  1+\lceil\log_r\lfloor s^2/4\rfloor\rceil,&3\le r<s .
+ \end{cases}
+\]
+The same width determines the minimum label count on every restricted
+input domain of every independent tensor power, including every
+possible continuation by a known channel. Below it even the question
+whether one label suffices somewhere later can be undetermined by
+the supplied lists, in the sense of two finite devices with identical
+available data and different answers.
+\end{theorem}
+
+\begin{proof}
+A catalogue entry is forced into the downward closure if some action
+can meet all its survival and separation requirements together.
+Find a successful $r$-set $Z$ by the one-copy tests. Without seeing any
+outputs we now have $r^h$ tags in $Z^h$, jointly distinguishable by
+one tuple. For a list $S_1,\ldots,S_m$ of sets with $m\le r^h$, give
+$S_i$ its own tag and test their tagged union at width $h+1$.
+In one direction the tags separate the groups. In the other, identical
+tags within each group force the first action to distinguish it.
+Thus the experiment tests whether a \emph{single} action works for
+every $S_i$, even when the first-coordinate inputs overlap.
+
+On a candidate partition of $v$ survivors with at least two blocks,
+make the graph joining pairs from different blocks. A clique cover
+of its edges supplies the groups. It covers all survivors. At most
+$\lfloor v^2/4\rfloor$ cliques are needed by Erd\H os, Goodman and
+P\'osa \cite{egp}. For the covering version there is an especially
+short proof. Remove an edge with both endpoints, cover the remaining
+graph inductively, use the removed edge and for each remaining vertex
+one clique consisting of it and whichever endpoints it sees, if any.
+This adds at most $v-1$ cliques, exactly the difference of the two
+bounds. A one-block demand uses $v$ singleton groups, enough since
+$s\ge4$ in the third case. With at most two outputs, a bipartition
+needs only the edges of a spanning tree of its complete bipartite
+graph. The signs then propagate. The one-block demand still needs at most $s$ singleton tests.
+If $r=s$ the full injective action dominates all others.
+
+For sharpness in the third case partition $X$ into two parts as
+evenly as possible. Let $a$ be the corresponding total two-output
+action. For each cross pair $i,j$ include a total action moving just
+these two inputs into a third, common block. Include also a partial
+action injective on $r$ inputs and fatal elsewhere. Compare this
+catalogue with the one also containing $a$. Only the latter can make
+all cross distinctions together. Consider any successful width-$w$
+test using $a$ in one place. Group the rows by their actual outputs
+in the other places. There are at most $r^{w-1}$ groups and each
+contains at most two rows. If this is below the number of cross pairs,
+one pair is untested and its merging action can replace $a$ in that
+place. Iterate until no occurrence remains. This works with arbitrary
+joint lists and hence against adaptive selection of tests.
+
+For $r=2<s$, take all actions constant on $s-1$ inputs and fatal
+on the remaining one. Add one partial injection on two inputs.
+The second catalogue additionally has the constant total action.
+For a test using it, each group now has at most one row. Fewer than
+$s$ groups permit a missing input, so a partial constant action
+suffices there. This proves the larger binary threshold, where it is
+\emph{survival} and not separation that costs the last test.
+
+Finally the downward closure predicts all future one-label tests,
+by replacing each action with a dominating one. Minimum cover by
+successful lists gives the exact number of labels, since overlaps
+can be assigned arbitrarily. The tagged tests show that different
+closures disagree at some finite width. For the binary separation
+alone the spanning-tree bound is sharp too. Omit one total
+bipartition from all total bipartitions. A test using it and fewer
+than $s-1$ pairs can be met by reversing one connected component
+of the tested graph, choosing an arbitrary other bipartition if
+no edge was tested.
+\end{proof}
+
+\begin{example}[Why the rank assumption matters]
+At $r=1$ every power has only singleton successful lists or their
+subsets. Two partial constant actions covering the domain need never
+reveal whether there is also a total one. A common preparation
+requirement across positions distinguishes these catalogues.
+At $r\ge2$ the reconstructed antichain also predicts list success
+when some action choices must be identical, by replacing equal actions
+with the same dominator everywhere. An inequality constraint on
+\emph{names} would require different information.
+\end{example}
+
+\section{A finite synthesis and repair problem}
+
+Here is a way to use the inverse without assuming realizability of
+the sheet of answers. For candidate partial partitions $P$ write
+$\mathcal I(P)$ for their partial transversals. Given complete
+answers through the width in Theorem~\ref{inv:width}, take all
+partitions passing the tagged demands. Use all ties at the maximum,
+or take any one maximal tag set and then run the consistency check
+below. Restrict to at most $r$ blocks, keep the maximal partitions,
+and resimulate the observed sheets. Check also that the maximal
+one-copy size is the asserted $r$, and, for the original viable
+experiment, that every input survives somewhere. These finite
+conditions are necessary by the theorem and sufficient by giving
+each block a distinct output within its action, reusing output names
+across actions. Empty action catalogues, if excluded, can be handled
+by including an everywhere fatal action when all lists except the
+empty one fail.
+
+The minimum number of distinct actions in any realization is now
+the size of the antichain, provided there is a viable nonempty
+domain. Indeed each maximal partition must be supplied exactly and
+one action cannot supply two of them. This is a price of possessing
+the full repertoire. The LP of Chapter~\ref{cap:chapter} asks what
+fraction of that repertoire one must actually use on average in a
+fractional cover.
+
+For a fixed operation of repair there is more to say. Require all
+old successes to persist, allow additional successes, and buy new
+actions at unit cost from a given finite menu. Ask for new tagged
+demands on the first position, using the old proven tags. Delete
+those already met. Each candidate new action covers just the
+remaining demands whose required cliques it distinguishes, so the
+least cost is the hitting number of the resulting incidence system.
+All finite set covers occur even with rank two. Give every ground
+element $i$ two inputs $i_0,i_1$ and start with singleton actions
+and an independent two-input tag. For each offered subset add the
+action defined on its pairs, sending $i_j$ to $j$ there. Request
+separation on each pair, as separate experiments. The available
+repairs have exactly the original incidences. If the requests must
+use the very same choice, replace the cover by a containment test.
+Agreement on all individual costs need not predict the joint cost.
+
+\paragraph{Comparison with necessary methods.}
+Tagging uses the channel to produce its own comparisons. The
+identification of input letters across trials is still supplied.
+No absolute identity of a hidden output is obtained. A minimum
+palette for a single run may discard an action that no other
+action dominates. For example on three inputs let the actions be
+the three two-element partial injections. Any two suffice, none is
+forced in every optimum, yet all three actions are forced by the
+failure sheet. With one constant partial action on each of those
+same pairs, the viable singletons are unchanged but no pair can be
+served. The example pinpoints which repeated uses are licensed.
+The Fano inverse in the next chapter recovers even the input geometry,
+under a considerably stronger promise about its origin.
