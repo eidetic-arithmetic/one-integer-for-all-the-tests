@@ -1,0 +1,625 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\cM}{M_{\rm cl}}
+\newcommand{\qM}{M_{\FF}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\setlength{\emergencystretch}{2em}
+\title{One comparison after a rare event\\[3pt]
+\large How many labels fit in a classical or quantum message?}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A receiver gets one message about a label and compares it to a
+label of their own. They may decline, but on every input pair
+they must answer with probability at least $p$. Given an answer
+the error must be at most a fixed $\delta<1/2$.
+Write $L=\log(1/p)$. With $d$ classical messages and private
+randomness the maximum number of labels grows like $L^{d-2}$
+at fixed $d\ge2$. We give the leading constant for three messages.
+Over the complex numbers the corresponding power of $1/p$ in
+Hilbert dimension $d$ is $r(d-r)$, where $r$ is the allowed
+rank of the transmitted state capped at $\lfloor d/2\rfloor$.
+Over the reals the power is half as large. We prove uniform bounds
+as dimension and rank grow, and give the exact count for real
+dimension two even with mixed states. These bounds distinguish
+what a final conditional test can show from what the probabilities
+of reaching that test can show.
+\end{abstract}
+
+\section{What survives if only the last answer is kept?}
+
+In the binary process of \cite{bit}, there are $2^n$ possible
+histories at a single date. For each history one can specify a
+continuation that drives it to one extreme prediction and all
+other histories to the opposite extreme. The continuation can
+cost exponentially small probability. If we extract just the last
+answer from this calculation, how much does it tell us about the
+number of states at the common date?
+
+Here is a separate one-use problem. Alice and Bob have labels
+$x,y$ from a set of size $M$. Alice sends one message. Bob reports
+equal, different, or no answer. They have no shared randomness
+or prior entanglement. For every pair $(x,y)$ require
+\begin{equation}\label{rule}
+ \Pr(\text{answer})\ge p,\qquad
+ \Pr(\text{error}\mid\text{answer})\le\delta ,
+ \qquad 0<p\le1,\quad 0<\delta<1/2.
+\end{equation}
+Classically the message distribution $s_x$ has $d$ coordinates.
+The probabilities of equal and different are
+$A_y s_x,B_y s_x$, where both rows are nonnegative and their sum
+is at most one in each coordinate. In the quantum problem over
+$\FF=\RR$ or $\CC$, Alice sends a positive semidefinite matrix
+$\rho_x$ of trace one and order $d$, of rank at most $k$.
+The probabilities are $\tr A_y\rho_x,\tr B_y\rho_x$ for
+$A_y,B_y\succeq0$, $A_y+B_y\preceq I$. Both measurements and
+preparations may use private randomness subject to the rank
+condition on the state actually sent.
+
+Write $\cM(d,p)$ and $\qM(d,k,p)$ for the largest $M$ at fixed
+$\delta$. Use natural logarithms and set
+\[
+     L=\log(1/p),\qquad T=(1-\delta)/\delta,\qquad
+     \nu=\dim_{\RR}\FF,\qquad r=\min(k,\lfloor d/2\rfloor).
+\]
+\begin{theorem}\label{capacity}
+Uniformly for $d\ge2$, $1\le k\le d$ and $0<p\le1$,
+\begin{align}
+ \log\cM(d,p)&=(d-2)\log(1+L)+O_\delta(d),\label{c}\\
+ \log\qM(d,k,p)&=\tfrac{\nu}{2}r(d-r)L+O_\delta(dk).\label{q}
+\end{align}
+At all response probabilities the orders of the two logarithms
+are respectively $\Theta_\delta(d+(d-2)\log(1+L))$ and
+$\Theta_\delta(dk(1+L))$.
+\end{theorem}
+\begin{theorem}\label{constants}
+For two and three classical messages,
+\begin{equation}\label{small}
+ \cM(2,p)=2,\qquad
+ \cM(3,p)=\frac{3L}{\arcosh(T^2)}+O_\delta(1).
+\end{equation}
+For real quantum messages of order two, pure or mixed,
+\begin{equation}\label{plane}
+     M_{\RR}(2,k,p)=
+        \left\lfloor\frac{\pi}{\arctan\sqrt{(T-1)p}}\right\rfloor .
+\end{equation}
+\end{theorem}
+
+With $d=1$ only one label is possible in either setting.
+For example with error $1/3$, answering every time in real
+dimension two allows four labels. Answering at least once per
+hundred trials in probability allows 31. The proof of
+\eqref{plane} turns a mixed state and its own test into one
+vector and a supporting line of a polygon.
+
+For comparison, the ordinary equality problem without abstention
+has strong results also in the small-error regime. See Lalonde,
+Mande and de Wolf \cite[Theorems 7 and 9--11]{LMW}.
+The subspace construction below uses the same resource of mixed
+states supported on subspaces. Here we keep the conditional error
+fixed and charge the least probability of getting an answer.
+
+\section{Classical messages}
+
+\subsection{How to forget two coordinates}\label{forget}
+
+In \eqref{rule}, the right answer has probability at least
+$T$ times the wrong one. Write $s$ for an input distribution.
+Add $\eta p/d$ to each coordinate, with $\eta>0$ small enough that
+$T'=(1-\delta)/(\delta+\eta)>1$. Indeed, if the original response
+was $q\ge p$, the right mass stays at least $(1-\delta)q$ and
+the wrong mass is at most $\delta q+\eta p$.
+The resulting vector may also be multiplied by any positive
+scalar without worsening the ratio.
+
+Put its entries into logarithmic bins of a sufficiently small
+fixed width, depending only on $\delta$. Replacing entries by
+the lower endpoints preserves a strict preference for the right
+answer. Thus no two labels can have the same full list of bins.
+One may even leave any one coordinate unbinned, keeping its value
+unchanged. At most two labels can now have a given remaining
+list. Otherwise the middle of three rounded vectors in this
+ordering is a convex combination of the other two. The test for
+that middle label strictly prefers different on both endpoints
+and equal on the middle, which is impossible by linearity.
+The same segment argument on the probability simplex gives
+$\cM(2,p)=2$, with the lower bound from deterministic messages.
+
+To use this count uniformly, first multiply the augmented vector
+by $d$. Each entry is at least $\eta p$, and the sum is
+$d(1+\eta p)$. Thus each logarithm has $O_\delta(1+L)$ possible
+nonpositive bins, while the sum of the positive logarithms is
+at most $d(1+\eta)$. There are at most $C_\delta^d$ possible
+vectors of positive bin indices padded by zeros, by counting weak
+compositions. This gives $[C_\delta(1+L)]^d$ lists, sufficient
+for \eqref{c} if $\log(1+L)\le d$.
+
+Otherwise divide each augmented vector by its largest coordinate.
+Record its index, break ties by the first index and omit one other
+coordinate as above. The entries are between
+$\eta p/(d+\eta p)$ and one. The number of labels is at most
+\[
+       2d[C_\delta(1+L+\log d)]^{d-2},
+\]
+which proves the upper bound in \eqref{c} in this range as well.
+
+\subsection{A constant sum replaces the second copy of each digit}
+\label{digits}
+
+In \cite[Section 6]{bit} a double list of positive and negative
+powers makes discrepancies visible in either direction. Instead
+use $n=d-1$ digits on one layer of constant sum in
+$\{0,\ldots,q-1\}^n$. Some layer has size at least $q^{n-1}/n$.
+A greedy selection of vectors with pairwise $\ell_1$ distance
+at least $n$ still leaves at least $q^{n-1}/C^n$ choices.
+Indeed there are at most $2^n\binom{2n}{n}$ integer differences
+of norm at most $n$. For any two different selected words in
+either order,
+\[
+                \sum_i (x_i-y_i)_+\ge n/2 .
+\]
+
+Fix $D\ge T$ and $R\ge1+2TD$. Alice assigns the $d$ messages
+weights $Dn,R^{x_1},\ldots,R^{x_n}$ and normalizes. On the first
+message Bob says equal with probability $R^{-q}$. On digit $i$
+he says different with probability $R^{-q-y_i}$. He declines
+otherwise. Up to common scale the two answer weights are
+\[
+                      Dn,\qquad \sum_i R^{x_i-y_i}.
+\]
+The sum is $n$ on a match. On a mismatch it is at least
+$(R-1)n/2$ by Bernoulli's inequality on the positive differences.
+The response probability is at least $D R^{-q}/(D+R^q)$.
+Thus we may take $q$ of order $L$ for large $L$, proving
+the lower bound in \eqref{c}.
+
+To cover small $L$ as well, use a fixed alphabet of size $Q$
+with $2Q^{-\delta}<1$. Two independent uniform words of length
+$m$ agree in more than a $\delta$ fraction of positions with
+probability at most $2^mQ^{-\delta m}$. A union bound gives
+$\exp(c_\delta m)$ words avoiding this, for large $m$.
+Transmit a uniform coordinate and its symbol, using $mQ\le d$
+messages. Bob always answers by checking the symbol. Take
+$m=\lfloor d/Q\rfloor$, using two deterministic labels for
+bounded $d$. This gives $\log\cM\ge c'_\delta d$. Combined with
+\eqref{c} it gives the stated order for all $p$.
+
+\subsection{The leading constant for three messages}\label{three}
+
+First remove labels with a coordinate below $\eta p$ for some
+fixed $0<\eta<1-2\delta$. There are at most two per coordinate.
+On deleting that coordinate the preferred answer still wins
+strictly, even after renormalizing the remaining two entries.
+Use the preceding segment argument.
+
+Write $x$ for the probability vector of a remaining label.
+Take its own decision rows and form $T A-B$. Write this as the
+difference $U-V$ of its positive and negative parts. Then
+\begin{equation}\label{split}
+             Ux\ge T^2 Vx,\qquad Uz\le Vz
+                       \quad\text{for every other }z.
+\end{equation}
+Indeed $T Ax\ge T^2 Bx$, and cancelling the same nonnegative
+part on both sides preserves the inequality. We have $Ux>0$
+and, if at least two labels remain, $Vx>0$ by positivity.
+
+If $V$ uses only coordinate $i$, divide each vector by its
+$i$th coordinate and keep the other two. These points lie in
+the positive quadrant. Each such designated point maximizes
+a nonnegative linear form with a factor $T^2$ over all rivals.
+Only $O_\delta(1)$ such points are possible for each $i$.
+Indeed rescale each axis to have maximum one over the list,
+and normalize each form to have coefficient sum one. Its maximum
+is at least $1/2$. This separates its maximizer from every
+other point by at least $(1-T^{-2})/2$ in maximum norm.
+Packing in the unit square proves the assertion.
+
+In the remaining group for a fixed $i$, $U$ uses coordinate $i$
+and $V$ uses both others, say $j,k$. Put
+\[
+           u=\log(x_j/x_i),\qquad v=\log(x_k/x_i).
+\]
+By \eqref{split}, for each such point there is a number $0<w<1$
+so that every other point in its group satisfies
+\begin{equation}\label{neighbor}
+                w e^{u'-u}+(1-w)e^{v'-v}\ge T^2.
+\end{equation}
+Here $w$ is the share of $Vx$ from coordinate $j$.
+The group can be ordered by strictly increasing $u$ and strictly
+decreasing $v$. Denote the increase in $u$ and the decrease in
+$v$ between neighbors by $a,b$ and put $t=(a+b)/2$.
+For the two successive weights $w,w'$ multiply
+\eqref{neighbor} in the two directions. The factors $e^{(a-b)/2}$
+and its inverse cancel. Taking the arithmetic mean of the
+remaining positive factors gives
+\[
+ T^2\le\cosh t+(w-w')\sinh t,\qquad
+      w-w'\ge g(t):=\frac{T^2-\cosh t}{\sinh t}.
+\]
+The function $g$ is convex since its second derivative has numerator
+$T^2(1+\cosh^2 t)-2\cosh t$ over $\sinh^3 t$.
+At $t_0=\arcosh(T^2)$ it has value zero and derivative $-1$.
+For a group of size $m$ summing its tangent bounds gives
+\[
+              (m-1)t_0-\sum t\le \sum(w-w')\le1 .
+\]
+But $\sum t$ is the total increase in $\frac12\log(x_j/x_k)$,
+at most $L+\log(1/\eta)$. Sum over the three groups.
+
+For the reverse bound put $R=\exp(t_0)$, choose
+$0<c<1/(8T^2)$, and use all three cyclic orders of
+\[
+           (1,c R^{-j},c R^{j-m})\qquad(0\le j\le m)
+\]
+normalized to probability vectors. Take the largest $m$ with
+$p\le c R^{-m}/2$, for sufficiently small $p$.
+For target $x$ with dominant coordinate one, take
+$A=(p/x_1,0,0)$ and $B=(0,p/(2T x_2),p/(2T x_3))$.
+These are legal since all entries of $x$ exceed $p$. On a
+match the answer masses are $p,p/T$. Within the same cyclic
+group the mass ratio of different to equal is
+$\cosh((j-j')t_0)/T$, at least $T$ for a mismatch. The equal
+mass is at least $p/(1+2c)$ in that group, so the response
+floor holds. In another group the different mass is at least
+$p/(2Tc(1+2c))$ and the equal mass at most $(1+2c)p$.
+These bounds suffice by the choice of $c$. Rotating the tests
+with the labels proves \eqref{small}.
+
+\section{Counting quantum messages by perturbing their columns}
+
+A fine net in trace norm would spend a factor of $L$ in the
+logarithm even for changes within a well-conditioned supporting
+space. Only some entries need fine resolution. We count them
+using the rectangular matrices that prepare states, without
+having to count coordinate systems on a manifold.
+
+\subsection{Two elementary volume estimates}\label{box}
+
+Write $\|\,\cdot\,\|$ for the operator norm, $\|\,\cdot\,\|_F$
+for the Frobenius norm. For $m\ge l\ge1$ in the space of $m$ by
+$l$ matrices over $\FF$ with real dimension $s=\nu ml$,
+\begin{equation}\label{volume}
+        (c/\sqrt m)^s\le \vol\{X:\|X\|\le1\}
+                         \le(C/\sqrt m)^s .
+\end{equation}
+The upper estimate follows by enclosing the ball in a Euclidean
+ball of radius $\sqrt l$ and using the volume formula.
+For the lower estimate sample each independent real coordinate
+uniformly in $[-c_0/\sqrt m,c_0/\sqrt m]$.
+For any unit vectors $u,v$, the real and imaginary parts of
+$u^*Xv$ have tails at most $2\exp(-c m t^2/c_0^2)$ at $t>0$,
+by the bounded independent sum inequality and the squared sum
+of the coefficients. Take $1/4$-nets of the two unit spheres
+of sizes at most $9^{\nu m},9^{\nu l}$ by disjoint balls.
+The largest modulus over the nets is at least half the operator
+norm, by approximating both vectors. Hence with small absolute
+$c_0$ at least half the box lies in the operator ball.
+The same proof works if the individual coordinate widths are
+reduced, and for any prescribed constant norm bound upon reducing
+$c_0$. We use both observations below.
+
+\subsection{Which coordinates need the small scale?}\label{weights}
+
+Choose small $\eta,\epsilon>0$ depending only on $\delta$ with
+\[
+        (1-\epsilon)(1-\delta)>(1+\epsilon)(\delta+3\eta).
+\]
+Put $\gamma=\eta p/k$. For each state write
+\[
+  \rho+\gamma I= UDU^*,\qquad
+  D=\operatorname{diag}(v_1,\ldots,v_d),\qquad
+  v_1\ge\cdots\ge v_k\ge\gamma,\quad v_i=\gamma\ (i>k)
+\]
+with $U$ unitary or orthogonal. Bin the first $k$ values down
+multiplicatively from $\gamma$ in ratio $1+\zeta$, with small
+fixed $\zeta>0$, calling the replacements $w_i$.
+If $d$ is odd and $j=(d+1)/2\le k$, leave $v_j$ unbinned and
+set $w_j=v_j$. Put $E=I_{[:,1:k]}$, the first $k$ coordinate
+columns. For a variable $d$ by $k$ matrix $Z$ set
+\begin{equation}\label{proxy}
+     C(Z,w)=\gamma I+
+        Z\operatorname{diag}(w_i-\gamma:1\le i\le k) Z^* .
+\end{equation}
+
+\begin{lemma}\label{volumelemma}
+In the operator ball $\|Z\|\le2$, at least the following fraction
+of volume satisfies the indicated order bounds:
+\begin{align}
+ & c_\delta^{dk}\prod_{i<j\le d}(v_j/v_i)^{\nu/2},\label{fraction}\\
+ & (1-\epsilon)(\rho+\gamma I)\preceq C(Z,w)
+                    \preceq(1+\epsilon)(\rho+\gamma I).\label{order}
+\end{align}
+\end{lemma}
+\begin{proof}
+Take $Z=U(E+H)$ and give each real coordinate of $H_{ij}$ half-width
+\[
+           \frac{c_0}{\sqrt d}\min(1,\sqrt{v_i/v_j}).
+\]
+Both $H$ and $D^{-1/2}H\operatorname{diag}(\sqrt{v_j}:j\le k)$
+have coordinate half-widths at most $c_0/\sqrt d$. By the net
+argument, with probability at least one half both have norm at
+most $\zeta$. The first bound puts $Z$ in the required ball.
+For the second, work in the $U$ basis and conjugate by $D^{-1/2}$.
+With $H=0$ the normalized difference from $I$ is at most $\zeta$
+in norm. The matrix
+$D^{-1/2} E\operatorname{diag}(\sqrt{w_j-\gamma})$ has norm at
+most one. Replacing $E$ by $E+H$ changes it by at most $\zeta$,
+so its product with its adjoint changes by at most
+$2\zeta+\zeta^2$. Choose $3\zeta+\zeta^2\le\epsilon$.
+
+The volume of the box has one factor $(v_j/v_i)^{\nu/2}$
+for each pair $i<j$, from entry $H_{ji}$ if $i\le k$ and a
+unit factor otherwise. Left multiplication by $U$ preserves
+volume, so \eqref{volume} gives \eqref{fraction}.
+\end{proof}
+
+\subsection{Why one can omit the middle eigenvalue}
+\label{median}
+
+Fix a bin list. Any $Z$ can belong to the good sets in
+Lemma~\ref{volumelemma} for at most two labels. Suppose three
+qualify. Compress the test for one of them to the span of the
+three original supports, of dimension at most $3k$. This leaves
+all six answer masses on the three inputs unchanged.
+Adding $\gamma I$ raises each of these masses by at most
+$3\eta p$. Thus by \eqref{order}, replacing each state by its
+proxy still leaves a strict preference for the correct answer.
+We can do this for any one of the three tests. The compression
+is essential here when $k$ is much smaller than $d$.
+
+For the common $Z$ the proxies coincide if all entries were binned.
+With the middle omitted they are affine functions of its value.
+The middle of three in that ordering is a convex combination of
+the two extremes. In either situation a strict preference for
+equal on that middle label and for different on both others
+is impossible.
+
+Integrate this multiplicity bound and use \eqref{fraction}.
+To sum the resulting bounds over bin lists, the reciprocal
+product to count is
+\begin{equation}\label{exponents}
+      \prod_{i=1}^d (k v_i)^{e_i},\qquad
+                      e_i=\tfrac{\nu}{2}(d+1-2i).
+\end{equation}
+Zero exponents cost nothing because of the omitted bin.
+Within bins the variation is at most $\exp(O_\delta(dk))$,
+since only the first $k$ entries vary. Sum even over unordered
+choices of bins, subject to $\eta p\le k v_i\le k/i+\eta p$
+for $i\le k$, using the original spectral ordering to obtain
+these bounds. Each nonzero exponent costs at most a constant
+times its largest term, by geometric summation since
+$|e_i|\ge1/2$. The positive exponents among the first $k$
+contribute at most $\exp(O_\delta(dk))$ since
+$\sum_{i=1}^k\log(k/i)=O(k)$.
+Every other nonzero exponent uses $\eta p$, including the
+fixed tail. Their sum is $-\sum_{i=1}^r e_i=-\nu r(d-r)/2$.
+This proves the upper bound of \eqref{q}.
+
+\subsection{Why half the dimension is enough}\label{achieve}
+
+Use rank-$r$ orthogonal projections $P_x$ and send $P_x/r$.
+For a requested $y$ take $A_y=pP_y$, $B_y=I-P_y$.
+If $u=\tr(P_xP_y)/r$, the answer masses are $pu,1-u$ and sum
+to at least $p$. A match always gives the right answer when Bob
+answers. A sufficient condition on a different pair is
+\begin{equation}\label{angles}
+       \frac{\|P_x-P_y\|_F^2}{2r}=1-u\ge Tp.
+\end{equation}
+Use graphs of maps $X:\FF^r\to\FF^{d-r}$ with $\|X\|\le1$.
+For two such graphs the numerator in \eqref{angles} divided by two
+equals
+\[
+     \left\|(I+YY^*)^{-1/2}
+          (X-Y)(I+X^*X)^{-1/2}\right\|_F^2
+                \ \ge\ \tfrac14\|X-Y\|_F^2.
+\]
+Indeed the matrix is the inner product of the orthonormal frame
+of the graph of $X$ with that of the orthogonal complement of
+the graph of $Y$, up to the order of writing the frames.
+
+Take a maximal packing at Frobenius distance $\sqrt{4rTp}$.
+Its balls of that radius cover the operator ball. With
+$s=\nu r(d-r)$, each ball has volume at most
+$(C_\delta\sqrt{rp/s})^s$. By \eqref{volume} we get at least
+$(c_\delta/\sqrt p)^s$ labels. This proves the lower bound of
+\eqref{q}.
+
+Here is a uniform bound when $p$ is close to one. For sufficiently
+large $d$ choose $l=\lceil c_\delta k\rceil\le\delta d/64$
+with small enough fixed $c_\delta>0$. Let $X$ be a real
+$d$ by $l$ array of independent uniform signs divided by $\sqrt d$.
+Send $XX^T/l$ and test against the column space of the requested
+matrix, always answering. For any fixed projection $P$ of rank
+at most $l$, a $1/2$-net in the real space of matrices whose
+columns lie in its range gives
+\[
+  \Pr\{\|PX\|_F\ge\sqrt{\delta l}\}
+       \le 2\cdot5^{l^2}\exp(-\delta dl/8).
+\]
+Here $P$ is real. Take inner products with the net of unit
+matrices and use the independent sign tail bound at
+$\sqrt{\delta l}/2$. The right side is exponentially small in
+$dl$. A union bound over ordered pairs of independent draws
+allows $\exp(c'_\delta dk)$ labels with conditional error at most
+$\delta$. Two orthogonal states cover bounded $d$. This finishes
+Theorem~\ref{capacity} since $r(d-r)$ is comparable to $dk$.
+
+\section{Exactly two real dimensions}\label{exact}
+
+A useful reduction works in either field. For a test $i$ form
+\[
+                    C_i=I-B_i+T A_i\succeq0 .
+\]
+It has expectation at most one at all other labels, and at
+least $1+(T-1)p$ at $i$. For the latter, with response mass $q$,
+use $T(1-\delta)q-\delta q=(T-1)q$.
+For $d=2$ and at least two labels, the smaller eigenvalue
+$\lambda$ is at most one. Subtract $\lambda I$. The result is
+rank one and nonzero. For a corresponding unit eigenvector $u_i$
+of the larger eigenvalue this gives
+\begin{equation}\label{relative}
+       u_i^*\rho_j u_i\le g^2 u_i^*\rho_i u_i\quad (j\ne i),
+               \qquad g=(1+(T-1)p)^{-1/2}.
+\end{equation}
+Indeed subtracting the same nonnegative constant improves the
+ratio. The denominator is positive.
+
+Replace each $\rho_i$ by $v_i v_i^*$, where
+$v_i=\rho_i u_i/\sqrt{u_i^*\rho_i u_i}$. This preserves the
+value on its own direction and can only decrease it on every
+other direction, by Cauchy--Schwarz. The new vectors need not have
+unit norm. With $z_i=u_i/(u_i^*v_i)$ we now have
+\begin{equation}\label{ranktwo}
+              z_i^*v_i=1,\qquad |z_i^*v_j|\le g\quad(j\ne i).
+\end{equation}
+Thus arbitrary mixed messages lead to a rank-two matrix with
+diagonal one and small off-diagonal entries. Over the reals
+Bhattacharjee \cite[Theorem 5]{Bh} gives $g\ge\cos(\pi/M)$.
+We include a short area proof that also bounds unequal margins.
+
+\begin{lemma}\label{polygon}
+Let $v_i,z_i\in\RR^2$ satisfy \eqref{ranktwo} for $M\ge2$ and
+$g<1$. Order the vertices of $P=\operatorname{conv}\{\pm v_i\}$
+counterclockwise as $v_1,\ldots,v_M,-v_1,\ldots,-v_M$,
+changing signs of both vectors in a pair as needed.
+Extend both lists by the sign rule. Then
+\[
+       \sum_{i=1}^M
+       \sqrt{2-z_i^Tv_{i+1}-z_{i+1}^Tv_i}
+                        \le 2M\sin\frac{\pi}{2M}.
+\]
+\end{lemma}
+\begin{proof}
+Every displayed vertex is exposed by its own test. Put
+$D_i=\det(v_i,v_{i+1})>0$, so $|P|=\sum_{i=1}^M D_i$.
+In the polar polygon $P^\circ$, $z_i$ lies on the side
+$v_i^T z=1$. Between $z_i,z_{i+1}$ the intervening vertex $w_i$
+satisfies $v_i^T w_i=v_{i+1}^T w_i=1$. In coordinates
+$(v_i^Tz,v_{i+1}^Tz)$, taking determinants of the two consecutive
+pairs on this broken line gives
+\[
+       |P^\circ|=\sum_{i=1}^M
+             \frac{2-z_i^Tv_{i+1}-z_{i+1}^Tv_i}{D_i}.
+\]
+The opposite half of the boundary cancels the factor one half
+in the area formula. Cauchy--Schwarz bounds the square of the
+claimed sum by $|P||P^\circ|$. By the polygon volume product
+theorem of Meyer and Reisner, in the form of
+\cite[Theorem 4.1 and (7)]{AFZ}, this is at most
+$(2M\sin(\pi/(2M)))^2$. The center of polarity here is the
+Santal\'o point by central symmetry.
+\end{proof}
+
+Each summand is at least $\sqrt{2-2g}$, proving the desired
+rank-two bound. Hence neighboring equally spaced lines must have
+angle at least $\arctan\sqrt{(T-1)p}$ for a code of this size to
+be possible. Conversely take those equally spaced lines with
+rank-one projections $P_i$. Send $P_i$ and take
+\[
+         A_i=(1-\delta)pP_i,\qquad
+         B_i=\delta pP_i+I-P_i .
+\]
+On any input the response has probability at least $p$.
+On a different line making acute or right angle $\alpha$ with
+the target, the condition for success is
+$\sin^2\alpha\ge(T-1)p\cos^2\alpha$.
+This proves \eqref{plane}, including the endpoint.
+
+\section{The distinction between a comparison and an update}
+\label{cost}
+
+For $n$-bit labels Theorem~\ref{capacity} gives the following
+orders for the least message dimension:
+\[
+\begin{array}{lc}
+\toprule
+\text{message} & \text{dimension up to factors depending on }\delta\\
+\midrule
+\text{private classical} & 1+n/\log(2+L)\\
+\text{pure quantum} & 1+n/(1+L)\\
+\text{unrestricted quantum} & 1+\sqrt{n/(1+L)}\\
+\bottomrule
+\end{array}
+\]
+In particular for $L$ proportional to $n$, the last equality
+decision requires order $n/\log n$ classical messages and
+bounded quantum dimension. In the other direction, if we know
+only that the conditional prediction of one bit separates two
+classes by a fixed gap, a randomized rule can convert it to a
+comparison of fixed conditional error below $1/2$. For instance
+center the two bounds at their midpoint $m$, and on observing
+$X\in\{0,1\}$ output the high class with probability
+$1/2+(X-m)/2$.
+
+Care is needed with the converse transfer. A stochastic predictor
+can generate a tested continuation and decline on a mismatch
+with that continuation. Its response floor is the least probability
+of that continuation. The more general nonnegative updates in
+\cite{bit} need not themselves be stochastic. Use the forms for
+the continuation followed by zero and by one. Their ratio to
+their sum preserves the separation. Indeed if the first final
+conditional mass is at least $1/2+a$ and the second at most
+$1/2-a$, the normalized first is at least $1/2+a$, and likewise
+in reverse. These forms can be bounded on the finite list by the coordinate
+rescaling in \cite[Section 5]{bit}, then made into a private test
+by normalizing each rescaled row and dividing the forms by a
+constant. In detail, if the sum of the rescaled coordinates
+depends on the label, augment the list of forms before rescaling
+by the original mass functional. Its value is one on every row.
+Each rescaled form has coefficients at most one, so row sums lie
+in $[1,d]$. Divide both outcome forms by two. The response floor
+then loses at most a factor $2d$, harmless in the indicated
+exponential range when $d\le n$.
+
+A much stronger fact in the binary example is that reaching the
+test on a mismatch can be exponentially more likely than on a
+match. Keeping those masses forces a linear lower bound for
+sufficiently accurate prediction. Our protocols show why it is
+unsafe to infer that bound only from the last answers.
+They do not implement updates that work at every division of
+every word.
+
+\paragraph{Checks and questions.}
+The script \texttt{comparison\_check.py} tests three-coordinate
+codes with $R=7.873$ just above $4+\sqrt{15}$ at $\delta=1/3$.
+For $m=55$ all $168^2$ input pairs met both requirements. The
+script checks five constant-sum codes and six families of graph
+subspaces. Run with \texttt{--perturb} to see why perturbing
+all columns at the same scale fails for low rank.
+The exact subtraction of two logarithmic coordinates in
+\eqref{c} leaves a leading constant problem for any fixed
+$d\ge4$. What is the precise version of \eqref{plane} over
+$\CC$? The reduction \eqref{ranktwo} survives, while the
+planar polygon has disappeared.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{AFZ} M.~Alexander, M.~Fradelizi and A.~Zvavitch,
+\href{https://arxiv.org/abs/1708.07914}{Polytopes of maximal
+volume product}, Theorem 4.1.
+\bibitem{Bh} R.~Bhattacharjee,
+\href{https://arxiv.org/abs/1907.05589}{Optimally perturbed
+identity matrices of rank 2}, Theorem 5.
+\bibitem{LMW} O.~Lalonde, N.~S.~Mande and R.~de Wolf,
+\href{https://doi.org/10.4230/LIPIcs.FSTTCS.2023.32}{Tight bounds
+for the randomized and quantum communication complexities of
+equality with small error}, FSTTCS 2023, Article 32.
+\bibitem{bit} Jason Gray mathematics programme, \emph{One skipped
+bit}, \texttt{one-bit.tex}, Sections 4--6, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
