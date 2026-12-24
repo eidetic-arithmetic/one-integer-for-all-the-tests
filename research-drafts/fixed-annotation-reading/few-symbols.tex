@@ -1,0 +1,505 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[margin=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,booktabs,xcolor}
+\definecolor{sea}{HTML}{175962}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\U}{\mathcal U}
+\newcommand{\F}{\mathbb F}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\emergencystretch}{1.5em}
+\title[With only a few symbols]{With only a few symbols, almost every word can matter}
+\date{}
+\begin{document}
+\begin{abstract}
+A selector buys $d$ different pages in sequence. Each gives
+a fixed symbol of a hidden task. Only the task and the final
+unordered set matter for success. How many tasks might be
+indispensable to defeat every selector? For a fixed alphabet
+of $q$ symbols and a large library we show that the worst
+number per purchase set approaches $q^d$, the number of
+possible words. We first make a prescribed earlier reading
+reachable along an increasing chain of page sets. Then we
+design a sparse set of absent words so that most other words
+are singled out by a line from one of those earlier readings.
+The fraction lost has sharp order $1/d$ for every fixed
+$q\ge2$. The construction uses a two-coloring in which
+every coordinate line is nonconstant and every point is
+the unique point of its color on some such line.
+\end{abstract}
+\maketitle
+
+\section{An information bound with a different source}\label{s:main}
+Let $M(n,d,q)$ be the largest size of an inclusion-minimal
+losing family in the fixed reading game on $n$ pages.
+A task specifies a word of length $n$ over $q$ symbols and
+the $d$-sets of pages on which it fails. A policy buys $d$
+distinct pages, reading the corresponding symbols as it goes.
+The last answer cannot change the purchase set. A policy
+wins if that set succeeds on the hidden task for every task
+in the family. In a minimal loss no policy wins but every
+proper subfamily admits one. The same maximum applies if a
+task may give any of several complete words, by splitting
+into copies \cite[Lemma 1.1]{fixed}.
+
+When $q$ grows with $d$, the first constraint one meets may
+be $d!$ reading orders per set \cite{alphabet}. For $q$ fixed
+and $d$ large there are far fewer words than orders. Define
+\[
+                 \lambda_q(d)=\lim_{n\to\infty}
+                                  \frac{M(n,d,q)}{\binom nd},
+       \qquad D_q(d)=1-\frac{\lambda_q(d)}{q^d}.
+\]
+The limit exists by \cite[Theorem 2.1]{fixed}. The deficit
+$D_q(d)$ measures how much of the word count must be lost.
+Throughout the paper $q\ge2$ is fixed and $d$ tends to infinity.
+
+\begin{theorem}\label{t:main}
+For each fixed alphabet,
+\[
+              \frac{q-1}{d+q-1}\le D_q(d)
+                         \le \frac{C_q}{d}.
+\]
+In particular $D_q(d)=\Theta_q(1/d)$.
+\end{theorem}
+
+Thus the leading count for a single bit per page is $2^d$.
+The conclusion is about a worst possible family of tasks.
+The construction does not predict how frequently a particular
+reading will work.
+
+\section{Covers and private lines}\label{s:cover}
+We use the finite template principle of
+\cite[Theorem 2.1]{fixed}. Write $[q]=\{0,\ldots,q-1\}$.
+Start at $\U(\varnothing)=\{\varnothing\}$. On each page
+set $S$ of size $r\le d$ form the following required lines
+of $[q]^S$. For $i\in S$ and $u\in\U(S\setminus\{i\})$
+take all words with restriction $u$ off $i$. Choose an
+inclusion-minimal cover $\U(S)$ of these lines, a set of
+words meeting each of them. Every word chosen has a private
+line, meeting the cover at that word only. Hence every
+word has an order leading to it by unique extensions,
+by following private lines backwards.
+
+For clarity the two consequences we need are as follows.
+\begin{itemize}
+\item A uniform lower bound on the expected size of this
+cover at each final set is a lower bound on $\lambda_q(d)$.
+Indeed take a realization with at least the expected total.
+Add $d-1$ spare pages to the original $n$. On each $d$-set
+take the words of $\U$ on its original pages extended by
+zeros on the spares. Each gives a task failing only there.
+Following the cover extensions forces a loss. If a word on
+$d$ original pages is deleted, follow its private order.
+At a changed reply the prefix leaves its cover. Completing
+with spares then avoids all remaining failures. Thus every
+original final word survives minimization, and
+$\binom nd/\binom{n+d-1}d\to1$ at fixed $d$.
+\item In a minimal loss each word on its failed set must
+be the only word on some axis line. Indeed after splitting
+tasks and retaining a minimal loss, follow a policy winning
+upon deletion of that word. Its possible failure on that word
+must still be possible on any word agreeing through the
+penultimate step. A second word on this line would defeat
+the policy. The split loss has at least as many tasks as
+the original one.
+\end{itemize}
+
+For each present word charge the $q-1$ other points on one
+private line to the absent words. Each absent word can be
+charged at most once in each direction. The lower bound
+on $D_q(d)$ follows.
+
+The cover requirement makes a distinction important below.
+Take an exclusion set $H\subseteq[q]^S$ containing no entire
+axis line. Then its complement meets every required line.
+A word $w$ outside $H$ is already protected if some axis
+line through it has all $q-1$ other points in $H$ and
+$w$ with that coordinate removed belongs to the corresponding
+preceding cover. Every such $w$ survives shrinking the
+complement to a minimal cover. The last condition cannot
+be dropped.
+
+\section{A random chain supplies the earlier readings}\label{s:chain}
+This step will serve through any specified level $m<d$.
+Independently on every nonempty $S$ through that level
+choose a uniform $a_S\in\mathbb Z/q\mathbb Z$. Retain the
+words with coordinate sum $a_S$ having at least one
+deletion in the preceding covers. Each required line has
+exactly one word with that sum,
+and every retained word lies on such a line.
+
+\begin{lemma}\label{l:chain}
+For any given word $w$ of length $r\le m$ with $r\ge1$,
+conditional on its sum being selected, the probability that
+it is missing is at most $\exp(-c_q r)$ for some $c_q>0$.
+The bound holds also conditional
+on every selection of sums at level $r$.
+\end{lemma}
+\begin{proof}
+On the nonempty proper subsets of its pages mark the sets
+whose sums agree with the restriction of $w$. These events
+are independent with probability $1/q$. We need a permutation
+giving a chain of marked proper prefixes. Count such
+permutations by $Z$. Its mean is $r!/q^{r-1}$. The second
+moment divided by the squared mean is $R_r=\E q^I$, where
+$I$ counts common nonempty proper prefix sets of two
+independent uniform permutations.
+
+Expand $q^I$ as a product of factors
+$1+(q-1)\ind_{\{\text{common at }j\}}$. Group by the
+first index $j$ where the second term was selected. The
+chance of agreement at $j$ is $1/\binom rj$, and conditional
+on that agreement the remaining orders are independent and
+uniform on the complement. Thus
+\[
+             R_1=1,\qquad
+             R_r=1+(q-1)\sum_{j=1}^{r-1}
+                                    \frac{R_{r-j}}{\binom rj}.
+\]
+The sum of the reciprocal binomial coefficients over this
+range is at most $4/r$, by separating the ends. For
+$r\ge8(q-1)$ this recurrence bounds $R_r$ by one plus half
+the previous maximum. Hence $R_r=O_q(1)$ and substitution
+gives $R_r-1=O_q(1/r)$. The proper subsets use no sums
+at level $r$.
+
+Chebyshev already gives an $O_q(1/r)$ failure probability.
+For the stronger assertion use the following proof of
+Janson's inequality. With $\mu=\E Z$, write $\Delta$ for
+the sum of joint probabilities over ordered pairs of
+different chains sharing an internal set. Then
+\[
+        \Delta/\mu^2\le \E[q^I\ind_{\{I>0\}}]
+               \le \frac q{q-1}(R_r-1)=O_q(1/r).
+\]
+Keep each permutation independently with probability $t$.
+For the events $A_i$ of being kept and marked throughout,
+reveal their failures successively in any fixed order.
+Conditional on failure of all earlier events, the probability
+of $A_i$ is at least its unconditional probability minus the
+sum of $\pr(A_i\cap A_j)$ over earlier $j$ sharing an internal
+set. Indeed first condition on failure of the earlier
+nonneighbors, independently of $A_i$. This can only decrease
+each joint probability since the conditioning event is
+decreasing and the pair event increasing. This last inequality
+follows by induction on independent bits, conditioning on the
+last bit and using oppositely ordered conditional means.
+Subtract the earlier neighbor events by the union bound and
+divide by a probability at most one, using zero if the bound
+was negative.
+
+Multiplying the conditional failure bounds gives
+$\pr(Z=0)\le\exp(-t\mu+t^2\Delta/2)$. Take
+$t=\min(1,\mu/\Delta)$, with $t=1$ if $\Delta=0$.
+Since $\mu=r!/q^{r-1}$ grows faster than $r$ for fixed $q$,
+this proves the assertion for large $r$. Decrease $c_q$
+for the remaining finite cases.
+\end{proof}
+
+\section{Making most words private}\label{s:thin}
+On an $r$-set at the next level after the chain construction
+use labels $h_i$ from $\F_2^k\setminus\{0\}$, assigning at
+least $L$ positions to each label. Independently choose a
+uniform distinguished symbol $b_i$ at each position and a
+uniform $z\in\F_2^k$. These choices are also independent of
+all previous levels. Exclude the words in
+\begin{equation}\label{H}
+      H=\left\{w:\ z+\sum_{i\in S}\ind_{\{w_i=b_i\}}h_i=0\right\}.
+\end{equation}
+No axis line is wholly excluded since its two possible sums
+differ by $h_i\ne0$. Use the complement and shrink as in
+Section~\ref{s:cover}. For a word $w$, call the left side of
+the equality its syndrome. Outside $H$, every coordinate
+with label equal to the syndrome and $w_i=b_i$ makes all
+other words of that line belong to $H$.
+
+\begin{lemma}\label{l:thin}
+With $L=\lceil 3q^2\log r\rceil$ and $k$ largest subject
+to $L(2^k-1)\le r$, for every fixed $w$,
+\[
+ \pr(w\in H)=2^{-k}=O_q(\log r/r),\qquad
+ \pr(w\notin H,\ w\notin\U(S))=O_q(r^{-3}).
+\]
+\end{lemma}
+\begin{proof}
+The uniform shift makes the syndrome uniform and independent
+of the $b_i$ and the previous levels. Condition on a
+nonzero syndrome. Among its $L$ designated positions we
+first ask only for $w_i=b_i$ and for the sum of the
+predecessor word off $i$ to be selected. These two events
+together have probability $1/q^2$ independently across
+positions. The chance of no such position is at most
+$\exp(-L/q^2)\le r^{-3}$. Select the first successful
+one before looking at any smaller set. By
+Lemma~\ref{l:chain} its predecessor is missing with
+probability at most $\exp(-c_q(r-1))$. Otherwise the specified word has
+a required private line. This proves the second bound.
+The first is immediate from the shift and the choice of $k$.
+\end{proof}
+
+Using $r=d$ would still cost a logarithmic factor.
+Choosing $r=d-1$ independently on
+each set of that size gives a useful strengthening.
+For any two fixed words on different $(d-1)$-sets,
+\begin{equation}\label{pair}
+    \pr(\text{both preceding words missing})
+     \le O_q(d^{-3})+O_q((\log d/d)^2)=o_q(1/d).
+\end{equation}
+Only the events of membership in the two exclusion sets
+were multiplied. The two reachability failures use many
+of the same earlier sums and need not be independent.
+
+\section{Two chances to use a private line}\label{s:double}
+Suppose some $s$ admits a function $f:[q]^s\to\F_2$
+with both of the following properties.
+\begin{enumerate}
+\item Every axis line is nonconstant.
+\item At each point there is an axis line on which all
+$q-1$ other values differ from the value there.
+\end{enumerate}
+Equivalently the two color classes are complementary minimal
+covers of all the axis lines. The first condition alone would
+not guarantee that changing a single response can isolate
+the reading.
+
+\begin{proposition}\label{p:double}
+Given such a function, let $k$ be largest such that
+$2s(2^k-1)\le d$. Then
+\[
+             D_q(d)\le 2^{-k}+O_q((\log d/d)^2).
+\]
+\end{proposition}
+\begin{proof}
+Use Section~\ref{s:thin} at level $d-1$. At a final set
+take two disjoint blocks of $s$ coordinates for each
+nonzero label of $\F_2^k$. For a block $B$ with label
+$h_B$, contribute $f(w|_B)h_B$ to a sum. For each remaining
+coordinate contribute $\ind_{\{w_i=0\}}h$ with any nonzero
+label $h$. Add a fresh uniform shift and exclude the words
+of syndrome zero. No entire line is excluded, by the first
+condition. For any nonexcluded word, each of the two blocks
+labeled by its syndrome supplies a coordinate such that
+all other points of the corresponding line are excluded,
+by the second condition. Choose one such coordinate in
+each block without looking at the preceding covers.
+The two parent words are on different sets. By \eqref{pair}
+the probability that neither parent is available is
+$O_q((\log d/d)^2)$. Otherwise the word survives shrinking.
+The zero syndrome costs exactly $2^{-k}$ in expectation.
+\end{proof}
+
+For $q=2$ take $s=1$ and the identity. In particular
+$\limsup dD_2(d)\le4$ and on $d=2(2^k-1)$ the upper
+constant is two. For $q=4$ use four coordinates indexed
+by $V=\F_2^2$, with entries in $V$. Let $[a,b]$ be the
+determinant in $V$ over $\F_2$. Write
+\[
+            z=\sum_{i\in V}x_i,\qquad
+            f(x)=\ind_{\{z=0\}}+\sum_{i\in V}[i,x_i]\pmod2.
+\]
+On a line varying $x_i$ the expression is a constant plus
+$\ind_{\{z=i\}}$. Indeed
+$\ind_{\{z=0\}}+\ind_{\{z=i\}}+[i,z]$ has a constant value,
+zero for $i=0$ and one for $i\ne0$, since the kernel
+of $[i,\cdot]$ is then $\{0,i\}$. Every line is nonconstant
+and the unique minority direction at $x$ is $i=z$. This
+proves the result at four symbols.
+
+\section{Two complementary minimal covers for every alphabet}\label{s:all}
+We construct the functions required in Section~\ref{s:double}
+for all $q$. The length below is the size of a fixed block.
+It need not grow with $d$.
+
+\begin{theorem}\label{t:colors}
+For $q\ge2$ some cube $[q]^s$ has a two-coloring with no
+constant axis line in which every point is alone in its color
+on some axis line. One can take $s=2^{q-2}$ for even $q$
+and $s=2^q$ for odd $q$.
+\end{theorem}
+
+\subsection{A table of 81 bits}\label{s:table}
+Let $G=\F_3^4$. On its points in lexicographic order, starting
+at $0000$, define $g:G\to\F_2$ by the following three rows
+read consecutively.
+\begin{center}
+\begin{tabular}{c}
+\texttt{011100100100011011100100011}\\
+\texttt{100011101011110101011101010}\\
+\texttt{101010010101101010010010101}
+\end{tabular}
+\end{center}
+Use the eight directions
+\[
+     \mathcal A=\{0001,0010,0100,1000,1102,1111,1212,1221\}.
+\]
+On every line in these directions $g$ is nonconstant.
+Moreover at every $x$ there is an $a\in\mathcal A$ with
+$g(x+a)=g(x-a)\ne g(x)$. The entire verification loops
+over $x$ and $a$, tests that the three values are not all
+equal, and counts directions with this last property for
+each $x$. The histogram is
+\[
+\begin{array}{c|rrrrrrrr}
+  \text{number of directions}&1&2&3&4&5&6&7&8\\\hline
+  \text{points}&24&28&4&14&4&4&0&3
+\end{array}
+\]
+In particular on eight ternary coordinates one can take
+$g(\sum_{a\in\mathcal A} w_a a)$. The table was found by
+selecting directions and colors together on this small
+quotient. For verification run \texttt{few\_symbols\_check.py}.
+Only 648 triples are involved.
+
+\subsection{An interaction between two letters}\label{s:lift}
+Partition $[q]$ into a single class for even $q$. For odd $q$
+use three classes of odd sizes $q-2,1,1$, labeled by
+$\F_3$. Write $c(u)$ for the class of $u$, and use
+the symmetric function
+\[
+             L(u,v)=\ind_{\{u\ne v,\ c(u)=c(v)\}}\in\F_2 .
+\]
+For any list of $s$ letters $w$ define its table
+\[
+                    b_w(u)=\sum_{j=1}^s L(u,w_j).
+\]
+When the classes are odd, $b_w$ sums to zero on each
+class. Indeed a contribution from the class has even
+support there. In the even case the sum on the whole
+alphabet is $s$ modulo two.
+
+\begin{proof}[Proof of Theorem~\ref{t:colors}]
+Take the identity for $q=2$. For even $q\ge4$, index the
+coordinates by all binary tables $b$ of even sum on $[q]$
+with $b(0)=0$. This gives $s=2^{q-2}$ positions. For odd
+$q$, index the coordinates by pairs $(b,a)$ where $b$ sums
+to zero on each class and $a\in\mathcal A$. This gives
+$8\cdot 2^{q-3}=2^q$ positions. Write $b_j,a_j$ for the
+labels of a coordinate, with $a_j$ needed only for odd $q$.
+
+The coloring is
+\begin{equation}\label{color}
+ f(w)=\sum_{i<j}L(w_i,w_j)+\sum_j b_j(w_j)
+             +\begin{cases}
+                   0&q\text{ even},\\
+                   g\big(\sum_j c(w_j)a_j\big)&q\text{ odd}.
+               \end{cases}
+\end{equation}
+All three terms take values in $\F_2$. First verify that
+no line is constant. Let position $j$ range over $u\in[q]$.
+For even $q$ sum the colors along the line. The terms
+independent of $u$ vanish and $b_j$ sums to zero. Each of
+the other $s-1$ positions contributes $q-1$ modulo two.
+The sum is one, impossible for a constant on an even line.
+For odd $q$ sum separately over the three classes. In
+each sum the interactions involving $j$ and the table $b_j$
+cancel. The three resulting values are a common constant
+plus the values of $g$ along a line of direction $a_j$.
+They are not all equal. Since every class is odd this rules
+out a constant line.
+
+Now fix $w$. In the even case choose $j$ with $b_j=b_w$
+up to addition of a constant, possible since $s$ is even
+and under complementation exactly one table vanishes at zero.
+For odd $q$ choose $b_j=b_w$ and choose $a_j$ so that
+$\sum_i c(w_i)a_i$ is the minority point on that line of $g$.
+The sum refers to the original, already fixed word and
+coordinate labels. Both choices can be made at the very same
+position, by the product indexing.
+
+Along the line at $j$ the first two terms of \eqref{color},
+up to an additive constant, are
+\[
+              b_w(u)+L(u,w_j)+b_j(u)=L(u,w_j)+\text{constant}.
+\]
+Thus changing to any other letter in the same class changes
+the color. In the odd case a change of class leaves $L$
+zero and changes $g$ instead. Every alternative changes the
+color, proving the theorem.
+\end{proof}
+
+Proposition~\ref{p:double} now proves Theorem~\ref{t:main}.
+
+\section{A consequence with no reading order}\label{s:grid}
+Call a subset of $[q]^d$ saturated if it contains no whole
+axis line but adding any further point completes one.
+Equivalently it is a maximal independent set of the
+hypergraph of axis lines. When $q=2$ this is the familiar
+independent domination problem in a hypercube \cite{dom}.
+For maximal independent sets under general local hypotheses
+see \cite{systems}. Here a direct construction uses the
+coordinate structure.
+
+\begin{corollary}\label{c:grid}
+The least size of a saturated subset is $\Theta_q(q^d/d)$.
+In fact for the block length $s$ of Theorem~\ref{t:colors}
+and $d\ge s$, put $k=\lfloor\log_2(1+d/s)\rfloor$.
+There is a saturated subset of size at most $2^{-k}q^d$.
+\end{corollary}
+\begin{proof}
+In Proposition~\ref{p:double} give each label just one
+block. Again no axis line lies in $H$. Every word outside
+$H$ completes one such line by the second block property.
+Choose a shift with at most the average size. The same
+private line count as in Section~\ref{s:cover} gives the
+lower bound.
+\end{proof}
+
+The difference from prediction is visible in this last
+step. One line through each word suffices when every axis
+is available. A reading policy needs its preceding word to
+be reachable too. The second opportunity and the estimate
+on simultaneous failures pay for that restriction.
+
+\section{How small can the block be?}\label{s:length}
+For $q>2$ each line can isolate at most one point, so
+$sq^{s-1}\ge q^s$, or $s\ge q$. For odd $q$ the inequality
+is strict. Indeed in case of equality every line isolates
+one point and every point is isolated just once. Join two
+points by an edge if they differ in one position and have
+different colors. Each point has $q-1$ neighbors from its
+isolating line and one from each other line. Counting edges
+at their two ends shows the color classes have the same
+size, impossible when $q^s$ is odd. Thus the four-letter
+construction is optimal and the minimum length at three
+letters lies between four and eight. How fast does the
+minimum length grow with $q$? Can the loss for reachable
+words approach the lower constant $q-1$?
+
+\subsection*{Checks}
+The accompanying program checks the table, the separate
+four-letter formula and the parity calculation over every
+line profile through nine letters. It also enumerates the
+common prefixes of all relative orders through length nine.
+Finally it builds binary templates on six to eight pages,
+reducing the multiplicity in Section~\ref{s:thin} to fit.
+Before shrinking the last cover, it checks the two available
+directions at every point of the complement of $H$. After
+shrinking it follows each order from the empty set, stopping
+at any nonunique extension, and compares the resulting words
+with the entire last cover. These checks need no solver.
+
+\begin{thebibliography}{9}
+\bibitem{fixed}
+\emph{How many tasks can it take to rule out a reading policy?}
+\href{https://github.com/Jason1649/Math/blob/21c18ac2d/ops/repo-map-2026-12/reusable-mathematics/continuations/fixed-pages.tex}{\texttt{fixed-pages.tex}}.
+\bibitem{alphabet}
+\emph{How many symbols preserve every reading order?}
+\href{https://github.com/Jason1649/Math/blob/21c18ac2d/ops/repo-map-2026-12/reusable-mathematics/continuations/alphabet.tex}{\texttt{alphabet.tex}}.
+\bibitem{dom}
+D. Chowdhury, D. K. Das and B. B. Bhattacharya,
+\href{https://arxiv.org/abs/2205.06671}{\emph{Improved upper bound
+on independent domination number for hypercubes}}, 2022.
+\bibitem{systems}
+J. Schillewaert and J. Verstraete,
+\href{https://arxiv.org/abs/2611.20167}{\emph{Maximal independent
+sets in set systems}}, 2026.
+\end{thebibliography}
+\end{document}

@@ -15,3 +15,6 @@ alphabet.pdf	21c18ac2d9376eafd206db82a98bcc4a0b42fabb	ops/repo-map-2026-12/reusa
 alphabet_check.py	21c18ac2d9376eafd206db82a98bcc4a0b42fabb	ops/repo-map-2026-12/reusable-mathematics/continuations/alphabet_check.py	212faad42f4f360006f1afb3bcc20a8a76da73de
 six.py	21c18ac2d9376eafd206db82a98bcc4a0b42fabb	ops/repo-map-2026-12/reusable-mathematics/continuations/six.py	a2d2497fc9fc30ef10d1a510325831042f71197e
 insertions.py	21c18ac2d9376eafd206db82a98bcc4a0b42fabb	ops/repo-map-2026-12/reusable-mathematics/continuations/insertions.py	91e4b321d84f7ac1db064d3593320e97cef1461a
+few-symbols.tex	51e8f495b899a303dc483d14716b6969bb4e2136	ops/repo-map-2026-12/reusable-mathematics/continuations/few-symbols.tex	ceeabe07bd91dfa8e0e163b096fae00b3be54e5a
+few-symbols.pdf	51e8f495b899a303dc483d14716b6969bb4e2136	ops/repo-map-2026-12/reusable-mathematics/continuations/few-symbols.pdf	6e8dfba860ce5726d36b00fd34881470711f8d0d
+few_symbols_check.py	51e8f495b899a303dc483d14716b6969bb4e2136	ops/repo-map-2026-12/reusable-mathematics/continuations/few_symbols_check.py	1fbdfffd40200d1778906ba9d93d70a8b826b235
