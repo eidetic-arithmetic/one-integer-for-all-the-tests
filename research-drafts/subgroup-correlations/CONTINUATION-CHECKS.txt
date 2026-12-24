@@ -1,0 +1,14 @@
+== two_correlations_check.py ==
+order 160, pairs 25600, defect squared 2499712146415429/250000000000000000 weighted mass 196485281593/250000000000
+13 group checks, 280 rectangle comparisons, 12 one-sided substitutions
+== missing_entries_check.py ==
+4096 patterns, 3 caps, compression and minima checked
+4 three-block allocation minima checked
+24 compressed products, energy and cap checked
+== energy_budget_check.py ==
+Stars 1 through 32, 43756 strict exclusions, price per cell decreasing
+beta -2 rows (9,), 28 exclusions, direct product passed
+beta  0 rows (24,), 1573 exclusions, direct product passed
+beta  3 rows (8, 8, 8), 1573 exclusions, direct product passed
+beta  5 rows (6, 6, 6, 6), 1573 exclusions, direct product passed
+beta  5 rows (5, 5, 5, 5, 5), 1957 exclusions, direct product passed

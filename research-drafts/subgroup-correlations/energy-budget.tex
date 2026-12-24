@@ -1,0 +1,645 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\N}{\mathcal N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\PP}{\mathcal P}
+\setlength{\emergencystretch}{2em}
+\newcommand{\PhiB}{\Psi}
+\newcommand{\Js}{J}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\Sp}{\mathcal S}
+\title{When the energy runs out\\[2pt]
+\large A sharp transition in the dimension of an approximate product}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At the energy of a unitary matrix coefficient block, what is
+the least mean square error needed to lose linear dimensions?
+For a block of degree $d$ losing $m$ dimensions, it is asymptotic
+to $J_m/d$ at small error. We determine $J_m$ for every $m$.
+The optimum in a finite variational problem is always a single
+row or column. The leading coefficient is $m+\kappa m^{2/3}+
+o(m^{2/3})$ for an explicit $\kappa$. With many blocks it pays
+to put every loss on a single largest block. A small energy
+allowance changes the whole geometry. We give the transition law,
+from a star through rectangles of varying aspect ratio to a square.
+The proof works for arbitrary linear dependences and contractive
+bilinear maps, with no associativity hypothesis.
+\end{abstract}
+
+\section{An energy limit changes the answer}
+
+For a compact group with Haar probability let $x$ be a continuous
+map to a complex Hilbert space $V$. Let $B:V\times V\to V$ be
+bilinear of norm at most one and put
+\[
+   \delta^2=\int\|B(x(g),x(h))-x(gh)\|^2\,dg\,dh .
+\]
+Choose a finite list of pairwise inequivalent unitary irreducibles.
+For a member $\pi$ of degree $d=d_\pi$ put
+\[
+ W(E_{ij})=W_{ij}=d\int x(g)\overline{\pi_{ij}(g)}\,dg,\qquad
+ t=\|W\|_{\HS}/d .
+\]
+Thus $W:M_d(\C)\to V$ is linear, with the Frobenius norm on
+matrices. The energy in this block is $d t^2$. As in
+\href{missing-entries.pdf}{\emph{How many matrix entries can disappear?}},
+assume visibility $t\ge1/2$. Write $m$ for the total number of
+linear dependences among all the listed vectors $W_{ij}^\pi$,
+including dependences between blocks. In dimension $n$ this
+number is at least $\sum_\pi d_\pi^2-n$.
+
+\begin{theorem}[Unit energy]\label{unit}
+Require $t_\pi\le1$ on the list. Let $D$ be its maximum degree.
+For $m>0$ put $f(a)=a+1/a-2$ and
+\begin{equation}\label{star}
+ J_m=\min_{0<a,b\le1}
+       \left\{m(a+b)+\frac{(f(a)+m f(b))^2}{4}\right\}.
+\end{equation}
+At small error,
+\[
+                 J_m/D\le(1+O(\delta))\delta^2 .
+\]
+Conversely as $J_m/D\to0$ this list can be realized on the given
+group with exactly $m$ losses, in dimension $\sum d_\pi^2-m$,
+with $\delta^2\le (1+O(J_m/D))J_m/D$. The constants are absolute.
+Only one row of a largest block needs to lose entries.
+\end{theorem}
+
+For just one loss $J_1=1.2333\ldots$.
+As $m\to\infty$,
+\begin{equation}\label{expand}
+ J_m=m+\kappa m^{2/3}+o(m^{2/3}),\qquad
+ \kappa=\sqrt v-1/(2v)+v^2,\quad
+ v=\left(\frac{1+\sqrt3}{4}\right)^{2/3}.
+\end{equation}
+In particular the second term also holds for $D$ times the optimal
+squared error if $m=o(D^{3/5})$ and $m\to\infty$. Projection of the
+unscaled matrix label away from one off-diagonal entry would give
+squared error $2(d-1)/d^2$. Even at unit energy we can improve it.
+
+For contrast, with fixed $t_\pi\le\gamma>1$ and one block,
+the price for large $m$ at small error is asymptotic to
+$2m^{3/2}/((1-1/\gamma)d^2)$. With at least $m$ blocks of equal
+degree, one can instead pay $2m/((1-1/\gamma)d^2)$ to leading
+order. These are the fixed-cap results of
+\href{missing-entries.pdf}{the preceding paper}. Substituting
+$\gamma=1$ is singular. We give the law as the caps tend to one.
+
+\subsection{A finite problem at every nearby energy}
+
+Allow a real number $\beta_\pi$ in each block and require
+$t_\pi\le\gamma_\pi=1+\beta_\pi/d_\pi$. Write
+$\ee=\max_\pi|\beta_\pi|/d_\pi$. A negative number tightens
+the cap below one. Take $k$ distinct cells in a grid of any
+finite size, with row and column counts $r_i,c_j$.
+Give their occupied rows and columns numbers $0<a_i,b_j\le1$.
+Write
+\[
+ L=\sum_i r_i a_i+\sum_j c_j b_j,\qquad
+ S=\sum_i f(a_i)+\sum_j f(b_j).
+\]
+Use the prices
+\begin{equation}\label{finite}
+ J_k(\beta)=\min\{L+(S/2-\beta)_+^2\},\qquad
+ \Psi(m)=\min_{\sum k_\pi=m}\ \sum_\pi
+             J_{k_\pi}(\beta_\pi)/d_\pi .
+\end{equation}
+The first minimum includes the choice of pattern.
+In particular $J_0(\beta)=(-\beta)_+^2$.
+Sorting weights in increasing order and taking the $k$ cheapest
+sums $a_i+b_j$ shows that a Ferrers diagram suffices, with
+ties broken towards smaller indices. Unused indices may be
+discarded. There are finitely many shapes and the cost diverges
+at a zero weight on an occupied index, so the minimum exists.
+
+\begin{theorem}[Changing caps]\label{change}
+As $\delta,\ee\to0$, uniformly in the list, degrees and losses,
+\begin{equation}\label{mainlower}
+             \Psi(m)\le(1+O(\delta))\delta^2 .
+\end{equation}
+Conversely as $\Psi(m),\ee\to0$ the prescribed list can be realized
+as exactly the visible blocks on the given group, in dimension
+$\sum d_\pi^2-m$, with
+\begin{equation}\label{mainupper}
+     \delta^2\le(1+O(\ee+\sqrt{\Psi(m)}))\Psi(m).
+\end{equation}
+\end{theorem}
+
+The costs are nondecreasing in $m$ by deletion, so the lower
+bounds hold also for the deficit in target dimension.
+Theorem~\ref{unit} will follow by solving \eqref{finite} at zero.
+The large-$k$ formula in Section~\ref{sec:transition} has a change
+of shape at $\beta/\sqrt k=3(\sqrt2-1)/2$. In terms of the cap
+on the energy $d t^2$, the extra allowance there is asymptotic
+to $3(\sqrt2-1)\sqrt k$.
+
+\section{A realization of each small price}\label{sec:upper}
+
+Fix a minimizing choice in \eqref{finite}. In a block of degree
+$d$ we have $L/d\le\Psi(m)$ and $S/d\le 2\ee+2\sqrt{\Psi(m)/d}$.
+The number of occupied rows and columns together is at most
+$2(L+S)$, by separating weights at $1/2$. So at small prices
+they can be placed on disjoint subsets $I,J$ of the $d$ indices.
+Let $P$ zero exactly the chosen cells. Take positive diagonal
+scales with
+\[
+    s_i^2=a_i\ (i\in I),\qquad s_j^2=1/b_j\ (j\in J),
+       \qquad s_l^2=1\ \text{elsewhere}.
+\]
+Put $U=d^{-1}\sum s_i^2$, $V_0=d^{-1}\sum s_i^{-2}$
+and $t_0=\sqrt{U V_0}$. We have
+\[
+ 1\le t_0\le (U+V_0)/2=1+S/(2d),\qquad
+ U,V_0=1+O((L+S)/d).
+\]
+Indeed $\max(z,1/z)\le f(z)+2$ for a changed diagonal.
+Use $D_s=\operatorname{diag}(s_i)$ and on the kept matrices take
+\[
+ x(g)=\lambda P(D_s\pi(g)D_s^{-1}),\quad
+ \lambda=\min(1,\gamma/t_0),\qquad B(X,Y)=P(XY).
+\]
+This is contractive. We have $t\le\lambda t_0\le\gamma$.
+The untouched square alone gives visibility as $\lambda\to1$.
+
+Write the squared error by double Parseval, or multiply all
+matrix units and sum the squared residuals divided by $d^2$.
+Only products with a kept output entry can cost anything.
+If both inputs are kept the discrepancy is a factor $1-\lambda$
+of the desired output. These terms together cost at most
+\[
+    d\,(\lambda t_0)^2(1-\lambda)^2\le
+    d\,(t_0-\gamma)_+^2\le (S/2-\beta)_+^2/d .
+\]
+If a cell $(i,j)$ is lost, the products with it on the left
+cost at most $\lambda^2 s_i^2 V_0/d$, and on the right at most
+$\lambda^2 U/(s_j^2 d)$. These sums count each failed pair once
+since $I\cap J$ is empty. Thus the additional cost is at most
+$(1+O((L+S)/d)) L/d$. Take orthogonal direct sums with zero mixed
+products. The error squares add, proving \eqref{mainupper}.
+At $\beta=0$, $L+S=O(J_k(0))$ for $k>0$ since the price is then
+bounded away from zero, and an empty pattern costs nothing.
+This gives the improved upper error in Theorem~\ref{unit}.
+
+\section{Two charges for the same error}\label{sec:overlap}
+
+On the Hilbert direct sum $\A$ of the matrix spaces use
+\[
+ Z(X)=\sum_\pi W_\pi(X_\pi)/\sqrt{d_\pi},\qquad
+ F(X,Y)=\sum_\pi W_\pi(X_\pi Y_\pi)/d_\pi,\qquad
+ E=B(Z,Z)-F .
+\]
+Then $\|E\|_{\HS}\le\delta$ by double Parseval, with the squared
+norm summed over pairs of orthonormal basis elements. Indeed
+$\sqrt d\,\pi_{ij}$ are orthonormal and multiplying adjacent matrix
+units gives exactly the coefficients of $x(gh)$ in these coordinates.
+Write $F_\pi$ for one summand and $\delta_\pi$ for the norm of
+$E$ restricted to two inputs from that block. Thus
+$\sum\delta_\pi^2\le\delta^2$. Write $\N=\ker Z$ and denote by
+$\mathcal T$ the span of tensor pairs with at least one factor
+in $\N$. Use a subscript on a bilinear map for restriction to a
+tensor subspace when the meaning is clear. On $\mathcal T$,
+$E=-F$.
+
+In one block form the positive matrices
+\[
+ R[u]=\sum_l\|W(ue_l^*)\|^2,\qquad
+ C[u]=\sum_i\|W(e_i u^*)\|^2,\qquad
+ \tr R=\tr C=d^2t^2.
+\]
+For unit $u,v$, restricting $E$ to the orthonormal lists
+$e_i u^*$ and $v e_l^*$ gives
+\begin{equation}\label{angle}
+       \sqrt{C[u]R[v]}/d\ge t|\langle u,v\rangle|-\delta_\pi
+\end{equation}
+by the triangle inequality and contractivity.
+In a $C$-eigenbasis take $u=v$ and sum the bounds
+$1/C[u]\le R[u]/(d^2(t-\delta_\pi)^2)$. In particular
+$\tr(C^{-1})=O(1)$ and similarly for $R$.
+
+Write
+\[
+ l(X)=\sum_\pi\|R_\pi^{1/2} X_\pi\|_{\HS}^2/d_\pi^2,
+ \qquad
+ r(X)=\sum_\pi\|X_\pi C_\pi^{1/2}\|_{\HS}^2/d_\pi^2.
+\]
+These are the squared norms of $F(X,\cdot),F(\cdot,X)$ by using
+the matrix units in the free variable. Use $l,r$ without arguments
+for their sums on an orthonormal basis of $\N$. We have
+\begin{equation}\label{union}
+ l,r\le\delta^2,\qquad
+ \|E_{\mathcal T}\|_{\HS}^2=l+r-\|F_{\N\otimes\N}\|_{\HS}^2 .
+\end{equation}
+The same two losses cannot simply be added. Another cost,
+for changing the energy, will also have to be separated from them.
+
+\begin{lemma}\label{twice}
+Uniformly over the blocks, $\|F_{\N\otimes\N}\|_{\HS}^2=O(\delta^3)$.
+\end{lemma}
+
+\begin{proof}
+Assume $\delta>0$. Approximate $W$ within each block by the map
+\[
+       W^0(E_{il})=\frac1d\sum_j B(W_{ij},W_{jl}).
+\]
+By Cauchy--Schwarz $\|W-W^0\|_{\HS}^2\le d\,\delta_\pi^2$.
+Expanding $W^0(XY)$ in columns of $X$ and rows of $Y$ gives
+\[
+ W^0(XY)=\frac1d\sum_{j,k} B(W(Xe_k e_j^*),W(e_j e_k^*Y)).
+\]
+Thus $\|W^0(XY)\|\le\|R^{1/2}X\|_{\HS}\|YC^{1/2}\|_{\HS}/d$.
+On summing the analogues of $F_\pi$ with $W^0$ in place of $W$,
+the norm at $(X,Y)$ is at most $\sqrt{l(X)r(Y)}$. The squared
+norm on $\N\otimes\N$ is at most $lr$.
+
+The remainder factors through
+\[
+ M(X\otimes Y)=(X_\pi Y_\pi/\sqrt{d_\pi})_\pi
+\]
+followed by a linear map of squared Hilbert--Schmidt norm at
+most $\sum\delta_\pi^2$. It suffices to show
+$\|M|_{\N\otimes\A}\|_{\rm op}^2=O(\delta)$. In fact for a basis
+$\mathcal U$ of $\N$, taken orthonormal, this squared norm is
+\[
+  \max_\pi\left\|\frac1{d_\pi}\sum_{X\in\mathcal U}
+                       X_\pi X_\pi^*\right\|_{\rm op}.
+\]
+Compose the restriction with its adjoint and use the unrestricted
+second input to see this. In one block let $Q$ be the spectral
+projection of $C$ onto $[0,\delta d]$. Then $\operatorname{rank}Q
+\le\delta d\,\tr(C^{-1})=O(\delta d)$. For each unit $u$, Bessel
+applied to $u v^*$ over a basis of $Q$ gives
+$\sum_X\|Q X_\pi^*u\|^2\le\operatorname{rank} Q$. And
+$\sum_X\|X_\pi(1-Q)\|_{\HS}^2\le dr/\delta\le d\delta$.
+This proves the operator estimate and the lemma.
+\end{proof}
+
+\section{Reading the price of the energy cap}\label{sec:cap}
+
+In one block write $u_i,v_i$ for the eigenvalues of $R/d,C/d$
+respectively, both in increasing order. Choose the row eigenbasis
+as the matrix basis in this block. In particular $R[e_i]/d=u_i$.
+Let
+\[
+ h_i=\operatorname{Re}\sum_{k,l}
+ \left\langle W_{kl}/(dt),E(E_{ki},E_{il})\right\rangle,
+ \qquad H_\pi=F_\pi/(\sqrt d\,t).
+\]
+Here and below $i$ is a middle index. We have
+$\sum_i h_i^2\le\delta_\pi^2$ and
+$\sum_i h_i/\sqrt d=\operatorname{Re}\langle H_\pi,E\rangle$.
+The $H_\pi$ are orthonormal as maps on the tensor product.
+Moreover,
+\begin{equation}\label{orthogonal}
+   \sum_\pi\left(\sum_i h_i/\sqrt{d_\pi}\right)^2
+             \le \delta^2-l-r+O(\delta^3).
+\end{equation}
+Indeed $\sum\|(H_\pi)_{\mathcal T}\|_{\HS}^2\le 4(l+r)$
+by summing the two unrestricted-side estimates block by block.
+The vector of inner products with $E_{\mathcal T}$ has norm
+$O(\delta^2)$. For its complement apply Bessel, \eqref{union}
+and Lemma~\ref{twice}. This proves \eqref{orthogonal} even
+when the dependent vectors mix blocks.
+
+The projection defining $h_i$ gives
+\[
+       t+h_i\le\sqrt{u_i C[e_i]/d}.
+\]
+Summing and using the arithmetic mean gives
+$\sum h_i\le d(t^2-t)$, so $t\ge1-2\delta_\pi/\sqrt d$.
+For the finer estimate set
+\[
+ S_*=\sum_i f(u_i/t),\qquad f(z)=z+z^{-1}-2\quad(z>0).
+\]
+Since $t+h_i>0$, we can square and sum after division by $u_i$.
+Use $\sum_i u_i=\sum_i C[e_i]/d=dt^2$ to get
+\begin{align}
+  t S_* &\le 2d(t^2-t)-2\sum_i h_i\,t/u_i \notag\\
+        &\le 2t\beta+2\left|\sum_i h_i\right|
+                   +2\delta_\pi\sqrt{(2+S_*) S_*}. \label{variation}
+\end{align}
+The last term uses $(1/z-1)^2=f(z)/z$ and $1/z\le 2+f(z)$.
+
+In the two eigenbases independently, use row and column weights
+\[
+     a_i=\min(1,u_i/t),\qquad b_j=\min(1,t/u_{d+1-j}).
+\]
+Their total $f$-cost is exactly $S_*$. Also
+\begin{equation}\label{compare}
+ u_i\ge(1-O(\delta))a_i,\qquad v_j\ge(1-O(\delta))b_j .
+\end{equation}
+For the second estimate intersect the spans of the lowest $j$
+column and $d+1-j$ row eigenvectors. In a common unit direction
+\eqref{angle} gives $v_j u_{d+1-j}\ge(t-\delta_\pi)^2$.
+
+\subsection{Choosing cells and paying once}
+
+Take the orthonormal basis of $\A$ formed in each block by the
+outer products of those row and column eigenvectors. Give each
+cell weight equal to the squared norm of its projection onto
+$\N$. These numbers are in $[0,1]$ and sum to $m$. By
+\eqref{compare} the sum of the prices $(a_i+b_j)/d_\pi$ against
+these weights is at most $(1+O(\delta))(l+r)$. Take instead the
+$m$ cheapest cells across the list. This cannot increase the sum,
+which is now $\sum_\pi L_\pi/d_\pi$ with the current weights.
+Discard unused indices.
+
+To absorb the last term in \eqref{variation}, reduce each retained
+$f$-value by the same factor $\chi=1-K\delta$, for a sufficiently
+large absolute $K$. This increases every weight by at most a factor
+$1/\chi$, since $f(a/\chi)\le\chi f(a)$ when $a\le\chi$
+and otherwise one can increase to one. For a block with selected
+cells, write $S'$ for the resulting sum. We claim
+\begin{equation}\label{charge}
+    (S'/2-\beta)_+/\sqrt d\le
+       (1+O(\delta))\left|\sum_i h_i\right|/\sqrt d+
+                      O(\delta)\delta_\pi .
+\end{equation}
+If $S_*\ge1$, the last term of \eqref{variation} is
+$O(\delta)S_*$ and is absorbed by $\chi$. If $S_*<1$, every
+original weight is at least $1/3$. A selected cell then implies
+$1/d=O(l+r)=O(\delta^2)$ and division by $\sqrt d$ suffices.
+For empty blocks take $S'=0$ and use $\sum h_i\le d(t^2-t)$
+directly. This proves \eqref{charge} in every case.
+
+Square in the Euclidean norm over blocks and apply
+\eqref{orthogonal}. The squared charges sum to at most
+$\delta^2-l-r+O(\delta^3)$. The cell costs sum to at most
+$(1+O(\delta))(l+r)$. This proves \eqref{mainlower}. At zero
+error \eqref{angle} and \eqref{union} already give $m=0$ and
+visibility forces $t\ge1$.
+
+\section{Why every loss should come from the same row}\label{sec:star}
+
+Fix $k>0$. A star is a pattern with all cells on a single row
+or a single column.
+
+\begin{theorem}\label{optimal}
+For $\beta\le0$ every minimizing pattern in \eqref{finite} is
+a star. At $\beta=0$ the minimum is \eqref{star} with $m=k$,
+and $J_k/k$ is strictly decreasing with $k$.
+\end{theorem}
+
+\begin{proof}
+All weights in a minimum are strictly below one. Decreasing a
+weight at one saves to first order and increases the $f$-sum
+only to second order. Write $A=\sum_i f(a_i)$, $B_0=\sum_j f(b_j)$,
+interchanging rows and columns so that $A\ge B_0$.
+Use $f^{-1}$ with values in $(0,1]$. Set
+\[
+ c=f^{-1}(A),\qquad b=f^{-1}(B_0/k),\qquad
+ q=\sqrt{A B_0/k}.
+\]
+Every weight is at least $c$. A star with common column weight
+$b$ and row weight $c$ has the same $S$ as our pattern.
+For a uniform cell let
+$s=\mathbb E(a_i+b_j)$ and $z=\mathbb E(a_i b_j)$.
+Two inequalities determine the optimum:
+\begin{equation}\label{key}
+      1+z-q\sqrt z\ \le\ s\ \le\ c+z/c .
+\end{equation}
+The upper bound is $(a_i-c)(b_j-c)\ge0$. For the lower one
+write $(1-a_i)(1-b_j)=\sqrt{a_i b_j f(a_i) f(b_j)}$.
+Cauchy--Schwarz and the inclusion of the occupied cells in the
+full rectangle give the bound.
+
+The two sides agree at $z=cb$. Their difference (left minus
+right) is strictly decreasing, so $z\ge cb$. If $c+b+cb\ge1$,
+then $q\le2\sqrt{cb}$ and the left side is increasing for
+$z\ge cb$. Thus $s\ge c+b$ and the star is at least as good.
+Equality forces $z=cb$ and every cell has an endpoint at $c$.
+There is at most one row of weight $c$, using the whole of $A$,
+and a column of that weight is possible only if $B_0=A$, again
+using all of $B_0$. Hence equality requires a star.
+
+If $c+b+cb<1$, use the global minimum $1-q^2/4$ of the
+left side of \eqref{key}. The full price is at least
+\begin{equation}\label{outside}
+ k+(A^2+A B_0+B_0^2)/4-\beta(A+B_0)+\beta^2 .
+\end{equation}
+Scale $A,B_0$ down together until $c+b+cb=1$, redefining $c,b$
+along the way. The expression \eqref{outside} strictly decreases
+since $\beta\le0$. At this boundary the star attains it, a
+contradiction. This proves the shape assertion.
+
+For a star all the leaf weights agree by strict convexity of
+$f$ with fixed sum of the weights. For $\beta=0$ write
+$w=(f(a)+k f(b))/2$. Differentiating \eqref{star} gives
+\begin{equation}\label{critical}
+ a=\sqrt{w/(w+k)},\qquad b=\sqrt{w/(w+1)},\qquad
+                    2w=f(a)+k f(b).
+\end{equation}
+For real $k\ge1$ as well, the last right side decreases strictly
+from infinity to zero in $w$. There is a unique smooth optimizer.
+Differentiation at the optimum gives
+\[
+              \frac{d}{dk}(J_k/k)=\frac{w}{2k^2}\big(k f(b)- f(a)\big).
+\]
+For $k>1$, $a<b$ and $w=b^2/(1-b^2)> f(a)/4$, giving
+$a+b+ab>1$. Using \eqref{critical}, compare
+\[
+ \frac{w f(a)}{k}=\frac{a(1-a)}{1+a},\qquad
+ w f(b)=\frac{b(1-b)}{1+b}.
+\]
+The first is strictly larger by the preceding two inequalities.
+This proves the decrease.
+\end{proof}
+
+For $\beta_\pi=0$ the allocation in \eqref{finite} now has
+$\Psi(m)=J_m/D$ by the decrease of price per cell. This proves
+Theorem~\ref{unit}. To obtain \eqref{expand} put $w=k^{1/3}v'$
+in \eqref{critical} and divide the last equation by $k^{1/3}$.
+For fixed $v'>0$ it tends to
+\[
+              2v'=(v')^{-1/2}+1/(4(v')^2).
+\]
+Monotonicity brackets the root between any two fixed values
+straddling its unique positive solution $v$. Thus
+$w\sim v k^{1/3}$, $a\sim\sqrt v k^{-1/3}$ and
+$1-b\sim k^{-1/3}/(2v)$. Substitution gives \eqref{expand}.
+
+
+\section{From a star to a square}\label{sec:transition}
+
+The finite minimum also has a useful large-pattern limit. We
+specify both the value and shapes that attain it asymptotically.
+Let $\lambda=\beta/\sqrt k$, $\alpha=\sqrt2-1$ and
+$\lambda_*=3\alpha/2$. Define
+\begin{equation}\label{shape}
+ G(\lambda)=
+ \begin{cases}
+ 1+\lambda^2,&\lambda\le0,\\
+ 1-\lambda^2/3,&0\le\lambda\le\lambda_*,\\
+ 2a+a^4/(1-a^2)^2,&\lambda\ge\lambda_*,
+ \end{cases}
+\end{equation}
+where in the last line $0<a\le\alpha$ is the unique solution
+of $f(a)-a^2/(1-a^2)=\lambda$.
+
+\begin{theorem}\label{curve}
+For every $k\ge1$ and every $\beta$,
+$J_k(\beta)\ge kG(\beta/\sqrt k)$. As $k\to\infty$,
+\[
+       J_k(\beta)=(1+o(1))\,kG(\beta/\sqrt k)
+\]
+uniformly for real $\beta$. If $\lambda\ge\lambda_*$ and
+$k$ is square, the lower bound is exact.
+\end{theorem}
+
+\begin{proof}
+For a fixed sum $s_0=a+b$, let $p=ab$. The product
+$f(a)f(b)=(1-s_0+p)^2/p$ is bounded below by
+\[
+ K(s_0)=
+ \begin{cases}
+ f(s_0/2)^2 & 0<s_0\le2\alpha,\\
+ 4(1-s_0) & 2\alpha\le s_0\le1,\\
+ 0 & 1\le s_0\le 2 .
+ \end{cases}
+\]
+Indeed when $s_0\le1$ the unconstrained minimum occurs at
+$p=1-s_0$, and $p\le s_0^2/4$. This function is convex, with
+matching slopes at $2\alpha$. Average over the cells and use
+the full rectangle as in \eqref{key} to get $K(s)\le A B_0/k$
+where $s=L/k$. Put $u=\sqrt{A B_0/k}$. It follows that
+\[
+    s\ge H(u)=
+    \begin{cases}
+      1-u^2/4&0\le u\le 2\alpha,\\
+      2f^{-1}(u)&u\ge2\alpha .
+    \end{cases}
+\]
+Also $S\ge2\sqrt k\,u$. Hence the normalized cost is at least
+\[
+                  \min_{u\ge0} \{ H(u)+(u-\lambda)_+^2\}.
+\]
+A minimum has $u\ge\lambda$ since $H$ decreases. On this
+range the objective is strictly convex, with matching derivatives
+at $2\alpha$. The minimizers in the three ranges of \eqref{shape}
+are $0,4\lambda/3,f(a)$ respectively. This gives \eqref{shape}.
+
+At fixed $\lambda>0$ take the minimizing $u$. For $u<2\alpha$
+take $a,b$ satisfying $a+b=1-u^2/4$, $ab=u^2/4$.
+Otherwise take $a=b=f^{-1}(u)$. In either case $a+b=H(u)$ and
+$f(a)f(b)=u^2$. Fill $k$ cells of the rectangle of side lengths
+\[
+   \left\lceil\sqrt k\,u/f(a)\right\rceil,\qquad
+   \left\lceil\sqrt k\,u/f(b)\right\rceil
+\]
+and use these common row and column weights. Its $S$ is at most
+$2\sqrt k\,u+f(a)+f(b)$. This proves sharpness uniformly on
+compact subintervals of positive $\lambda$, and exactly for
+square $k$ beyond the threshold. In the interior of the middle
+range the sides before rounding are unequal.
+
+For $\lambda\le0$ use the unit optimum in \eqref{expand}.
+Its $S=O(k^{1/3})$ gives excess over $k(1+\lambda^2)$ at most
+$O(k^{2/3}+|\lambda|k^{5/6})$. For $\lambda\to0$ from above
+the same pattern still works. Finally, if $\lambda\to\infty$
+take a square of side $\lceil\sqrt k\rceil$ with both weights
+$f^{-1}(\beta/\lceil\sqrt k\rceil)$. Then $S\le2\beta$ and
+the price is at most $(2+o(1))k/\lambda$, as required since
+$G(\lambda)\sim 2/\lambda$. These cases prove uniformity.
+\end{proof}
+
+In particular for $\sqrt k\ll\beta\ll d$ with
+$\beta/\sqrt k\to\infty$ and $\beta/d\to0$, the price for a
+growing single loss count $k$ is asymptotic to
+$2k^{3/2}/(\beta d)$ in the small-error regime. This joins
+the fixed-cap large-pattern formula as the cap comes down to one.
+
+\subsection{How to evaluate the remaining finite problems}
+
+For each partition and any real $\beta$, use the degree list
+$n_l$ of all occupied vertices, both rows and columns. At $k>0$
+the unique minimizing weights are
+\[
+ z_l=\sqrt{w/(w+n_l)},\qquad
+                2(w+\beta)=\sum_l f(z_l),\qquad w>0 .
+\]
+Indeed the minimum has $S/2>\beta$ since otherwise a decrease
+of one weight improves the price to first order. Differentiation
+and the same monotonicity as in \eqref{critical} suffice.
+Equivalently the value is the maximum over $w>0$ of
+\[
+ \sum_l 2\big(\sqrt{w(w+n_l)}-w\big)-w^2-2\beta w .
+\]
+For a lower bound, replace the squared positive part by its
+supporting affine function at $w$ and minimize separately in each
+weight. At the displayed root there is equality. This gives
+upper and lower certificates without comparisons of nearby
+stationary points.
+
+At fixed $k$ as $\beta\to+\infty$, the answer is asymptotic to
+\[
+ \frac1{2\beta}\min\left(\sum_l\sqrt{n_l}\right)^2 .
+\]
+For each shape write $T=\sum_l\sqrt{n_l}$ and take
+$z_l=T/(2\beta\sqrt{n_l})$. For large $\beta$ these weights
+have $S\le2\beta$ and $L=T^2/(2\beta)$. Conversely at this order
+of cost $S\le2\beta+o(1)$ and $\sum_l 1/z_l\le S+4k$.
+Apply Cauchy--Schwarz to $T$. This recovers the discrete
+coefficient in the approach to the fixed-cap law too.
+
+\clearpage
+\section{Which comparison changed the geometry?}
+
+An experiment through 32 lost entries at unit energy picked
+one row every time. In contrast, at 24 losses and $\beta=3$
+the $3$ by $8$ rectangle with weights $1/3,1/2$ has $L=20$,
+$S=8$ and price $21$. This is exactly the lower bound
+$24-\beta^2/3$ in Theorem~\ref{curve}.
+
+\begin{center}
+\begin{tikzpicture}[x=0.44cm,y=0.44cm]
+\definecolor{loss}{RGB}{16,93,111}
+\foreach \y/\cols/\rows/\lab/\price in
+  {0/24/1/0/28.1664, -5/8/3/3/21, -11/6/4/5/17.6017} {
+  \node[anchor=west] at (-.22,\y+1) {$\beta=\lab$};
+  \node[anchor=east] at (24.2,\y+1) {$J_{24}(\lab)=\price$};
+  \foreach \i in {1,...,\cols} {
+   \foreach \j in {1,...,\rows} {
+     \fill[loss] (\i-1,\y-\j+1) rectangle ++(.9,-.9);
+   }
+  }
+}
+\end{tikzpicture}
+
+\small\textbf{The same 24 losses at three energy allowances.}
+Each filled square is a deleted coefficient. The first and last
+prices are rounded to four decimal places.
+\end{center}
+
+For the last comparison the maximizing formula in Section~6.1
+gives a short certificate for each competing partition.
+Use a positive rational $w$ and round each square root down.
+Compare this lower bound with the value of the winning pattern
+at explicit rational weights. The accompanying script verifies
+all 1,573 other partitions after allowing the transpose.
+It also checks the diagrams by multiplying the projected units
+directly, using the rational upper bound on $t_0$ in the scaling.
+
+The change in the proof is visible in \eqref{key}. Multiplying
+the total row and column charges pays for every occupied cell,
+which gives the lower bound on the sum of its weights. But the
+same charges also limit how small an individual weight can be.
+This gives the opposite inequality. At unit energy these squeeze
+the optimum onto a star. At larger allowances the first inequality
+can give the sharp answer while the second has slack. This is
+why the energy at which the original example was normalized is
+part of the question.
+
+\end{document}

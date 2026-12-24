@@ -1,4 +1,4 @@
-# Which representations survive restriction? (research draft)
+# Approximate multiplication, restriction and dimension loss — research drafts
 
 [Manuscript PDF](two-correlations.pdf) · [LaTeX source](two-correlations.tex) · [Exact finite checks](two_correlations_check.py)
 
@@ -15,17 +15,33 @@ Let $H$ be a closed subgroup of a compact group $G$, possibly of zero ambient Ha
 
 These are written mathematical results about approximate products and compact-group restriction, not a uniform spectral-gap theorem for a regulator, nor a Yang–Mills result. The manuscript is a self-contained Peter–Weyl/finite construction argument with sharpness examples. The exact diagonal-Walsh predecessor [A test against superpositions of characters](superpositions.pdf) ([source](superpositions.tex), the possible-pattern lemma and its diagonal-Walsh proof) is included as historical mathematical context. That earlier paper refers to other projection and graph-spectrum research outside this package; the new compact-group proof does not require those results.
 
+## Continuations: how much does a missing dimension cost?
+
+[How many matrix entries can disappear?](missing-entries.pdf) · [LaTeX](missing-entries.tex) · [exact checks](missing_entries_check.py)
+
+The new written theorem treats arbitrary linear dependencies, including those mixing distinct visible irreducible blocks. A finite optimization allocates lost dimensions to blocks, with prices depending on row and column counts of deleted cells. At small squared product error, the sharp leading price of a growing loss count m in one degree-d block is 2m^(3/2)/d² with no energy cap; it can be 2m/d² across sufficiently many blocks of degree d. A fixed energy cap gamma²d, gamma>1, multiplies these large-m coefficients by 1/(1-1/gamma). The theorem has a separate near-kernel estimate with a total-energy-dependent singular-value correction. These are small-error asymptotic results with visibility and contractivity assumptions, not exact finite-degree equalities for arbitrary error.
+
+[When the energy runs out](energy-budget.pdf) · [LaTeX](energy-budget.tex) · [exact checks](energy_budget_check.py)
+
+At unitary energy (block energy no greater than its irreducible degree), the fixed-cap multiplier is singular. A new finite minimum J_m gives the asymptotically exact squared error J_m/D as this tends to zero, where D is the largest listed degree. A single row or column of a largest block is optimal for the finite coefficient problem at every m. The manuscript proves J_m = m + 0.83747… m^(2/3) + o(m^(2/3)); the value for one lost dimension is approximately 1.2333. Nearby caps with allowance beta on the scale of square root of the number of lost entries give a transition from a star to rectangles to a square, with the square asymptotically optimal from beta/sqrt(m) = 3(sqrt(2)-1)/2 onward. All results assume a contractive bilinear product; adding an associativity requirement remains open. This does not establish the all-real SU(3) spectral gap.
+
+The revised restriction manuscript also makes the normalization explicit in the one-translation endpoint proof: the diagonal test lower-bounds total block energy, not directly normalized squared block amplitude. The [first public edition](https://github.com/eidetic-arithmetic/one-integer-for-all-the-tests/tree/aaa4a253dae9b84636ac0dc6e033ab63df507e0b/research-drafts/subgroup-correlations) is preserved.
+
 ## Reproduction
 
 Run:
 
 ```sh
 python3 -B two_correlations_check.py
+python3 -B missing_entries_check.py
+python3 -B energy_budget_check.py
 sha256sum -c SHA256SUMS
 ```
 
 A fresh replay of the exact checker completed successfully: the order-160 signed cyclic group checked all 25,600 ordered pairs, producing squared defect $2499712146415429/250000000000000000$ and weighted mass $196485281593/250000000000$; all 13 group checks, 280 rectangle comparisons, and 12 one-sided substitutions passed. [Finite receipt](FINITE-CHECKS.txt). These checks verify finite identities and examples, not every theorem or the asymptotic/semialgebraic proofs. No independent full proof audit, Lean replay, or priority claim is asserted.
 
+Fresh continuation checks also pass: 4,096 patterns at three caps, four three-block allocation minima, 24 direct products; stars through 32 with 43,756 strict rational exclusions, five projected-product cases and competing partitions with three nearby allowances at 24 losses. [Continuation receipt](CONTINUATION-CHECKS.txt). No complete specialist proof audit or Lean replay is claimed.
+
 ## Provenance
 
-The primary PDF, TeX, checker and cited earlier predecessor PDF/TeX are byte-identical to Math commit `d4c219b5c03968e73ec6194815822d5b3f6115b7`, all under `research/beyond-projection/`. [Source-blob map](SOURCE-BLOBS.tsv) records exact object identities and SHA-256. The original PDF and TeX were not modified. 
+The revised restriction PDF/TeX and six new continuation source artifacts are byte-identical to Math commit `1c316c8b91197e6d37ddbc6138f0a251cd32e6c4`; the unchanged checker and predecessor PDF/TeX remain pinned to Math `d4c219b5c03968e73ec6194815822d5b3f6115b7`, all under `research/beyond-projection/`. [Source-blob map](SOURCE-BLOBS.tsv) records exact object identities and SHA-256. The original PDF and TeX were not modified.

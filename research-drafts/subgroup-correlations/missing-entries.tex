@@ -1,0 +1,452 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\N}{\mathcal N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\PP}{\mathcal P}
+\setlength{\emergencystretch}{2em}
+\title{How many matrix entries can disappear?\\[3pt]
+\large The sharp dimension loss for an approximate product}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+If a Hilbert space label respects group multiplication exactly
+under a bounded bilinear operation, all the matrix coefficients in
+its nonzero Fourier blocks are linearly independent. At small
+mean square error this can fail. We determine the least error to
+leading order for every prescribed dimension loss, uniformly over
+lists of irreducibles. For one block of degree $d$ the squared
+error needed to lose $m$ dimensions is asymptotic to
+$2m^{3/2}/d^2$ when $m$ grows in the small-error regime.
+Across many blocks of that degree it can be $2m/d^2$.
+With a fixed cap on block energy explicit multipliers apply.
+A finite optimization on row and column counts gives the leading
+coefficient even at fixed $m$. Arbitrary linear dependences cost as
+much to leading order as deleting individual matrix entries.
+\end{abstract}
+
+\section{From a product to a dimension bound}
+
+Let $x$ be a continuous map from a compact group into a complex
+Hilbert space $V$, and $B:V\times V\to V$ a contractive bilinear
+map. We do not assume that $B$ is associative. Use Haar probability,
+and write
+\[
+ \delta=\|B(x(g),x(h))-x(gh)\|_{L^2(g,h)}.
+\]
+Use a list of distinct unitary irreducibles $\pi$ of degrees
+$d=d_\pi$. Form the linear maps $W_\pi:M_d(\C)\to V$ by
+\[
+ W_\pi(E_{ij})=W^\pi_{ij}
+        =d\int x(g)\overline{\pi_{ij}(g)}\,dg.
+\]
+Require visibility, meaning $t_\pi=\|W_\pi\|_{\HS}/d\ge1/2$,
+using the Frobenius norm on matrices. There can be other blocks.
+The list is finite by Parseval. On the orthogonal sum $\A$ of
+its matrix spaces define
+\[
+ Z(A)=\sum_\pi \frac{W_\pi(A_\pi)}{\sqrt{d_\pi}},\qquad
+ F(A,B')=\sum_\pi \frac{W_\pi(A_\pi B'_\pi)}{d_\pi}.
+\]
+In these coordinates double Parseval gives
+\begin{equation}\label{approx}
+                 \|B(Z,Z)-F\|_{\HS}\le\delta ,
+\end{equation}
+where the squared norm of a bilinear map is summed over all
+ordered pairs of orthonormal basis vectors. Indeed the group
+product multiplies the input matrix units in the same block and
+gives zero between blocks. Optionally impose a fixed
+upper bound $t_\pi\le\gamma$ for some $\gamma>1$. The energy
+of each block is then at most $\gamma^2 d_\pi$. Use $\gamma=\infty$
+for the unrestricted problem.
+
+\subsection{The formula}
+
+For a pattern $S$ of $k$ distinct cells of a rectangular grid,
+of any finite size, let $r_i,c_j$ be its row and column counts.
+Write $a=\sum_i\sqrt{r_i}$, $b=\sum_j\sqrt{c_j}$. Put
+\begin{align}
+ C(S)&=\frac{a^2+b^2+2ab/\gamma}{1-\gamma^{-2}},
+ &C_k&=\min_{|S|=k} C(S),\label{cells}\\
+ \Phi_{\D}(m)&=\min_{\sum k_\pi=m}
+                \sum_\pi \frac{C_{k_\pi}}{d_\pi^2},
+ &&\D=(d_\pi)_\pi . \label{allocate}
+\end{align}
+The counts $k_\pi$ are nonnegative integers, $C_0=0$. There is
+no cap on a pattern in this definition. Only small costs will
+be relevant, and the patterns used for the upper bound will fit.
+Write $\Phi=\Phi_\D$ when the list is fixed. These costs and the
+implicit constants below may depend on $\gamma$.
+
+\begin{theorem}\label{main}
+Let $m=\dim\ker Z$. Uniformly in the degrees and their number,
+as $\delta\to0$,
+\begin{equation}\label{bound}
+            \Phi(m)\le(1+O(\delta^{1/4}))\,\delta^2 .
+\end{equation}
+In particular the same bound holds with
+$m=(\sum_\pi d_\pi^2-\dim V)_+$ for finite $V$.
+
+Conversely, for every list of distinct irreducibles and every
+$m\ge1$ with $\Phi(m)\to0$, one can realize that list as exactly
+the visible blocks, respecting the cap, in dimension $\sum_\pi d_\pi^2-m$, with
+\[
+                \delta^2\le(1+o(1))\,\Phi(m).
+\]
+The construction works on the given group. Both error terms are
+uniform, with no restriction on the rate at which the degrees,
+number of blocks and desired loss can grow.
+\end{theorem}
+
+\begin{theorem}[Nearly lost directions]\label{small}
+Let $s_1\le\cdots\le s_{\dim\A}$ be the singular values of $Z$,
+including zeros. For any $0\le m\le\dim\A$ put
+\[
+ \Delta=\delta+
+    \left(2\|Z\|_{\HS}^2\sum_{j=1}^m s_j^2\right)^{1/2}.
+\]
+Then \eqref{bound} holds with $\Delta$ in place of $\delta$
+whenever $\Delta$ tends to zero.
+\end{theorem}
+
+The sharpness part of Theorem~\ref{main} concerns actual dimension
+loss. Theorem~\ref{small} lets one infer a lower bound for sums of
+the smallest squared singular values if one also knows the total
+energy. It makes no uniform condition number assumption.
+
+\subsection{Consequences and examples}
+
+Without a cap $C_1=2$, $C_2=6$, $C_3=6+4\sqrt2$, $C_4=16$.
+In general
+\begin{equation}\label{coarse}
+               2k^{3/2}\le (1-1/\gamma) C_k\le 2k\lceil\sqrt k\rceil .
+\end{equation}
+For a uniform cell $(i,j)$ of $S$ use natural logarithms.
+Jensen's inequality gives
+\[
+ \frac{\sum_i\sqrt{r_i}}{\sqrt k}
+   =\mathbb E\sqrt{k/r_i}\ge\exp(H(i)/2)
+\]
+with $H(i)$ the row entropy. Apply this also to the columns.
+Since $H(i)+H(j)\ge H(i,j)=\log k$, the product of the
+two sums is at least $k^{3/2}$, giving the lower bound.
+For the upper bound take any $k$ cells in a square of side
+$\lceil\sqrt k\rceil$ and apply Cauchy--Schwarz in each direction.
+
+For one block the precise small-error price is
+$(1+o(1))C_m/d^2$. At square $m$ the lower estimate in
+\eqref{coarse} is exact. For a list of maximum degree $D$, every
+lost dimension costs at least $(2-o(1))/((1-1/\gamma)D^2)$ in squared error,
+with equality to leading order when at least $m$ blocks have
+degree $D$ and $D^2/m$ tends to infinity. In particular one
+loss is possible at defect $(c_\gamma+o(1))/D$ with
+$c_\gamma=\sqrt{2/(1-1/\gamma)}$, and below
+$(c_\gamma-\epsilon)/D$ it is impossible for large $D$.
+There is no positive dimension-independent threshold for
+retaining all the coordinates.
+
+To evaluate $C_k$ it suffices to enumerate integer partitions of
+$k$. For fixed row counts move every row to the left. The sum
+of the largest $j$ column counts after this change is
+$\sum_i\min(j,r_i)$, an upper bound for the old sum. Concavity
+of the square root decreases the cost. Permute the rows into
+decreasing order. Thus a Ferrers diagram suffices.
+
+\section{A pattern gives an actual loss}
+
+Consider a pattern of $k>0$ missing entries in positions
+$I\times J$, with $I,J$ disjoint subsets of the same $d$ indices.
+Use just the occupied rows and columns for $I,J$. Let $P$ zero
+the missing positions and keep everything else. On the kept
+space, with Frobenius norm, use $B(U,V')=P(UV')$. For positive
+diagonal scales $s_i$ use
+\[
+                  x(g)=P(D_s\pi(g)D_s^{-1}),\qquad
+                  D_s=\operatorname{diag}(s_i).
+\]
+The nonzero vectors $W_{ij}=(s_i/s_j)E_{ij}$ are independent.
+A product error occurs exactly when a final entry is kept and
+an input entry is missing. The two inputs cannot both be missing
+since their common index would have to be in $J\cap I$. Hence
+by double Parseval
+\begin{equation}\label{direct}
+ d^2\delta^2=
+   \sum_{(i,j)\in S}
+     \left(\sum_{l:(i,l)\notin S}s_i^2/s_l^2+
+           \sum_{k':(k',j)\notin S}s_{k'}^2/s_j^2\right).
+\end{equation}
+The choice of scales comes from the identity
+\begin{equation}\label{split}
+ C(S)=\inf\left\{\frac{a^2}{p}+\frac{b^2}{q}:
+        0<p,q<1,\ (1-p)(1-q)\ge\gamma^{-2}\right\}.
+\end{equation}
+For finite $\gamma$ put $x=1/p$, $y=1/q$, $\lambda=1-\gamma^{-2}$.
+The constraint says $(\lambda x-1)(\lambda y-1)\ge\gamma^{-2}$
+on the positive branch. The minimum has
+$\lambda x=1+b/(\gamma a)$ and $\lambda y=1+a/(\gamma b)$.
+For $\gamma=\infty$ take $p,q$ arbitrarily near one.
+
+For every minimizing allocation the number of used indices
+$|I|+|J|\le a+b\le2d\sqrt{\Phi(m)}$ is small compared with
+$d$. Thus disjoint positions for the two index sets exist.
+With the preceding choices take
+\[
+ s_i^{-2}=\frac{dp}{1-p}\frac{\sqrt{r_i}}a\ (i\in I),
+ \quad s_j^2=\frac{dq}{1-q}\frac{\sqrt{c_j}}b\ (j\in J),
+ \quad s_l=1\ \text{otherwise}.
+\]
+Both specified quantities exceed one at small $\Phi(m)$, since
+$a/p,b/q=O(d\sqrt{\Phi(m)})$. Thus
+$\sum_l s_l^{-2}\le d/(1-p)$ and
+$\sum_l s_l^2\le d/(1-q)$. The full block before projection
+has squared amplitude at most $1/((1-p)(1-q))\le\gamma^2$.
+The untouched square outside $I\cup J$ alone gives visibility.
+The two sums in \eqref{direct} contribute at most $a^2/p$
+and $b^2/q$, respectively. The square roots in the pattern
+cost come from balancing errors on entries that remain.
+
+Use a Hilbert direct sum with zero mixed products, using
+unmodified matrix labels for zero allocations. Contractivity
+is preserved. The error squares add, and the distinct blocks
+are exactly those prescribed. This proves the upper construction,
+even with $\delta^2\le\Phi(m)$ at fixed finite cap for sufficiently
+small $\Phi(m)$.
+
+\section{The cost of a subspace on either side}
+
+Let $\N\subset\A$ be the $m$ bottom right singular directions of
+$Z$, with arbitrary tie breaking. For $m=\dim\ker Z$ this is simply
+the kernel. Sum the squared norm of $F$ over all basis pairs with
+at least one input in $\N$, using an adapted orthonormal basis.
+The square root of this sum is at most $\Delta$ by \eqref{approx}
+and contractivity. Indeed $B(Z,Z)$ on these pairs costs at most
+$2\|Z\|_{\HS}^2\|Z|_\N\|_{\HS}^2$ in squared norm.
+
+In one block drop $\pi$ and define positive matrices $R,C$ by
+\[
+ R[u]=\sum_l\|W(ue_l^*)\|^2,\qquad
+ C[u]=\sum_i\|W(e_i u^*)\|^2,
+\]
+where $R[u]=u^*Ru$ and similarly for $C$.
+They measure row and column energies. If $\delta$ is small, then
+for all unit $u,v$,
+\begin{align}
+   \sqrt{C[u]R[v]}&\ge d\big(t|\langle u,v\rangle|-\delta\big),
+                                                     \label{angle}\\
+                     R,C&\succeq\tfrac14 I .          \label{floor}
+\end{align}
+For \eqref{angle} restrict \eqref{approx} to the two orthonormal
+lists $e_i u^*$ and $v e_l^*$. The exact product before applying
+$W/d$ is $\langle u,v\rangle E_{il}$. Use the triangle inequality.
+For \eqref{floor}, set $u=v$ and keep just the first matrix $uu^*$
+against the second list. Then
+\[
+ d\delta\ge (1-\sqrt{C[u]})_+\sqrt{R[u]}.
+\]
+Combine with \eqref{angle} to get
+$\sqrt{C[u]}\ge1-\delta/t\ge1/2$ and interchange the sides.
+These are variants of the estimates for
+\href{two-correlations.pdf}{subgroup comparison}.
+
+Define quadratic forms on $\A$ by
+\[
+ l(A)=\sum_\pi \frac{\|R_\pi^{1/2}A_\pi\|_{\HS}^2}{d_\pi^2},
+ \qquad
+ r(A)=\sum_\pi \frac{\|A_\pi C_\pi^{1/2}\|_{\HS}^2}{d_\pi^2}.
+\]
+They are exactly the squared Hilbert--Schmidt norms of $F(A,\cdot)$
+and $F(\cdot,A)$. In the free argument use the matrix units in
+one block at a time. For a subspace $U$ use $l(U),r(U)$ for the
+traces there. Thus for $U\subseteq\N$,
+\begin{equation}\label{overlap}
+ l(U),r(U)\le\Delta^2,\qquad
+ l(U)+r(U)-\|F|_{U\times U}\|_{\HS}^2\le\Delta^2 .
+\end{equation}
+The subtracted term is essential. We next show that almost the
+whole subspace can be chosen to make this term negligible.
+
+\section{Separating the two losses}
+
+Take $m>0$, maximum degree $D$ and $\Delta$ small.
+By \eqref{floor} and \eqref{overlap},
+\[
+                  m/(4D^2)\le l(\N)\le\Delta^2 .
+\]
+We may assume $\Delta^2\le\Phi(m)$ or the claimed lower bound
+is proved already. Allocate everything to a largest block in the
+\emph{numerical} minimum \eqref{allocate}. Then
+\begin{equation}\label{charge}
+ \frac{D\Delta^2}{m}\le\frac{D\Phi(m)}m
+             \le \frac{4\sqrt m}{(1-1/\gamma)D}=O(\Delta).
+\end{equation}
+There is no need for a common degree.
+
+Set $h=\Delta^{1/4}$. In each block let $P,Q$ be the spectral
+projections of $R,C$ onto $[0,hd]$, respectively. From
+\eqref{angle}, any unit $v$ in $P$ and $u$ in $Q$ have
+$|\langle u,v\rangle|\le 2(h+\delta)$. In particular
+$\|PQ\|_{\rm op}=O(h)$, including empty projections.
+Use $P,Q$ also for the collections of these projections,
+acting by blockwise multiplication.
+
+On $\N$ consider the quadratic form
+\[
+             g(A)=\|(1-P)A\|_{\HS}^2+\|A(1-Q)\|_{\HS}^2 .
+\]
+Its trace is at most $2D\Delta^2/h$ by \eqref{overlap}.
+Take its spectral subspace $U$ with eigenvalues at most $h$.
+By \eqref{charge},
+\begin{equation}\label{kept}
+     \dim U\ge m-2D\Delta^2/h^2\ge(1-O(h^2))m .
+\end{equation}
+Every unit $A\in U$ now has
+$\|(1-P)A\|_{\HS}\le\sqrt h$ and
+$\|AP\|_{\HS}\le\sqrt h+\|QP\|_{\rm op}=O(\sqrt h)$,
+using the maximum block operator norm. For $A,B'\in U$ split
+\[
+            F(A,B')=F(AP,B')+F(A,(1-P)B').
+\]
+For the first term fix $B'$ and precompose $F(\cdot,B')$ with
+$A\mapsto AP$ on $U$. Its operator norm factor is $O(\sqrt h)$,
+so the sum of squares is $O(h)r(U)$, by the ideal inequality
+for the Hilbert--Schmidt norm. The second term similarly costs
+$O(h)l(U)$. Thus
+\begin{equation}\label{both}
+                       l(U)+r(U)\le(1+O(h))\Delta^2 .
+\end{equation}
+
+Choose row eigenvectors $e_i$ of $R$ and column eigenvectors
+$f_j$ of $C$, independently in each block. Retain the rectangle
+of low rows and low columns. Give its cell $(i,j)$ the fractional
+weight
+\[
+       w^\pi_{ij}=\sum_{A\text{ in an orthonormal basis of }U}
+                                 |e_i^*A_\pi f_j|^2\le1 .
+\]
+The total mass $M$ satisfies
+\begin{equation}\label{mass}
+ m\ge M=\sum_A\|PAQ\|_{\HS}^2
+    \ge\dim U-\sum_A g(A)
+    \ge(1-O(h^2))m
+\end{equation}
+by \eqref{charge} and \eqref{kept}. We have not assumed that
+$U$ is spanned by cells. Its projections give weights.
+
+\section{The two shares of the available energy}
+
+In one block write
+\[
+       p=\frac{\tr(PC)}{d^2t^2},\qquad
+       q=\frac{\tr(QR)}{d^2t^2}.
+\]
+These use the \emph{opposite} energies on the low subspaces.
+Here $\tr C=\tr R=d^2t^2$. For the low row eigenvalues $R_i$,
+\eqref{angle} in the row eigenbasis gives
+\[
+ \sum_{i\text{ low}}\frac{1}{R_i}
+   \le \frac{\tr(PC)}{d^2(t-\delta)^2}
+   \le (1+O(\delta))p .
+\]
+In particular $\operatorname{rank}P=O(hd)$. Similarly for
+low column eigenvalues $C_j$ with $q$ in place of $p$.
+The two eigenbases need not agree.
+
+Write $r_i,c_j$ for the fractional row and column counts
+from \eqref{mass}, with sums of square roots $a,b$. For nonzero
+mass, $p,q>0$ by \eqref{floor}. Cauchy--Schwarz gives
+\[
+         a^2/p+b^2/q\le(1+O(\delta))
+           \left(\sum_i r_iR_i+\sum_j c_j C_j\right).
+\]
+If the energy is unrestricted this already bounds $C(w^\pi)$.
+For a finite cap take an orthonormal basis $u_l$ of the common
+orthogonal complement of the ranges of $P,Q$. It has at least
+$(1-O(h))d$ vectors. By \eqref{angle},
+\[
+ \begin{split}
+ d^2t^2\sqrt{(1-p)(1-q)}
+   &\ge \sum_l\sqrt{C[u_l]R[u_l]}\\
+   &\ge(1-O(h))d^2(t-\delta).
+ \end{split}
+\]
+Thus the constraint of \eqref{split} holds with
+$\gamma'=(1+O(h))\gamma$ in place of $\gamma$. The value
+of the explicit cost changes by a relative $O_\gamma(h)$
+since $\gamma>1$ is fixed. This proves, after dividing by $d^2$
+and adding over blocks,
+\begin{equation}\label{fraction}
+ \sum_\pi\frac{C(w^\pi)}{d_\pi^2}
+    \le(1+O(h))(l(U)+r(U))\le(1+O(h))\Delta^2 .
+\end{equation}
+Indeed each fractional row or column count is at most the full
+weight there in the respective trace, and \eqref{both} applies.
+
+\section{Back to whole entries}
+
+The cost $C(w)$ is concave and homogeneous of degree one in
+nonnegative weights. Expanding the squares gives sums of linear
+functions and geometric means. Decompose the collection $w$
+into a distribution on zero-one patterns of total size
+$J\in\{\lfloor M\rfloor,\lceil M\rceil\}$ with the same means.
+For instance, move two fractional cells in opposite directions
+until one becomes integral in each of the two possible moves,
+mix to keep the mean and continue. Round a last fractional cell
+randomly. Concavity gives
+\begin{equation}\label{whole}
+         \sum_\pi C(w^\pi)/d_\pi^2\ \ge\ \mathbb E\Phi(J).
+\end{equation}
+It matters that this expectation does not cost a whole entry
+when $m$ is bounded.
+
+For $m/2\le j\le m$ with $j>0$, start with optimal patterns
+for $j$. Pick $m-j$ of their cells uniformly without replacement.
+Their expected cost, using their own counts in the original
+blocks, is at most $(m-j)\Phi(j)/j$ by concavity and homogeneity.
+Copy a choice of no greater cost onto fresh rows and columns of
+the corresponding grids. For disjoint rows and columns the sums
+of square roots add. Use the triangle inequality for the
+direct sum over blocks of the positive definite quadratic norms
+in \eqref{cells}, scaled by $1/d_\pi$, to get
+\[
+             \sqrt{\Phi(m)}
+              \le\left(1+\sqrt{(m-j)/j}\right)\sqrt{\Phi(j)} .
+\]
+Thus for all $0\le j\le m$, including small $j$ trivially,
+\[
+               \Phi(j)\ge\big(1-3\sqrt{(m-j)/m}\big)\Phi(m).
+\]
+Average and use $\mathbb E J=M$ and \eqref{mass}.
+Equations~\eqref{fraction} and \eqref{whole} now give
+$(1-O(h))\Phi(m)\le(1+O(h))\Delta^2$.
+This proves both lower bounds. At zero error the kernel is
+already zero by \eqref{floor} and \eqref{overlap}.
+
+\section{What the optimum says about compression}
+
+The low rows and low columns are nearly orthogonal subspaces
+of the \emph{same} matrix index space. Repeated uses of a deleted
+row against the other low rows force the first square in
+\eqref{cells}, and repeated uses of a column force the other.
+A large ambient representation can therefore afford a small
+number of missing entries with a much smaller error than one
+would predict by projecting an unscaled unitary representation.
+
+The multiplier $1/(1-1/\gamma)$ becomes singular at one.
+At that point the untouched entries of the original unitary
+representation by themselves nearly exhaust the energy.
+How does the shape of the optimum change? A separate question
+is whether requiring associative multiplication on the target
+changes the law. Projected multiplication in Section 2 need
+not satisfy that extra identity.
+
+\end{document}
