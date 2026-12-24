@@ -1,0 +1,811 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\dd}{\,d}
+\setlength{\emergencystretch}{2em}
+\title{The fifth singular sample\\[4pt]
+\large Complex cancellation and the first zero of an irregular Fourier determinant}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The infimum of the products of diameters at which two five-point lists, each with distinct entries, give a singular Fourier matrix is $4\pi$.
+It is unattained. After division by the Vandermondes, the first zero
+has four knots at one end on one side, and two at each end with a
+single midpoint on the other. We classify all equality cases and
+prove a two-sided linear estimate. The lower bound uses a finite
+integer calculation with a different separating line allowed on
+each of 275 boxes. An interpolation error that vanishes at the
+corners lets the calculation reach the exact endpoint.
+For every order we solve the rank-one problem with a symmetric
+second spectrum, and prove local optimality under unrestricted
+perturbations from order four on. For the product of the top five
+singular values of arbitrary rectangles the sharp power-sum budget
+rises from eight to ten at the endpoint.
+\end{abstract}
+
+\section{The first zero in order five}
+For real lists $a,b$ of length $n\ge2$, with no repetitions within either list, consider
+\[
+ A=(e^{\ii a_j b_k})_{j,k=1}^n,\quad Q=\diam(a)\diam(b),\quad
+ Q_n=\inf\{Q:\det A=0\}.
+\]
+The first three answers are $Q_2=2\pi$, $Q_3=4\pi$ and
+$Q_4=2z_*$, where $z_*$ is the first positive root of $\tan z=z$
+\cite[Sections 1--3]{first}. Order four determines the universal
+threshold over $n\ge3$. The question here is what happens when
+the order is prescribed.
+
+Write $x,y$ for the lists rescaled separately to have minimum zero and
+maximum one. Allow ties in this closed space. Put $x^\circ=x-\bar x$,
+$X=\operatorname{diag}(x^\circ)$, and similarly for $y$.
+For Haar unitary $U$ of order $n$, define
+\begin{equation}\label{hciz}
+ F_n(x,y;q)=\E e^{\ii qT},\qquad T=\tr(XUYU^*).
+\end{equation}
+With $K_n=\prod_{j=0}^{n-1}j!$, $N=\binom n2$,
+$\Delta(x)=\prod_{j<k}(x_k-x_j)$, the orbital integral formula
+\cite[(12)]{orb} gives
+\begin{equation}\label{det}
+ F_n=\frac{K_n e^{-\ii q(\sum x_j)(\sum y_j)/n}
+                 \det(e^{\ii qx_j y_k})}
+                {(\ii q)^N\Delta(x)\Delta(y)}.
+\end{equation}
+Thus $|\det A|=|\Delta(a)\Delta(b)F_n(x,y;Q)|/K_n$.
+Equation \eqref{hciz} supplies all confluent values.
+Permutations and exchange leave $F_n$ unchanged.
+Reflection of either list in $1/2$ conjugates it.
+
+Let $P=4\pi$ and let $\cE$ consist of the images under these
+symmetries of
+\begin{equation}\label{pair}
+      x_*=(0,0,0,0,1),\qquad y_*=(0,0,1/2,1,1).
+\end{equation}
+Use $\ell^1$ distance in the pair of lists.
+
+\begin{theorem}\label{main}
+For all normalized five-point lists, including ties, and $0\le q\le P$,
+\begin{equation}\label{comparison}
+  |F_5(x,y;q)|\asymp P-q+\dist((x,y),\cE)
+\end{equation}
+with absolute constants. Hence $Q_5=4\pi$, with full rank for
+distinct lists through equality. In fact all sufficiently close
+apertures above $4\pi$ occur with distinct singular lists.
+\end{theorem}
+
+The two orders with the same answer behave differently. In order
+three equal spacing on both sides gives singularity at $4\pi$.
+In order five every sequence of singular pairs approaching the
+threshold must collide. The midpoint in \eqref{pair} survives the
+collision. Its displacement can be invisible to the first variation
+of the real part.
+
+\section{Where the upper bound comes from}
+For $x_*$ the variable $T$ is a random convex combination of
+the centered $y$'s. The weights are uniform on the simplex,
+since a row of $U$ is obtained by normalizing independent standard
+complex Gaussians. Their squared moduli before normalization are
+independent exponentials. Grouping the four noncentral weights of
+$y_*$ gives their sum $r$ with density $4r^3$ and, independently,
+the fraction on the right with density $6w(1-w)$. With $z=q/2$,
+\begin{align}
+ F_5(x_*,y_*;q)
+ &=4\int_0^1 r^3\frac{3(\sin(rz)-rz\cos(rz))}{(rz)^3}\dd r
+   =12\frac{2-2\cos z-z\sin z}{z^4}\notag\\
+ &=\frac{24}{q^4}\big[16-16\cos(q/2)-4q\sin(q/2)\big].\label{explicit}
+\end{align}
+Here the inner transform follows by integrating $6w(1-w)$ twice
+by parts. The expression extends to one at zero. Its numerator
+in the $z$ form factors as $4\sin(z/2)(\sin(z/2)-(z/2)\cos(z/2))$.
+The second factor is positive up to $z=2\pi$ by differentiation.
+At $P$ the derivative in $q$ is $-48/P^3$.
+
+\begin{proposition}\label{branch}
+For sufficiently small $h>0$ the distinct lists
+\[
+ x_h=(0,h,2h,3h,1),\qquad y_h=(0,h,1/2,1-h,1)
+\]
+give a zero at $q(h)=4\pi+10\pi h+O(h^2)$.
+\end{proposition}
+\begin{proof}
+Reflection of $y_h$ keeps the integral real. Analyticity and the
+simple zero give a real analytic branch. At $h=0$ equal knots have
+equal derivatives. The average velocity of the four left $x$ knots
+is $3/2$. On the $y$ side the end velocities average to $1/2$ and
+$-1/2$, and the midpoint is fixed. These averaged velocities are
+affine on each list. Translation drops out and the two ranges
+therefore have product $1-(5/2)h+O(h^2)$. More precisely, the
+first range changes by $-3h/2$ and the second by $-h$. Thus
+$q'(0)=(5/2)P$.
+\end{proof}
+
+\section{A certificate that uses both components}
+The endpoint lists $(0,0,0,0,1)$ and $(0,0,0,1,1)$ already have
+negative real part at $P$. Indeed the observation before centering
+is $\mathrm{Beta}(2,3)$ and integration gives
+$e^{-2\ii P/5}(-12/P^2+72\ii/P^3)$ at $P$.
+The order-four real-part test in \cite{first} must therefore change.
+We allow a separate real linear functional on each box. The
+interpolation will have an error budget at each Bernstein label,
+with zero cost at every corner for the analytic remainder.
+
+\subsection{Grid and derivatives}
+Write $x=(0,x_1,x_2,x_3,1)$, $y=(0,y_1,y_2,y_3,1)$ without
+ordering the interior variables. Each has four intervals of width
+$1/4$. Give $[5,P]$ five equal intervals. Interpolate at six
+equally spaced nodes per interval, including the ends, in each
+of the seven variables. The step sizes are $1/20$ in shape and
+$(P-5)/25<.357$ in aperture. Write $I_x,I_y,I_q$ for the three
+groups of interpolation operators and $G=I_qI_xI_y F_5$.
+
+For a uniform simplex vector $W$ in five coordinates and
+$A_y=\sum W_i(y_i-\bar y)$,
+\begin{equation}\label{six}
+ |A_y|\le4/5,\qquad \E A_y^6<.00052.
+\end{equation}
+The sixth moment is convex on the cube. At the vertices, up to
+sign, it is zero or the sixth centered moment of
+$\mathrm{Beta}(k,5-k)$, $k=1,2$. By the binomial expansion these
+moments are $\sum_{j=0}^6\binom6j(-k/5)^{6-j}(k)_j/(5)_j$,
+with rising factorials, respectively $.0005180952\ldots$ and
+$.0005104761\ldots$. Each coefficient of an $x_i$ in $T$ has
+this law. The same bounds apply to the $y$ coefficients.
+Also
+\[
+ |T|\le6/5,\qquad \E T^2=\frac{\tr X^2\tr Y^2}{24}\le .06.
+\]
+Indeed $\tr X^2\le6/5$ by convexity and evaluation at vertices.
+Use the Hilbert--Schmidt inequality for $T$. A diagonal entry of
+$UYU^*$ has variance $\tr Y^2/30$ by the simplex second moments,
+and distinct entries have covariance $-1/4$ times this variance
+since their sum is zero. This proves the formula. In particular
+$\Re F_5\ge1-.03q^2\ge1/4$ for $0\le q\le5$.
+
+\subsection{Charging the remainder only to interior labels}
+Use the degree-five basis $B_j(v)=\binom5j v^j(1-v)^{5-j}$ on
+$[0,1]$, and write $B_\alpha$ for its tensor products on a
+rescaled box. Put $b(v)=1-B_0(v)-B_5(v)$.
+If $u=5v$ and the node spacing is $h$, the error in interpolating
+a scalar or complex function with sixth derivative bounded by $M$
+is at most
+\begin{equation}\label{remainder}
+ \frac{Mh^6}{720}\left|\prod_{j=0}^5(u-j)\right|
+ \le \frac{Mh^6}{4} b(v).
+\end{equation}
+Project onto the direction of the error to use the real remainder
+formula. The four inner factors have product of modulus at most
+24 (pair them around $5/2$). The Bernstein coefficients of
+$u(5-u)$ are $5j(5-j)/4\le7.5$, zero at the ends.
+
+The norm of one interpolation operator is at most $L=3.2$.
+Here is a short rational check of this constant. For
+$\ell_r(u)=\prod_{k\ne r}(u-k)/(r-k)$, $0\le r,k\le5$,
+and $0\le a<10$ integral, form
+\[
+ \sum_r \operatorname{sgn}\ell_r((2a+1)/4)\,
+            \ell_r((a+v)/2)=\sum_{j=0}^5 c_j v^j.
+\]
+The signs are constant inside each half interval. The maximum
+over $a$ and $0\le l\le5$ of
+$\sum_{j\le l}c_j\binom lj/\binom5j$ is $1023/320$.
+This is the Bernstein coefficient conversion, by the factorial
+moments of a binomial variable. Thus the sum of absolute cardinal
+polynomials is at most this maximum.
+
+\begin{lemma}\label{err}
+Let $s(\alpha)$ count the shape labels strictly between zero and
+five, and let $t(\alpha)$ indicate an interior aperture label.
+On each box,
+\[
+ |F_5-G|\le\sum_\alpha B_\alpha
+             \big(.0005s(\alpha)+.00007t(\alpha)\big).
+\]
+\end{lemma}
+\begin{proof}
+For fixed $U,y,q$ the integrand is a constant phase times three
+one-variable exponentials in the free $x_i$. Each interpolated
+factor has modulus at most $1+\epsilon$ with
+$\epsilon=(12.57\cdot .8/20)^6/4$ by \eqref{remainder}.
+Telescope the three products before averaging. Using \eqref{six}
+on the one factor in error bounds $|(1-I_x)F_5|$ by
+\[
+ C\sum_{i=1}^3 b(v_{x_i}),\quad
+ C=(1+\epsilon)^2(12.57/20)^6\cdot .00052/4 .
+\]
+This step uses no independence of the three coefficients.
+The same bound holds for $y$. In
+$1-I_xI_y=(1-I_x)+I_x(1-I_y)$ the second error costs a factor
+$L^3$. Average with the reverse order. Applying $I_q$ costs
+one more $L$, so the coefficient for each shape is at most
+$CL(1+L^3)/2<.00044$. Finally $(1-I_q)F_5$ costs at most
+$.357^6(6/5)^4\cdot .06/4<.00007$ times $b(v_q)$.
+Expand each $b$ in the product basis using partition of unity.
+\end{proof}
+
+\subsection{The finite assertion}
+For $d=-6,-5,\ldots,6$ put
+$D_d(w)=(4\Re w+d\Im w)/(4+|d|)$, of norm at most one.
+Let $g_\alpha$ be the degree-five tensor Bernstein coefficients of
+$G$. Call a corner exceptional if it represents \eqref{pair} up
+to symmetry at $q=P$.
+
+\begin{lemma}\label{check}
+On every box there is a single $d$ such that, at every label
+except exceptional corners,
+\[
+ D_d(g_\alpha)\ge .0009+.0005s(\alpha)+.00007t(\alpha).
+\]
+\end{lemma}
+\begin{proof}[Integer verification]
+The companion \texttt{five.cpp} evaluates the following finite test.
+The arithmetic error bounds are detailed below. Use
+$S=10^{17}$. At the nodes store real and imaginary parts scaled
+by $S$ as integers. Apply along each axis the matrix
+\[
+ \frac1{240}\begin{pmatrix}
+ 240&0&0&0&0&0\\
+ -308&1200&-1200&800&-300&48\\
+ 269&-1450&2950&-2300&925&-154\\
+ -154&925&-2300&2950&-1450&269\\
+ 48&-300&800&-1200&1200&-308\\
+ 0&0&0&0&0&240
+ \end{pmatrix},
+\]
+truncating each output toward zero. Multiplication by
+$(B_j(k/5))_{k,j=0}^5$ verifies the inverse. Apply it in order
+$x_1,x_2,x_3,y_1,y_2,y_3,q$. For each $d$ take the minimum,
+omitting exceptional corners, of
+\begin{equation}\label{test}
+ \operatorname{trunc}\frac{4X+dY}{4+|d|}
+ - S\left(10^{-6}+\frac{s}{2000}+\frac{7t}{100000}\right),
+\end{equation}
+where $(X,Y)$ are the resulting integers. Stop at the first
+$d$ with minimum at least $S/1000$, trying in increasing order.
+
+For node triples with labels from $0$ to $20$, sort each triple and
+keep the lexicographically smaller of it and its sorted reflection.
+Restore the conjugation sign for each reflected list when filling
+a box. For boxes themselves do the same with interval numbers
+$0$ to $3$ (reflection reverses local coordinates).
+Exchange the two triples as needed. This leaves 891 node triples,
+10 box triples, $26\cdot891\cdot892/2$ node pairs with aperture
+and $5\cdot10\cdot11/2=275$ boxes. Each has $6^7$ labels.
+There is one exceptional corner in the reduced tests. The least
+accepted minimum in \eqref{test} is $102970794273171$.
+
+\paragraph{Node calculation.}
+Use integer knot labels $a,b$ in units of $1/20$, and $p,r$
+the numbers of preceding equal knots in the respective sorted
+lists. In the determinant of \eqref{det} use the mixed derivative
+divided by $p!r!$, namely
+\begin{equation}\label{entry}
+ e^{\ii qab/400}\sum_{j=0}^{\min(p,r)}
+ \frac{(\ii q)^{p+r-j}(a/20)^{r-j}(b/20)^{p-j}}
+ {j!(p-j)!(r-j)!}.
+\end{equation}
+This follows by expanding in both knot increments, or taking
+divided differences within each cluster. In the Vandermondes
+retain only unequal pairs. If $s_0$ is the sum of all row and
+column multiplicity indices, the reciprocal Vandermondes give
+$20^{20-s_0}$ divided by the product of the positive integer
+differences. The centering factor is
+$\exp(-\ii q(\sum a)(\sum b)/2000)$ and $K_5/\ii^{10}=-288$.
+
+\paragraph{Roundoff bounds.}
+Put $D=2^{220}$. Use $\lfloor10^{60}\pi\rfloor/10^{60}$
+in the grid (the digits follow, for example, from 50 terms of
+the alternating arctangent series in Machin's formula
+$\pi=16\arctan(1/5)-4\arctan(1/239)$).
+Truncate $q$ to units of $1/D$, changing the true aperture
+by less than $10^{-58}$ in total. By \eqref{hciz} this costs
+at most $(6/5)10^{-58}$ in $F_5$. Work at that rational aperture.
+
+All phase arguments have modulus less than 41. Truncate them
+to units of $1/D$ and evaluate the exponential series through
+260 by multiplying the previous real power term by the argument
+and dividing by the next index, truncating to these units, and
+applying the appropriate power of $\ii$. Each truncation in the
+recurrence propagates with total amplification at most $e^{41}$,
+since the later factorial ratios are bounded by reciprocal
+factorials. The total error is at most
+\[
+ (1+260e^{41})/D+41^{261}/261!<2\cdot10^{-46}.
+\]
+In \eqref{entry} truncate the components of each summand once more
+to these units. After factoring out $4\cdot13^{p+r}$ per entry,
+its exact modulus is at most one and the error is less than
+$3\cdot10^{-46}$ since $p,r\le3$. The same error works for the
+centering phase. A product of six such bounded quantities changes
+by less than $2\cdot10^{-45}$. The determinant and all remaining
+factors are computed with integers until the final division.
+The total amplification including all permutations is at most
+\[
+ 120\cdot4^5\cdot 13^{s_0}\cdot288\cdot20^{20-s_0}/5^{10}
+ <4\cdot10^{26}.
+\]
+Thus each stored component is within $2/S$ after rescaling.
+The conversion has row norm below 34. After seven axes the
+component error is bounded by
+$(2\cdot34^7+\sum_{j=0}^6 34^j)/S$.
+Including the last division this is less than $2\cdot10^{-6}$,
+well within the slack in the lemma.
+
+The node arithmetic uses GMP integers. Conversion checks each
+output against $2S$ and uses signed 128-bit accumulators
+(the absolute row sums before division are below 8160).
+The final signed 64-bit numerators are bounded by $20S$.
+These rules and \eqref{test} specify the test independently of
+the implementation.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+At an exceptional corner the true coefficient is exactly zero
+by \eqref{explicit}, and the analytic error costs zero there.
+By Lemmas~\ref{err} and \ref{check}, $|F_5|\ge D_d(F_5)\ge
+.0009(1-W)$, where $W$ is the total Bernstein weight of exceptional
+corners in the box. No box contains two such corners, since
+different configurations differ by at least $1/2$ in one knot.
+At such a corner $W=\prod_i(1-\delta_i)^5$ in fractional
+distances $\delta_i$ from its faces. Hence $1-W$ is comparable
+to the sum of distances. The small-aperture bound and compactness
+give the lower bound everywhere. Bounded first derivatives in
+\eqref{hciz} give the reverse bound. Finish with
+Proposition~\ref{branch}.
+\end{proof}
+
+\paragraph{Replay.}
+On a 64-bit Linux system with GMP development headers, run
+\begin{verbatim}
+g++ -O3 -std=c++17 -fopenmp five.cpp -lgmpxx -lgmp -o five
+OMP_NUM_THREADS=4 ./five
+\end{verbatim}
+The last line is \texttt{low 102970794273171 bad 0 zeros 1}.
+
+\section{The order-dependent problem}
+\label{general}
+Consider the rank-one list $x=(0^{n-1},1)$, where exponents
+on entries denote multiplicity. Suppose $y$ is symmetric about
+$1/2$. The doubled centered knots are $\pm c_1,\ldots,\pm c_m$,
+$0\le c_j\le1$, with an extra zero in odd order. Here
+$m=\lfloor n/2\rfloor$. Write $H_m(z)$ and $J_m^*(z)$ for
+$F_n(x,y;2z)$ with all $c_j=1$ in orders $2m$ and $2m+1$,
+respectively. The star distinguishes the odd transform from a
+Bessel function. As in Section 2,
+\begin{align}
+ H_m(z)&=\E e^{\ii z(2W-1)}
+ =\sum_{k\ge0}\frac{(-z^2/4)^k}{k!(m+1/2)_k},
+   \quad W\sim\mathrm{Beta}(m,m),\label{even}\\
+ J_m^*(z)&=2m\int_0^1 r^{2m-1}H_m(rz)\dd r.\label{odd}
+\end{align}
+The series follows by integrating the even powers against
+$(1-t^2)^{m-1}$ on $[-1,1]$. Let $a_m=j_{m-1/2,1}$ be the
+first positive zero of $H_m$, by the defining Bessel series.
+Write $b_m$ for the first positive zero of $J_m^*$.
+
+\begin{theorem}\label{family}
+In the rank-one, symmetric family the first possible positive
+aperture of a zero is $2a_m$ in order $2m$ and $2b_m$ in order
+$2m+1$. Equality requires all $c_j=1$. For $m\ge2$ both zeros
+are simple, and
+\begin{equation}\label{orderbounds}
+ a_{m+1}<b_m<a_m+\pi,\qquad
+ b_m-a_{m+1}\sim 1/m.
+\end{equation}
+For unrestricted distinct lists this yields
+$Q_{2m}\le 2a_m$, $Q_{2m+1}\le 2b_m$, and
+$\limsup Q_n/n\le1$.
+\end{theorem}
+
+\subsection{A mixture of dilations}
+\begin{lemma}\label{mix}
+Let $V$ be uniform on the $m$-coordinate probability simplex
+and $R^2=\sum V_j c_j^2$. For the symmetric lists above,
+\[
+ F_n(x,y;2z)=\begin{cases}
+   \E H_m(zR)&n=2m,\\
+   \E J_m^*(zR)&n=2m+1.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+For a uniform $n$-coordinate simplex vector $W$ and knot vector
+$u$, integration of monomials gives
+$\E(\sum W_i u_i)^d=d!h_d(u)/(n)_d$, where $h_d$ is the
+complete homogeneous polynomial. In the paired list the generating
+function is $\prod_j(1-c_j^2 t^2)^{-1}$, even after inserting
+a zero. Relative to all $c_j=1$, the moment of order $2k$ is
+multiplied by
+$h_k(c_1^2,\ldots,c_m^2)/\binom{m+k-1}k=\E R^{2k}$.
+Odd moments vanish. Sum the entire series.
+\end{proof}
+In particular the transform is positive before the indicated
+root and stays positive there if any $c_j<1$, since then $R<1$
+almost surely. This reduces the extremal problem within the
+family to proving the assertions about the odd zero.
+
+\subsection{Comparing the first two lobes}
+Write $a=a_m$, $f(t)=t^mH_m(t)$ and $D=-f'(a)>0$.
+The series gives
+\begin{equation}\label{ode}
+ f''+\left(1-\frac{m(m-1)}{t^2}\right)f=0,
+ \qquad H_{m+1}(t)=-(2m+1)H_m'(t)/t.
+\end{equation}
+Simplicity of positive zeros of $f$ follows from uniqueness.
+For $m\ge2$ the function $f$ is convex up to $\sqrt{m(m-1)}$
+and concave from there to $a$, so $0\le f(t)\le D(a-t)$ on
+$[0,a]$. Indeed the tangent dominates on the concave interval,
+and on the convex interval use both endpoints. On the other
+side, $-f(a+s)\ge D\sin s$ for $0\le s\le\pi$.
+To see this, solve $u''+u=m(m-1)u/(a+s)^2$ with $u(0)=0$,
+$u'(0)=D$ using the sine kernel. Its integral term is positive
+through $\pi$ by continuation up to a hypothetical first zero.
+
+By \eqref{odd} the sign in question is that of
+$I(z)=\int_0^z t^{m-1} f(t)\dd t$. The positive contribution
+through $a$, in units $Da^{m-1}$, is at most $a^2/(m(m+1))$.
+The magnitude of the negative contribution up to $a+\pi$ is at
+least $2+(m-1)\pi/a$, by keeping the first two terms of
+$(1+s/a)^{m-1}$ against $\sin s$. For $m\ge4$ the latter
+strictly exceeds the former. Indeed
+\[
+ a^2\le (2m+1)(2m+5)/2
+\]
+by testing $1-r^2$ in the Rayleigh quotient with weight $r^{2m}$
+on $[0,1]$. For a direct verification divide the test function
+by $H_m(ar)$ and integrate the square of the derivative of this
+quotient against $r^{2m}H_m(ar)^2$. Integration by parts gives
+the numerator minus $a^2$ times the denominator by \eqref{ode}.
+The resulting upper bound on $a^2/(m(m+1))$ is decreasing and
+below 3 at four, while $(m-1)\pi/a>1$ by the same bound.
+For $m=3$ use $a<6$, since
+$H_3(6)=15((3-36)\sin6-18\cos6)/6^5<0$
+(use $0<2\pi-6<.29$). For $m=2$ use \eqref{explicit}
+and $a_2>\pi$. Thus $I$ crosses zero exactly once between
+$a$ and $a+\pi$, with strictly negative derivative there.
+
+Coefficient comparison in \eqref{even}--\eqref{odd} gives
+\begin{equation}\label{next}
+ \frac{2m+1}{2m}J_m^*(z)=H_{m+1}(z)
+           +z^{-2m}\int_0^z t^{2m-1}H_{m+1}(t)\dd t.
+\end{equation}
+This proves strict positivity through $a_{m+1}$, giving the
+other half of the bracket. In order three $J_1^*(z)=
+2(1-\cos z)/z^2$ has a double zero at $2\pi$. The sign
+argument for resolving ties is unnecessary there. In all orders
+$m\ge2$, split the knots preserving the symmetry of $y$ and
+both diameters. The simple sign change survives by continuity,
+giving the unrestricted upper bounds for distinct lists.
+
+\subsection{The odd root and its next even neighbor}
+We include the asymptotic comparison because the two answers
+are remarkably close. First $a/m\to1$. The turning point in
+\eqref{ode} gives the lower bound. For any $\eta>0$ the
+coefficient of $f$ in \eqref{ode} is at least
+$c=1-(1+\eta)^{-2}>0$ beyond $(1+\eta)m$. Comparison with a
+sine of frequency $\sqrt c$ gives a zero by
+$(1+\eta)m+\pi/\sqrt c$ if none has occurred earlier
+(integrate the two equations against each other's solutions
+on this half wave). This already proves the stated limsup.
+
+Set $u_m(s)=f(a+s)/D$ and
+\[
+ v_m(s)=\frac{(a+s)^{m+1}H_{m+1}(a+s)}{(2m+1)D}
+       =\frac{m}{a+s}u_m(s)-u_m'(s).
+\]
+On every fixed bounded $s$-interval, $u_m\to-s$ in $C^2$
+and $v_m\to1-s$ in $C^1$, by \eqref{ode} with fixed initial
+data and coefficient tending uniformly to zero. Also $a_{m+1}>a$
+since $(t^{2m}H_m')'=-t^{2m}H_m$ gives $H_m'<0$ through $a$.
+Consequently $a_{m+1}-a\to1$.
+
+For $z=a+s$, $0\le s\le\pi$, the equation at an odd zero
+in \eqref{next} becomes
+\[
+ 0=v_m(s)+\frac{1}{z}B_m(s),\qquad
+ B_m(s)=\int_0^z(t/z)^{m-2}v_m(t-a)\dd t .
+\]
+Integration by parts gives
+\[
+ B_m(s)=-u_m(s)+\frac{2m-2}{z}
+                \int_0^z(t/z)^{m-3}u_m(t-a)\dd t .
+\]
+For any $s_m\to s$ in this interval the last integral tends
+to $\int_0^\infty e^{-r}(r-s)\dd r=1-s$, on setting $r=z-t$.
+Indeed $|u_m(t-a)|\le a-t$ for $t\le a$, and it is uniformly
+bounded for the remaining $t$. The kernel is bounded by
+$e^{-r/2}$ for large $m$. Thus $B_m(s_m)\to2-s$.
+Taking convergent subsequences at $s_m=b_m-a$ gives $s_m\to1$
+and $B_m(s_m)\to1$. The mean value theorem between the zeros
+of $v_m$ and $v_m+B_m/z$ now gives $m(b_m-a_{m+1})\to1$.
+This completes Theorem~\ref{family}.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$m$ & $2a_m$ & $2b_m$ & $2a_{m+1}$\\
+\midrule
+2 & 8.986819 & 12.566371 & 11.526918\\
+3 & 11.526918 & 14.628840 & 13.975864\\
+4 & 13.975864 & 16.842954 & 16.365123\\
+5 & 16.365123 & 19.089008 & 18.711624\\
+6 & 18.711624 & 21.337821 & 21.025671\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are illustrative evaluations of \eqref{even} and \eqref{odd}
+(the latter inserts $m/(m+k)$ in the series). Only the columns
+in orders four and five are asserted here to be sharp globally.
+In particular $Q_6\le2a_3<12< Q_5$. Together with
+\cite[Theorem 1.2]{first} this gives $9<Q_6\le2a_3$ by
+compactness. For the large-order context, Novak
+\cite[Theorem 1.2]{novak} states nonvanishing for a fixed
+neighborhood of zero in the coupling multiplying $n\tr(AUBU^*)$,
+with spectra in the unit disk. Setting $A=X$, $B=Y$
+and the coupling to $\ii q/n$ gives the corresponding linear
+lower scale. None of our finite constants uses that result.
+The smaller $\sqrt n$ scale of the uniform singular-value
+equivalents in \cite{growth} concerns relative accuracy and
+can coexist with a much larger first zero.
+
+\subsection{Local optimality against arbitrary perturbations}
+\begin{proposition}\label{local}
+For each $n\ge4$, let $P_n$ denote the family threshold of
+Theorem~\ref{family} and $E_n$ its attaining configurations up
+to the usual symmetries. In a neighborhood of $E_n$ and for
+$q\le P_n$ sufficiently close to $P_n$,
+\[
+ |F_n(x,y;q)|\asymp_n P_n-q+\dist((x,y),E_n)
+\]
+without imposing symmetry or any equality of knots.
+\end{proposition}
+\begin{proof}
+At the displayed family extremizer let $A$ be the average
+inward displacement of the $n-1$ left knots of $x$ and
+$B,C$ the average inward displacements of the left and right
+groups of $y$. The singleton right knot of $x$ is fixed.
+As in Proposition~\ref{branch}, endpoint group means give
+affine velocities, moving the midpoint of $y$ by $(B-C)/2$.
+Let $d$ be its actual displacement minus that prediction in
+odd order. In even order put $d=0$. If the derivative in $q$
+is $-\gamma<0$, the linear term is
+\[
+ \gamma(P_n-q+P_n(A+B+C))+\ii\kappa d .
+\]
+In odd order differentiate the single central knot. At the
+zero the derivative of the centering phase contributes zero.
+With $z=b_m$, the remaining coefficient is
+\[
+ \kappa=P_n\,2m\int_0^1(1-r)r^{2m-1}H_m(zr)\dd r>0.
+\]
+Indeed without $1-r$ the integral is zero, and $H_m(zr)$
+changes sign exactly once from positive to negative. Subtract
+the value of $1-r$ at the sign change. The linear term controls
+the full distance because each endpoint displacement is
+one-sided. The Taylor remainder is quadratic, proving the claim.
+\end{proof}
+Thus an earlier zero in any fixed order would have to stay a
+positive distance from these candidates. A global lower bound
+requires control of genuinely different configurations. Even the
+mixture proof has a precise limitation. Without paired knots the
+generating function acquires odd powers, and with two or more
+outliers a single Dirichlet row no longer gives the trace.
+
+\section{What the fifth exterior power costs}\label{budget}
+Take rectangular lists of arbitrary lengths at least five, distinct
+within each list. Put
+\[
+ V_j=\left(\sum_{|I|=|J|=j}|\det A_{I,J}|^2\right)^{1/2},
+ \qquad M_j=\prod_{k=1}^j\sigma_k(A),
+\]
+in decreasing singular-value order. These are the Hilbert--Schmidt
+and operator norms of the exterior power. Fix the aperture and
+give the observer both lengths and both pairs of endpoints. As in
+\cite[Section 8]{first}, a budget $D$ means the first $D$
+consecutive power sums of each list, with exact precision, for an
+estimate within a factor independent of spacings and lengths.
+
+\begin{theorem}\label{money}
+For either $V_5$ or $M_5$ the minimum budget is eight at
+$0<Q<4\pi$ and ten at $Q=4\pi$. Even knowing the second list
+exactly, nine moments of the first do not suffice at $4\pi$ for
+$\sigma_5$ either.
+\end{theorem}
+
+\subsection{An interior knot from endpoint counts}
+Write $Z_j(a)=\sum_{|I|=j}\Delta(a_I)^2$ and independently
+draw subsets of size $j$ with probabilities
+$\Delta(a_I)^2/Z_j(a)$ and the analogous law for $b$.
+With $x,y$ normalized globally, \eqref{det} gives
+\begin{equation}\label{volume}
+ V_j^2=\frac{Z_j(a)Z_j(b)}{K_j^2}
+       \E |F_j(x_I,y_J;Q)|^2 .
+\end{equation}
+Keep sublists at their original scale. For $j=5$ and
+$Q<P$ the expectation is bounded above and below by positive
+constants depending on $Q$ by Theorem~\ref{main} applied at the
+subaperture. The factors $Z_5$ are Gram determinants of powers
+zero through four, using moments through eight.
+
+At $Q=P$, let $p(v)\in\R^6$ be the coefficient vector of
+$\prod_{i=1}^5(1-v_i+v_i z)$ in increasing powers. Set
+$A_0=\operatorname{span}(e_1,e_4)$ and
+$B_0=\operatorname{span}(e_2+e_3)$, numbering from zero. Then
+\begin{equation}\label{feature}
+ |F_5(v,w;P)|\asymp
+ \dist\big(p(v)\otimes p(w),
+       (A_0\otimes B_0)\oplus(B_0\otimes A_0)\big)
+\end{equation}
+for arbitrary $v,w\in[0,1]^5$, in Euclidean distance on the right.
+
+Indeed the left side is comparable to distance to $\cE$ on the
+full cube. At ranges $c,d$ use $q=Pcd$ after normalizing.
+Near any zero, $1-cd\asymp(1-c)+(1-d)$ accounts for the
+displacement of the extremes, and rescaling moves each knot by
+at most its range deficit. Elsewhere use compactness, including
+constant lists for which the integral is one.
+
+On the right a nonzero simple tensor in the indicated space
+must have one vector in $A_0$ and the other in $B_0$. Project
+each to their common orthogonal complement and then test the
+two diagonal blocks. The support of a Bernoulli count is an
+integer interval, from the number of certain successes to the
+number of possible successes. Thus $A_0$ forces exactly one or
+four ones, with all entries deterministic. Membership in $B_0$
+forces two ones, two zeros and a single probability $1/2$.
+This proves equality of zero sets.
+
+For the linear estimate near \eqref{pair}, the projection onto
+the orthogonal complement retains, at first order, both
+$\delta p(v)_{A_0^\perp}\otimes p(y_*)$ and
+$p(x_*)\otimes\delta p(w)_{B_0^\perp}$, which are orthogonal.
+For $v$, coordinates zero and two of the variation give the
+inward displacement of the one and the total of the four
+displacements from zero. For $w$, coordinates one and four
+give half the respective inward sums from the right and left.
+The difference of coordinates two and three then determines
+the midpoint displacement, with coefficient $-2$.
+Nonnegativity of the inward movements gives control of every
+displacement. The reverse estimate is Lipschitz. This proves
+\eqref{feature}.
+
+The squared right side is quadratic in each separate knot.
+All needed second moments of $p$ are coefficients of
+\[
+ \frac{1}{Z_5(x)}
+ \det\left[\sum_i x_i^{r+s}
+        (1-x_i+x_i z)(1-x_i+x_i t)\right]_{r,s=0}^4
+\]
+by Cauchy--Binet. This uses ten moments and proves the upper
+bound for $V_5$. The projection in \eqref{feature} is important.
+Merely testing which counts are possible cannot recover the
+location of the midpoint.
+
+\paragraph{Passing to the product.}
+For clarity we give the dependence on the high-index estimate
+\cite[Section 1]{growth}. Uniformly for $Q\le P$ and all large
+$j$ up to the smaller length, that estimate gives
+$\sigma_j\asymp h_{j-1}(a)h_{j-1}(b)/(j-1)!$ where $h_k$
+is the minimum Euclidean norm of a monic degree-$k$ polynomial
+on the list. Multiplication by the variable minus the left endpoint
+gives $h_{k+1}\le\diam(a)h_k$ on $a$. Thus consecutive singular
+values have ratio $O(P/j)$ beyond a fixed index. It follows that
+$\sum_{i\ge5}\sigma_i^2\le C\sigma_5^2$, including shorter
+rectangles by monotonicity. Expand $V_5^2$, the fifth elementary
+symmetric polynomial of the squared singular values, by the
+number $r$ of indices at least five. Their contribution to each
+choice of the other indices is at most
+$(C\sigma_5^2)^r/r!$. Hence $M_5\le V_5\le C'M_5$.
+
+\subsection{Why nine can fail}
+We detail the lower bounds to distinguish the exterior norm
+from an individual singular value. For increasing rational knots
+$t_0,\ldots,t_{2k}$ take
+$w_i=\prod_{l\ne i}|t_i-t_l|^{-1}$. The laws on even and odd
+indices with these weights, normalized, agree through degree
+$2k-1$ by the leading coefficient of Lagrange interpolation.
+
+We recall the distinct-point transfer of \cite[Section 8]{first}.
+Clear the rational masses to equal total integer multiplicity
+$N$. For a base $B>N$ partition $0\le i<B^{2k}$ by digit sum
+modulo $B$. Every $2k-1$ digits are jointly uniform in each
+class, hence all classes have identical sums of powers through
+$2k-1$. Replace each copy of a knot $t$ by a separate class of
+points $\epsilon+(1-3\epsilon)t+\epsilon i/B^{2k}$ and adjoin
+zero and one on both sides. For small $\epsilon$ the lists are
+distinct within each side and still match. As $B\to\infty$ and
+$\epsilon\to0$, the empirical laws converge to the specified
+atomic laws. Divide the matrix by the square root of the row
+count. Its column Gram matrix converges by continuity, so
+comparisons for fixed knots transfer, with the same scaling
+on both sides. In \eqref{volume} this normalization replaces
+$Z_j(a)$ by the sum over atom subsets of squared Vandermondes
+times the product of their masses, with the corresponding
+change of probabilities. This follows also by integrating over
+$j$ independent draws and dividing by $j!$.
+
+For $k=4$ use nine equally spaced knots from zero to one,
+and five equally spaced columns from zero to $Q$. The odd law
+has only four atoms. The even law gives rank five by Vandermonde
+since $Q/4<2\pi$. This rules out seven moments.
+
+For $k=5$ at $Q=P$, take small rational $h>0$ and the eleven knots
+\[
+ 0,h,2h,3h,4h,5h,6h,7h,\quad 1/2,\quad 1-h,1 .
+\]
+Use columns $P y_h$ from Proposition~\ref{branch}.
+Both atomic laws have the same $Z_5$ and $Z_4$ by the Gram
+formulas. Under the odd law the five selected rows are forced
+and the expected square in \eqref{volume} is comparable to $h^2$.
+Under the even law omit one of six atoms. The omission weights
+are proportional to
+\[
+ \left(w_i\prod_{l\ne i,\ l\ {\rm even}}|t_i-t_l|^2\right)^{-1}.
+\]
+At a left knot the two factors inside are of orders $h^{-7}$
+and $h^6$, at the right they are of orders $h^{-1}$ and one,
+and at the midpoint both are of order one. Hence the midpoint
+is retained with probability comparable to $h$. Retention
+forces a fixed distance from $\cE$, and otherwise the distance
+is $O(h)$. The expected square is therefore comparable to $h$.
+The ratio of the two $V_5$ values grows like $h^{-1/2}$.
+With five columns $M_5=V_5$ exactly.
+
+Finally $V_4$ is comparable on the two sides. Under either law
+the right atom has mass of order $h^6$, each left atom has
+mass of order one, and the even midpoint has mass of order
+$h^7$. In the four-row sampling law three left atoms and the
+right one contribute order $h^{12}$, the largest order
+(four left give $h^{12}$, three left with midpoint $h^{13}$,
+two left with both other atoms $h^{15}$).
+In the four-column law omitting a member of an endpoint pair
+has probability bounded away from zero, since its omission
+weight is of order $h^{-2}$ versus order one for the center. At the resulting limit the lists are $(0,0,0,1)$
+and $(0,0,1/2,1)$ up to reflection. The normalized determinant
+is nonzero. In \eqref{det} the first list gives a third divided
+difference of $e^{\ii Pt}$ up to a nonzero factor. All function
+values at the three different knots agree, but the derivative
+at the double knot is nonzero, so the Hermite interpolant has
+degree three. Consequently the fourth expectations are bounded
+below, proving the comparison. Since $M_4\le V_4\le\sqrt5 M_4$
+here, $\sigma_5=M_5/M_4$ also has unbounded ratio. Apply the
+distinct-point transfer for each fixed $h$ and then let $h$
+decrease. This proves Theorem~\ref{money}.
+
+\paragraph{Two open questions.}
+Is $Q_n=P_n$ for every $n\ge6$? Order six is the first case
+where a new global exclusion is needed. And at $4\pi$, can
+ten moments estimate $\sigma_5$ uniformly over all rectangles?
+The fifth product is settled. Dividing by the fourth requires
+a theory of the fourth-order zeros beyond their own first
+threshold, or a direct estimate of the quotient.
+
+\enlargethispage{2\baselineskip}
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{first} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/07521ed108143a574c746ab4587740297c7067e9/research/dynamical-recovery/the-first-singular-sample.tex}{The first singular sample},
+24 December 2026.
+\bibitem{orb} G.~Olshanski,
+\href{https://arxiv.org/abs/1302.7116}{Projections of orbital measures,
+Gelfand--Tsetlin polytopes, and splines}, formula (12).
+\bibitem{growth} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/07521ed108143a574c746ab4587740297c7067e9/research/dynamical-recovery/growing.md}{Fourier singular values at growing aperture}, Section 1.
+\bibitem{novak} J.~Novak,
+\href{https://arxiv.org/abs/2203.10746}{Topological expansion of oscillatory BGW and HCIZ integrals at strong coupling}, Theorem 1.2.
+\end{thebibliography}
+\end{document}
