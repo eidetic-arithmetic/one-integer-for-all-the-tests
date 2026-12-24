@@ -6,3 +6,7 @@ adaptive.md	32f5b1fa8b8cb6403286f0b9492f708e9355abc8	ops/repo-map-2026-12/reusab
 adaptive.py	32f5b1fa8b8cb6403286f0b9492f708e9355abc8	ops/repo-map-2026-12/reusable-mathematics/continuations/adaptive.py	65b647f40c3efb0b4b2d9896b0c55f965cc20c4a
 depth.py	32f5b1fa8b8cb6403286f0b9492f708e9355abc8	ops/repo-map-2026-12/reusable-mathematics/continuations/depth.py	9a57570acdd1d8d106473697fdb3df4b52fc26af
 finite.py	32f5b1fa8b8cb6403286f0b9492f708e9355abc8	ops/repo-map-2026-12/reusable-mathematics/continuations/finite.py	cca5a4dc8141c57abd9401fb142ee84f8a48bbcd
+safe-exits.tex	bc768749efa834cb8cc56cf73454da0acbcd8457	ops/repo-map-2026-12/reusable-mathematics/continuations/safe-exits.tex	1aaabec1445f430f9b72e1c84ecb6bcd555199d4
+safe-exits.pdf	bc768749efa834cb8cc56cf73454da0acbcd8457	ops/repo-map-2026-12/reusable-mathematics/continuations/safe-exits.pdf	15f93acfebcf8e452004d7c7937d949428bc171e
+profiles.py	bc768749efa834cb8cc56cf73454da0acbcd8457	ops/repo-map-2026-12/reusable-mathematics/continuations/profiles.py	a25f99a31c0516c567f0375dcb6c9b9ab64cadee
+exits.py	bc768749efa834cb8cc56cf73454da0acbcd8457	ops/repo-map-2026-12/reusable-mathematics/continuations/exits.py	97538e85bfc3983be153f3d01f326a2b93a5cfcd
