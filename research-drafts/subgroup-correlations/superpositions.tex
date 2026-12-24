@@ -1,0 +1,382 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\M}{\mathcal M}
+\setlength{\emergencystretch}{2em}
+\title{A test against superpositions of characters\\
+\large What a small target space can preserve}
+\author{Jason Gray mathematics programme}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an obstruction to transferring products of short
+calculations on expander parity contradictions. If the target
+has dimension and multiplication norm $\exp(O(k))$, some
+prescribed family of $\exp(O(k))$ pairs of characters of
+degree $O(n/(1+\log(n/k)))$ defeats simultaneous product
+accuracy $\exp(-Ck)$ for sufficiently large $C$. The result
+allows arbitrary real superpositions, subject to a norm
+condition on single-edge operations. The proof recovers
+discrete local possibilities by Fourier inversion over
+random subsets. A probabilistic test then removes the
+remaining uncertain edges down to a forest. This bounds the
+reach of a transfer argument, without imposing a bound on
+Frege proofs themselves.
+\end{abstract}
+\section{A product test against superpositions of characters}
+\label{sec:lsuper}
+
+We now allow the image of a source character to be a vector,
+with no assumption that it is itself a signed character.
+The test uses only characters and products of pairs. A key
+point is that only a sample of the products is tested.
+The full Boolean cubes in the analysis can be much larger
+than the test.
+
+Use the bounded-degree expander family $G$ constructed
+in Section 9 of
+\href{../next-frontiers/spectrum.pdf}{the spectrum paper},
+with $n$ vertices. Put
+$\log n\le k\le n$ and $\lambda=1+\log(n/k)$.
+For sets of source edges write $X+Z$ for symmetric difference.
+Consider a real Hilbert space $V$ inside another real Hilbert
+space $W$, a unit vector $e\in V$ and a bilinear map
+$\mathcal B:V\times V\to W$ satisfying
+\begin{equation}\label{eq:superunit}
+  \langle e,\mathcal B(u,v)\rangle=\langle u,v\rangle .
+\end{equation}
+Let $\Pi$ be orthogonal projection onto $V$.
+The labels $y_X\in V$ belong to specified source characters.
+The consistency tests are
+\begin{align}
+ y_\varnothing &= e,\qquad
+ y_{\operatorname{star}(v)}=(-1)^{\beta_v}e ,
+                                  \label{eq:superstar}\\
+       \|\mathcal B(y_X,y_Z)-y_{X+Z}\| &\le \delta .
+                                  \label{eq:superprod}
+\end{align}
+The charge vector $\beta$ has odd sum. Equal sets have the
+same label throughout. In particular the test allows images
+that need not even respect equivalence modulo arbitrary cuts.
+
+\begin{theorem}\label{thm:super}
+Fix $B>0$, put $P=\exp((B+10)k)$, $\delta=P^{-200}$.
+There is a prescribed list of $\exp(O_B(k))$ pair tests
+\eqref{eq:superprod}, all sets in them of size
+$O_B(n/\lambda)$, incompatible with \eqref{eq:superstar}
+and the following bounds.
+\[
+ \dim V\le P,\qquad
+ \|\mathcal B\|\le P,\qquad
+ \|\Pi\mathcal B(y_{\{i\}},\,\cdot\,)\|_{\rm op}
+                   \le 1+P^{-100}\quad\text{for every edge }i .
+\]
+In particular this applies to a low-degree signed Fourier
+target space on $O_B(k)$ edges with arbitrary real
+superpositions for the projected labels, increasing $B$
+according to the dimension and norm bounds.
+\end{theorem}
+
+For clarity, the signed space used in
+\href{../next-frontiers/projection.pdf}{the projection paper} has one
+orthonormal basis vector per edge set modulo cuts, through
+a minimum cardinality budget. A low-degree character is
+that vector times the sign of the charge on the smaller
+side of its difference from the fixed minimum representative.
+If $L$ is the degree budget and $c$ the expansion, requiring
+$10L/c$ below the number of vertices makes these signs
+consistent. Indeed two edge sets of size at most $L$
+differing by a cut have a smaller side of size at most
+$2L/c$, and three such sides for a triangle of equivalent
+sets sum to zero since their symmetric difference is a
+constant vertex indicator of nonfull support. Products are
+symmetric differences within budget, with equality under
+replacing a factor by its representative with the indicated
+sign. The product is symmetric for the inner product since
+the coefficient of the empty set in a product determines
+the inner product of the two factors. In particular a star
+is the prescribed sign of the unit.
+
+For the last assertion take $V$ through the target cutoff
+$d$, $W$ through degree $2d$, with signed multiplication
+available through degree $4d$. As in the projection paper,
+character multiplication is isometric within the budget,
+so the product norm is at most $\sqrt{\dim V}$ and
+\eqref{eq:superunit} holds. Include the tests $X=Z=\{i\}$.
+For $u\in V$ and $y=y_{\{i\}}$, symmetry gives
+\[
+ \|yu\|^2=\langle y^2,u^2\rangle
+           \le (1+P\delta)\|u\|^2 .
+\]
+This proves the single-edge bound. In a linear projection
+of the source signed space the star condition is automatic
+when the unit is preserved. When $n/k$ is sufficiently
+large all tested pairs fit the source degree budget since
+the sizes are $O_B(n/\lambda)$. The abstract assertion on
+labels also covers smaller $n/k$ without any claim about
+a source degree budget.
+
+\subsection{Fourier inversion without a factor for the number of atoms}
+
+Fix matrices $A_i$ on $V$ of norm at most $1+P^{-100}$.
+In a fixed order of the edges, define
+\[
+                 z_X=A_{i_j}\cdots A_{i_1}e,\qquad
+                 X=\{i_1<\cdots<i_j\}.
+\]
+Then $\|z_X\|\le2$ for every $X$, since $|E(G)|=O(n)$
+and $n\le P$. These vectors are defined for all sets.
+For an edge list $I$ and a pattern $b\in\{0,1\}^I$ set
+\[
+ w_b^I=\E_{X\subseteq I}(-1)^{b\cdot X}z_X,\qquad
+ m_b^I=\|w_b^I\|^2 ,
+\]
+using the uniform law on all subsets. Call the pattern
+possible if $m_b^I\ge1/(4P^2)$.
+
+A list family contains the empty list and the stars.
+Put $\epsilon=P^{-30}$. We call the family good for
+$e,\mathcal B,(A_i)$ if
+$\|z_{\operatorname{star}(v)}-(-1)^{\beta_v}e\|\le\epsilon$
+for every vertex and for each included pair $I\subseteq J$,
+including equality, both estimates hold:
+\begin{align}
+ \E_{X,Z\subseteq I}
+   \|\mathcal B(z_X,z_Z)-z_{X+Z}\|^2 &\le\epsilon^2 ,
+                                                   \label{eq:samemask}\\
+ \E_{X\subseteq I,Z\subseteq J}
+   \|\mathcal B(z_Z,z_{Z+X})-z_X\|^2 &\le\epsilon^2 .
+                                                   \label{eq:crossmask}
+\end{align}
+The two subsets are sampled independently in each expression.
+
+\begin{lemma}\label{lem:supermass}
+On a good family the possible patterns are nonempty, project
+exactly onto the possibilities on included sublists, and
+satisfy every included star equation. For $I\subseteq J$
+and any $a$ on $I$,
+\[
+           \left|m_a^I-\sum_{b|_I=a}m_b^J\right|
+                       \le 2\epsilon .
+\]
+\end{lemma}
+\begin{proof}
+Use the Walsh transform with coefficients defined by
+averages, so the sum of squared coefficient norms is the
+mean square of the original vector. Applying it in both
+variables to \eqref{eq:samemask} and keeping the diagonal
+coefficients gives
+\[
+            \sum_b \|\mathcal B(w_b^I,w_b^I)-w_b^I\|^2
+                                      \le\epsilon^2 .
+\]
+For an omitted pattern $\|\mathcal B(w_b^I,w_b^I)\|
+\le\frac12\|w_b^I\|$. Thus the \emph{sum} of all omitted
+masses is at most $4\epsilon^2$, even on the longest lists.
+
+For $X\subseteq I\subseteq J$, Fourier inversion gives
+\[
+      \sum_b (-1)^{b\cdot X}m_b^J
+             =\E_{Z\subseteq J}\langle z_Z,z_{Z+X}\rangle .
+\]
+By \eqref{eq:superunit} and \eqref{eq:crossmask}, the
+right hand side differs from $\langle e,z_X\rangle$ by
+at most $\epsilon$ in root mean square over $X\subseteq I$.
+Multiply by $(-1)^{a\cdot X}$ and average. Thus the mass
+of extensions differs from $\langle e,w_a^I\rangle$ by
+at most $\epsilon$. Taking $J=I$ as well gives the asserted
+estimate. Since $m_\varnothing^\varnothing=1$, nonemptiness
+and exact projection now follow by comparing
+$4\epsilon^2+2\epsilon$ with $1/(4P^2)$.
+
+For a star $J$ the same correlation estimate at $X=J$
+has absolute error at most $2^{|J|/2}\epsilon$ by the
+bounded star size. Its value must be the prescribed sign
+up to $O(\epsilon)$. The total mass is $1+O(\epsilon)$,
+so wrong-parity patterns have total mass $O(\epsilon)$
+and are omitted. Projection gives the conclusion on larger
+included lists.
+\end{proof}
+
+\subsection{Testing the remaining uncertainty}
+
+Here are the graph facts we use. Write $N=|E(G)|=\Theta(n)$.
+Every subgraph with at most $u\le n/8$ edges has cycle rank
+at most the number of its edges times
+$C_0/(1+\log(n/u))$. The cycle rank is the number of edges
+outside a spanning forest. This bound is proved in Section 9 of
+\href{../next-frontiers/spectrum.pdf}{the spectrum paper}.
+
+\begin{lemma}\label{lem:superforest}
+There is a distribution over families of polynomially many lists,
+each of size $O_B(n/\lambda)$, such that for any fixed data
+$e,\mathcal B,(A_i)$ as above a random family fails to be
+good with probability at least $\exp(-O_B(k))$.
+\end{lemma}
+\begin{proof}
+When $n/k$ is bounded by a sufficiently large fixed constant,
+include the full edge set, the stars and the empty list.
+A good family would give a possible pattern satisfying
+all stars, which contradicts the odd total charge.
+Hence assume $n/k$ sufficiently large in terms of the
+constants below. Include all stars and the empty set
+in every family.
+
+Take a uniform ordered sample of $m=\lfloor N/\lambda\rfloor$
+different edges. Include every prefix $I$ and all its
+extensions $I\cup\{i\}$ by one edge. Follow the possible
+patterns along the prefixes from the empty assignment.
+If there are two extensions at the next edge choose the
+one with smaller $m_b^{I\cup\{i\}}$, breaking ties by
+the bit. Otherwise take the only possible extension.
+If neither exists, goodness has failed. On a good family
+a two-way choice leaves a mass at most half the previous
+one plus $\epsilon$, and other steps increase mass by
+at most $2\epsilon$, by Lemma~\ref{lem:supermass}.
+After $r$ two-way choices the mass is thus at most
+$2^{-r}+2m\epsilon$. It remains at least $1/(4P^2)$.
+Consequently $r\le C_B k$.
+
+At each prefix, let $U$ consist of the unchosen edges
+for which both bits are possible with the current pattern.
+For a good family the sets $U$ can only shrink as the
+prefix grows, by projection between the one-edge extensions.
+The decisions and $U$ are functions of the past alone,
+even if the eventual family is bad, since $z_X$ was fixed
+for every set in advance. Until $|U|\le Ak\lambda$ the
+next edge has conditional probability at least $Ak\lambda/N$
+of giving a two-way choice. Thus with probability at least
+$1/2$, goodness has already failed on the prefix lists or
+the final $U$ has size at most $Ak\lambda$, for large fixed
+$A$ depending on $B$. Indeed couple each trial before
+stopping from below with an independent Bernoulli trial of
+this parameter, using a fresh uniform random number to
+choose whether the edge lies in $U$, then sampling uniformly
+in the indicated part. Continue the comparison trials after
+stopping. Their mean total is at least $Ak/2$. The
+probability of at most $C_Bk$ successes is below $1/2$
+by Chernoff. The parameter is below one for large $n/k$.
+
+For the second part of the family choose independently
+an edge set $J$. Assign every edge an independent rate-one
+exponential clock and take all edges ringing by time
+$1/\lambda$. Replace $J$ by the empty set if
+$|J|>C_1 N/\lambda$ for a sufficiently large constant $C_1$.
+Include $I_{\rm end}\cup J$ and its unions with each
+star, where $I_{\rm end}$ denotes the entire ordered sample
+viewed as a set. Include also $I_{\rm end}\cup J\cup\{i\}$
+for each edge $i$.
+
+For any fixed $U$ of size at most $Ak\lambda$, the graph
+on $U\setminus J$ is a forest with probability at least
+$\exp(-O_B(k))$. To see this, note that $Ak\lambda\le n/8$
+and $1+\log(n/(Ak\lambda))\ge\lambda/2$ for large $n/k$.
+The initial cycle rank is $O_B(k)$. At any stage of
+deletions with cycle rank $j>0$, the subgraph of nonbridges
+has the same cycle rank and therefore at least $c_1\lambda j$
+edges, by the graph bound. Removing a bridge does not change
+the set of nonbridges. Removing a nonbridge decreases the
+rank by one. By memorylessness, the time to the next decrease
+is dominated by an exponential of rate $c_1\lambda j$.
+Successively coupling these waiting times, the time to
+reach zero is dominated by the sum of independent such
+exponentials over $j$ from one to the initial rank.
+This sum has the law of the maximum of that many independent
+exponentials of rate $c_1\lambda$, by their ordered spacings.
+The probability of reaching zero by $1/\lambda$ is therefore
+at least $(1-e^{-c_1})^{O_B(k)}$. Since $N/\lambda=\Omega(k)$,
+Chernoff makes the replacement probability less than half
+this lower bound by increasing $C_1$.
+
+If the family is good, extend the final prefix pattern
+to any possible pattern on $I_{\rm end}\cup J$. Outside
+$U\setminus J$ every edge is determined on all possible
+extensions of this pattern by projection onto the one-edge
+lists. If the remaining graph is a forest, at each leaf
+the star equation determines its one remaining edge.
+The value thus determined holds on every extension to
+that edge by projection from the star union onto the
+one-edge union. Continue removing leaves. This determines
+all edges consistently, and every star holds on the single
+resulting assignment. The odd total charge gives a
+contradiction. Combining the two probabilities proves
+the lemma.
+\end{proof}
+
+\subsection{Passing from random masks to one finite test}
+
+\begin{proof}[Proof of Theorem~\ref{thm:super}]
+It is enough to take $\dim W\le P^2+P$, retaining only $V$
+and the span of the products. Identify each space with
+a coordinate space with $V$ on its first coordinates.
+For each choice of the two dimensions take a net of
+admissible data $e,\mathcal B,(A_i)$ to accuracy $P^{-120}$
+in the Euclidean norm on all entries. The centres are
+admissible themselves. The total number of centres is at
+most $\exp(P^{10})$ for large $n$. Indeed there are
+$O(P^4+NP^2)$ entries, each bounded by $P$, and one
+can partition the containing box into cubes of diameter
+$P^{-120}$, keeping one admissible point per occupied
+cube. Euclidean distance controls the respective operator
+norms. For points in the same cell, the $z_X$ differ by at
+most $O((N+1)P^{-120})$ uniformly in all sets by telescoping
+and the single-step bound. Their bilinear product residuals
+differ by at most $O((N+1)P^{-119})$ in norm.
+
+For each family of Lemma~\ref{lem:superforest}, test
+the stars and include the following pair calculations.
+For every listed $I\subseteq J$, use one independent
+sample for each of \eqref{eq:samemask} and
+\eqref{eq:crossmask}, with precisely the sets in the
+displayed products. For any fixed net centre a bad family
+either has a star error above $\epsilon$, or has a
+squared residual of mean greater than $\epsilon^2$ in
+at least one such sampling experiment. Each residual
+norm is at most $4P+2$. Thus in the latter case a norm
+above $\epsilon/2$ occurs with probability at least
+$\epsilon^2/(100P^2)$. In all cases a random family
+with these samples exposes an error greater than
+$\epsilon/2$ for this centre with probability at least
+$\exp(-O_B(k))$. Use $\exp(C_2 k)$ independent repetitions,
+choosing $C_2$ large enough for a union bound over the
+net. Fix an outcome exposing such an error for every
+centre. By the uniform approximation, every admissible
+tuple has a tested residual or star error above
+$\epsilon/3$ for its deterministic vectors $z_X$.
+
+To obtain tests for the original labels $y_X$, include
+also the increasing-order prefixes of every set used,
+including the stars and sums, and all pair tests extending
+such a prefix by its next singleton. Include the singleton
+squares as well. All sizes and counts remain within the
+stated bounds. If the tests were satisfied, take
+$A_i=\Pi\mathcal B(y_{\{i\}},\,\cdot\,)$, with the singleton
+as the first factor in the prefix tests. Projection of
+each residual and induction on the ordered prefix imply
+\[
+              \|y_X-z_X\|\le
+                  \delta\sum_{j=0}^{N}(1+P^{-100})^j
+                     \le 2(N+1)\delta
+\]
+for every set used. Consequently all residuals and star
+errors on the deterministic $z_X$ in the sampled tests
+are bounded by $O(P(N+1)\delta)<\epsilon/3$, a contradiction.
+\end{proof}
+
+The proof also works with a prescribed star error of
+$\delta$ in place of exact equality. It gives an obstruction
+to a simultaneous product estimate on all short character
+calculations at this scale. It leaves open the use of
+special properties of the formulas in a proof, changes
+of support scale, or an argument that requires less than
+pairwise multiplicative accuracy.
+\end{document}

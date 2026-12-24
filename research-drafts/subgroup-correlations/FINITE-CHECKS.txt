@@ -1,0 +1,5 @@
+Exact checker: python3 -B two_correlations_check.py
+Exit status: 0 (fresh replay)
+order 160, pairs 25600, defect squared 2499712146415429/250000000000000000 weighted mass 196485281593/250000000000
+13 group checks, 280 rectangle comparisons, 12 one-sided substitutions
+No full proof or Lean replay claimed.

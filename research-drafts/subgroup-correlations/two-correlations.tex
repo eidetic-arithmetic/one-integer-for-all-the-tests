@@ -1,0 +1,611 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{Vis}}
+\newcommand{\HS}{\mathrm{HS}}
+\setlength{\emergencystretch}{2em}
+\title{Which representations survive restriction?\\[3pt]
+\large Two correlations for an approximate product}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A Hilbert space label on a compact group approximately carries
+multiplication by a bounded bilinear operation. A second test
+compares correlations on a closed subgroup, possibly of measure
+zero. We determine the sharp joint threshold at which the large
+Fourier blocks on the subgroup are exactly the constituents of
+the large blocks upstairs. Equality is safe. In the noncommutative
+case either translation alone can give perfect agreement and
+the wrong support, even as both product errors tend to zero.
+We give the sharp leading cost of using just one translation
+and a four-variable formula for every relative weighting.
+\end{abstract}
+
+\section{A test at two scales}
+
+Let $G$ be compact, $H\le G$ closed and $x:G\to V$ continuous
+with values in a complex Hilbert space. Write $x$ also for its
+restriction. Use Haar probabilities. Let $B:V\times V\to V$
+be bilinear of norm at most one. No unit, associativity, trace
+or bound on $\dim V$ is needed. A common larger Hilbert space
+as output is allowed, by projecting back to $V$.
+For $K=G,H$ suppose
+\[
+ \left(\int_{K^2}\|B(x(g),x(h))-x(gh)\|^2\,dg\,dh\right)^{1/2}
+       \le \delta_K .
+\]
+For a unitary irreducible representation $\pi$ of $K$ of degree $d$
+write
+\[
+ W^\pi_{ij}=d\int_K x(g)\overline{\pi_{ij}(g)}\,dg,\qquad
+ t_\pi^2=\frac{1}{d^2}\sum_{i,j}\|W^\pi_{ij}\|^2 .
+\]
+A block is \emph{visible} if $t_\pi\ge1/2$. This normalization
+makes the defining matrix representation in Frobenius norm have
+$t=1$. For a character it is the usual Fourier coefficient norm.
+Write $\supp_K$ for the visible classes. For a family $\mathcal S$
+on $G$ put $[\mathcal S:H]$ equal to all the irreducible
+constituents on $H$ of its members, ignoring multiplicities.
+
+\medskip
+Take the inner product linear in the second variable and put
+\[
+ R_K(h)=\int_K\langle x(y),x(yh)\rangle\,dy,\qquad
+ L_K(h)=\int_K\langle x(y),x(hy)\rangle\,dy,\qquad
+ C_K=\tfrac12(R_K+L_K).
+\]
+Use ordinary, unnormalized characters $\chi_\sigma=\tr\sigma$.
+It suffices to compare
+\[
+ \eta=\sup_{\sigma\in\widehat H}
+ \left|\int_H\overline{\chi_\sigma(h)}
+        (C_G(h)-C_H(h))\,dh\right| .
+\]
+This is bounded by the $L^2(H)$ error. The group under the
+integral defining $C_G$ stays $G$, even when $h\in H$.
+
+\begin{theorem}[Sharp comparison]\label{sharp}
+Suppose $0<\delta_G\le1/4$ and $0\le\delta_H\le1/4$. Put
+\[
+ a_K=\frac{1+\sqrt{1-4\delta_K}}2,\qquad b_K=1-a_K .
+\]
+Then
+\begin{align*}
+ \eta\le a_G^2-b_H^2 &\quad\Longrightarrow\quad
+       [\supp_G:H]\subseteq\supp_H ,\\
+ \eta\le a_H^2-b_G^2 &\quad\Longrightarrow\quad
+       \supp_H\subseteq[\supp_G:H] .
+\end{align*}
+Neither threshold can be increased, even replacing $\eta$ by
+the full $L^2$ error and using finite abelian groups.
+If the product is exact on $G$, both inclusions hold without
+any comparison.
+\end{theorem}
+
+For a common allowance $0<\delta\le1/4$, the answer is particularly
+simple. The two sets agree if
+\[
+                         4\delta+\eta^2\le1 .
+\]
+For every larger product allowance $\delta>1/4$, perfect comparison
+can fail to give the right answer. For an operation $\mathcal B$ of
+norm at most $P>0$ and label $z$, take $x=Pz$ and $B=\mathcal B/P$.
+Product errors are multiplied by $P$, correlation errors by $P^2$,
+and visibility starts at $1/(2P)$ in the original coordinates.
+
+The starting point was the diagonal Walsh estimate in
+\href{superpositions.pdf}{\emph{A test against superpositions of
+characters}}, in the proof on possible patterns. For a torus,
+infinitely many extensions can have one restriction. Their squared
+masses add, and the same estimate works. A representation of a
+nonabelian group presents a second problem. A large block could
+give very little mass to a particular coordinate. We will see
+exactly what goes wrong with the one-sided test in
+Section~\ref{one}.
+
+\section{What a small product error forces}
+
+Work on one group $K$, suppress the subscript on $\delta,a,b$,
+and write $W_{ij}$ in a single block. Put
+\[
+ T=\sum_{i,j}\|W_{ij}\|^2=d^2t^2,\qquad
+ E=T/d,\quad
+ \alpha_i=\sum_l\|W_{il}\|^2,\quad
+ \beta_j=\sum_k\|W_{kj}\|^2 .
+\]
+Thus $E$ is the energy of the block in $L^2$. These quantities
+can be formed in any orthonormal basis of the representation.
+
+\begin{lemma}\label{energy}
+For $\delta\le1/4$ the following bounds hold.
+\begin{enumerate}
+\item $\sum_\pi E_\pi (1-t_\pi)_+^2\le\delta^2$.
+Every visible block has $t\ge a$. Every invisible block has
+$t\le b$, and their \emph{total energy} is at most $b^2$.
+At $\delta=1/4$ the latter bound is strict.
+\item In any visible block, for every index $j$,
+\[
+ \frac{\alpha_j+\beta_j}{2d}\ \ge\ t-\delta\ \ge\ a^2 ,
+ \qquad \min(\alpha_j,\beta_j)\ \ge\ (1-\delta/t)^2\ \ge\ a^2 .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The coefficient on $\pi_{ij}(g)\tau_{kl}(h)$ in $x(gh)$
+is $\mathbf1_{\pi=\tau}\mathbf1_{j=k}W^\pi_{il}$,
+using a single representative of each class. The coefficient
+in the product is $B(W^\pi_{ij},W^\tau_{kl})$, by integration.
+Peter--Weyl on the product group therefore gives
+\begin{equation}\label{allerrors}
+ \sum_{\pi,\tau}\frac1{d_\pi d_\tau}\sum_{i,j,k,l}
+ \|B(W^\pi_{ij},W^\tau_{kl})-
+       \mathbf1_{\pi=\tau}\mathbf1_{j=k}W^\pi_{il}\|^2
+ \le\delta^2 .
+\end{equation}
+These Hilbert-valued expansions follow also by taking scalar
+coordinates on the separable closed span of the compact images.
+No pointwise Fourier expansion of $x$ is assumed.
+
+Keep $\pi=\tau$ and $j=k$. Write
+\[
+ D_j^2=\sum_{i,l}\|B(W_{ij},W_{jl})-W_{il}\|^2.
+\]
+The triangle inequality and contractivity give
+\[
+ D_j\ge(\sqrt T-\sqrt{\alpha_j\beta_j})_+
+       \ge(\sqrt T-(\alpha_j+\beta_j)/2)_+.
+\]
+Average over $j$ and use $\sum\alpha_j=\sum\beta_j=T$.
+The sum of $D_j^2/d^2$ in this block is at least
+$d\,t^2(1-t)_+^2$. This proves the first estimate, so
+$t(1-t)\le\delta$ and the two branches follow.
+On the invisible branch $1-t\ge a$, hence the total there
+is at most $\delta^2/a^2=b^2$. At the endpoint every nonzero
+invisible term has $1-t>1/2$, giving strictness.
+
+For a visible block, $D_j\le d\delta$ gives
+$\sqrt{\alpha_j\beta_j}\ge d(t-\delta)$ and $a-\delta=a^2$.
+Keeping just $i=j$ in $D_j$ gives
+\[
+ d\delta\ \ge\ (1-\|W_{jj}\|)_+\sqrt{\alpha_j}
+       \ \ge\ (1-\sqrt{\beta_j})_+\frac{d(t-\delta)}{\sqrt{\beta_j}} .
+\]
+Rearrange and interchange row and column to finish.
+\end{proof}
+
+\section{Characters and a closed endpoint}
+
+The expansion of $R_K$ contributed by this block is
+\[
+  \frac1d\sum_{i,j,k}\langle W_{ik}, W_{ij}\rangle\pi_{kj}(h).
+\]
+For $L_K$ use
+$d^{-1}\sum_{i,j,k}\langle W_{kj}, W_{ij}\rangle\pi_{ik}(h)$.
+Each is bounded in absolute value by $E$, by unitarity and
+Cauchy--Schwarz on that block. Thus the sums of both series
+converge absolutely by blocks and uniformly. One may obtain
+them first from finite partial sums for $x$ and then use
+translation invariance of the $L^2$ error.
+The same assertions hold after restricting $h$ to $H$.
+
+In a basis splitting $\pi|_H$, let $J_\sigma$ index the copies
+of $\sigma$, of degree $e$. The integral of
+$\overline{\chi_\sigma(h)}\pi(h)$ is $1/e$ times the orthogonal
+projection on those copies. The contribution to the test of $C_G$
+is therefore
+\begin{equation}\label{mass}
+                   \sum_{j\in J_\sigma}
+                   \frac{\alpha_j+\beta_j}{2de}.
+\end{equation}
+On $H$ itself the test of $C_H$ is $t_\sigma^2$.
+All contributions are nonnegative. One visible extension gives
+at least $a_G^2$ by Lemma~\ref{energy}. If there is none, the
+sum is at most $b_G^2/e$ by the total energy estimate.
+This already proves both claims for strict comparison bounds.
+
+\begin{proof}[Proof of the inclusions at equality]
+Suppose first a visible extension gives an invisible restriction
+constituent with discrepancy at most $a_G^2-b_H^2$. Equality
+forces $t=a_G$ in that extension by the sharper $t-\delta_G$
+bound. Since $a_G(1-a_G)=\delta_G>0$, already its contribution
+$d\,\delta_G^2$ to Lemma~\ref{energy} forces $d=1$.
+All other contributions in \eqref{mass} for this $\sigma$ vanish.
+In particular $e=1$ and every other nonzero block has zero
+coefficients in the rows and columns indexed by $J_\sigma$.
+
+In the reverse failure, equality forces invisible energy $b_G^2$,
+all contributing to this $\sigma$. Every nonzero invisible
+block must have $t=b_G$ by the proof of Lemma~\ref{energy}.
+Since $b_G>0$, the sum of their $dt^2$ permits just one block
+of degree one. At $\delta_G=1/4$ this case is already impossible.
+Again there is exactly one contributing block and $e=1$.
+
+In either case consider the continuous function
+\[
+             g\longmapsto
+             e\int_H\overline{\chi_\sigma(h)}x(gh)\,dh .
+\]
+This bounded projection on $L^2(G,V)$ keeps exactly the columns
+indexed by $J_\sigma$ in each ambient block. Consequently it
+equals the single contributing one-dimensional block in $L^2$,
+hence everywhere by continuity and full support of Haar measure.
+At the identity this says the two vector coefficients coincide.
+Their visibilities cannot differ.
+
+Finally suppose the ambient product is exact. It holds everywhere
+by continuity. By Lemma~\ref{energy}, every nonzero block has
+$t\ge1$ and there are only finitely many. Equation~\eqref{allerrors}
+gives matrix units with products zero between blocks. All their
+vectors are linearly independent. Indeed any nonzero entry of a
+block generates every entry by multiplying on the left and right,
+and multiplying a linear relation by the appropriate units isolates
+each coefficient. The finite expansion holds everywhere.
+Split the restrictions into irreducibles and use a common model for
+each copy. Each subgroup coefficient is the sum of the corresponding
+entries in its copies, nonzero precisely when a copy is present.
+Exactness on $H$ makes every such block visible.
+\end{proof}
+
+\begin{proof}[Sharpness and the last product threshold]
+Use a cyclic $G$ of large order, $H=\{1\}$, scalars and ordinary
+multiplication. Take $x=c$ except at the identity, where $x=s$.
+Then the ambient defect tends to $|c-c^2|$, the defect on $H$
+is $|s-s^2|$ and the correlation comparison tends to $|c^2-s^2|$
+for real $c,s$. For failure of the first inclusion take $c$ just
+above $a_G$ but below one and $s$ just below $b_H$ or zero if
+$b_H=0$. For the other direction take $c$ just below $b_G$
+and $s$ just above $a_H$ or one if $a_H=1$. The ambient trivial
+coefficient tends to $c$, all the others uniformly to zero.
+Choose the constants first and then the order of the group.
+This also proves sharpness for the $L^2$ comparison.
+
+For $\delta>1/4$ take $G$ of order two with nontrivial character
+$\chi$, and $x=(u,v\chi)$ in $\C^2$ with coordinate product.
+Choose $0<u,v<1/2$ with $u^2+v^2=1/4$ and $v$ small.
+On both groups the defect is
+$\sqrt{(u-u^2)^2+(v-v^2)^2}\to1/4$.
+The two correlations agree on $H=\{1\}$, the only subgroup
+character is visible and neither ambient character is.
+One may append a common direct factor to make $H$ nontrivial.
+\end{proof}
+
+\section{The price of using only right translations}\label{one}
+
+Let $\eta_R$ denote the character comparison with $R$ in place
+of $C$. Suppose each visible block on $G$ has degree at most $D$.
+Use a common product allowance $\delta\le1/4$ and write $a,b$
+for its two roots.
+
+\begin{theorem}\label{right}
+Agreement of visible sets follows from
+\begin{equation}\label{safe}
+             D(\eta_R+b^2)<a^2.
+\end{equation}
+The leading constant is sharp at every split of the two costs.
+For every $0\le u\le1$ there are finite examples with a missing
+subgroup character, $D\to\infty$ and
+\[
+         D\eta_R\longrightarrow 1-u,\qquad
+         D\delta^2\longrightarrow u.
+\]
+Here $\delta$ is the larger of the two actual defects.
+For $u=1$ one has $R_G|_H=R_H$ identically. For $u=0$ the subgroup
+product is exact and the ambient error can be made arbitrarily
+small at each fixed large $D$. All the examples have the same
+discrepancy for the character comparison and the full $L^2$ norm.
+The conclusions also hold with left translations alone.
+\end{theorem}
+
+\begin{proof}
+In \eqref{mass} use $\beta_j$ in place of the average.
+On $H$ the mass is unchanged, and invisible blocks still cost
+at most $b^2$ on either side. Each visible extension gives at
+least $a^2/D$ by Lemma~\ref{energy}. This proves \eqref{safe}.
+
+For the examples, let $K$ consist of arbitrary sign diagonals
+followed by cyclic shifts on $d$ coordinates, and let $\pi$ be
+its defining representation. It is irreducible because the
+diagonal characters are distinct and the shift is transitive.
+Take
+\[
+ G=K\times C_N,\qquad H=\{\text{sign diagonals}\}\times\{1\},
+ \qquad \ell=|H|/|G|=1/(dN).
+\]
+Every irreducible of $G$ has degree at most $d$. The span of the
+$d$ cyclic translates of a simultaneous eigenvector for the
+diagonals and the central factor is invariant. Inflate $\pi$
+to $G$. For $S=\operatorname{diag}(s,1,\ldots,1)$ with $s=d^2$,
+start with the exact label $x_0(g)=S\pi(g)S^{-1}$ in Frobenius
+matrices. Its right correlation on $H$ has coefficient
+\[
+                   r_i=\frac{\tr S^2}{d\,s_i^2}
+\]
+at the $i$th sign character $\chi_i$, where $s_i=S_{ii}$.
+Indeed $W_{ji}=(s_j/s_i)E_{ji}$ for the usual matrix units.
+The part of the average over $y\in H$ contributes $\ell$ at
+each such character.
+
+Use the Hilbert direct sum of this matrix space and $\C^d$,
+and replace the label \emph{only on $H$} by the vector
+$(\sqrt{c_i}\chi_i)_{i=1}^d$ in the second summand. Put
+\[
+ c_i=\frac{r_i-\ell}{1-\ell}\quad(i>1),\qquad
+ c_1=u\,\frac{r_1-\ell}{1-\ell}.
+\]
+Take $N$ large. For $i>1$ we have $c_i\ge1$.
+Use matrix multiplication in the first summand, scalar products
+multiplied by $1/\sqrt{c_i}$ for $i>1$ and ordinary multiplication
+for $i=1$, with mixed products zero. This is contractive by the
+Frobenius bound and Cauchy--Schwarz.
+The subgroup defect is $\sqrt{c_1}-c_1$, and $0\le c_1<1/4$ for
+large $d$. Thus $\chi_1$ is invisible.
+
+Right multiplication by $H$ preserves both $H$ and its complement.
+The new ambient coefficients of the right correlation are
+$r_i-\ell+\ell c_i$, the subgroup ones $c_i$. Only the first can
+differ, by exactly $(1-u)(r_1-\ell)$.
+For fixed $d$ the new label has bounded norm uniformly in large
+$N$. The ambient product can fail only if $g,h$ or $gh$ lies
+in $H$, a set of pairs of measure at most $3\ell$.
+Thus the ambient defect tends to zero and the label converges
+to the old one in mean square as $N$ increases, in the sense
+$\|x-x_0\|_2\to0$. The defining block, originally with $t\ge1$,
+remains visible by Parseval. Take $N$ large enough also to give
+ambient defect at most $d^{-2}$. Now $dr_1\to1$ and
+$dc_1\to u$, proving the limits with $D=d$.
+Inversion of the argument and reversal of the bilinear product
+exchange the two translation tests up to inversion on $H$.
+\end{proof}
+
+\section{The exact price of unequal weights}
+
+For $0\le w\le1$ replace $C$ by $(1-w)R+wL$ and call the
+comparison $\eta_w$. Allow a degree cap $D$ on visible ambient
+blocks, with $D=\infty$ permitted. Write $\delta=\delta_G$ and
+take the product allowances as in Theorem~\ref{sharp}.
+
+Here is an optimization with four nonnegative variables
+$u,b,c,v$. For $d\ge2$, $n=d-1$, set $p=bc$, $s=b^2+c^2$,
+$z=wb^2+(1-w)c^2$ and
+\begin{align}
+  T &= u^2+ns+n^2v^2,\qquad J=(u^2+nz)/d, \label{price}\\
+  F &= (u^2+ns)(1-u)_+^2+n(u-p)_+^2 \notag\\
+    &\hspace{12mm}{}+n^2(v-p)_+^2+n^2(s+nv^2)(1-v)_+^2 . \label{F}
+\end{align}
+Define
+\[
+ m_1=a_G^2,\qquad m_d=\inf\{J:T\ge d^2/4,\ F\le d^2\delta^2\},
+ \qquad M=\inf_{1\le d\le D}m_d .
+\]
+
+\begin{theorem}\label{all}
+For the inclusion $[\supp_G:H]\subseteq\supp_H$, the sharp
+safe comparison is
+\[
+                        \eta_w\le M-b_H^2 .
+\]
+If the right side is negative, failure occurs at perfect agreement.
+The opposite inclusion has the same sharp threshold $a_H^2-b_G^2$
+as before. The sharpness examples work for full $L^2$ comparison.
+Moreover
+\[
+ \lim_{d\to\infty} m_d=2\sqrt{w(1-w)}(1-\delta).
+\]
+For algebraic inputs the bound $M$ is computable as a real algebraic
+number even with no degree cap.
+\end{theorem}
+
+Both the scalar price and the limiting price can miss an intermediate
+obstruction. For $\delta=1/10$, $w=2577/10000$ take $d=5$ and
+\[
+             (u,b,c,v)=(9041,12197,7292,9838)/10000 .
+\]
+Then $T/25>0.97$, $F/25<0.01$ and $J<0.786$.
+Both $m_1$ and the displayed limit exceed $0.787$.
+By contrast, for $w=1/2$ Lemma~\ref{energy} gives the scalar
+price at every cap. At unbounded degree, as the ambient allowance
+tends to zero through positive values, the price $M$ tends to
+$2\sqrt{w(1-w)}$. Indeed each weighted contribution per coordinate
+is at least $2\sqrt{w(1-w)}(t-\delta)$ by that lemma.
+Equal weighting uniquely maximizes this limit.
+
+\subsection{Why four numbers are enough}
+
+\begin{lemma}\label{four}
+In a visible block of degree $d$, the least possible value of
+$\big(w\alpha_1+(1-w)\beta_1\big)/d$, taken as an infimum over
+all examples of defect at most $\delta$, is $m_d$.
+\end{lemma}
+
+\begin{proof}
+The scalar claim follows from ordinary multiplication.
+For a larger block take the nonnegative array $A_{ij}=\|W_{ij}\|$.
+Partition its indices into $\{1\}$ and the rest. Replace each of
+the four rectangles by its root mean square, giving
+\[
+                     \begin{pmatrix}u&b\\ c&v\end{pmatrix}
+\]
+where the entries denote constant rectangles. This preserves
+$T$ and the tested value $J$.
+
+For index classes $I,J',K$ of sizes $r,s',t'$ let the averages
+in the three rectangles $I\times J'$, $J'\times K$, $I\times K$
+be $x_1,x_2,x_3$ in this root mean square sense. Set
+$e_{ijl}=\|W_{il}-B(W_{ij},W_{jl})\|$. Then
+\[
+ \sum_{i,j,l} A_{il}e_{ijl}\ge
+      rs't'x_3^2-\sum_{i,j,l} A_{il}A_{ij}A_{jl}
+ \ge rs't'x_3(x_3-x_1x_2).
+\]
+The sums run over $I\times J'\times K$.
+The last bound is the Frobenius product inequality on the
+three rectangles. Cauchy--Schwarz now charges at least
+$rs't'(x_3-x_1x_2)_+^2$ to the squared errors, also true at
+$x_3=0$. Adding the eight charges gives precisely \eqref{F}.
+
+Conversely use the signed cyclic representation in
+Theorem~\ref{right} and $W_{ij}=A_{ij}E_{ij}$ for the constant
+rectangles. Multiply matrix units as usual except to multiply
+$E_{ij}E_{jl}$ by
+$\min(1,A_{il}/(A_{ij}A_{jl}))$, taking one at zero denominator.
+The operation is contractive since entrywise absolute values
+of outputs are bounded by the matrix product of entrywise
+absolute values of inputs. Only this block is present and the
+defect squared is exactly $F/d^2$ by \eqref{allerrors}.
+\end{proof}
+
+\subsection{A diagonal cannot vanish at the optimum}
+
+\begin{lemma}\label{diag}
+For $d\ge2$ every feasible tuple attaining $m_d$ has $u>1/2$.
+The infimum is unchanged if both constraints on $T,F$ are made
+strict.
+\end{lemma}
+
+\begin{proof}
+Use the realization in Lemma~\ref{four}. Its normalized amplitude
+$t=\sqrt T/d$ satisfies
+\[
+       t\ge(1+\sqrt{1-4\delta/\sqrt d})/2>3/4
+\]
+by Lemma~\ref{energy}, so visibility has slack.
+If a diagonal entry $A_{jj}$ is at most $1/2$, the errors with
+intermediate index $j$ and one outer index $j$ contribute at least
+\[
+ \tfrac14(\alpha_j+\beta_j-A_{jj}^2)
+        \ \ge\ \tfrac14(2d(t-\delta)-1/4)
+\]
+to $F$. For $d=2,3,4$ substitution of the preceding lower bound
+at $\delta=1/4$ already exceeds $d^2/16$. For any $d\ge2$,
+$n$ such indices together exceed $d^2/16$, since
+$(d-1)(d-1/4)/4>d^2/16$. Thus $v>1/2$.
+
+If $u\le1/2$, applying the single-index bound at $j=1$ excludes $d=2,3,4$, so $n\ge4$.
+We have $v(1-v)\le d\delta/n^{3/2}\le5/32$, hence $v>4/5$.
+First $p\ge v-d\delta/n>4/5-5/16$.
+Next $ns(1-u)^2\ge np/2>(2n+1)\delta^2$, so
+$(v-p)_+<\delta$ and $p>1/2$.
+Increase $u$ slightly while multiplying $b,c$ by the same factor
+to keep $u^2+nz$ fixed. The derivative of $p$ with respect to $u$
+is then $-2up/(nz)$. The derivative of $F/n$ is at most
+\[
+ \frac{2u(1-u)(1-2u)}{n}-2s(1-u)
+                     +\frac{4up}{z}(v-p)_+ .
+\]
+Indeed the $u-p$ term vanishes locally and the omitted terms
+from decreasing $s$ are nonpositive. Since $p^2\le zs$,
+the last term is strictly below $2us$ for $u>0$.
+The derivative is negative even at $u=0$, since $s\ge2p>1$.
+This gives slack in $F$ at the same price. Decrease $b,c$
+a little more to lower the price, excluding optimality.
+
+It remains to get slack when $u,v>1/2$. We have $p>1/4$.
+Otherwise at $n\ge2$ the last two terms give
+\[
+ F/n^2\ge (v-1/4)^2+2v^2(1-v)_+^2
+       \ge 3/16 > (1+1/n)^2/16 .
+\]
+The middle expression is increasing for $v\ge1/2$ by
+differentiation. For $n=1$, use both $u$ and $v$,
+each giving $(u-1/4)^2+u^2(1-u)_+^2>1/8$ or its counterpart.
+Now increase $u,v,p$ by the same amount at fixed $b/c$.
+The two differences in \eqref{F} stay fixed.
+For $x=u,v$ the quantities $x^2(1-x)_+^2$ and
+$s(1-x)_+^2$ decrease strictly while $x<1$, since $s$ is
+proportional to $p$ and $2p>1-x$. If both $u,v$ are at least
+one and $F>0$, increase $p$ alone. In all cases strict feasibility
+can be approached with arbitrarily small change in price.
+\end{proof}
+
+\subsection{From the optimum back to groups}
+
+\begin{proof}[Proof of Theorem~\ref{all}]
+For the weighted test, average
+$(w\alpha_j+(1-w)\beta_j)/d$ over each copy in \eqref{mass}.
+Lemma~\ref{four} gives the asserted downward bound for strict
+comparison. If equality could give a failure, a single copy
+would supply the entire mass $M$, with every coordinate attaining
+its infimum. In fact if $M=0$ any visible copy already gives
+strictly more by Lemma~\ref{energy}. If $M>0$, two copies give
+strictly more. No other block contributes.
+
+Suppose $w<1$. Every other block has zero columns on the specified
+isotypical part. Project by right translation as in Section 3.
+This time take the individual coefficient integrals against
+$e\overline{\sigma_{ij}(h)}$, where $e=\dim\sigma$.
+Their values at the identity are precisely the ambient coefficient
+vectors in the single copy, in a basis realizing $\sigma$ there.
+As before these identities hold by continuity. At $w=1$ use left
+translation and rows. The subgroup energy of this $\sigma$ is
+at least $1/4$ from its $e$ diagonal vectors alone, by
+Lemma~\ref{diag} or the scalar bound.
+An invisible block has strictly less by Lemma~\ref{energy}.
+The upward inclusion and its endpoint use the same total
+invisible energy proof as in Section 3, valid for every weighting.
+
+For sharpness of the downward bound choose a degree and a block
+with price arbitrarily near $M$, strict ambient slack and strict
+visibility, by the lemmas or the scalar example.
+Use the signed cyclic group of that degree, including the sign
+group for $d=1$. Append $C_N$ and take for $H$ the order-two
+group flipping just the first coordinate. Add to the label an
+orthogonal constant coordinate equal to two with product scaled
+by $1/2$, all mixed products zero. The old weighted ambient
+coefficient on the nontrivial sign is $J$, and the trivial
+coefficient $J_0$ is at least four. Write $k_1,k_0$ for the
+corresponding coefficients computed on $H$ alone with this old
+label. They are independent of $N$.
+
+With $\ell=|H|/|G|$ tending to zero, replace the label only on
+$H$ by two fresh orthogonal coordinates, a constant of squared
+size $(J_0-\ell k_0)/(1-\ell)$ and the sign with squared size
+$q\in[0,b_H^2]$, $q<1/4$. Make the constant exact as before
+and give the sign ordinary multiplication. The subgroup error
+is $\sqrt q-q\le\delta_H$. The ambient change in defect tends to
+zero by the same union bound as before. The sole discrepancy
+is on the sign and equals
+\[
+                       |J-\ell k_1-(1-\ell)q| .
+\]
+This approaches $M-b_H^2$ as closely as desired if $M\ge b_H^2$,
+by first choosing the price and $q$, then $N$. If $M<b_H^2$,
+choose $0<J<b_H^2$ and set $q=(J-\ell k_1)/(1-\ell)$ for
+exact agreement. The visible ambient block survives while its
+sign constituent is invisible. The opposite threshold was already
+sharp in scalar examples.
+
+Finally, for $c_w=2\sqrt{w(1-w)}$, the geometric mean bound gives
+$m_d\ge c_w(t_{\min}-\delta)$ with $t_{\min}$ the lower bound
+in Lemma~\ref{diag}, tending to one. For any $0<y<\delta$
+take $u=p=1-y$, $v=1$ and $b/c$ fixed. Then $F/d^2\to y^2$
+and $J\to wb^2+(1-w)c^2$. The infimum over the ratio is
+$c_w(1-y)$, including weights zero and one. Let $y$ increase to
+$\delta$. For computability extend the four-variable infimum to
+real $d\ge2$ by the same formulas. It is a finite nonnegative
+semialgebraic function, by real quantifier elimination.
+An effective finite cell partition makes it monotone on each
+open interval. On integer arguments it suffices to check the
+extreme integers on each interval, the integer breakpoints and
+the limit on the final ray. No efficiency assertion is needed.
+\end{proof}
+
+\paragraph{What visibility leaves undecided.}
+The passage to characters detects a whole irreducible class.
+It does not assert that its $d^2$ matrix coefficients are independent
+vectors. For example, project the defining representation onto
+all but one matrix entry and project ordinary multiplication back
+to the same space. At most $2d$ ordered matrix-unit products now
+cost one each before the $d^{-2}$ factor in \eqref{allerrors}.
+The visible block can lose a dimension even as the defect tends
+to zero. The distribution of lost entries between rows and columns
+matters to the optimal price.
+\end{document}
