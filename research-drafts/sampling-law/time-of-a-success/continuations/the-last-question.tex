@@ -1,0 +1,442 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\definecolor{sea}{HTML}{075F69}
+\definecolor{ink}{HTML}{1B345C}
+\definecolor{rust}{HTML}{A9421B}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dd}{\,d}
+\newcommand{\ep}{\varepsilon}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\grid}{\R_{\rm last}}
+\newcommand{\full}{\R_{\rm time}}
+\newcommand{\bit}{\R_{\rm bit}}
+\title{The last question\\[4pt]
+\large One bit of a success time at every confidence}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Independent draws can succeed on any of a growing number of
+dates. On each success we may ask one yes-or-no question about
+its date. Failure is reported separately. For rapidly decreasing
+weights and the integer populations of HC80 we give one public
+sequence of adaptive questions that matches the best worst error
+with all success times reported, to vanishing relative error
+uniformly in the number of draws. The sequence knows neither
+the active horizon nor the required confidence. The result
+includes arbitrarily small error probabilities. The decoder
+keeps the current stage's counts only. With rational weights
+both each update and the final decision use polynomial bit cost.
+\end{abstract}
+
+\section{The question}\label{question}
+
+A trial chooses date $i$ with probability $w_i$ from an infinite
+sequence of known positive weights satisfying
+\begin{equation}\label{drop}
+ w_1\le1/8,\qquad w_{i+1}\le\min(w_i/8,w_i^{3/2}).
+\end{equation}
+The remaining probability gives a failure. On date $i\le n$
+there are $m_i$ marked members of a population of size $L_i$.
+A uniform choice from it succeeds precisely on a mark. A date
+beyond $n$ gives a failure. All trials are fresh and independent.
+As in \cite{time}, put
+\begin{equation}\label{setup}
+ L_i=\left\lfloor\frac{w_i}{w_{i+1}+4w_{i+2}}\right\rfloor,\qquad
+ d_i=w_i/L_i,\qquad S_i=w_i/d_i^2,\qquad
+                 m_i\in\{0,\dots,L_i\}.
+\end{equation}
+Thus the probability of success on date $i$ is $m_i d_i$.
+The grid is the one in HC80. The power bound in \eqref{drop}
+is additional. The horizon $n$ is known to the decoder.
+
+Suppose every success comes with its date. Write $\full(n,N)$
+for the minimum worst probability of any wrong count in
+$(m_1,\dots,m_n)$ from $N$ trials, allowing randomization. The
+date of a failure is unavailable. If only the last date can
+succeed, the problem reduces to locating a coin on its grid.
+Denote its minimax error by $\grid(n,N)$, so $\grid\le\full$.
+
+Now choose one public question before each trial, using only
+the previous replies. On success the labeler gives its truth
+value for that date. On failure it reports failure. Even a
+negative bit reports a success. Write $\bit(n,N)$ for the
+worst error of the particular rule and decoder below.
+
+\begin{theorem}\label{uniform}
+The rule of Section~\ref{rule} is independent of $n,N$ and
+of the desired error. It uses no private memory of past dates.
+As $n\to\infty$,
+\begin{equation}\label{sharp}
+ \boxed{\displaystyle
+ 1\le\frac{\full(n,N)}{\grid(n,N)}
+   \le\frac{\bit(n,N)}{\grid(n,N)}=1+o(1)
+              \quad\text{uniformly in integers }N\ge1.}
+\end{equation}
+The decoder in the last ratio is deterministic. The comparisons
+hold uniformly over the weights in \eqref{drop}.
+\end{theorem}
+
+Let $c=N/S_n$. By \cite{grid}, at fixed $c>0$ in the limit
+the error is $2\Phi(-\sqrt c/2)$. For $c\to\infty$ it is
+asymptotic to
+\begin{equation}\label{tail}
+      \frac{2 e^{-N C_n}}{\sqrt{2\pi c}}\,\Lambda(c/L_n),
+\end{equation}
+where $C_n$ is the exact Chernoff information of the Bernoulli
+laws with means $w_n$ and $w_n-d_n$. The multiplier is the
+norm of the path with edge weights $e^{-j c/(8 L_n)}$,
+$j=0,1,\dots$. It lies between one and two. The earlier
+schedule in \cite[Section 5]{time} gives the fixed $c$ result.
+Its question eventually moves on even when the last date
+has already been reached. At very high confidence the number
+of observations lost matters even when their fraction tends to
+zero. When $c\to0$, \eqref{sharp} only says the errors all
+tend to one. Comparing small success probabilities is a
+different question.
+
+\section{The questions in order}\label{rule}
+
+Begin at stage $s=1$. On entering a new stage erase the
+previous stage's counters.
+\begin{enumerate}
+\item At $s\ge2$, spend $U_s=\lceil\sqrt{S_{s-1}S_s}\rceil$
+trials asking whether the success is at $s-1$. Store the number
+of affirmative answers. Set $U_1=0$.
+\item Ask whether the success is exactly at $s$. Call each
+such trial a data trial. Keep its count $h$, the number $Y_h$
+of affirmative replies and the number $Z_h$ of negative success
+replies. Use the denominator $h$ including failures.
+\item Put $K_s=\max(2,s)$ and $H_s=\lceil16 K_s^4 S_s\rceil$.
+After each data trial insert a single further question if
+\begin{equation}\label{safe}
+ h\ge H_s,\quad K_s\nmid h,\quad
+ \dist(Y_h/h,d_s\mathbb Z)\le d_s/(100K_s).
+\end{equation}
+This question asks whether the success is \emph{later} than
+$s$. Advance to stage $s+1$ only on an affirmative reply.
+Otherwise return to the data question. Record whether any
+such extra question was asked in the stage.
+\end{enumerate}
+The data question is exact equality. Asking whether the date is
+\emph{at least} $s$ changes the data mean to
+$m_s d_s+\sum_{k>s}m_kd_k$. The sum can take it off the grid
+just when an advance is needed. We quantify this failure below.
+
+\subsection{The decoder}\label{decoder}
+
+Let $j$ be the stage reached at the end of the record. If it
+has no data return all zeros. Otherwise fill the places beyond
+$j$ with zeros. For the current count use the following rules.
+\begin{itemize}
+\item If $j<n$, round $Y_h/(h d_j)$ to the nearest legal count.
+\item If $j=n$ and no extra question has been asked at this
+stage, use the two-count decoder in \cite[Section 3]{local}
+with its folded boundary and midpoint adjustment, on $h$ trials
+and $Y_h$ successes at step $d_j$.
+\item If $j=n$ and an extra question has been asked, use that
+same comparison with unit weights. This gives ordinary likelihood
+comparison up to its specified log tolerance.
+\end{itemize}
+Use $Z_h/h$ to recover the earlier counts by the closest legal
+total through $j-1$, with one exception. If
+\begin{equation}\label{warm}
+       j=n\ge2,\qquad c^4\le S_n/S_{n-1},
+\end{equation}
+first estimate $m_{n-1}$ by rounding its fraction from the
+$U_n$ initial trials divided by $d_{n-1}$ to a legal integer.
+Subtract its estimated mass from $Z_h/h$ and use the closest
+legal total through $n-2$.
+
+The closest total can be found without enumeration. In order
+of increasing date take the closest midpoint of the intervals
+for the next digit, and subtract that digit's contribution.
+At date $i$ an interval starts at a multiple of $d_i$ and ends
+after adding the sum of later weights in the remaining problem.
+Both ends occur. These disjoint intervals have equal length,
+so the midpoints locate a correct interval for a closest total
+even in the gaps. Repeat inside it. The separation follows from
+\begin{align}
+ &L_i\ge5,\quad w_{i+1}+4w_{i+2}\le d_i\le2w_{i+1},\quad
+                   d_i/w_{i+1}\to1,\label{space}\\
+ &d_i-\sum_{k>i}w_k\ge(4-8/7)w_{i+2},\qquad
+             S_i/S_{i+1}\le4w_i\le1/2 .\label{grow}
+\end{align}
+These are the floor and separation estimates of \cite{time}.
+The asymptotic follows from $w_{i+2}/w_{i+1}\to0$ and
+$w_{i+1}/w_i\to0$. In particular the gap of totals through
+$r$ is $d_r$. Each first difference before $r$ costs strictly
+more than $2w_{r+1}\ge d_r$.
+
+For rational inputs \eqref{safe} uses integer remainders
+after clearing denominators. Integer square root gives $U_s$.
+The closest-total calculation uses rational arithmetic.
+The last comparison uses polynomial bit cost in the binary
+input by \cite[Section 3.3]{local}. Only the stage, trial
+counts, current parameters and the weight sequence are needed.
+The sequence need be read only through $s+2$ at stage $s$.
+This is a streaming statement, with one update per actual trial.
+
+\section{How long can we be looking at the wrong date?}\label{delay}
+
+Fix a true record. Let $j$ now denote its last nonzero date,
+using $j=1$ for the all-zero record. This index will be used
+only in the analysis. Run the policy indefinitely. It can
+never pass $j$. Let $T$ be the time spent before the first
+data trial at $j$, including all the $U_j$ initial trials.
+
+\begin{lemma}\label{mgf}
+With $v=w_{n-1}$ and $\gamma=v^{-1/4}$,
+\begin{equation}\label{exponential}
+                \E \exp(\gamma T/S_n)=1+o(1)
+\end{equation}
+uniformly over the records as $n\to\infty$.
+\end{lemma}
+\begin{proof}
+Prepare independent streams for the three types of trials
+at every stage. Taking the next unused trial from the chosen
+stream has exactly the required law. At each $s<j$ the data
+replies have affirmative probability $m_s d_s$ even when
+later dates have positive mass. If $A_s$ is the last data
+count outside the window around this true mean, set to zero
+if none, then
+\begin{equation}\label{concentrate}
+       \pr\{A_s\ge a\}\le2\exp(-\kappa a/(K_s^2S_s))
+                 \quad(a\ge1)
+\end{equation}
+for an absolute $\kappa>0$, by the stopped likelihood bound
+of \cite[Lemma 7.1]{pause}. In detail, for a Bernoulli stream
+of mean $p$ the probability of a deviation of the sample
+fraction by $x$ or more at any count at least $a$ is at most
+\begin{equation}\label{ville}
+         2\exp\left\{-\frac{ax^2}{2(p+x/3)}\right\}.
+\end{equation}
+Use the two likelihood martingales for means $p\pm x$,
+omitting impossible directions, and the Bernstein bounds on
+their relative entropies. In \eqref{concentrate} use
+$p\le w_s$ and $x=d_s/(100K_s)$.
+
+The number $G_s$ of extra questions to the first affirmative
+one is geometric with parameter at least $d_j$, independently
+of $A_s$. After $H_s+A_s$ data observations there is at
+least one opportunity in any two successive data observations.
+Each observation brings at most one extra question. Consequently
+\begin{equation}\label{budget}
+ T\le\sum_{s\le j}U_s+
+        4\sum_{s<j}(H_s+A_s+G_s+1).
+\end{equation}
+In particular the last stage is reached almost surely.
+
+Here are the sizes of the terms, using \eqref{space}--\eqref{grow}:
+\begin{align*}
+ \sum_{s\le n} U_s/S_n&=O(\sqrt v+n/S_n),\\
+ \sum_{s<n}(H_s+K_s^2 S_s+1)/S_n&=O(n^4 v+n/S_n),\\
+              n/(d_j S_n)&\le n/L_n\le 2n\sqrt{w_n}.
+\end{align*}
+The first line sums the geometric progression of successive
+geometric means. The second uses $S_{n-1}/S_n\le4v$.
+All three bounds are $o(1/\gamma)$ by \eqref{drop}.
+A variable with tail at most $2e^{-a/D}$ has log moment
+generating function $O(tD)$ at $0\le tD\le1/2$ for $D\ge1$,
+by summation of the geometric series. The same holds with
+an absolute constant in the tail, covering $G_s$ with
+$D=1/d_j$. Use independence of the streams in \eqref{budget}
+and take $t=4\gamma/S_n$. This proves \eqref{exponential}.
+\end{proof}
+
+For comparison, suppose we change the data question to
+thresholding at $s$ as above. Take $n=s+1$, $m_s=0$,
+$m_{s+1}=\lfloor L_{s+1}/2\rfloor$. At stage $s$ the changed
+data mean is $(1/2+o(1))d_s$. The probability of \emph{ever}
+passing the distance test is at most $2e^{-\kappa' K_s^4}$
+for some absolute $\kappa'>0$, by \eqref{ville} with $a=H_s$
+and $x=d_s/3$. With the stated decoder the wrong record is
+then returned with probability tending to one, even for arbitrarily
+long runs. To return the correct nonzero last digit the rule
+has to reach $s+1$. This counterexample concerns that rule and
+decoder. It does not assert that all uses of thresholds fail.
+
+\section{Keeping the error of the final stage}\label{final}
+
+For $j=n$ consider the final data stage for a fixed number
+$M$ of calendar trials, starting just after its initial $U_n$
+trials. The extra questions can never move the stage. Discard
+their replies. The data trials at this stage have affirmative
+probability $m_n d_n$. Uniformly over $M\ge1$ the probability
+of a wrong last digit under the specified decoder is at most
+\begin{equation}\label{current}
+                     (1+o(1))\grid(n,M).
+\end{equation}
+Here is the verification with the actual finite calculations
+in Section~\ref{decoder}.
+
+Take $K=K_n$, $B=16K^4 S_n C_n/(1+3/K)$ in
+\cite[Section 7]{pause}. Then $B\sim2K^4$, $K^4\le B$,
+$K^2\le L_n$ and $K^2 w_n\le1$ for large $n$. Its initial
+threshold is precisely $H_n$. On paths without an extra
+question the error is bounded by the unconditional error
+of the two-count rule on $M$ observations, which is at most
+$(1+o(1))\grid(n,M)$ by \cite[Theorem 1.1]{local}.
+
+On paths with an extra question, if the true parameter is in
+the final empirical bracket, a wrong answer requires the
+likelihood of a rival to be at least $e^{-o(1)}$ times the
+true one. The entire probability is therefore bounded by
+$e^{o(1)}$ times the sum of the overlaps on those paths with
+weights one. The estimates in \cite[Sections 7.1--7.2]{pause}
+give $o(\grid(n,M))$ uniformly. Their application needs
+only the data bits, since the insertions depend only on those
+bits. At zero successes the only possible error of returning
+zero with the true level in the bracket has the same likelihood
+bound. For a missed bracket there are at least $M/2$ data
+draws, and a deviation of at least $d_n$ is necessary.
+Equation~\eqref{ville} gives
+\[
+       2\exp\{-M/(4 S_n(1+1/(3L_n)))\}
+                   =o(\grid(n,M))
+\]
+since any such extra question requires $M\ge H_n$, and
+$S_n C_n\to1/8$. This proves \eqref{current}.
+
+\section{All digits and all sample sizes}\label{proof}
+
+\begin{proof}[Proof of Theorem~\ref{uniform}]
+The lower bounds follow by restriction to the last date and
+by simulation of every question from fully timed successes.
+It is enough to prove the upper bound along arbitrary sequences
+with $c$ tending to a limit, allowing infinity. If $c\to0$ the
+assertion follows from $\grid(n,N)\to1$. Hence suppose $c$ is
+bounded below by a positive constant. Set $\delta=\gamma^{-1/2}$
+with $\gamma$ as in Lemma~\ref{mgf}. Then
+\begin{equation}\label{late}
+ \pr\{T>\delta N\}\le 2e^{-\sqrt\gamma\, c}
+                         =o(\grid(n,N)).
+\end{equation}
+Use the fixed positive limit or \eqref{tail} for the last step.
+
+When $T\le\delta N$ the stage actually used is $j$, and the
+number $h$ of data trials there is at least $(N-T)/2\ge N/3$.
+All following estimates can be made on independent streams
+prepared for this stage, without conditioning those streams
+on $h$ or on the successful earlier decoding of other digits.
+
+\paragraph{Earlier totals.}
+The negative success bit on the data question at $j$ has
+probability exactly $b_j=\sum_{i<j}m_i d_i\le1/7$.
+To decode all earlier digits from their total alone, an error
+requires $|Z_h/h-b_j|\ge w_j/2$ since $d_{j-1}\ge w_j$.
+For $j\ge2$ use \eqref{ville} for any $h\ge N/3$ to give
+\begin{equation}\label{before}
+          2\exp\{-N w_j^2/(24(1/7+w_j/6))\}.
+\end{equation}
+At $j=n$, $S_n w_n^2=w_n^3/d_n^2\ge1-o(1)$ by the sharp
+asymptotic in \eqref{space} and the power in \eqref{drop}.
+Thus the exponent in \eqref{before} is at least
+$(7/24-o(1))c$, strictly better than the limiting coefficient
+$1/8$ in \eqref{tail}. This is sufficient whenever we use the
+earlier total alone at $j=n$, since then $c\to\infty$ by
+\eqref{warm}. For $j<n$, $S_n w_j^2\to\infty$ uniformly by
+$w_n/w_{n-1}\to0$. Thus \eqref{before} is
+$o(\grid(n,N))$ also at fixed positive $c$ in this case.
+At $j=1$ there is no earlier total.
+
+\paragraph{Using the preceding block.}
+Under \eqref{warm} the probability of a wrong penultimate
+count from the $U_n$ initial trials is at most
+$2\exp(-\kappa U_n/S_{n-1})$ by Bernstein, for an absolute
+$\kappa>0$. Indeed the mean is at most $w_{n-1}$ and the
+necessary deviation is $d_{n-1}/2$. This bound is
+$o(\grid(n,N))$ since $\sqrt{S_n/S_{n-1}}$ tends to infinity
+and dominates $c$ by \eqref{warm}. On a correct subtraction
+the remaining gap is at least $w_{n-1}$. Use \eqref{before}
+with $w_{n-1}$ to bound a further error. The estimate uses
+the full variance bound for $Z_h/h$, including the subtracted
+digit's noise.
+
+\paragraph{A last nonzero date earlier than $n$.}
+For $j<n$ the data-bit rounding error at $j$ is at most
+$2\exp(-\kappa' N/S_j)$ by \eqref{ville} with $x=d_j/2$
+and $a=N/3$, for an absolute $\kappa'>0$. This too is
+$o(\grid(n,N))$ by \eqref{grow}. The remaining entries
+are correctly filled with zeros. This includes the all-zero
+record with the convention $j=1$.
+
+\paragraph{The last date itself.}
+For $j=n$, condition on $T\le\delta N$ and its value.
+The succeeding streams are independent of $T$, so we may apply
+\eqref{current} at $M=N-T$. If $c$ tends to a positive
+finite limit, $\grid(n,M)/\grid(n,N)\to1$ uniformly in this
+range. If $c\to\infty$, \eqref{tail} gives
+\begin{equation}\label{ratio}
+          \frac{\grid(n,N-T)}{\grid(n,N)}
+                       =(1+o(1))\,e^{C_n T}.
+\end{equation}
+Indeed $T/N\le\delta\to0$ and replacing the argument of
+$\Lambda$ by $1-T/N$ times itself changes each edge weight by
+$O(\delta)$ uniformly. Hence the norm changes by $O(\delta)$
+and is at least one. The scalar asymptotics in \cite{grid}
+apply to every such sequence $M$.
+By Lemma~\ref{mgf},
+$\E e^{C_n T}=1+o(1)$ since $C_nS_n\to1/8$.
+Integrate \eqref{current} using \eqref{ratio}, then add
+\eqref{late} and the other error probabilities. This proves
+\eqref{sharp} with all estimates uniform as asserted.
+\end{proof}
+
+\section{What is supplied at the next step?}\label{practice}
+
+To preserve a small worst error the policy needs room to ask
+an extra question under \emph{every} true mean, and must nearly
+never take that room on the intermediate laws responsible for
+confusion between adjacent levels. This explains two features
+of the construction. The equality test puts every data mean
+on its intended grid. The distance test makes the intermediate
+laws spend almost their entire time on the main observations.
+The two requirements apply to different probabilities on the
+very same transcripts.
+
+The companion \texttt{last\_question.py} implements the rule.
+In \texttt{delay\_check.py} a generator and a streaming
+recorder traverse 984,460 synthetic trials. The test includes
+both choices in \eqref{warm}, 6,831 window tests and readings
+at and between 1,008 legal totals. These tests check implementation.
+The error guarantee uses the probability bounds above.
+
+Two further distinctions matter. First the policy has a growing
+set of questions. For a limited installation of fixed questions
+the cost is given by \cite[Theorem 1.2]{time}. Second, an
+encoder remembering and later describing unreported dates
+can induce a different law. The lower bound $\grid$ still
+applies to any encoder simulated from timed successes, including
+one with memory, so this extra freedom cannot improve the
+leading worst \emph{error} here. What can it do to the chance
+of being right when nearly all guesses are wrong?
+
+\begin{thebibliography}{9}
+\bibitem{time} Jason Gray mathematics programme,
+\emph{What should a success say about its time?}
+\href{https://github.com/Jason1649/Math/blob/f22db3b24bb4dfc9864ac26aa8a375fcbf0c32cb/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/time-of-a-success.tex}{Sections 1 to 5}.
+\bibitem{grid} Jason Gray mathematics programme,
+\emph{Recovering a rare count on a binomial grid},
+\href{https://github.com/Jason1649/Math/blob/5e799d902c583067960dbadec11d4a556ccab541/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/binomial-grids.tex}{Theorem 1.1}.
+\bibitem{pause} Jason Gray mathematics programme,
+\emph{How many trials can we give away?}
+\href{https://github.com/Jason1649/Math/blob/51e26fec33e0c3679d81088f32b0859b85b72291/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/how-many-trials.tex}{Section 7}.
+\bibitem{local} Jason Gray mathematics programme,
+\emph{Only two counts to compare},
+\href{https://github.com/Jason1649/Math/blob/1f811d6bb6bb4139a2e9a319a1256ecccde485d4/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/two-counts.tex}{Theorem 1.1 and Section 3}.
+\end{thebibliography}
+\end{document}

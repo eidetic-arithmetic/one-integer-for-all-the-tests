@@ -1,0 +1,21 @@
+\section{A common background for incompatible continuations}\label{common}
+
+An adaptive rule can move its next observation upon seeing the
+size of a previous one. To prove a lower bound it would be unsafe
+to choose arbitrarily large coefficients \emph{after} the rule
+has chosen its times. We construct one background for all the
+comparisons that might be needed.
+
+\begin{lemma}\label{tangent}
+Fix a bounded set of coefficients of polynomials $p$ of degree at
+most $D$ and an interval $[0,R]$. For every sufficiently small
+$\delta>0$ there is a common positive $m$-term signal $f_0$ of
+mass one. For each $p$ there is a positive $m$-term $f_p$ such that
+\begin{equation}\label{near}
+       (f_p-f_0)^{(j)}(0)=\delta p^{(j)}(0)\quad(0\le j\le D),
+ \qquad \norm{f_p-f_0-\delta p}_\infty=O(\delta^{1+1/D}).
+\end{equation}
+All rates are strictly positive and simple. In particular if
+$p\in\calP$ the supplied derivatives agree exactly, and $f_p$
+has mass one when $q\ge1$.
+\end{lemma}

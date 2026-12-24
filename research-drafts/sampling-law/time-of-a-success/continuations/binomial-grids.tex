@@ -1,0 +1,569 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\definecolor{sea}{HTML}{075F69}
+\definecolor{ink}{HTML}{1B345C}
+\definecolor{rust}{HTML}{A9421B}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dd}{\,d}
+\newcommand{\ep}{\varepsilon}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\title{Recovering a rare count on a binomial grid\\[4pt]
+\large The two transitions in the minimax error}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A coin has probability $iw/L$ of heads, with $i$ an unknown
+integer between zero and $L$. As $w$ decreases to zero and $L$
+increases to infinity we determine the minimax error and success
+probabilities to vanishing relative error for every sample size.
+At the sparse end, assign successive Poisson counts to intervals
+of possible intensities using reciprocal likelihoods. At the
+other end the top pair of probabilities determines the exponent
+but can miss a factor of two. We obtain the sharp multiplier as
+the norm of a weighted half-line path. Its departure from two
+is governed by the first Airy zero. We give quantitative error
+bounds, a description of the least favorable priors and a finite
+algorithm using a single split of a count atom at each step.
+\end{abstract}
+
+\section{Three scales}\label{setup}
+
+Observe $N\ge1$ independent binary trials with common success
+probability $p_i=i d$, where $d=w/L$, $0<w<1$, $L$ is a positive
+integer and $0\le i\le L$. Only $i$ is unknown. Let
+\[
+      \R=\R(w,L,N)=\min_{\widehat i}\max_i
+                 \pr_i\{\widehat i\ne i\},
+\]
+allowing randomized decisions. This problem occurs on the last
+date of the growing population record in \cite{clock}. We study it
+separately because the other dates play no part in the transition.
+Put
+\[
+       u=Nw,\qquad S=w/d^2=L^2/w,\qquad c=N/S,\qquad z=c/L .
+\]
+Thus $u$ is the greatest expected success count and $\sqrt c$
+is the spacing of consecutive means in units of $\sqrt u$.
+
+Write $D(p\Vert q)$ for relative entropy between Bernoulli laws,
+and use natural logarithms. For $p>q$ both interior put
+\begin{equation}\label{chernoff}
+ C(p,q)=-\log\min_{0\le t\le1}
+       \{p^tq^{1-t}+(1-p)^t(1-q)^{1-t}\}.
+\end{equation}
+Use $C=C(w,w-d)$ when $L\ge2$. We need the exact $C$ in the
+exponent even though $S C\to1/8$.
+
+\begin{theorem}\label{main}
+Let $w\to0$ and $L\to\infty$ in any relation.
+\begin{enumerate}
+\item If $u$ stays bounded, then
+\begin{equation}\label{sparse}
+              (L+1)(1-\R)=A(u)+o(1).
+\end{equation}
+Here $A$ is given by the successive intervals of
+Section~\ref{small}. It is continuous with $A(0)=1$.
+\item If $u\to\infty$ and $c$ stays bounded, then, with $\Phi$
+the standard normal distribution function,
+\begin{equation}\label{normal}
+                   1-\R\sim 2\Phi(\sqrt c/2)-1 .
+\end{equation}
+This includes $c\to0$, where the right side is asymptotic to
+$\sqrt{c/(2\pi)}$.
+\item If $c\to\infty$, then
+\begin{equation}\label{large}
+ \boxed{\displaystyle
+       \R=\frac{2 e^{-NC}}{\sqrt{2\pi c}}
+       \left(\Lambda(z)+O(w+1/L+1/c)\right).}
+\end{equation}
+Here $\Lambda(z)$ is the operator norm on $\ell^2(\{0,1,\ldots\})$
+of the symmetric tridiagonal matrix with zero diagonal and edge
+$j,j+1$ of weight $e^{-jz/8}$ for $j\ge0$. The implied constant
+is absolute.
+\end{enumerate}
+\end{theorem}
+
+The endpoints are $\Lambda(0)=2$ and $\Lambda(+\infty)=1$ by
+continuity. When $z$ grows, only the top pair survives. When
+$z$ is small, many nearly equal pairs share the same hypotheses.
+An interior level has two neighbors and the highest level has only
+one. It would be wrong to multiply the pair error by the number
+of nearly tied pairs.
+
+\begin{center}
+\begin{tikzpicture}[x=1.55cm,y=1cm,thick]
+\foreach \j/\t in {0/0,1/1,2/2,3/3,4/4}{
+ \fill[ink] (\j,0) circle(2.8pt);
+ \node[below=4pt] at (\j,0) {$\ifnum\j=0 L\else L-\t\fi$};}
+\foreach \j/\x/\n in {0/2.2/1,1/1.4/{e^{-z/8}},2/.95/{e^{-2z/8}},3/.65/{e^{-3z/8}}}
+ \draw[line width=\x pt,sea] (\j+.05,0)--node[above=4pt]{$\n$}(\j+.95,0);
+\draw[dashed,sea] (4.06,0)--(4.68,0);
+\end{tikzpicture}
+
+\small The edge numbers start at the high end of the grid.
+\end{center}
+
+Section~\ref{airy} shows that, for the first positive zero $a_1$
+of $\operatorname{Ai}(-a)$,
+\begin{equation}\label{airesult}
+             2-\Lambda(z)\sim a_1 (z/4)^{2/3}\quad(z\downarrow0).
+\end{equation}
+Thus the Airy term is also the first correction inside the
+parentheses in \eqref{large} whenever $z\to0$ and
+$w+1/L+1/c=o(z^{2/3})$. Keeping $C$ intact in this statement
+matters. Even a small relative error in $C$ can change the
+answer by an arbitrarily large factor.
+
+\section{Two finite calculations}
+
+The observed number of heads is sufficient since the order given
+the count has a common law. For a prior $\pi$ on the indices,
+let $P_i$ be their count laws. By finite minimax, $1-\R$ is the
+minimum over priors of
+\begin{equation}\label{bayes}
+                  \sum_y\max_i\pi_i P_i(y).
+\end{equation}
+In particular every fixed prior bounds the worst achievable
+success from above.
+
+\subsection{An exact test at a specified error}\label{greedy}
+
+Try the levels from $L$ down to zero. Give the current level
+success mass $1-e$ in its own law from the highest still unassigned
+counts, splitting an atom when necessary. If it has insufficient
+remaining mass, error $e$ cannot be achieved. Success at every
+step gives a decoder by splitting the atoms as calculated.
+
+To prove necessity, start with any feasible assignments, divisible
+into fractions of each atom. At the highest remaining level $i>0$,
+reduce its allocation to the required mass and move it to the
+right. Exchange equal $P_i$ masses, moving the lower owners to the
+left. This preserves or increases their assigned probabilities
+since $P_j/P_i$ is nonincreasing for $j<i$, including $j=0$.
+Vacancies can be moved the same way. The exchange ends in finitely
+many steps by filling the desired tail from the top. Continue on
+what remains. At each step use a quantile and tail probabilities at its
+boundary under this level and the next. All probabilities
+are rational for rational $w$ and specified rational $e$.
+
+\subsection{A path of tests}\label{path}
+
+At a fixed outcome write $b_i=\pi_i P_i(y)$. Orient the path of
+indices towards any vertex of largest mass. The smaller of the
+two endpoint masses of an edge is at most the mass at its tail.
+Conversely all pairs include the pairs with that largest vertex.
+Summing gives the two bounds on the Bayes error $E_\pi$,
+\begin{equation}\label{sandwich}
+ \sum_{i=1}^L H_{i,i-1}\ \le\ E_\pi\ \le\
+ \sum_{0\le j<i\le L} H_{ij},\qquad
+ H_{ij}=\sum_y\min\{\pi_iP_i(y),\pi_jP_j(y)\}.
+\end{equation}
+For a uniform prior the lower inequality is equality because
+the likelihood in $i$ is unimodal. Thus for any consecutive
+block of $m$ indices the uniform prior on it gives success
+\begin{equation}\label{tv}
+              \frac{1+\sum_{\text{adjacent in block}}\TV(P_i,P_{i-1})}{m}.
+\end{equation}
+The weighted bounds in \eqref{sandwich} will allow completely
+different priors at higher accuracy.
+
+\section{Assigning counts to intervals}\label{small}
+
+For $u>0$ put $f_y(t)=e^{-ut}(ut)^y/y!$ on $0\le t\le1$.
+For an integer $J\ge0$ choose $A_J>0$ and endpoints
+$0=t_0<t_1<\cdots<t_{J+1}=1$ such that
+\begin{equation}\label{cut}
+           \int_{t_y}^{t_{y+1}}\frac{A_J}{f_y(t)}\dd t=1
+                            \qquad (0\le y\le J).
+\end{equation}
+Solve in increasing order, allowing endpoints above one while
+searching for $A_J$. Each new endpoint depends continuously and
+strictly decreasingly on the trial value of $A_J$. Indeed increasing
+the integrand and starting farther left both decrease the right end.
+The first endpoint is $\log(1+u/A_J)/u$. For $A_J\to\infty$
+each length is at most $1/A_J$. For $A_J\to0$ even the first
+endpoint tends to infinity. The solution is unique.
+
+Define $A(u)=\lim_{J\to\infty} A_J(u)$. Adding a count increases
+$A_J$, and
+\[
+     A_J=\sum_{y=0}^J A_J(t_{y+1}-t_y)
+                 \le\sum_{y=0}^J\sup_{[0,1]} f_y\le e^u .
+\]
+Set $A_J(0)=A(0)=1$. The first cut alone gives
+$A_0(u)=u/(e^u-1)$. These bounds also give continuity at zero.
+
+\begin{proof}[Proof of \eqref{sparse}]
+It suffices to take $u\to u_0$ finite and use the intervals at
+$u_0$. First suppose $u_0>0$. Uniformly in $t$ the binomial
+probabilities of any fixed count $y$ at parameter $tw$ tend to
+$f_y(t)$ evaluated with $u_0$. This follows from the binomial
+formula, since $N\to\infty$.
+
+Given count $y\le J$, draw a point in its interval with density
+$A_J/f_y(t)$. Divide $[0,1]$ into $L+1$ consecutive equal cells.
+Return $i$ on cell $i$, starting at zero. Every point there is
+within $1/(L+1)$ of $i/L$. On its assigned closed interval
+$f_y$ is bounded below by a positive constant, including $y=0$.
+For each $i$, multiplying the decision density by the probability
+of the count under $i$ therefore gives $A_J+o(1)$ throughout
+its cell, apart from endpoints. This yields success at least
+$(A_J-o(1))/(L+1)$ uniformly.
+
+For the converse choose positive $b_y$ such that the functions
+$b_y/f_y$ on successive intervals join continuously. Scale their
+union $g$ to have integral one. The ratio $f_{y+1}/f_y$ is
+increasing, so
+\begin{equation}\label{envelope}
+            g(t)=\min_{y\le J} b_y/f_y(t),\qquad
+            \sum_{y\le J} b_y=A_J .
+\end{equation}
+At zero a positive numerator over zero means infinity.
+The sum follows by \eqref{cut}. Give level $i$ prior proportional
+to $g(i/L)$. By Riemann summation and \eqref{envelope}, the
+contribution of counts through $J$ to \eqref{bayes}, multiplied by
+$L+1$, is at most $A_J+o(1)$. For the rest use
+$\sup g\le b_0 e^{u_0}\le e^{2u_0}$ and
+$P_i(y)\le u^y/y!$. Thus the upper limit is at most
+\[
+             A_J+ e^{2u_0}\sum_{y>J} u_0^y/y! .
+\]
+Let $J$ increase. This proves the formula along the sequence
+with limit $A(u_0)$. It also bounds $A(u_0)-A_J(u_0)$ by the
+displayed tail, uniformly on compact intervals. Continuity of
+the cuts gives continuity of $A$. When $u_0=0$ use uniform
+guessing below and the uniform prior with
+$\sum_y\sup_i P_i(y)\le e^u$ above.
+\end{proof}
+
+\section{Resolving the lattice}\label{central}
+
+\begin{proof}[Proof of \eqref{normal}]
+Pass to a subsequence on which $c$ has a limit. For a lower
+bound on success add an independent uniform variable on
+$[-1/2,1/2]$ to the observed count and round to the closest
+legal mean. The spacing is $\Delta=u/L=\sqrt{uc}$.
+For a sequence of true levels put $\mu=Np_i$.
+
+If $\mu\to\infty$, the standard deviation is asymptotic to
+$\sqrt\mu$ uniformly since $w\to0$. When $\Delta/\sqrt\mu$
+has positive limit, possibly infinity, the binomial normal
+limit gives at least the asserted success, since
+$\mu\le u$. At limit zero every atom meeting the interval of
+length $\Delta$ centered at $\mu$ has probability asymptotic
+to $1/\sqrt{2\pi\mu}$ by Stirling's formula. The uniform
+addition uses a total length exactly $\Delta$ inside this
+interval, so success is at least $(1-o(1))\sqrt{c/(2\pi)}$
+even for $\Delta<1$.
+
+If $\mu$ stays bounded, success is at least a positive constant
+times $\min(1,\Delta)$, with constant depending on the bound.
+Indeed the nearest nonnegative integer to $\mu$ has probability
+bounded below, by the Poisson limit and compactness, and its
+unit cell covers at least half this length. When $\Delta$ grows
+unboundedly success tends to one by Chebyshev's inequality.
+For bounded $\Delta$ use $u\to\infty$ and
+$\Delta/\sqrt c=\sqrt u$. Passing to subsequences as needed gives
+the desired uniform lower bound.
+
+For the reverse take the last $m$ levels with $m/L\to0$,
+$m\to\infty$ and $m\sqrt c\to\infty$. This is possible since
+$L\sqrt c=\sqrt u\to\infty$.
+If $c$ has positive limit, monotonicity of the likelihood ratio
+makes the variation distance in \eqref{tv} the largest difference
+of two distribution functions. The binomial normal limit,
+uniform in the threshold, gives $2\Phi(\sqrt c/2)-1+o(1)$
+by maximizing the difference of two normal distribution functions
+with the same variance.
+
+If $c\to0$, differentiate the binomial distribution function
+at any integer $k$. Its derivative in $p$ is
+$-N\pr\{\Bin(N-1,p)=k\}$. On the parameter range of these levels
+the largest such mass is $(1+o(1))/\sqrt{2\pi u}$ by Stirling.
+The variation is therefore at most
+$(1+o(1))\Delta/\sqrt{2\pi u}$. Use \eqref{tv} in both cases.
+\end{proof}
+
+In particular $A(u)\sim\sqrt{u/(2\pi)}$ at infinity.
+For any diverging sequence $u$ first take the other parameters
+so far out at each fixed $u$ that \eqref{sparse} has error $o(1)$
+and $c\to0$. Then apply \eqref{normal} to the same sequence.
+
+\section{The multiplier at small error}\label{tails}
+
+Write $p=p_i$, $q=p_{i-1}$, $y=i/L$ and $C_i=C(p,q)$.
+We first work on $1/3\le y\le1$, for sufficiently large $L$
+and small $w$. Constants in this section are absolute. Let $t$
+minimize the expression in \eqref{chernoff}. Normalizing the two
+terms gives a Bernoulli law of mean $v$. Its expected log
+likelihood ratio is zero by differentiation, so
+\begin{equation}\label{tilt}
+ a=\log(p/q),\quad b=\log((1-q)/(1-p)),\quad
+ h=a+b,\quad v=b/h,\quad D(v\Vert p)=D(v\Vert q)=C_i.
+\end{equation}
+
+\begin{lemma}\label{smooth}
+Uniformly on this range,
+\begin{align}
+ t&=1/2+O(1/L),&
+ v&=p-d/2+O(d/L),&
+ h\sqrt{Nv(1-v)}&=\sqrt{c/y}\,(1+O(w+1/L)).\label{spacing}\\
+ S C_i&=f(y),&
+ f(y)&=1/(8y)+O(w+1/L),&
+ f'(y)&=-1/(8y^2)+O(w+1/L).\label{smoothC}
+\end{align}
+The derivative uses the smooth extension in $y$.
+\end{lemma}
+\begin{proof}
+Put $l=1/L$. The terms to minimize have sum
+\[
+    yw(1-l/y)^{1-t}
+          +(1-yw)(1+wl/(1-yw))^{1-t}.
+\]
+Subtract this sum from one and divide by $wl^2=1/S$.
+The result is $t(1-t)/(2y(1-yw))+O(l)$ by Taylor expansion,
+also after one derivative in $y$ and up to two in $t$. The
+maximizer is interior with $t=1/2+O(l)$, uniquely and smoothly
+by strict curvature. Taking the negative logarithm gives
+\eqref{smoothC}. Expanding $a,b$ to second order in $l$ gives
+$v$ as stated, and $h=d/(p(1-p))(1+O(l))$.
+\end{proof}
+
+We record the atom estimate needed for a relative, rather than
+additive, error. For $Y\sim\Bin(M,v)$ with $\sigma^2=Mv(1-v)$
+large, at every integer $k$,
+\begin{equation}\label{atom}
+ 1-O\left(\frac{1+(k-Mv)^2}{\sigma^2}\right)
+ \ \le\ \sqrt{2\pi}\,\sigma\pr\{Y=k\}
+ \ \le\ 1+O(1/\sigma^2).
+\end{equation}
+Use Stirling with remainder at a mode within one of $Mv$. This
+also gives the upper bound everywhere. Out to distance $\sigma$
+from the mean the ratio of each next mass away from the mode
+to the preceding one is at least
+$1-O((1+|k-Mv|)/\sigma^2)$, by the consecutive binomial ratio.
+Multiply these inequalities using $\prod(1-b_j)\ge1-\sum b_j$
+for $0\le b_j\le1$. Farther away the lower bound is vacuous.
+
+\begin{lemma}\label{pair}
+With $A=\pi_i$, $B=\pi_{i-1}$ and $y\ge1/3$, as $c\to\infty$,
+\begin{equation}\label{pairlaw}
+ H_{i,i-1}
+ =\frac{4 e^{-N C_i}}{\sqrt{2\pi c}}\!
+  \left(\sqrt{y A B}+O\left((A+B)(w+1/L+1/c)\right)\right).
+\end{equation}
+This holds uniformly over priors, including vanishing weights.
+\end{lemma}
+\begin{proof}
+When $AB=0$ the claim is immediate. Otherwise put $x=\log(A/B)$.
+Under the product of the Bernoulli laws of mean $v$ the log
+likelihood ratio is $h(Y-Nv)$ with $Y\sim\Bin(N,v)$. Changing
+measure in the minimum gives
+\begin{equation}\label{tent}
+ H_{i,i-1}=A^tB^{1-t}e^{-NC_i}
+ \E_v\,g_t(x+h(Y-Nv)),\qquad
+ g_t(s)=\min(e^{(1-t)s},e^{-ts}).
+\end{equation}
+Here $1/3<t<2/3$ for large $L$. Over the full lattice of spacing
+$h$ and any translate,
+\[
+  h\sum_s g_t(s)=\frac1{t(1-t)}+O(h),\qquad
+  h\sum_s s^2g_t(s)=O(1).
+\]
+Each follows by comparing with the integral, with error at most
+$h$ times total variation. Apply \eqref{atom} on this lattice,
+including zero masses outside the support. With $\sigma^2=Nv(1-v)$,
+\[
+ \sqrt{2\pi}\sigma h\,\E_v g_t(x+h(Y-Nv))
+  =4+O\left(1/L+\frac{1+x^2}{c}\right)
+\]
+by \eqref{spacing}. Indeed $(Y-Nv)^2=(s-x)^2/h^2$.
+Finally $A^tB^{1-t}(1+x^2)\lesssim A+B$ on the indicated
+$t$ interval. By the mean value theorem
+$A^tB^{1-t}=\sqrt{AB}+O((A+B)/L)$. This proves \eqref{pairlaw}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{large}]
+For any two levels $i>j$, taking the geometric mean in place
+of the minimum and using the square-root difference in the
+success coordinate gives
+\begin{equation}\label{far}
+ H_{ij}\le\sqrt{\pi_i\pi_j}
+ \exp\left(-\frac{N(p_i-p_j)^2}{8p_i}\right)
+ =\sqrt{\pi_i\pi_j}\exp\left(-\frac{c(i-j)^2}{8(i/L)}\right).
+\end{equation}
+For any fixed gap the sum of the prefactors is at most one
+by Cauchy--Schwarz. Nonadjacent pairs and adjacent pairs below
+$y=1/3$ therefore contribute $O(e^{-3c/8})$ in total for $c\ge1$.
+This is negligible in \eqref{large} by \eqref{smoothC}.
+
+For each remaining pair let $j=L-i$. We have uniformly
+\begin{equation}\label{replace}
+ \sqrt y\,e^{-N(C_i-C)}=e^{-jz/8}+O(w+1/L+1/c).
+\end{equation}
+Indeed $f(y)-f(1)$ is bounded below by a positive constant
+times $1-y$, and differs from $(1-y)/8$ by
+$O((1-y)(w+1/L+1-y))$. Apply the mean value theorem to the
+exponentials. The factor $e^{-\kappa c(1-y)}$ absorbs all
+powers of $c(1-y)$ for some absolute $\kappa>0$. The omitted
+edge weights beyond this range are exponentially small in $c$.
+
+Combining \eqref{sandwich}, \eqref{pairlaw} and \eqref{replace},
+write $b_j=\sqrt{\pi_{L-j}}$ and extend by zero past $L$. Then
+\begin{equation}\label{rayleigh}
+ \frac{E_\pi\sqrt{2\pi c}}{2e^{-NC}}
+   =2\sum_{j\ge0} e^{-jz/8} b_j b_{j+1}
+                         +O(w+1/L+1/c).
+\end{equation}
+In particular the error is uniform, since each level's prior
+weight is charged at most twice. The largest quadratic form over
+nonnegative unit vectors equals the norm, by taking absolute
+values. Truncating the path after vertex $L$ costs at most
+$2e^{-Lz/8}=2e^{-c/8}$ in norm by the row sum bound.
+Maximize over priors.
+\end{proof}
+
+\begin{corollary}\label{priors}
+If $z$ converges to $z_0\in(0,\infty)$, every sequence of
+asymptotically least favorable priors, meaning
+$E_\pi/\R\to1$, converges in total variation from the high
+end to the squared positive unit eigenvector of the path at
+$z_0$. If $z\to\infty$, it converges to the uniform law on
+the last two levels. At $z\to0$, $c\to\infty$, its mass in
+any fixed number of top levels tends to zero.
+\end{corollary}
+\begin{proof}
+For positive $z_0$, allowing also infinity, the operators
+converge in norm by uniform control of the tail. They have
+compact limit. Its largest eigenvalue is simple since the
+recurrence determines the eigenvector from its first coordinate
+for finite $z_0$, and only one edge survives at infinity.
+A maximizing vector can be taken nonnegative and is strictly
+positive for finite $z_0$ by the recurrence. The spectral gap
+and \eqref{rayleigh} give convergence in $\ell^2$ of the
+square roots, which implies the claim. At zero the norm tends
+to two by testing arbitrarily long fixed intervals. Thus
+$2\sum b_j b_{j+1}\to2$, forcing $b_0^2+\sum(b_j-b_{j+1})^2\to0$.
+\end{proof}
+
+\section{From a discrete path to the Airy equation}\label{airy}
+
+Here is a direct proof of the two endpoint expansions. As $z\to\infty$
+write $r=e^{-z/8}$. Removing the first vertex leaves $r$ times
+the same operator. For the eigenvalue $\lambda=\Lambda(z)$ use
+the first row and invert on the remaining vertices. If $T$ is
+the full operator and $e_0$ the initial unit vector,
+\[
+ \lambda=\langle e_0,(\lambda I-rT)^{-1}e_0\rangle
+      =\lambda^{-1}+r^2\lambda^{-3}+O(r^4).
+\]
+Indeed the first edge has weight one, odd walks do not return,
+and $\lambda\ge1$, $\|T\|\le2$. Consequently
+$\Lambda(z)=1+\tfrac12 e^{-z/4}+O(e^{-z/2})$.
+
+For the other endpoint let $\delta=(z/4)^{1/3}$,
+$r_j=e^{-j\delta^3/2}$, $r_{-1}=0$. For any real unit vector
+$b$ the loss from two is
+\begin{equation}\label{energy}
+  2-2\sum_{j\ge0} r_j b_j b_{j+1}
+    =\sum_{j\ge0}r_j(b_{j+1}-b_j)^2+
+           \sum_{j\ge0}(2-r_{j-1}-r_j)b_j^2 .
+\end{equation}
+We show that the least loss divided by $\delta^2$ tends to
+\begin{equation}\label{variational}
+ \min\left\{\int_0^\infty (|v'|^2+x|v|^2)\dd x:
+   v\in H^1_0(0,\infty),\quad \|v\|_2=1\right\}.
+\end{equation}
+For $j\ge1$ the potential $(2-r_{j-1}-r_j)/\delta^2$ is
+$j\delta+o(1)$ uniformly over bounded $j\delta$, and is
+bounded below by an absolute positive constant times
+$\min(j\delta,\delta^{-2})$ everywhere. At $j=0$ it is
+$\delta^{-2}$. Sampling a smooth compactly supported test
+function as $\sqrt{\delta}\,v(j\delta)$ and normalizing gives
+the upper limit by Riemann sums. The tests may be supported
+away from zero, by cutoff and approximation in the energy norm.
+
+Conversely take a sequence with bounded scaled loss. The step
+functions equal to $b_j/\sqrt{\delta}$ on
+$[j\delta,(j+1)\delta)$ have norm one and squared mass
+$O(1/R)$ past $R$ as $\delta\to0$ for fixed $R\ge1$.
+Interpolate instead linearly between their left endpoint
+values. On bounded intervals the derivative has bounded
+$L^2$ norm by the first sum and $r_j\to1$ there uniformly.
+The interpolant differs in local $L^2$ from the step function
+by $O_R(\delta)$, and its value at zero is $O(\sqrt\delta)$.
+Compactness and the tail bound now give a limiting function of
+norm one and zero trace. Lower semicontinuity on each bounded
+interval and then monotone convergence give the lower limit.
+
+The minimum in \eqref{variational} exists by the same compactness
+argument. A minimizer can be taken nonnegative, and the equation
+$-v''+xv=a v$ forces strict positivity in the interior by uniqueness.
+The square integrable solution is proportional to
+$\operatorname{Ai}(x-a)$. Its zero at zero and absence of any
+later zero give $a=a_1=2.3381\ldots$. This proves \eqref{airesult}.
+The same argument gives the limiting shape of the positive
+maximizing vectors as the path approaches its unweighted limit.
+In the range $w+1/L+1/c=o(z^{2/3})$ this applies to the square
+roots of the exact least favorable priors by \eqref{rayleigh}.
+
+\clearpage
+\section{The calculation that separated the scales}\label{numbers}
+
+The companion \texttt{risk\_check.py} uses Section~\ref{greedy}.
+An independent linear program for \eqref{bayes} on the full
+count space gives agreement within $10^{-7}$ in 75 small tests.
+For larger tests take $w=1/(2L)$. Here are the observed
+multipliers $\R\sqrt{2\pi c}\,e^{NC}/2$ and the prediction.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$z$&$L=10$&40&160&320&$\Lambda(z)$\\\midrule
+0.5 &0.98684 &1.35181 &1.53948 &1.58205 &1.63026\\
+1   &1.03898 &1.32456 &1.44422 &1.46835 &1.49417\\
+4   &0.99088 &1.12836 &1.17139 &1.17904 &1.18684\\
+10  &0.93748 &1.01168 &1.03306 &1.03675 &1.04048\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last entry in the fourth experimental column represents
+$209{,}715{,}200{,}000$ trials. It uses distribution functions,
+without simulation. The path calculation discards edges of
+weight at most $e^{-30}$. The corresponding norm error is
+at most $2e^{-30}$ before floating point error.
+
+At the sparse end with $w=1/1024$ the same test gives
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+ $u$ & $(L+1)(1-\R)$ at $L=50$ & at $L=200$ & $A(u)$\\ \midrule
+ 0.125 &1.058090&1.057354&1.057052\\
+ 1 &1.331760&1.327185&1.325489\\
+ 4 &1.855098&1.842374&1.837765\\
+ 12&2.608122&2.585201&2.576720\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column uses quadrature in \eqref{cut}. These are
+numerical checks. Neither table enters the proof.
+
+\begin{thebibliography}{9}
+\bibitem{clock} Jason Gray mathematics programme,
+\emph{What should a success say about its time?}
+\href{https://github.com/Jason1649/Math/blob/f22db3b24bb4dfc9864ac26aa8a375fcbf0c32cb/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/time-of-a-success.tex\#L625-L732}{Section 5}, 24 December 2026.
+\end{thebibliography}
+\end{document}

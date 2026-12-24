@@ -1,0 +1,12 @@
+Public path	Source kind	Math revision	Math source path	Original full-source Git blob
+one-cut.tex	exact	e82b5816799e611d24a616a2018163e4116a6809	research/reading-a-path/one-cut.tex	c0f650b270d3c8b1051b5f17f3b49a83f814b0c5
+one-cut.pdf	exact	e82b5816799e611d24a616a2018163e4116a6809	research/reading-a-path/one-cut.pdf	b0ce4b885a2210e3e52e08d7703324298207b3cb
+where-to-read.tex	exact	e82b5816799e611d24a616a2018163e4116a6809	research/reading-a-path/where-to-read.tex	4d717f6e3d6194b0c9d2dabbda95217c7fee6ac2
+where-to-read.pdf	exact	e82b5816799e611d24a616a2018163e4116a6809	research/reading-a-path/where-to-read.pdf	52162a3037b4b47651c310e54f2023987ef8bac7
+cuts.py	exact	e82b5816799e611d24a616a2018163e4116a6809	research/reading-a-path/cuts.py	88f55d8d622e65be4ec446623635e26b7da585ad
+cut_check.py	exact	e82b5816799e611d24a616a2018163e4116a6809	research/reading-a-path/cut_check.py	c12b7cd573955e2f5c12074bcbd05f4d7b8841eb
+read_path.py	exact	e82b5816799e611d24a616a2018163e4116a6809	research/reading-a-path/read_path.py	d6fbc4a9c88d90be5081ee88cdc0415e3be3a9c1
+check.py	exact	e82b5816799e611d24a616a2018163e4116a6809	research/reading-a-path/check.py	b5ffb4439f5e3c88602d4b4ed801720f3227009b
+explore.py	exact	e82b5816799e611d24a616a2018163e4116a6809	research/reading-a-path/explore.py	e685a9aa56bb027c2ce2f4913d44ef566884acd4
+paired.py	exact	e82b5816799e611d24a616a2018163e4116a6809	research/reading-a-path/paired.py	e0a79d2832152cf1752d36a23b55cee2bfe9bf87
+dependencies/common-background.tex.txt	exact excerpt lines 207–227	a23023a222ddc070ef3aa299b76883722b9f0f35	research/arithmetic-clocks/movable-samples.tex	4ae267d835d4762b54165b3648a85610b9680765

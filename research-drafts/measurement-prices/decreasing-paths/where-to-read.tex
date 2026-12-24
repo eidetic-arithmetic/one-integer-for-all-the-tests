@@ -1,0 +1,611 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\definecolor{sea}{HTML}{075F69}
+\definecolor{ink}{HTML}{1B345C}
+\definecolor{rust}{HTML}{A9421B}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dd}{\,d}
+\newcommand{\ep}{\varepsilon}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\op}{\lambda}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\bits}{\operatorname{bits}}
+\title{Where to read a decreasing path\\[4pt]
+\large A sharp separation between one and two rounds}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How well can the norm of an unknown weighted path be recovered
+by reading $n$ edge weights? The weights decrease from one
+to a nonnegative limit. Reading in order gives worst error of
+order $n^{-2}$. Choosing positions in advance gives $n^{-3}$,
+even with randomization. A deterministic reader with arbitrary
+feedback has the same order. With randomness a second batch of
+locations chosen from the first replies achieves $n^{-7/2}$,
+optimal even with unrestricted feedback. The gain persists up
+to the sharp confidence cost. The upper bound combines deletion
+of a vertex with cancellation against the leading eigenvectors
+of two different paths. Different inputs force the lower bounds
+for the two information restrictions.
+\end{abstract}
+
+\section{The four prices}\label{answers}
+
+Let $A(a)$ act on $\ell^2(\{0,1,\ldots\})$ by its symmetric
+matrix, zero except on the edges $j,j+1$ where it has entries
+\[
+                       1=a_0\ge a_1\ge\cdots\ge0 .
+\]
+The target is $\lambda(a)=\norm{A(a)}$, always in $[1,2]$.
+One reading gives one exact $a_j$ of our choice. We know
+$a_0$. A batch is chosen before any of its answers are seen.
+We count only readings, with a hard cap on every history.
+An input is fixed independently of a randomized reader's
+private choices.
+
+For an estimate $X$ use the worst $L^p$ error
+$\sup_a(\E|X-\lambda(a)|^p)^{1/p}$, $1\le p<\infty$.
+The worst error at failure allowance $\delta$ is the least
+$e$ with $\sup_a\pr\{|X-\lambda(a)|>e\}\le\delta$.
+For deterministic readers use absolute error.
+
+\begin{theorem}\label{main}
+With $n$ readings, the optimal errors have the following orders.
+All constants are absolute, uniformly for $1\le p<\infty$
+and $0<\delta\le1/4$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Information &$L^p$ error&Error at allowance $\delta$\\ \midrule
+First $n$ unknown entries &$n^{-2}$&$n^{-2}$\\
+One batch, randomness allowed &$n^{-3}$&$n^{-3}$\\
+Any batches, deterministic &$n^{-3}$&$n^{-3}$\\
+Two or more, randomness allowed
+ &$n^{-7/2}\sqrt{\min(p,n)}$
+ &$n^{-7/2}\sqrt{\min(\log(1/\delta),n)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A single two-batch rule works for all the last row's objectives.
+It also has error $O(n^{-3})$ for every realization of its
+randomness. The last lower bound allows a new choice after
+every reading.
+\end{theorem}
+
+The original path arose in a sharp probability of error
+\cite{counts}. Its weights are given by a formula. Here
+monotonicity and the first value are the only promises.
+This distinction is essential for a lower bound. We ask
+for an answer from the information in hand. A reader who
+already knows the input can need far fewer observations.
+
+The two examples below explain the difference between one
+batch and two. In the first a reader is trying to locate
+one hidden cut. In the second, many small changes survive
+a long history of exact observations.
+
+\begin{center}
+\begin{tikzpicture}[x=.35cm,y=.42cm,thick]
+\begin{scope}
+ \draw[black!30] (0,0)--(12,0);
+ \draw[sea] (0,3)--(6,3)--(6,0)--(12,0);
+ \draw[dashed,rust] (5,3)--(8,3)--(8,0)--(11,0);
+ \foreach \j/\y in {0/3,2/3,5/3,9/0,12/0}
+    \fill[ink] (\j,\y) circle(2pt);
+ \node[below=5pt] at (6,0) {\small One unknown cut};
+\end{scope}
+\begin{scope}[xshift=6cm]
+ \foreach \j in {0,2,...,10}{
+  \draw[sea] (\j,{3-\j/4})--(\j+1,{3-\j/4})--(\j+1,{2.5-\j/4})--(\j+2,{2.5-\j/4});
+  \draw[dashed,rust] (\j,{3-\j/4})--(\j+.3,{3-\j/4})--(\j+.3,{2.5-\j/4})--(\j+1,{2.5-\j/4});}
+ \foreach \j in {0,2,...,12}\fill[ink] (\j,{3-\j/4}) circle(2pt);
+ \node[below=5pt] at (6,0) {\small Many unresolved drops};
+\end{scope}
+\end{tikzpicture}
+
+\small Dots indicate identical replies on the two completions.
+\end{center}
+
+\section{A vertex that can be spared}\label{vertex}
+
+For a path of finitely many nonzero edges, take the nonnegative
+unit leading eigenvector $u$ on the initial component, extended
+by zeros. Write $\lambda$ for its eigenvalue. The supremum
+of the quadratic form is the norm, by taking absolute values.
+For infinite paths finite initial norms increase to the norm
+by density. All deterministic estimates below pass by that
+limit.
+
+The eigenvector is unimodal. Indeed, putting
+$p_j=a_j(u_{j+1}-u_j)$, the eigenvalue equation gives
+\begin{equation}\label{flux}
+       p_j-p_{j-1}=(\lambda-a_{j-1}-a_j)u_j,\qquad j\ge1 .
+\end{equation}
+The factor in parentheses is nondecreasing, and the flux
+ends at zero. Thus an increasing portion can only precede a
+decreasing portion of the vector. Also
+\begin{equation}\label{local}
+           \lambda\ge 2a_j\cos(\pi/(j+3))
+\end{equation}
+by the first $j+1$ edges and the first sine vector on their
+$j+2$ vertices.
+
+\begin{lemma}[Delay]\label{delay}
+Repeat $a_R$ once, shifting all entries to its right one
+place further right. For $R\ge1$ the norm increases by at
+most $C R^{-3}$. This order is sharp.
+\end{lemma}
+\begin{proof}
+Call the enlarged sequence $b$, its leading eigenvalue
+$\lambda$ and its unit vector $u$. We may take $R$ large.
+There is an index $R/2\le k\le R$ with
+\begin{equation}\label{quiet}
+      u_k+u_{k+1}=O(R^{-1/2}),\qquad
+                   |u_{k+1}-u_k|=O(R^{-3/2}).
+\end{equation}
+Indeed at most $R/16$ entries exceed $4/\sqrt R$. Among
+the remaining neighboring pairs the sum of absolute changes
+is at most $8/\sqrt R$ by unimodality. Average over the
+remaining pairs in the indicated interval.
+
+Delete vertex $k$ from this vector. On the shorter path every
+remaining edge has at least its old weight, and the new bridge
+has weight $b_{k-1}$. Thus $\lambda$ times the new squared
+norm minus the new quadratic form is at most
+\begin{align*}
+  \lambda u_k^2-2 b_{k-1}u_{k-1}u_{k+1}
+   &=\lambda(u_k-u_{k+1})^2+(2b_k-\lambda)u_{k+1}^2\\
+   &\le O(R^{-3})
+\end{align*}
+by the equation at $k$, \eqref{quiet} and \eqref{local}.
+Divide by $1-u_k^2$. Nonnegativity of the change follows
+coordinatewise. A string of $R+1$ unit edges followed by
+zeros gives increase
+$2\cos(\pi/(R+4))-2\cos(\pi/(R+3))\sim2\pi^2/R^3$.
+\end{proof}
+
+In particular, changing arbitrarily many unknown weights
+between observed endpoints at spacing at most $D$ in $[R,2R]$
+costs $O(D/R^3)$ \emph{in total}. Hold all other entries
+unchanged. Any two nonincreasing fillings lie between the
+one putting every change as early as possible and the one
+putting it as late as possible. The latter is bounded above
+coordinatewise by delaying the former at $R$ by $D$ places.
+This argument also handles a selected subset of the intervals,
+with the same other weights for both paths.
+
+\section{One fixed batch}\label{fixed}
+
+After $h$ known initial edges, including $a_0$, the exact
+worst absolute error is $1-\cos(\pi/(h+2))$
+\cite[Theorem 2.1]{counts}. To recall the upper bound, multiply
+a test vector by all translates of the positive unit sine
+vector on $h+1$ sites. The squared norms sum to the old squared
+norm. The quadratic forms sum to the old form times
+$\cos(\pi/(h+2))$. Every localized form has norm at most the
+first window's norm by monotonicity. Hence the first window
+norm is at least $\lambda\cos(\pi/(h+2))$. The two continuations
+of an all-ones prefix by zeros or ones attain the worst width.
+They also give the stated order for randomized estimates on
+this same prefix.
+
+Take a power of two $m\ge2$. Our algorithms use $O(m)$
+readings, so $m$ may be chosen comparable to $n$. Read all
+edges through index $m$, then the endpoints of the following
+intervals. Put $J=\lceil(3/4)\log_2 m\rceil$. For $0\le b<J$,
+partition the range $[R,2R]$ using
+\begin{equation}\label{scales}
+       R=2^b m,\qquad k=2^{-b}m,\qquad D=4^b=R/k
+\end{equation}
+into $k$ equal intervals of length $D$. All indices are
+integers. There are fewer than $3m$ paid readings. Discard
+the tail past $P=2^J m$ at cost $O(P^{-2})=O(m^{-7/2})$
+by the initial-window bound.
+
+Fill the gaps monotonically, for example holding the left
+value constant until the next reading. The error, including
+the unseen tail, is at most
+\begin{equation}\label{coarse}
+     O(m^{-7/2})+O\left(\sum_{b<J}D/R^3\right)=O(m^{-3})
+\end{equation}
+by Lemma~\ref{delay}. This bound holds for every monotone
+filling consistent with these observations.
+
+Conversely in any one randomized batch of at most $n$ readings
+some $j$ from $n$ to $5n-1$ has probability at most $1/4$
+of being queried. Compare the strings of $j$ and $j+1$ unit
+edges followed by zeros. They differ only there, and the
+norms differ by at least a constant times $n^{-3}$. Couple
+the reader's coins. With probability at least $3/4$ it must
+give the same answer. On at least one input a miss of at
+least half the gap occurs with probability at least $3/8$.
+This proves the one-batch lower bound, including the confidence
+statement.
+
+\section{Where a random sum can help}\label{importance}
+
+Randomizing the representative of each small group of edges
+can make the sum of the errors small. But the norm is nonlinear
+and the eigenvector used to evaluate the error can itself depend
+on every random choice. We need estimates holding for \emph{all}
+monotone completions at once.
+
+\begin{lemma}\label{decay}
+On a finite nonincreasing path as in Section~\ref{vertex},
+for $j$ large,
+\begin{equation}\label{global}
+        |p_{j-1}|\le C j^{-3/2},\qquad u_j\le C j^{-1/2}.
+\end{equation}
+Fix $R$ and $j\ge R$. If $a_R-a_j\ge d\ge 16/R^2$,
+then for $l\ge0$
+\begin{equation}\label{depth}
+      u_{j+l}\le C R^{-3/2}d^{-1/2} e^{-c l\sqrt d}
+\end{equation}
+with absolute $c>0$.
+\end{lemma}
+\begin{proof}
+If $p_{j-1}>0$, then $p_i\ge p_{j-1}$ for $0\le i<j$,
+by \eqref{flux} and the zero terminal flux. Thus
+$u_i\ge i p_{j-1}$ for $i\le j$, giving the bound by
+normalization. If $p_{j-1}<0$, find a pair as in \eqref{quiet}
+between $j/2$ and $j-1$. Starting there the total further
+decrease in flux before $j$ is at most
+$Cj^{-2}\sum_{j/2\le i\le j}u_i=O(j^{-3/2})$
+by \eqref{local} and \eqref{flux}. This proves the first
+estimate. Every positive increment of $u$ in the same range
+has edge weight at least $\lambda/2\ge1/2$, since after an
+edge of smaller weight the flux is nondecreasing to zero.
+Sum the positive increments from the small pair to get the
+second estimate.
+
+For \eqref{depth}, \eqref{local} gives
+$\lambda/2\ge a_R-\pi^2/(2R^2)$ and hence
+$\lambda/2-a_j\ge d/2$. Put
+\[
+       F=\lambda/2+\sqrt{(\lambda/2)^2-a_j^2}.
+\]
+Starting from the right endpoint of the positive component,
+back substitution gives $u_{i+1}/u_i\le a_i/F$ for all
+$i\ge j$ before the last positive vertex. Indeed the next
+denominator $\lambda-a_{i+1}u_{i+2}/u_{i+1}$ is at least
+$\lambda-a_j^2/F=F$. Zero tails are immediate. Therefore
+\[
+       a_{j-1}u_{j-1}\ge F u_j,\qquad
+       F-a_{j-1}\ge c'\sqrt d
+\]
+for large $R$, using $a_{j-1}\le\lambda/2+O(R^{-2})$
+by \eqref{local}. Apply \eqref{global} to $-p_{j-1}$.
+Now $a_j/F\le1-c''\sqrt d$, which proves the decay.
+\end{proof}
+
+For two finite paths with weights differing by $e_j$, use
+both variational inequalities, testing each of the two unit
+leading vectors in the other matrix. The absolute difference
+of norms is bounded by the larger of the two values
+\begin{equation}\label{sum}
+                    2\left|\sum_j e_j u_j u_{j+1}\right|.
+\end{equation}
+On any consecutive interval $I$ the products $u_j u_{j+1}$
+are unimodal. Summation by parts thus bounds its contribution
+by
+\begin{equation}\label{parts}
+    6\max_{j\in I}u_j u_{j+1}
+          \max_{t\in I}\left|\sum_{j\in I,\, j\le t}e_j\right|.
+\end{equation}
+No independence between vector and errors is needed.
+
+\section{One more batch}\label{adaptive}
+
+Retain the first batch of Section~\ref{fixed}. In each
+range \eqref{scales} measure drops from the known $a_R$,
+placing a value in the first band $q\ge0$ with
+\begin{equation}\label{band}
+      a_R-a_j\le d_q,\qquad d_q=16\cdot2^q/R^2 .
+\end{equation}
+At most $Q=2\bits(R)+1$ bands occur, where $\bits$ counts
+binary digits. The band indices are nondecreasing.
+
+\paragraph{Intervals crossing a band boundary.}
+There are at most $Q$ of these, detected from their endpoints.
+Subdivide each into $\min(D,\lceil\sqrt k\rceil)$ nearly
+equal integer pieces. Read the left edge of each piece
+and fill by that value until the next endpoint.
+If every position is read there is no error. Otherwise
+the maximum gap is at most $2D/\sqrt k$, so all these changes
+together cost
+\begin{equation}\label{jump}
+                      O(D/(R^3\sqrt k))
+\end{equation}
+by Lemma~\ref{delay}. Compare first with a path making only
+these changes, to separate this deterministic cost.
+
+\paragraph{Intervals with both endpoints in band $q$.}
+Write $v$ for the difference of the two endpoint values.
+Choose
+\begin{equation}\label{bandsplit}
+ W_q=\lfloor k/2^{\lfloor q/8\rfloor}\rfloor
+                   +\lceil\sqrt k\rceil Q,\qquad
+ l=\min\{D,1+\lfloor vW_q/d_q\rfloor\}.
+\end{equation}
+Subdivide into $l$ nearly equal integer pieces, left closed
+and right open. Remove the already known first position of
+the interval. In every remaining nonempty piece choose one
+independent uniform index. Copy its weight onto the piece.
+An interval of zero variation needs no reading.
+The result is monotone and preserves all the readings.
+The deterministic subdivisions and all random choices are
+specified from the first batch alone.
+
+For fixed $q$, the sum of variations $v$ is at most $d_q$.
+Thus the number of second readings in this range is at most
+\[
+ Q\lceil\sqrt k\rceil+k+\sum_{q<Q}W_q
+                        =O(k+\sqrt k\,Q^2).
+\]
+Summing over $b$ gives $O(m)$ since $Q=O(\log m)$ and
+$\sum_b\sqrt k=O(\sqrt m)$.
+
+\subsection{Estimating the random part}
+
+Compare the path with just the deterministic changes to the
+path after both kinds of changes. Fix a band $q$ in a range
+$[R,2R]$. The intervals with both endpoints in that band are
+consecutive, if any. On each such interval the signed sum
+of its weight errors has mean zero. These sums on distinct
+intervals are independent, conditional on the first batch.
+Every partial sum within a single interval has absolute value
+at most
+\begin{equation}\label{piece}
+                   2D d_q/W_q.
+\end{equation}
+Indeed each piece costs at most its length times its variation.
+The latter variations sum to at most $v$. If $l<D$, use
+$2Dv/l\le 2D d_q/W_q$. If $l=D$ there is no error.
+
+Starting at the leftmost of these intervals, group them by the
+distance of the left endpoint from that start. Group $r$ uses
+distances in
+\[
+    [rR\,2^{-q/2},(r+1)R\,2^{-q/2}),\qquad r=0,1,\dots .
+\]
+There are at most $1+k2^{-q/2}$ intervals per group.
+For either vector in \eqref{sum} we have throughout group $r$
+\begin{equation}\label{product}
+             u_j u_{j+1}\le
+              \frac{C e^{-\kappa r}}{R^3 d_q}.
+\end{equation}
+For $q\ge1$ the first interval starts at a known edge with drop
+greater than $d_q/2\ge16/R^2$. Apply \eqref{depth} there.
+For $q=0$ there is just group zero, and \eqref{global} suffices.
+Importantly the start and the anchor $a_R$ are shared by both
+paths.
+
+For $M$ independent centered variables bounded in absolute
+value by $E$, the $L^p$ norm of the largest absolute partial
+sum is $O(E\sqrt{pM})$ for $p\ge1$. This follows by stopping
+the exponential supermartingale with increment bound
+$\E e^{tX}\le e^{t^2E^2/2}$, optimizing over $t$ and
+integrating the two-sided tail. Use this for whole intervals
+and add \eqref{piece} for a possible unfinished interval.
+By \eqref{parts} and \eqref{product} the $L^p$ contribution
+of group $r$ to \eqref{sum} is at most
+\[
+ C e^{-\kappa r}\frac{\sqrt p\, D}{R^3 W_q}
+                       (1+\sqrt k\,2^{-q/4}).
+\]
+The estimate holds simultaneously for both vectors because
+the same maximum of partial sums controls them.
+Sum the geometric series in $r$. Then
+\[
+ \sum_{q<Q}\frac{1+\sqrt k\,2^{-q/4}}{W_q}
+       \le \frac{Q}{Q\sqrt k}
+          +\frac{2}{\sqrt k}\sum_{q\ge0}2^{-q/8}
+       =O(1/\sqrt k),
+\]
+using $W_q\ge k2^{-q/8}/2$ also when the floor vanishes.
+Together with \eqref{jump}, Minkowski's inequality now gives
+\begin{equation}\label{randomprice}
+ \norm{X-\lambda(a)}_{L^p}
+ \le O(m^{-7/2})+
+       O\left(\sqrt p\,\sum_{b<J}\frac{D}{R^3\sqrt k}\right)
+               =O(\sqrt p\,m^{-7/2})
+\end{equation}
+since the summands without $\sqrt p$ are $m^{-7/2}2^{-b/2}$.
+Here $X$ is the norm of the finite filled path.
+For every realization we also have \eqref{coarse}.
+Taking $p=\log(1/\delta)$ and Markov at $e$ times the $L^p$
+bound proves the confidence upper bound.
+
+\section{What any history still leaves hidden}\label{lower}
+
+The lower bound must prescribe the possibilities before seeing
+the reader's choices. This is also the reason for the common
+background in \cite[Section 3]{signals}. Here we can vary
+many entries independently on one such background.
+
+Take $M=8n$ edges followed by zeros. For a sufficiently small
+absolute constant $\epsilon>0$ set
+\begin{equation}\label{family}
+ a_j=1-\frac{\epsilon j}{M^3}
+             +\frac{\epsilon\xi_j}{2M^3},
+       \qquad 0\le j<M .
+\end{equation}
+The bits $\xi_j$ may vary freely for $M/4\le j<3M/4$
+and are zero elsewhere. All inputs are nonincreasing with
+$a_0=1$.
+
+\begin{lemma}\label{bit}
+On every member of \eqref{family}, changing any free bit
+from zero to one raises the norm by at least $c M^{-4}$
+for an absolute $c>0$.
+\end{lemma}
+\begin{proof}
+The perturbation of the all-ones path has norm at most
+$2\epsilon/M^2$. The top two eigenvalues of the unperturbed
+matrix are $2\cos(\pi/(M+2))$ and $2\cos(2\pi/(M+2))$,
+with gap at least $c_0/M^2$. By testing both leading vectors,
+the positive unit leading vector of the perturbed matrix has
+squared distance $O(\epsilon)$ from the first unit sine
+vector. Indeed its unperturbed quadratic form is within
+$4\epsilon/M^2$ of the maximum, bounding its squared orthogonal
+component by the gap.
+
+On each of the two intervals from $M/8$ to $M/4$ and from
+$3M/4$ to $7M/8$ the sine vector has squared mass bounded
+below by a positive absolute constant. Choose $\epsilon$
+small. There is a value at least $c_1/\sqrt M$ on each
+interval for the perturbed vector, hence throughout the
+intervening interval by unimodality. Test this vector in
+the matrix with the raised edge to obtain the claim.
+\end{proof}
+
+For a deterministic reader at least $3n$ bits are still free
+at every terminal history. Filling them all with zeros or
+all with ones gives two consistent inputs. The gap in norms
+is at least $c'n^{-3}$. Thus even unlimited feedback gives
+no improvement in order to a deterministic reader.
+
+For randomized readers take independent fair free bits and
+condition on all reader randomness and on the replies.
+Revealing individual bits in an adaptive order leaves the
+unseen bits independent and fair. This follows directly by
+induction, since two settings agreeing on the revealed bits
+give the same choices and stopping decision. Let $K$ be
+the number left, $3n\le K\le4n$. Sample them by first choosing
+a uniform permutation of their positions and then setting
+the first $H$ entries to one with $H\sim\Bin(K,1/2)$
+independent. Conditional on the permutation the possible
+targets increase by at least $\alpha=cM^{-4}$ per step
+by Lemma~\ref{bit}. For any single reported answer $x$,
+pairing $H=h$ and $H=K-h$ gives
+\begin{equation}\label{anti}
+ \pr\{|x-\lambda(a)|>\alpha r/2\}
+               \ \ge\ \pr\{H\le K/2-r\},\qquad r>0 ,
+\end{equation}
+under the stated conditioning. Indeed the two paired answers
+are at least $2\alpha r$ apart.
+
+For completeness there is an absolute $c_2>0$ such that for
+large $K$ and all $v\ge\log4$,
+\begin{equation}\label{bin}
+ \pr\{H\le K/2-c_2\min(\sqrt{Kv},K)\}>e^{-v}.
+\end{equation}
+For $0\le r\le K/8$ the probability up to $K/2-r$ is at
+least $c_3\exp(-C_3 r^2/K)$ by Stirling's bounds on an
+interval of $\lfloor\sqrt K\rfloor$ counts just below it.
+Indeed the central entropy loss at distance $d\le K/4$
+is at most $C d^2/K$ and the prefactor is at least
+$c/\sqrt K$. First use this for $v$ larger than an absolute
+constant, taking $C_3 c_2^2\le1/2$. On the remaining bounded
+range decrease $c_2$ and use symmetry and the maximal atom
+bound $O(K^{-1/2})$.
+
+Apply \eqref{anti}--\eqref{bin} with $v=\log(1/\delta)$.
+Averaging over histories, permutations and coins, there must
+be some fixed input with failure probability above $\delta$
+at a constant times the claimed radius. With $v=p+\log4$
+this also gives the stated $L^p$ lower bound.
+For bounded $n$ one may use the lower bound at a larger fixed
+budget and decrease the absolute constants. This proves
+Theorem~\ref{main}.
+
+\section{Finite decisions and controls}\label{examples}
+
+\subsection{All choices on a short path}
+
+Take eight edges with $a_0=1$ given, values multiples of $1/k$
+and a known zero beyond the end. An exhaustive recursion assigns
+to a terminal reply class half its range of norms. At a new
+reading minimize the maximum of the child values. For one
+batch check every subset separately. At three readings the
+computed worst absolute errors are
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & Paths & First three & Best fixed & Adaptive\\\midrule
+1 &8& .08503111&.05700841&0\\
+3 &120& .08503111&.05700841&.01136390\\
+5 &792& .08503111&.05700841&.02049268\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are numerical eigenvalue calculations over exhaustively
+enumerated choices in \texttt{explore.py}. The binary class
+consists exactly of single cuts, located by binary search in
+three readings. The other classes admit additional possibilities
+even after the reader exploits this observation. The general
+theorem concerns arbitrary decreasing paths.
+
+\subsection{Separating random choice from a change of locations}
+
+In \texttt{paired.py} take $m=128$. All four strategies use the
+same initial grid. The fixed controls take one additional
+interior representative of each nontrivial interval, chosen
+before any replies. The other two take the subdivisions of
+Section~\ref{adaptive}. The representative in each piece is
+either the lower midpoint or uniform, with 64 repetitions for
+the latter. Every method has a cap of 504 readings on these
+examples. Fixed controls spend all 504. The columns give
+mean absolute error multiplied by $m^3$.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+&\multicolumn{2}{c}{Fixed}&\multicolumn{2}{c}{Two batches}&Second rule\\
+Input& Middle & Random & Middle & Random & Total reads\\\midrule
+Smooth &.000061&.001083&.000061&.001231&446\\
+Late drops &.015119&.002568&.015119&.002645&446\\
+Early drops &.015359&.002598&.015359&.003079&446\\
+One cut &.305729&.402955&0&0&383\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $0\le j<4m$ use $1-j/(4m)^3$ and then zero for
+the smooth path. For the two staircases at indices $j\ge2m$
+before the end, replace $j$ by $4\lfloor(j+d)/4\rfloor$
+with $d=1,2$ respectively. The cut path consists of $4m-1$
+unit weights, then zeros. These are development examples.
+A smooth decline rewards midpoints. Lining up the small drops
+on one side defeats them. The isolated cut separates the two
+methods of placing the observations. The proofs of necessity
+use whole families of inputs, since a known example by itself
+would need no observations.
+
+\subsection{Another question}
+
+Given an arbitrary fixed list of weight locations, what is
+its exact worst error? If $i<j$ are consecutive observed
+indices, the gap can conceal a cut after $i$ or before $j$.
+The two norms differ by
+\[
+               2\cos(\pi/(j+2))-2\cos(\pi/(i+3)).
+\]
+One may append a known zero at the end of a finite path or
+use $j=\infty$ on the last interval of an infinite one.
+Whether many smaller changes can beat the largest such gap
+is a sharper question than the order bounds of this paper.
+
+\begin{thebibliography}{9}
+\bibitem{counts} Jason Gray mathematics programme,
+\emph{Only two counts to compare},
+\href{https://github.com/Jason1649/Math/blob/1f811d6bb6bb4139a2e9a319a1256ecccde485d4/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/two-counts.tex}{Sections 1 and 2}.
+\bibitem{signals} Jason Gray mathematics programme,
+\emph{Where to read a decaying signal},
+\href{https://github.com/Jason1649/Math/blob/a23023a222ddc070ef3aa299b76883722b9f0f35/research/arithmetic-clocks/movable-samples.tex\#L207-L227}{Common backgrounds}.
+\end{thebibliography}
+\end{document}

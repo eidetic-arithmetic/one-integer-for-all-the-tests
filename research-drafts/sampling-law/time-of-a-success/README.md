@@ -28,3 +28,7 @@ The first two use standard-library exact rational arithmetic. The third requires
 Use [clock.py](clock.py) for the fixed-label design and rational decoder and [menu.py](menu.py) for the adaptive public rule. The [orbit helper](check_orbit_record.py) is the original mathematical dependency, copied alongside the checker so its import resolves in this package. The [HC79–80](dependencies/HC79-HC80.md) and [Schur two-input testing](dependencies/schur-testing.tex.txt) excerpts give the relevant previously cited mathematics (not whole external manuscripts).
 
 The source PDF, LaTeX and executable artifacts are preserved byte-for-byte at the recorded [Math revision](SOURCE-BLOBS.tsv). The finite and numerical regressions support implementation checks, not independent proof of the full statistical theorem or its conditional arithmetic application. No new Lean replay or independent specialist proof review is claimed. No private proof-experiment records are included.
+
+## Further results on all confidence levels
+
+[Four linked mathematical drafts](continuations/README.md) develop the sharp binomial-grid minimax curve, the cost of pauses, a polynomial-bit two-count decoder, and one adaptive bit per success attaining the full-success-time relative minimax error. Their exact sources and current checkers are in the separate continuation folder; this earlier package remains unchanged.

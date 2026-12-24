@@ -1,0 +1,789 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\definecolor{sea}{HTML}{075F69}
+\definecolor{ink}{HTML}{1B345C}
+\definecolor{rust}{HTML}{A9421B}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dd}{\,d}
+\newcommand{\ep}{\varepsilon}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Ct}{\mathsf C}
+\newcommand{\pos}[1]{[#1]_+}
+\title{How many trials can we give away?\\[4pt]
+\large Decisions with a deadline, a window, or no warning}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a coin whose chance of success is one of many
+equally spaced small probabilities. We may spend opportunities
+to toss it on something else, deciding on each occasion from the
+data so far. How many tosses can we save while matching, to
+vanishing relative error, the minimax probability of a mistake
+with all the data? In the small-error regime the answer is
+three quarters with a known deadline and half with no warning.
+We find the whole curve between these answers, including the
+price of requiring an exponentially small relative excess.
+One rule achieves the optimum at every large sample size when
+the excess allowance is specified. A converse uses the value of
+a single missing observation, measured on two different
+completions of the same record.
+\end{abstract}
+
+\section{The experiment and the answer}\label{experiment}
+
+An opportunity can give one fresh Bernoulli observation at
+parameter $p_i=i d$, with $i$ unknown in $\{0,\ldots,L\}$,
+$d=w/L$ and $0<w<1$. Or we may pause and get no information
+about $i$. Choose before the draw from the observations so far
+and independent randomness. The decoder sees the public history,
+including the choices. It can be randomized. At each possible
+deadline $T$ it must estimate $i$. Deadlines in this paper
+are deterministic indices. The risk requirement is simultaneous
+over indices. It does not allow a hostile observer to stop on
+seeing an error.
+
+Write $\R(T)$ for the minimum worst error with all $T$
+observations, and $\R_P(T)$ for that with a given policy $P$,
+optimizing the decoder separately at each $T$. Require
+\begin{equation}\label{require}
+           \R_P(T)\le(1+\eta)\R(T),\qquad 0<\eta\le1
+\end{equation}
+at the specified deadlines. We allow $\eta$ to vary with the
+experiment. Write $M_T$ for the number of observations taken
+by $T$, $I_T=T-M_T$ and
+\[
+ S=w/d^2,\qquad C=C(w,w-d),\qquad
+ b=NC,\qquad B=\log(1/\eta).
+\]
+Here $C(p,q)$ is the Chernoff information of Bernoulli parameters
+$p,q$. The reference time $N$ need not be disclosed to the policy.
+Throughout take $w\to0$, $L\to\infty$ and, except where specified,
+$b\to\infty$. We have $SC\to1/8$. We need the exact $C$ when
+taking ratios of small risks.
+
+\begin{theorem}[A window of deadlines]\label{finite}
+Let $R=1+s$ with fixed $s\ge0$. Require \eqref{require} at all
+integers from $N$ to $\lfloor RN\rfloor$. The policy knows the
+window. Suppose $B/b\to\beta\in[0,\infty]$. Then
+\begin{equation}\label{opt}
+ \inf_P\max_i\E_i(M_N/N)\ \longrightarrow\ m_s(\beta).
+\end{equation}
+For finite $\beta$ this fraction is the first $0<m<1$ at which
+\begin{equation}\label{cost}
+ \boxed{\quad F_s(m)=\min_{s\le t\le s+1-m}
+             \frac{(m+t)^2}{t}=1+s+\beta .\quad}
+\end{equation}
+A zero denominator costs infinity. Use one if there is no such
+$m$ or $\beta=\infty$. The lower bound needs only the last deadline.
+The upper bound holds in probability uniformly in $i$ as well
+as in expectation.
+\end{theorem}
+
+In particular for $B=o(b)$ the fraction of the first block
+that must be spent on the coin is
+\begin{equation}\label{cheap}
+ m_s(0)=
+ \begin{cases}
+ R/4 & 1\le R\le4/3,\\
+ \sqrt{R(R-1)}-(R-1) & R\ge4/3.
+ \end{cases}
+\end{equation}
+It is $\sqrt2-1$ when the run can last twice as long, and
+increases to $1/2$. At $R=1$ it is $1/4$.
+These values allow $\eta\to0$. A requirement only of
+$\R_P(T)/\R(T)\to1$ gives the same optimum.
+
+\begin{center}
+\begin{tikzpicture}[x=1.84cm,y=3.25cm,thick]
+\foreach \j in {1,2,3,4,5} {
+  \draw[black!12] (\j,0)--(\j,1);
+  \node[below] at (\j,0) {\small $\j$};}
+\foreach \j/\txt in {0/0,0.25/{1/4},0.5/{1/2},0.75/{3/4},1/1}{
+ \draw[black!15] (1,\j)--(5,\j);
+ \node[left] at (1,\j) {\small $\txt$};}
+\draw[ink] (1,1)--(1,0)--(5,0);
+\draw[sea,very thick] (1,.25)--(1.333333,.333333)
+ plot[domain=1.333333:5,samples=90] (\x,{sqrt(\x*(\x-1))-(\x-1)});
+\draw[rust,very thick] (1,.5)--(1.666667,.666667)
+ plot[domain=1.666667:5,samples=90] (\x,{sqrt((\x+1)*(\x-1))-(\x-1)});
+\node[right,sea] at (5,.47) {$\beta=0$};
+\node[right,rust] at (5,.90) {$\beta=1$};
+\node[below] at (3,-.115) {\small Last deadline divided by first};
+\node[above right,ink] at (1,1) {\small Fraction of the first block observed};
+\end{tikzpicture}
+\end{center}
+
+\begin{theorem}[Ready at every time]\label{anytime}
+Require \eqref{require} for every positive integer $T$. Let
+$B\to\infty$. A single policy depending only on $w,L,B$ attains
+\begin{equation}\label{any}
+ \frac{M_N}N=\frac{1+\min\{B/b,1\}}2+o(1)
+\end{equation}
+in probability and mean uniformly in $i$ and $N\ge1$, including
+bounded $b$. For every admissible policy and fixed $b_0,\delta>0$,
+\begin{equation}\label{noearlier}
+ \sup_{N:\,NC\ge b_0}\pr_L\left\{\frac{M_N}N<
+           \frac{1+\min\{B/b,1\}}2-\delta\right\}\longrightarrow0 .
+\end{equation}
+\end{theorem}
+
+Thus the number of opportunities set free is asymptotically
+$(N-B/C)_+/2$ up to $o(N)$. An arbitrarily slowly diverging
+onset scale can be prescribed. But no one sequence of policies
+can have vanishing uniform relative excess and save half along
+\emph{every} sequence $b\to\infty$. Indeed take any diverging
+$B$ allowed by its excess and let $b$ grow more slowly.
+
+\section{Where the minimum comes from}\label{why}
+
+Think of the first $mN$ observations as typical for the higher
+of two neighboring levels. Suppose we are considering a pause
+lasting $(1-m)N$ and know that $sN$ more observations will
+follow it. Which of the forgone observations could have
+changed our answer? Restore them one at a time after the suffix.
+At each stage we have observed some $tN$ further trials with
+$s\le t\le s+1-m$. To bring the overall average to the midpoint
+between the two levels, these $tN$ trials must move by
+$(m+t)d/(2t)$ from the higher level. Near the high end of the
+grid the quadratic cost in units of $b$ is $(m+t)^2/t$.
+The least expensive of these ties gives \eqref{cost}.
+
+\subsection{An exact calculation with two coins}
+
+Here is a check that does not require a limiting experiment.
+Take probabilities $(k+1)/(2k)$ and $(k-1)/(2k)$, $k>1$.
+Suppose the prefix has $D$ more heads than tails. The resulting
+weights starting from equal priors, scaled to make the larger
+one unity, are $1$ and $((k-1)/(k+1))^D$ for $D\ge0$.
+An additional draw reduces their overlap, the sum of the
+pointwise smaller masses, only at a tie. The log likelihood
+moves by one lattice step, so in every other case the
+same side can still be chosen. At a tie the reduction is
+$1/k$ of the common mass. Thus going from $u$ further trials
+to $u+1$ saves exactly
+\[
+ \frac1k\pr\{\Bin(u,(k+1)/(2k))=(u-D)/2\}.
+\]
+The probability is zero at a noninteger. This is also the
+conditional value of the observation up to normalization.
+
+In \texttt{window\_check.py} direct integer sums verify this
+identity in 960 cases. Take $D=mN/k$ and sum the savings
+for $sN\le u<(s+1-m)N$. Here are the negative logarithms
+of these sums divided by $-N\log(1-1/k^2)/2$ for $k=64$.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$m$&$s$&$N=2^{15}$&$2^{18}$&$2^{21}$&$F_s(m)$\\\midrule
+.25&0&1.02107&.99996&.99996&1\\
+.75&0&4.70740&4.11669&4.01899&4\\
+.75&.25&3.54965&3.19698&3.13756&3.125\\
+.50&.25&2.09602&2.00032&1.99992&2\\
+.75&.75&3.31969&3.02141&3.00251&3\\
+.50&1&2.58740&2.31431&2.26190&2.25\\
+.50&2&3.56485&3.20611&3.13912&3.125\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are numerical results. At fixed $k$ there is no reason
+for the quadratic prediction to be exact. The second row
+distinguishes the cost of changing a decision from the cost
+$4m=3$ of an initially misleading record. This distinction
+also occurs in the coin grid of Theorem~\ref{finite}.
+
+\subsection{Inverting the price}
+
+The nearest point of the interval to $m$ minimizes the expression
+in \eqref{cost}. Consequently
+\begin{equation}\label{three}
+ F_s(m)=\begin{cases}
+ (s+m)^2/s & m\le s,\\
+ 4m        & s\le m\le(1+s)/2,\\
+ (1+s)^2/(1+s-m) & (1+s)/2\le m.
+ \end{cases}
+\end{equation}
+Only nonempty ranges within $0<m<1$ are used.
+This function strictly increases with $m$, and
+$F_s(m)-1-s$ decreases with $s$. For $s>0$ its limiting
+excess at $m=1$ is $(1+s)/s$. Below that ceiling, writing
+$R=1+s$ as before, the three inverses in order are
+\[
+  \sqrt{s(R+\beta)}-s,\qquad (R+\beta)/4,\qquad
+           \beta R/(\beta+R).
+\]
+Use each where its output belongs to the corresponding range
+in \eqref{three}. This proves the algebra in \eqref{cheap}
+and gives the limit in \eqref{any} for large windows.
+A single policy working throughout an unbounded window still
+needs a separate proof.
+
+\section{Facts about the full experiment}\label{facts}
+
+Let $P_i$ denote a Bernoulli law or its independent product of
+the indicated length. Write $y=i/L$, $p=p_i$, $q=p_{i-1}$,
+$C_i=C(p,q)$ and let $v_i$ be the Bernoulli mean where the
+expected log likelihood ratio of $p$ to $q$ is zero.
+For $y$ bounded away from zero, with $D$ denoting Bernoulli
+relative entropy,
+\begin{align}
+ v_i&=p-d/2+O(d/L),&
+ C_i&=D(v_i\Vert p)=D(v_i\Vert q),\label{tilt}\\
+ SC_i&=1/(8y)+O(w+1/L),&
+ D(p-a d\Vert p-a'd)&=(4C/y)(a-a')^2(1+O(w+1/L)).
+ \label{D}
+\end{align}
+The last estimate is uniform on bounded $a,a'$ by Taylor
+expansion. The variance of the log likelihood increment under
+any such shifted law is $O(C)$. On the same range of $y$,
+$SC_i$ has derivative $-1/(8y^2)+O(w+1/L)$ in $y$.
+See \cite[Section 5]{grid} for the tilt and derivative.
+
+Here are three further consequences of \cite{grid}.
+For $TC\to\infty$,
+\begin{equation}\label{rate}
+                 \R(T)\asymp e^{-TC}/\sqrt{TC}.
+\end{equation}
+There is a monotone minimax decoder by assigning counts from
+right to left, splitting atoms as necessary. Finally let $\pi$
+be any least favorable prior at $T$, so its Bayes error equals
+$\R(T)$. There is a set $J$ of upper indices $i$ of adjacent
+pairs such that, for an absolute constant $H_0$,
+\begin{equation}\label{goodpairs}
+ \sum_{i\in J}\pi_i\ge1/H_0,\quad i/L=1-o(1),\quad
+ H_0^{-1}\le\pi_{i-1}/\pi_i\le H_0,\quad
+ \pi_j\le \pi_i\, e^{\sqrt{TC}|i-j|}\quad(0\le j\le L).
+\end{equation}
+Indeed the weighted path formula \cite[eq.~(19)]{grid} gives
+\[
+ 2\sum_{i=1}^L e^{-(1-i/L)T/(8S)}
+                    \sqrt{\pi_i\pi_{i-1}}\ge1-o(1).
+\]
+Discard $1-i/L>(TC)^{-1/2}$ at cost $o(1)$. Where one
+endpoint is larger by a factor $K$, the sum of products of
+square roots is at most $2/\sqrt K$. Take $K$ sufficiently
+large and fixed. The total $\pi_i$ mass violating the last
+inequality in \eqref{goodpairs} is at most
+$2\sum_{j\ge1}e^{-\sqrt{TC}j}$, by summing over distances.
+These deletions leave the claimed set. The use of many pairs
+is important since any particular pair can have tiny prior mass.
+
+\begin{lemma}[Where a full decision is forced]\label{force}
+At $TC\to\infty$, use the monotone minimax decoder. Uniformly
+for $y$ bounded below by a positive constant it returns $i$
+with certainty whenever the sample fraction lies within
+$(\sqrt y-\epsilon)d/2$ of $p_i$, for any fixed $\epsilon>0$
+and sufficiently advanced experiments.
+\end{lemma}
+
+\begin{proof}
+If a smaller answer is possible at such a count, all strictly
+smaller counts give a wrong answer. Likewise on the other side.
+Each of those one-sided tails costs at most
+$(1-\delta)TC$ in negative logarithm, for some $\delta>0$.
+To see this on the lower side change the mean to
+$p_i-(\sqrt y-\epsilon/2)d/2$, decreasing $\epsilon$ first
+if needed. The strict inequality holds there with probability
+tending to one by Chebyshev. By \eqref{D} the log density of the
+shifted law relative to $P_i$ has mean at most $(1-2\delta)TC$
+and variance $O(TC)$ for small enough $\delta$. Intersect with
+its event of being at most $(1-\delta)TC$. The opposite shift
+handles the upper tail. This contradicts \eqref{rate}.
+\end{proof}
+
+\section{A window, with a matching policy}\label{upper}
+
+Fix $m_s(\beta)<m<1$. We may assume $\beta$ finite.
+Take $h=\lceil mN\rceil$ observations. If their fraction lies
+within $b^{-1/4}d$ of any legal parameter, call that level $k$
+and pause until $N$. Otherwise keep observing. After $N$
+always observe. With probability tending to one uniformly in
+the true index $i$ the test passes with $k=i$, by Chebyshev.
+On a path without a pause use the full monotone minimax rule.
+On the other paths use nearest-level rounding on the pooled
+observations, including the suffix.
+
+Couple to the full experiment by filling all pauses with
+independent unreported draws. At a deadline $T=N+\sigma N$
+in the window we claim, uniformly in $i,T$,
+\begin{equation}\label{increment}
+ \pr_i\{\text{pause, pooled answer wrong, full answer right}\}
+        \le \exp\{-b(F_\sigma(m)-o(1))\}.
+\end{equation}
+The worst error is at most $\R(T)$ plus this quantity.
+Since $F_\sigma(m)-1-\sigma\ge F_s(m)-1-s>\beta$,
+\eqref{rate} proves \eqref{require} for all those deadlines.
+
+To verify \eqref{increment}, put $j=|i-k|$. We can take
+subsequences along which $y$ and $\sigma$ have limits, denoting
+the limits by the same letters. We use Bernstein's bound in
+the following form. A block of length $l N$ whose sum departs
+from its true mean by at least $a N d$ on one specified side
+costs at least
+\begin{equation}\label{bern}
+ \frac{a^2 N^2d^2}{2(lN p_i+aNd/3)b}
+       =\frac{(4+o(1))a^2}{l y+a/(3L)}
+\end{equation}
+in units of $b$ in the negative log probability, for $a>0$.
+A fixed sufficiently large $J_0$ handles \emph{all} $j\ge J_0$
+by one two-sided bound on the initial block with
+$a=(h/N)(J_0-b^{-1/4})$. This avoids any factor depending
+on $L$. For each remaining fixed $j$ there are at most two
+signs. In the formulas below an omitted zero deviation costs
+zero and a positive deviation with limiting denominator zero
+has infinite cost. Rounding $h$ changes the limits by zero.
+
+If $j=0$, a pooled error requires a deviation in the suffix
+of at least $((\sigma+m)/2-o(1))Nd$. This costs at least
+$(\sigma+m)^2/\sigma\ge F_\sigma(m)$.
+If $j\ge1$ the initial cost is at least $4mj^2/y$, so we may
+assume $y>0$. The pooled error also requires a deviation of
+at least $((\sigma+m)/2-mj-o(1))Nd$ if positive. By independence
+the combined cost is at least
+\begin{equation}\label{simple}
+           4mj^2+\frac{\pos{\sigma+m-2mj}^2}{\sigma}.
+\end{equation}
+For $\sigma>0$ this expression is nondecreasing on $j\ge1$.
+At $j=1$ it gives the first two lines of \eqref{three},
+including the second line for $\sigma=0$.
+
+The third line needs the condition on the full answer.
+Put $r=1+\sigma$, $a=r-m$. If $k>i$, for the full answer
+to be right the full fraction must be below
+$p_k-(\sqrt y-o(1))d/2$ by Lemma~\ref{force} and
+monotonicity, since $k/L\to y$. For $k<i$ reverse the
+inequality. Thus the $aN+o(N)$ remaining draws of the full
+experiment, including the hidden draws, must make up the
+excess towards $k$ in the first $h$. Put $x=j/\sqrt y\ge1$.
+The new lower bound on the combined cost is
+\[
+            4m x^2+4\pos{r/2-a x}^2/a.
+\]
+This increases on $x\ge1$ and at one equals $r^2/a$ if
+$m\ge r/2$. This proves \eqref{increment}, including transitions
+by continuity. Taking $m$ down to $m_s(\beta)$, or using full
+observation if it equals one, proves the upper bound.
+A diagonal choice gives a single attaining sequence.
+
+\section{Two completions of one observed history}\label{lower}
+
+We prove the lower bound in Theorem~\ref{finite}. It is enough
+to give the policy the entire suffix after $N$. At
+$T=\lfloor RN\rfloor$ it can simulate its former choices.
+Take a least favorable prior $\pi$ for the full experiment at
+$T$. Write $f_j$ for the full sequence likelihood at level $j$,
+including all the observations which the policy suppressed.
+Include the common random seed in the experiment with its
+own law. For a decision $D_*$ based on the available data,
+its excess average risk over $\R(T)$ is the integral of
+\begin{equation}\label{regret}
+       \max_j\pi_j f_j-\pi_{D_*}f_{D_*}
+\end{equation}
+over full histories and seeds. In particular the integrand is
+nonnegative everywhere.
+
+Suppose for a fixed $0<m<m_s(\beta)$ and some $\delta>0$
+that along a subsequence
+\begin{equation}\label{few}
+                  \pr_i\{M_N\le mN\}\ge\delta
+                 \qquad(i\in J),
+\end{equation}
+where $J$ is as in \eqref{goodpairs}. If the maximum expected
+fraction were bounded strictly below $m_s(\beta)$ one could
+choose $m$ slightly larger than that bound and apply Markov's
+inequality. We will contradict \eqref{require} even for
+\eqref{few}.
+
+Fix $i\in J$. Generate the observed prefix by the policy under
+$p=p_i$. Generate the common observed suffix independently with
+mean $p-\lambda d$ where
+\begin{equation}\label{choose}
+ t=\min\{\max(m,s),s+1-m\},\qquad
+ \lambda=\frac{m+t}{2t},\qquad r=s\lambda .
+\end{equation}
+Here $t>0$ and $r<R/2$. Think of $r$ as the displacement of
+the expected suffix sum from its expectation under $p$, in
+units of $Nd$. On \eqref{few} put $m'=M_N/N\le m$. The decoder
+must already choose an answer. Complete the unseen draws in
+the prefix as follows, for a small fixed $\epsilon>0$.
+\begin{itemize}
+\item If $D_*\ne i$, use mean $p$ on all unseen draws.
+  The full displacement will be $r+o(1)<R/2$ with high probability.
+\item If $D_*=i$, use mean $p-xd$ with
+\[
+             x=\max\{1,(R/2+\epsilon-r)/(1-m')\}.
+\]
+  The full displacement will be at least $R/2+\epsilon-o(1)$
+  with high probability.
+\end{itemize}
+All these means are interior for large $L$. The unseen prefix
+draws can be generated last since an action cannot depend on
+any of them. Conditional on observed prefix and seed, the
+unobserved trials under any true parameter have the original
+independent product law.
+
+In the first case $\pi_i f_i$ is at least twice every competing
+mass on the indicated typical event. Indeed the full fraction
+is strictly inside the two adjacent midpoints by a fixed
+multiple of $d$, up to omitting the upper competitor at $i=L$.
+The adjacent log likelihood advantages are at least a constant
+times $b$ by \eqref{tilt} and the log odds step
+$d/(p(1-p))(1+O(1/L))$. Concavity in the level extends this
+bound multiplied by distance to all competitors. Now use
+\eqref{goodpairs}. In the second case $\pi_{i-1}f_{i-1}$
+is at least twice $\pi_i f_i$ by the same adjacent comparison.
+Thus \eqref{regret} is at least half the indicated mass in
+each case.
+
+We compute the costs of the completions relative to the two
+indicated true laws. In units of $b$, up to $o(1)$, the first
+cost is $4s\lambda^2\le F_s(m)$. The second, relative to
+$q=p_{i-1}$, is
+\begin{equation}\label{second}
+ 4\{m'+s(\lambda-1)^2+(1-m')(x-1)^2\}
+                     \le F_s(m)+O_{m,s}(\epsilon).
+\end{equation}
+Indeed $m'+\pos{a-1+m'}^2/(1-m')$ is increasing in $m'$
+for $a=R/2+\epsilon-r$. At $m'=m$ and $\epsilon=0$,
+the missing displacement per draw $x$ equals one in the first
+two ranges of \eqref{three} and $\lambda$ in the third.
+Substitution gives equality at $m$. The formulas use
+\eqref{D} and $i/L\to1$ uniformly on $J$.
+
+For clarity, these costs control realized log densities on a
+set of artificial probability at least $\delta-o(1)$. On the
+observed prefix the log density relative to $q$ minus its
+predictable sum $M_N D(p\Vert q)$ is a martingale at time $N$
+of variance $O(b)$. The observed count minus $p M_N$ has
+variance at most $Nw=o((Nd)^2)$. The suffix satisfies the same
+two concentration estimates, for both comparison laws.
+On the unseen draws apply them conditional on the common
+history, uniformly since $x$ is bounded. All estimates apply
+to the whole experiment before selecting which answer was
+given. Thus intersecting with \eqref{few} costs only $o(1)$
+probability. Floors are absorbed by the same estimates.
+
+It follows by changing measure that the contribution for this
+$i$ is at least
+\[
+   c_0\delta\,\pi_i\exp\{-b(F_s(m)+O_{m,s}(\epsilon)+o(1))\}
+\]
+for some absolute $c_0>0$. We can add these lower bounds and
+divide by two. At a single full history the first case requires
+$i$ to be the unique maximizing index, and the second requires
+$i$ to be the decoder's answer. Thus each integrand
+\eqref{regret} is used at most twice. By \eqref{goodpairs}
+the sum of the prior factors is bounded below. But the
+permitted average excess is at most
+$\eta\R(T)=\exp\{-b(R+B/b+o(1))\}$ by \eqref{rate}.
+Choose $\epsilon$ small using $F_s(m)<R+\beta$.
+This contradiction proves the lower bound.
+
+\section{A permanent charge for an early pause}\label{charge}
+
+The long window limit in \eqref{cost} concerns one assessment
+time $N$. To prove the stronger necessity in \eqref{noearlier},
+we can use deadlines arbitrarily far beyond $N$. The next bound
+also locates the law under which an early pause is expensive.
+Write $p=w$, $q=w-d$, $v=v_L$.
+
+\begin{lemma}\label{long}
+For sufficiently small $w$ and large $L$, if \eqref{require}
+holds at arbitrarily large $T$ for the same policy, then for
+every $N$,
+\begin{equation}\label{permanent}
+         \E_v\big[e^{C I_N}{\bf1}_{\{C I_N\ge1\}}\big]\le 4\eta .
+\end{equation}
+The expectation runs the policy on the intermediate parameter
+$v$ even though it is not a legal answer.
+\end{lemma}
+
+\begin{proof}
+Fix the grid and $N$. After $N$ give every remaining observation
+to the decoder until $T$, and let $T$ tend to infinity through
+the available deadlines. Write $r(T)$ for the minimax error
+of the two full product laws $p,q$ alone. Then
+\begin{equation}\label{pairdominates}
+                       \R(T)/r(T)\to1 .
+\end{equation}
+Indeed every other pair has a strictly larger testing exponent.
+For adjacent pairs at $i/L\ge1/3$ this follows from the derivative
+in Section~\ref{facts}. For the rest use the affinity bound
+$\exp(-T(p_i-p_j)^2/(8p_i))$ from \cite[eq.~(17)]{grid}.
+The Bayes error is at most the sum of all pair overlaps since
+at each outcome the pairs with a largest term account for the
+whole error. Each higher exponent contributes exponentially
+less than $r(T)$, which is at least a constant for this grid
+times $e^{-TC}/\sqrt T$ by a single atom at the likelihood
+crossing for equal priors. Maximize over priors, bounding the
+top overlap by $r(T)$.
+
+Use a least favorable prior $A_T,1-A_T$ for the full pair,
+and let $\ell=\log(A_T/(1-A_T))$.
+Put $h=\log(p(1-q)/(q(1-p)))$, and let $\theta$ minimize the
+Chernoff coefficient $p^\theta q^{1-\theta}+
+(1-p)^\theta(1-q)^{1-\theta}$. The normalized tilted success
+probability is $v$ and $1/3<\theta<2/3$. A sample containing
+$Y$ successes in $k$ observations has log likelihood ratio
+$h(Y-kv)$. By changing measure to this tilt, the overlap is
+\begin{equation}\label{tent}
+ A_T^\theta(1-A_T)^{1-\theta}
+ \E_v\!\left[e^{-kC}g_\theta(\ell+h(Y-kv))\right],
+ \qquad g_\theta(x)=\min\{e^{(1-\theta)x},e^{-\theta x}\}.
+\end{equation}
+This identity holds also for a random $k$ determined by the
+policy by multiplying the likelihoods along each observed
+history. The choices contribute identical conditional factors.
+With all $T$ observations the expectation without $e^{-TC}$
+is at most a constant for the grid times $1/\sqrt T$ for
+every $\ell$, by the maximal binomial atom and the summable
+two-sided geometric tails. Comparison with equal priors shows
+that $\ell$ stays bounded for this grid.
+
+Condition on the public history through $N$ under $v$. In the
+full experiment we can still sample all $I_N$ missed draws
+independently, and there are $T-N$ new ones. In the augmented
+policy experiment only the $T-N$ new draws remain.
+For either choice, put $a$ equal to the remaining count.
+Uniformly for a bounded shift $x$, as $T\to\infty$ with grid
+and $N$ fixed,
+\begin{equation}\label{lat}
+ \E_v g_\theta(x+h(Y_a-av))
+ =\frac{1/(\theta(1-\theta))+O(h)+o_T(1)}
+            {h\sqrt{2\pi T v(1-v)}},\quad
+                   Y_a\sim\Bin(a,v).
+\end{equation}
+Indeed the local binomial formula at bounded displacements
+from the mean gives the common atom factor. Truncate the
+translated lattice at fixed large distance, bounding the rest
+by its geometric tails times the maximal atom. Multiplying
+the lattice sum by $h$ gives the integral of the tent up to
+$h$ times its total variation, uniformly in the translation.
+The $O(h)$ constant is absolute. This argument permits
+shifts depending on the prefix and $\ell$.
+
+In \eqref{tent} the density factor is $e^{-TC}$ for the full
+experiment and $e^{-TC}e^{C I_N}$ for the augmented policy.
+Subtract the two conditional overlaps before integrating.
+The difference is always nonnegative since the extra independent
+draws can be discarded. On $CI_N\ge1$ the difference, divided
+by the full unconditional overlap $r(T)$, is at least
+$e^{CI_N}/4$ for all sufficiently small $h$ and sufficiently
+large $T$, by \eqref{lat}. Here the conditional overlaps include
+the prefix weights under the common reference law $v$.
+The augmented policy's Bayes error is at most $(1+\eta)\R(T)$.
+Apply \eqref{pairdominates} and let $T\to\infty$. This proves
+\eqref{permanent} without an additive error independent of $\eta$.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{anytime}]
+First take $b\to\infty$. Under $p$ the observed prefix log
+density against $v$ is at most
+\[
+             M_N D(p\Vert v)+o(b)=C M_N+o(b)
+\]
+outside an event of probability tending to zero. This uses
+\eqref{D} and the variance argument in Section~\ref{lower}.
+On the event in \eqref{noearlier} we have $CI_N\ge\delta b$
+and $C(I_N-M_N)>-B+2\delta b$. A probability bounded below
+under $p$ would therefore contradict \eqref{permanent} by
+change of measure.
+
+If $b$ stays bounded, \eqref{permanent} with threshold one
+alone may miss the entire interval. For any fixed $a_0>0$
+the same proof gives
+\begin{equation}\label{smallcharge}
+        \E_v[e^{C I_N}{\bf1}_{\{C I_N\ge a_0\}}]
+              \le K(a_0)\eta
+\end{equation}
+for sufficiently small $w$ and large $L$, by taking $h$
+sufficiently small in \eqref{lat}. The second moment under
+$v$ of the full likelihood for $p$ is
+$(1+(p-v)^2/(v(1-v)))^N=\exp(O(b))$. Thus for $b$ bounded
+away from zero and infinity, $I_N/N\to0$ in probability
+under $p$, as required.
+\end{proof}
+
+The restriction $b\ge b_0$ in the converse has a purpose.
+Ignore just the first trial. For any prior, on a failure
+each hypothesis has weight at least $1-w$ times its old
+weight. The Bayes error is nondecreasing in every unnormalized
+weight, so $\R(T)\ge(1-w)\R(T-1)$ by using a least favorable
+prior for $T-1$ draws. Thus $\eta=w/(1-w)$ suffices at all
+deadlines even though $M_1=0$.
+
+\section{One policy for every deadline}\label{always}
+
+The law $v$ in \eqref{permanent} lies nearly halfway between
+two legal means. It is expensive to pause when the empirical
+fraction looks like that law. Wait for evidence of a legal
+mean instead. Occasional compulsory observations keep the
+exponential moment finite at its critical exponent.
+
+Let $K$ be an integer tending to infinity with
+\begin{equation}\label{K}
+             K^4\le B,\qquad K^2\le L,\qquad K^2 w\le1 .
+\end{equation}
+Use full observation if these choices are not yet possible.
+Set
+\begin{equation}\label{gate}
+       H=\left\lceil (1+3/K)B/C\right\rceil .
+\end{equation}
+After the $j$th observation, insert one pause if and only if
+\begin{equation}\label{rule}
+ j\ge H,\qquad K\nmid j,\qquad
+ \dist(\overline X_j,d\mathbb Z)\le d/(100K).
+\end{equation}
+Here $\overline X_j$ is the fraction of successes in the
+$j$ data observations, excluding pauses. The rule then takes
+another observation. Only the data stream controls it.
+
+\begin{lemma}\label{later}
+Under any legal parameter $p_i$ the last $j\ge1$ with
+$|\overline X_j-p_i|>d/(100K)$ has tail at $a\ge1$ at most
+\begin{equation}\label{ordinary}
+                 2\exp(-\kappa a/(K^2 S))
+\end{equation}
+for an absolute $\kappa>0$. Under $v_i$ for $y\ge1/3$,
+let $Z$ be the last $j\ge H$ satisfying the distance test
+in \eqref{rule}, with $Z=0$ if none. Then
+\begin{equation}\label{unusual}
+ \pr_{v_i}\{Z\ge a\}\le
+       2\exp\{-(1-1/(2K))C_i\max(H,a)\}\qquad(a\ge1).
+\end{equation}
+The observations here run on an infinite independent stream.
+\end{lemma}
+
+\begin{proof}
+For Bernoulli mean $p$ the probability of ever reaching an
+empirical mean at least $u>p$ after count $a$, including $a$,
+is at most $\exp(-a D(u\Vert p))$. Indeed on the event the
+likelihood ratio for $u$ against $p$ reaches that reciprocal
+value. Stop this nonnegative mean-one martingale at the first
+crossing up to any finite cutoff and then let the cutoff grow.
+The same proof works downwards and endpoint cases follow
+directly or by a limit. Using the two quadratic Bernstein
+bounds gives \eqref{ordinary}. Under $v_i$ the distance test
+requires deviation at least $(1/2-1/(100K)-O(1/L))d$ from
+$v_i$. By \eqref{D} the two relative entropies are at least
+$(1-1/(2K)) C_i$ for large $K$ by \eqref{K}. This proves
+\eqref{unusual}.
+\end{proof}
+
+By \eqref{ordinary}, with probability $1-o(1)$ uniformly in
+the true index, all distance tests from $H$ on pass. On this
+event $I_N=(1-1/K)(M_N-H)_++O(1)$ at every $N$ with $N\ge H$,
+and no earlier pauses occur. This proves \eqref{any} simultaneously,
+including the mean statement since the fractions are bounded.
+
+\subsection{Error at the intermediate laws}
+
+For $T>H$ we have $M_T\ge(T+H-1)/2$. Put $c=T/S$ and
+fix an adjacent pair with $y\ge1/3$. In \eqref{tent} use its
+tilt $v_i$, exponent $C_i$, minimizing parameter $\theta_i$,
+log odds step $h_i$ and prior masses $A,D$. If either mass
+vanishes there is no pair overlap. For $AD>0$ put
+$\ell=\log(A/D)$. The overlap on paths with a pause is exactly
+\begin{equation}\label{rare}
+ A^{\theta_i}D^{1-\theta_i}e^{-TC_i}
+ \E_{v_i}\left[
+ {\bf1}_{\{I_T>0\}}e^{C_i I_T}
+ g_{\theta_i}(\ell+h_i(Y_{M_T}-M_Tv_i))\right].
+\end{equation}
+We will bound the expectation by $o(e^{-B}/\sqrt c)$,
+uniformly even over unbounded $T$ and all prior masses.
+
+By counting the multiples of $K$ we have
+$I_T\le (1-1/K)(Z-H)_++2$.
+Integration of the exponential tail in \eqref{unusual} gives
+for $a\ge1$
+\begin{align}
+ &\E_{v_i}\!\left[
+ e^{C_i((1-1/K)(Z-H)_++2)}{\bf1}_{\{Z\ge a\}}\right]\notag\\
+ &\hspace{23mm}\le
+ O(K)\exp\{-(1-1/(2K))C_i H-C_i(a-H)_+/(2K)\} .
+ \label{weighted}
+\end{align}
+Indeed the excess of the decay rate over the growth rate is
+$C_i/(2K)$. The first exponent alone saves at least
+$B+B/K$ since $C_i\ge C$. If $Z\ge n_0=\lfloor T/3\rfloor$,
+use $g_{\theta_i}\le1$ and \eqref{weighted} with $a=n_0$.
+The result is $o(e^{-B}/\sqrt c)$. For $T\le6H$ this follows
+from $K\sqrt B\,e^{-B/K}\to0$. For $T>6H$ there is the
+additional factor $\exp(-\kappa' c/K)$ with $\kappa'>0$.
+
+On $0<Z<n_0$ all pauses have occurred by observation $n_0$.
+Condition on the first $n_0$ observations. Include only
+prefixes with a pause. Pretend there are no more pauses
+and drop the restriction on the future distance tests in
+this upper bound on a nonnegative integrand. At least
+$T/2-n_0$ independent observations remain. For any shift
+their contribution to the conditional expected tent is
+$O(1/\sqrt c)$ by the maximal binomial atom and the lattice
+sum $O(1/h_i)$, using
+$h_i\sqrt{Tv_i(1-v_i)}\asymp\sqrt c$. The exponential weight
+from the prefix pauses on this event of a prefix pause has
+expectation $o(e^{-B})$ by \eqref{weighted} at $a=1$.
+This proves the bound for \eqref{rare}.
+
+\subsection{Summing without losing the relative allowance}
+
+Use the full minimax decoder on paths with no pauses.
+Their error probability at any true level is at most $\R(T)$.
+On paused paths maximize the ordinary likelihood $p_i^{Y_{M_T}}(1-p_i)^{M_T-Y_{M_T}}$
+with the convention $0^0=1$. For a fixed true level, the
+probability of an error on those paths is at most the sum
+of overlaps there with each rival, using weights one on both
+laws. Indeed where the rival wins, the smaller density is
+the true one. At most two adjacent terms of the type just
+treated occur, totaling $o(e^{-B}e^{-TC}/\sqrt c)$.
+For all other pairs $i>j$ we can use the first
+$\lceil(T+H-1)/2\rceil$ data draws, which are always available.
+Dropping the pause restriction and discarding information gives
+the bound
+\[
+ \exp\left\{-\frac{T+H-1}{16S}\frac{(i-j)^2}{i/L}\right\}
+\]
+by the same affinity inequality as before. At any one distance there
+are at most two rivals. The total
+is $O(\exp\{-3(T+H-1)/(16S)\})$, which is
+$o(e^{-B}e^{-TC}/\sqrt c)$ since $HC\ge B$, $SC\to1/8$
+and $T\ge H$. This is why the initial block of uninterrupted
+data matters even for the remote pairs.
+
+By \eqref{rate}, the policy therefore has
+\begin{equation}\label{result}
+              \sup_T(\R_P(T)/\R(T)-1)=o(e^{-B}).
+\end{equation}
+This proves Theorem~\ref{anytime} for any $K$ as in \eqref{K}.
+
+\section{What can occupy a pause?}
+
+A pause can serve another question. A positive reply may even
+justify moving to a new grid. To use the theorem on the last
+grid one must control the total delay on the exponential scale.
+And every true law needing a pause must pass the distance test
+in \eqref{rule} eventually. A small systematic offset can
+destroy those opportunities.
+
+\begin{thebibliography}{9}
+\bibitem{grid} Jason Gray mathematics programme,
+\emph{Recovering a rare count on a binomial grid},
+\href{https://github.com/Jason1649/Math/blob/5e799d902c583067960dbadec11d4a556ccab541/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/binomial-grids.tex}{Sections 2 and 5},
+24 December 2026.
+\end{thebibliography}
+\end{document}

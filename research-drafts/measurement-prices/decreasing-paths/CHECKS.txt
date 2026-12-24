@@ -1,0 +1,81 @@
+Fresh executions on source copies; numerical checks are diagnostic, not full proof verification.
+
+$ python3 -B explore.py
+edges, levels, budget, paths, best fixed, errors prefix/fixed/adaptive
+8 1 1 8 (2,) (0.24394974, 0.20710678, 0.20710678)
+8 1 2 8 (1, 3) (0.14203952, 0.10191021, 0.05700841)
+8 1 3 8 (1, 2, 4) (0.08503111, 0.05700841, 0.0)
+8 3 1 120 (2,) (0.24394974, 0.20710678, 0.20710678)
+8 3 2 120 (1, 3) (0.14203952, 0.10191021, 0.05700841)
+8 3 3 120 (1, 2, 4) (0.08503111, 0.05700841, 0.0113639)
+8 5 1 792 (2,) (0.24394974, 0.20710678, 0.20710678)
+8 5 2 792 (1, 3) (0.14203952, 0.10191021, 0.07372672)
+8 5 3 792 (1, 2, 4) (0.08503111, 0.05700841, 0.02049268)
+delay starts after edge R, largest cost times R^3, flat cost times R^3
+4 2.932565 2.932565
+8 6.587241 6.587241
+16 10.871089 10.871089
+32 14.444403 14.444403
+64 16.820898 16.820898
+128 18.203447 18.203447
+delay comparisons 360
+completion pairs tested, max excess 92740 5.551115123125783e-16
+Exit status: 0
+
+$ python3 -B check.py
+exact surrogate intervals 572
+n, smallest single cost times n^4 16 1.134857
+n, smallest single cost times n^4 32 1.06967
+n, smallest single cost times n^4 64 1.023241
+n, smallest single cost times n^4 128 0.996022
+n, smallest single cost times n^4 256 0.98134
+m, first, second, fixed error * m^3, mean error * m^3.5, repetitions
+8 22 4 0.020496 0.011819 128
+16 44 9 0.021716 0.012031 128
+32 92 18 0.022333 0.012674 128
+64 188 34 0.022644 0.012589 128
+128 380 66 0.0228 0.012112 128
+Exit status: 0
+
+$ python3 -B paired.py
+m, cap, family, reads min-max, mean absolute error times m^3
+order fixed-midpoint, fixed-uniform, feedback-midpoint, feedback-uniform
+16 56 slow [(56, 56), (56, 56), (53, 53), (53, 53)] [0.0004743, 0.0030092, 0.0004501, 0.0032057]
+16 56 late [(56, 56), (56, 56), (53, 53), (53, 53)] [0.0138484, 0.0077902, 0.0138484, 0.0083209]
+16 56 early [(56, 56), (56, 56), (53, 53), (53, 53)] [0.0157193, 0.0066578, 0.015623, 0.0070737]
+16 56 cut [(56, 56), (56, 56), (46, 46), (46, 46)] [0.2876404, 0.4162588, 0.2876404, 0.2876404]
+32 120 slow [(120, 120), (120, 120), (110, 110), (110, 110)] [0.0002404, 0.0026756, 0.0002377, 0.0026711]
+32 120 late [(120, 120), (120, 120), (110, 110), (110, 110)] [0.0145701, 0.0059657, 0.014568, 0.0055862]
+32 120 early [(120, 120), (120, 120), (110, 110), (110, 110)] [0.0155188, 0.0054002, 0.0155061, 0.0060055]
+32 120 cut [(120, 120), (120, 120), (95, 95), (95, 95)] [0.297811, 0.4174557, 0.0, 0.0]
+64 248 slow [(248, 248), (248, 248), (222, 222), (222, 222)] [0.0001211, 0.0016416, 0.0001207, 0.0014905]
+64 248 late [(248, 248), (248, 248), (222, 222), (222, 222)] [0.0149355, 0.0034446, 0.0149352, 0.0036244]
+64 248 early [(248, 248), (248, 248), (222, 222), (222, 222)] [0.0154135, 0.0040905, 0.0154119, 0.0033547]
+64 248 cut [(248, 248), (248, 248), (191, 191), (191, 191)] [0.3030613, 0.4158304, 0.0, 0.0]
+128 504 slow [(504, 504), (504, 504), (446, 446), (446, 446)] [6.08e-05, 0.0010827, 6.07e-05, 0.0012311]
+128 504 late [(504, 504), (504, 504), (446, 446), (446, 446)] [0.0151194, 0.0025684, 0.0151194, 0.0026454]
+128 504 early [(504, 504), (504, 504), (446, 446), (446, 446)] [0.0153594, 0.0025978, 0.0153592, 0.0030789]
+128 504 cut [(504, 504), (504, 504), (383, 383), (383, 383)] [0.3057288, 0.4029546, 0.0, 0.0]
+Exit status: 0
+
+$ python3 -B cut_check.py
+ratio at [1, 1/4], weight and margin 0.8650008456274006 1.223295927350466
+unchanged weight, failures / comparisons 8435 44761
+unchanged margin, comparisons and largest excess above zero 46491 0.0
+independent movements of all levels 5000
+componentwise checks 36266
+3 reads on 8 edges (0.05700840940949112, 0.05700840940949132, (1, 2, 4))
+3 reads on infinite path (0.09195187352747156, 0.09195187352747178, (1, 2, 5))
+n, n^3 error, last paid position 4 3.648538 7
+n, n^3 error, last paid position 16 14.755887 34
+n, n^3 error, last paid position 64 23.463027 232
+n, n^3 error, last paid position 256 26.797647 1755
+n, n^3 error, last paid position 1024 27.690609 13831
+n, n^3 error, last paid position 4096 27.938869 110169
+eps, scaled costs for exponents 0, 1, 2, 3 0.0001 2.877785 5.379623 2.062714 22.925983
+eps, scaled costs for exponents 0, 1, 2, 3 1e-06 3.01 6.043 1.998738 26.441522
+eps, scaled costs for exponents 0, 1, 2, 3 1e-08 3.029135 6.250633 1.917704 27.663866
+eps, scaled costs for exponents 0, 1, 2, 3 1e-10 3.035599 6.345648 1.865621 28.194944
+eps, scaled costs for exponents 0, 1, 2, 3 1e-12 3.0368 6.385476 1.829156 28.433104
+eps, scaled costs for exponents 0, 1, 2, 3 1e-14 3.037063 6.40341 1.802894 28.542867
+Exit status: 0

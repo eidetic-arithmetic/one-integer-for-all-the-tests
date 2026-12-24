@@ -1,0 +1,636 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\definecolor{sea}{HTML}{075F69}
+\definecolor{ink}{HTML}{1B345C}
+\definecolor{rust}{HTML}{A9421B}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dd}{\,d}
+\newcommand{\ep}{\varepsilon}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\half}{\tfrac12}
+\newcommand{\pp}{\partial}
+\newcommand{\ddx}{\frac{d}{dx}}
+\newcommand{\F}{\mathcal F}
+\title{One cut is the worst case\\[4pt]
+\large Exact recovery bounds for decreasing weighted paths}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a path with decreasing edge weights, move every horizontal
+level set a different distance. The change of the operator norm
+is at most the largest change for any one of the corresponding
+unweighted paths. This comparison is sharp. In particular, for
+any fixed locations of exact observations the worst uncertainty
+is achieved by two strings of ones followed by zeros. A backward
+greedy construction simultaneously minimizes every nondecreasing
+price of observations. We give the sharp asymptotic constants,
+including a transition at quadratic price. The proof represents
+a prefix by a constant path with the same boundary response.
+The quantity to compare is the remaining spectral margin of that
+representative as the observation point moves.
+\end{abstract}
+
+\section{A comparison by horizontal slices}\label{result}
+
+Take the symmetric tridiagonal matrix with zero diagonal and
+off-diagonal entries
+\[
+                 1=a_0\ge a_1\ge\cdots\ge0.
+\]
+We allow a finite path by padding with zeros. Write $s(a)$ for
+\emph{half} its operator norm on $\ell^2$ and put
+\[
+  m(x)=\cos\frac{\pi}{x+2},\qquad m(\infty)=1,\qquad
+  n_a(t)=\#\{j:a_j\ge t\},\quad 0<t\le1.
+\]
+In particular, $m(k)$ is half the norm for $k$ unit edges and
+then zeros. For finite $k$ the positive eigenvector on the first
+$k+1$ vertices has entries $\sin((j+1)\pi/(k+2))$.
+Finite initial norms increase to the full norm by approximation
+of the quadratic form on finitely supported vectors, using
+absolute values to take its positive supremum.
+
+\begin{theorem}[One cut]\label{one}
+For any two such paths
+\begin{equation}\label{oneeq}
+     s(b)-s(a)\ \le\
+           \sup_{0<t\le1} \big(m(n_b(t))-m(n_a(t))\big)_+ .
+\end{equation}
+If both paths have finite positive supports and equality holds
+with a strictly positive right side, each consists of unit edges
+followed by zeros.
+\end{theorem}
+
+A bound on each slice therefore controls their superposition.
+The statement allows moves in both directions on the same path.
+Convexity gives the upper bound $s(b)\le\int_0^1 m(n_b(t))\,dt$,
+but would also bound $s(a)$ from above. It does not give
+\eqref{oneeq} by subtraction.
+
+\begin{corollary}[Any list of readings]\label{list}
+Take the exact weights at fixed locations
+$0=i_0<i_1<\cdots<i_r<i_{r+1}=N$. Site zero is given.
+The endpoint is an unpaid zero at $N$ or the symbol $N=\infty$.
+The least worst absolute error for the \emph{full norm} is
+\begin{equation}\label{ans}
+       \boxed{\displaystyle
+           \max_{0\le j\le r}\big(m(i_{j+1})-m(i_j+1)\big).}
+\end{equation}
+\end{corollary}
+\begin{proof}
+At each height two paths agreeing on the observations have
+their cut lengths in the same interval $[i_j+1,i_{j+1}]$.
+Use Theorem~\ref{one} in both directions, and return the
+midpoint of the possible full norms. Their endpoints are
+attained by making every drop as early or as late as possible.
+On the last unbounded interval the late completion holds the
+last known value forever. Conversely take the two unit strings
+of lengths $i_j+1$ and $i_{j+1}$ at a maximizing gap.
+They give identical observations. The length $\infty$ means
+a path of all ones.
+\end{proof}
+
+For example, delaying all drops after entry $R$ by one place
+costs at most $2(m(R+2)-m(R+1))$ in the full norm. This is
+attained by $R+1$ unit edges, since $m$ is concave on $[1,\infty)$.
+It sharpens the order estimate in \cite[Lemma 2.1]{path}.
+The list in Corollary~\ref{list} must be fixed in advance.
+An adaptive reader can locate a single cut in a finite path
+by binary search even when other paths leave much greater uncertainty.
+
+\begin{center}
+\begin{tikzpicture}[x=.72cm,y=.66cm]
+\draw[black!35] (0,0)--(12.8,0);
+\draw[very thick,sea] (0,3)--(3,3)--(3,1.9)--(5,1.9)--(5,.8)--(9,.8)--(9,0)--(12,0);
+\draw[very thick,dashed,rust] (0,3)--(4,3)--(4,1.9)--(8,1.9)--(8,.8)--(12,.8)--(12,0);
+\foreach \x/\y in {0/3,2/3,4/1.9,8/.8,12/0}{
+  \fill[ink] (\x,\y) circle(2.2pt);
+  \node[below] at (\x,-.08) {\small $\x$};}
+\draw[<->,ink] (5,1.35)--node[fill=white,inner sep=1.5pt]{\small$5$ to $8$}(8,1.35);
+\node[right,sea] at (12.5,2.3) {\small early drops};
+\node[right,rust] at (12.5,1.65) {\small late drops};
+\end{tikzpicture}
+
+\small At a height between the middle two replies a cut can have
+length 5 through 8.
+\end{center}
+
+\section{A prefix with the same response}\label{response}
+
+Work first with $N$ positive edges, $s=s(a)$ and $1/2\le s<1$.
+The positive top eigenvector $u$ gives the recursion
+\begin{equation}\label{piv}
+   p(0)=s,\qquad
+   p(j+1)=s-\frac{a_j^2}{s+p(j)},\quad
+   s+p(j)=a_j u_{j+1}/u_j\quad (j<N),\qquad p(N)=-s.
+\end{equation}
+The values strictly decrease. Indeed a nonnegative step would
+force all subsequent steps to be nonnegative by the monotone
+weights and the increasing recursion in $p$. This is impossible
+since $p(j)>-s$ for $j<N$.
+
+Between integers keep the current edge weight $a=a_{\lfloor x\rfloor}$
+constant. Define
+\begin{align}
+ B(s,a)&=\int_0^\infty \frac{du}{s+a\cosh u}
+  =\begin{cases}
+ \arccos(s/a)/\sqrt{a^2-s^2}, &a>s,\\
+ 1/s,&a=s,\\
+ \operatorname{arcosh}(s/a)/\sqrt{s^2-a^2}, &a<s ,
+ \end{cases} \label{B}\\
+ f_a(p)&=-B(s,a)(p^2+a^2-s^2),\qquad p'=f_a(p).
+                                                        \label{flow}
+\end{align}
+The integral follows by $v=\tanh(u/2)$. This continuous
+interpolation agrees exactly with \eqref{piv}. For example with
+$q=a^2-s^2$ put
+\[
+ U(h)=\cos(h B(s,a)\sqrt q),\qquad
+ V(h)=\sin(h B(s,a)\sqrt q)/\sqrt q
+\]
+with the continuous or hyperbolic interpretation for $q\le0$.
+The time $h$ map is $(p U-q V)/(U+p V)$.
+At $h=1$ we have $U=s/a$, $V=1/a$. Up to that time $V>0$
+for $h>0$ and $U/V$ decreases to $s$, so no pole intervenes.
+The flow is strictly decreasing along the given path, since
+each integer step decreases and an equilibrium cannot be crossed.
+In particular
+\begin{equation}\label{physical}
+                        p^2+a^2-s^2>0.
+\end{equation}
+
+For $|p|\le s$ the field $f_a(p)$ is strictly decreasing in $a$.
+Indeed $B(s,a)$ decreases and $a^2 B(s,a)$ increases by the
+integral in \eqref{B}. This permits scalar comparisons even across
+a change of weight.
+
+\begin{lemma}[Constant representative]\label{represent}
+For $1\le x\le N$ the response $p(x)$ equals that of an
+initial stretch of length $x$ with one constant weight $c=c(x)$.
+It is uniquely specified by
+\begin{equation}\label{rep}
+   s<c\le1,\qquad m(x)c\le s,\qquad
+   p(x)=c\sin\theta\cot((x+1)\theta),\qquad
+        \theta=\arccos(s/c).
+\end{equation}
+The function $c$ is continuous and piecewise smooth.
+It starts at one, dominates the current edge weight on
+each open interval and is nonincreasing. We have $m(x)c<s$
+until $x=N$, where equality holds.
+\end{lemma}
+\begin{proof}
+The displayed cotangent solves \eqref{flow} for constant weight,
+starting at $s$. At fixed $x$ as $c$ increases from $s$ to
+$s/m(x)$ the response decreases from $s/(x+1)$ to $-s$.
+Strict decrease follows by scalar comparison, or from the
+derivative computed below. For the actual response,
+$p(x)<s/(x+1)$ while all weights used so far are at least $s$,
+by comparison with the constant $s$ and the strict first edge.
+After a smaller edge has been used the response is negative.
+Indeed on such a segment \eqref{physical} forces
+$|p|>\sqrt{s^2-a^2}$. The positive branch could never reach
+$-s$ as later weights only decrease. This proves existence
+and uniqueness, with strict spectral margin until the endpoint.
+
+Comparison with weight one gives $c\le1$ when $s/m(x)\ge1$,
+and otherwise this is automatic. Similarly $c$ dominates the
+current weight $a$. For $a>s$ compare with constant $a$ from
+the beginning. If that constant path reached $-s$ earlier, the
+actual response would have done so at least as soon.
+The first edge gives $c(1)=1$.
+
+Put $L=x+1$, $Z=\sin^2(L\theta)/\sin^2\theta$ and denote the
+right side of \eqref{rep} by $p_c(x)$. Direct differentiation gives
+\begin{equation}\label{derivative}
+ \pp_c p_c(x)=\frac{c(p_c(x)Z-Ls)}{(c^2-s^2)Z}<0,\qquad
+ \frac{dc}{dx}=\frac{f_a(p)-f_c(p)}{\pp_c p_c(x)}\le0 .
+\end{equation}
+For the strict sign use $L\sin(2\theta)>\sin(2L\theta)$,
+since $0<2\theta\le2\pi/3$, $2L\theta<2\pi$, and
+$\sin t/t$ decreases on $(0,\pi)$.
+This also proves the asserted regularity.
+\end{proof}
+
+\section{What to hold fixed}\label{choice}
+
+The variable $m=m(x)$ measures the half norm of the unit prefix.
+Our state is $D=m(1-c)$, the difference between that half norm
+and the representative's half norm. For two paths compared at
+$m$ and $m+\delta$, with half norms $s$ and $s+\delta$,
+equality of $D$ means equality of their remaining margins $s-mc$.
+
+Here is the calculation that suggests this choice. For the path
+$(1,1/4)$ we have $s=\sqrt{17}/8$. At $x=1$ compare the
+right derivative on entering $a=1/4$ with the corresponding
+one after increasing $x$ to $2$ and $s$ by $m(2)-m(1)$.
+At both points $c=1$. The ratio of the new $|dc/dm|$ to the
+old is about $0.8650$ by \eqref{derivative}. Comparing $c$
+would require at least one. For $D$ the ratio is about
+$1.2233$. More tests appear in Section~\ref{checks}.
+
+Write $\beta=\pi/(x+2)$, so $m=\cos\beta$, $0<\theta\le\beta$,
+and $m'=dm/dx=\beta^2\sin\beta/\pi$. Put
+\begin{align}
+ R&=B(s,a)/B(s,c),\qquad
+ Z=\frac{\sin^2(L\theta)}{\sin^2\theta},\qquad L=x+1,\label{shape}\\
+ P&=\frac{m}{m'}\,
+   \frac{\theta\sin^2(L\theta)}
+    {L\sin\theta\cos\theta-\sin(L\theta)\cos(L\theta)},\qquad
+ J=P(1-1/Z).\label{P}
+\end{align}
+Then
+\begin{equation}\label{K}
+ K=\frac{d(mc)}{dm}
+    =c(1-P)+P\frac{a^2R}{c}-c(R-1)J,
+                \qquad \frac{dD}{dm}=1-K .
+\end{equation}
+Indeed $p^2+c^2-s^2=c^2/Z$. Substitution into
+\eqref{derivative} gives
+$K=c-(cP/Z)(1-R+R(1-a^2/c^2)Z)$, which expands to \eqref{K}.
+
+\begin{lemma}[Slope at equal margin]\label{slope}
+Start at an interior state of a path as above, with current
+edge $a$. Increase $m$ and $s$ by the same $\delta>0$ and
+replace $c$ by $\widehat c=(mc+\delta)/(m+\delta)$.
+Assume $m+\delta<1$ and $\widehat c>s+\delta$.
+At the new state use any current edge $0<\widehat a\le a$.
+Then $K$ does not increase. The decrease is strict if $a<c$.
+\end{lemma}
+\begin{proof}
+The trigonometric fact proved in Section~\ref{shapeproof} is
+that $P\ge1$, $J\ge0$ and both are nondecreasing under the
+specified change of $m,s,c$. We can therefore compare the
+terms of \eqref{K} in the following order, using temporary
+independent variables $P,J$.
+
+First increase $s$ at fixed $a,c,P,J$. The coefficient of $R$ is
+\[
+      P a^2/c-cJ=(P/c)(p^2+a^2-s^2)>0
+\]
+at the original state by \eqref{physical}. The ratio $R$ is
+nonincreasing in $s$, strictly if $a<c$. To see this, use
+$y=a\cosh u$ in \eqref{B}. Then $-\pp_s\log B(s,a)$ is the
+expectation of $1/(s+y)$ under the probability density
+\[
+       \frac{\boldsymbol{1}_{y>a}}{B(s,a)(s+y)\sqrt{y^2-a^2}} .
+\]
+For $a<c$ this density is smaller than the density with $c$
+on $y>c$, and the missing mass lies to the left. The expectation
+is therefore strictly larger.
+
+Next increase $c$ with $s,a,P,J$ fixed. The ratio $R\ge1$
+increases, while $R/c$ decreases since $cB(s,c)$ increases
+by \eqref{B}. Each of the three terms in \eqref{K} is
+nonincreasing. Finally increase $P,J$ to their new values.
+Their coefficients are nonpositive because $a^2 B(s,a)\le
+c^2 B(s,c)$ and $R\ge1$. Reducing the actual edge from $a$
+to $\widehat a$ can only decrease $K$ by
+\eqref{derivative} and the strict monotonicity of $f_a(p)$.
+The latter comparison uses the new constant representative
+and its value of $p$, still in $[-s,s]$ with the new $s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{one}, given Lemma~\ref{slope}]
+First suppose that both paths are finite. Let $A,B$ be their
+numbers of positive edges. Suppose
+$\delta=s(b)-s(a)>0$ is at least the right side of
+\eqref{oneeq}. We shall show that equality is necessary and
+that both paths must then be unit strings.
+
+Write $s=s(a)$. Pair the coordinate $m$ on the first path with
+$m+\delta$ on the second, over
+\[
+                \half\le m\le m(B)-\delta\le m(A).
+\]
+The interval is nonempty since $m(B)\ge s+\delta$.
+The last inequality follows from a sufficiently low slice.
+Between the finitely many breakpoints the current edge of
+the second path is at most that of the first. Otherwise a
+height between them would have its second cut strictly to
+the right of $m+\delta$ and its first cut to the left of $m$.
+
+At the left end $D_b(m+\delta)\ge0=D_a(m)$. We claim that
+\begin{equation}\label{ordered}
+                     D_b(m+\delta)\ge D_a(m)
+\end{equation}
+throughout. At contact the relation between the two values
+of $c$ is exactly the one in Lemma~\ref{slope}. Thus the
+slope $dD_b/dm$ is at least $dD_a/dm$ at contact.
+More explicitly, on any piece write
+$dD_b/dm=G(m,D_b)$ via \eqref{K} at the shifted coordinate.
+Near a contact this field is locally Lipschitz in its last
+variable, since $\widehat c>s+\delta$ strictly there and all
+denominators are nonzero. The formulas extend smoothly across
+$\theta=\beta$. Lemma~\ref{slope} gives
+$G(m,D_a)\ge dD_a/dm$ in that neighborhood. Thus the
+positive part of $D_a-D_b$ grows at most at a constant times
+itself. This proves \eqref{ordered} by integration, piecing
+the intervals together by continuity. The same argument for
+a positive difference $D_b-D_a$ shows it cannot reach zero
+at a later point, since its derivative is locally bounded
+below by a negative constant times the difference near contact.
+
+At the right end $D_b=m-s$ and $D_a\ge m-s$, with equality
+only at $m=m(A)$. Thus $m(B)-m(A)=\delta$, proving equality
+in \eqref{oneeq}. We must have contact throughout. If $a$
+ever drops below one on a positive segment, just after its
+first drop the current edge is strictly below the continuous
+representative. The strict part of Lemma~\ref{slope} rules
+out contact there. Hence $a$ is a unit string. Consequently
+$D_b=0$ at its end and $s(b)=m(B)$, forcing a unit string
+also for $b$ by strict comparison on its positive component.
+This includes the case of a singleton comparison interval.
+
+For infinite paths truncate both to their first $k$ edges.
+Replacing every cut length by its minimum with $k$ can only
+reduce a positive displacement. Take limits of the two finite
+norms. The argument works at an unattained spectral endpoint.
+\end{proof}
+
+\section{Two shape inequalities}\label{shapeproof}
+
+We supply the trigonometric step in Lemma~\ref{slope}.
+The relevant parameters are $L=x+1\ge2$ and
+$\gamma=\theta/\beta\in(0,1]$. We first prove that the
+change in the lemma increases $L$ and does not increase
+$\gamma$. We then show that increasing $L$ or decreasing
+$\gamma$ can only increase $Z$ and $P$, which equal one at
+$\gamma=1$. This proves all the claims about $P$ and $J$.
+
+\subsection{The angle along a line of constant margin}
+
+Along the change use $m$ as variable. Both $d=m(1-c)$
+and $s-mc$ are constant. Set $z=s/c\in[m,1)$ and
+$g(z)=\arccos z\sqrt{1-z^2}$. Then
+\[
+    \frac{dz}{dm}=1-(z-m)\frac{1-c}{mc},\qquad
+    \frac{d\log\gamma}{dm}
+          =\frac{1}{g(m)}-\frac{dz/dm}{g(z)} .
+\]
+The range $s<c$ holds throughout the segment since
+$c=1-d/m$ is concave and $s$ is affine. As $s\ge1/2$,
+$(1-c)/c\le 2z-1$. It suffices to show
+\begin{equation}\label{angle}
+  g(m)\left(1-\frac{(z-m)(2z-1)}{m}\right)\ge g(z),
+                    \qquad 1/2\le m\le z\le1 .
+\end{equation}
+For $m\ge2/3$ we have $g(m)\le2(1-m)\le m$ and
+$g'\le-1$, proving the assertion. Here
+$-g'(z)=1+\theta\cot\theta\in[1,2]$ with $z=\cos\theta$.
+For $m\le2/3$, subtract the right side of \eqref{angle}
+from the left. The difference vanishes at $z=m$, is
+nonnegative at $z=1$ and is concave, since
+$4g(m)/m\ge4(1-m)/m\ge2$ and
+\[
+    -g''(z)=\frac{\theta-\sin\theta\cos\theta}{\sin^3\theta}
+      =\frac{2\int_0^\theta\sin^2 u\,du}{\sin^3\theta}
+      \le \frac{2}{3\cos\theta}\le4/3.
+\]
+This proves \eqref{angle} and the angle claim.
+
+\subsection{The two factors}
+
+Put $t=L\theta$, $T=\pi L/(L+1)$ and $r=2/L\le1$.
+Then $t=\gamma T$. At fixed $L$, $\sin(L\theta)/\sin\theta$
+increases as $\theta$ decreases by the decrease of $u\cot u$
+on $(0,\pi)$. At fixed $\gamma$ it equals
+$\sin(\pi\gamma)\cot\theta-\cos(\pi\gamma)$ and increases
+weakly with $L$. This gives the assertion for $Z$.
+
+For $P$ write $\sinc u=\sin u/u$ and
+\begin{equation}\label{F}
+       F(r,t)=\frac{\sinc(rt)-\sinc(2t)}{\sin^2 t},
+              \qquad
+       P=\frac{F(r,T)}{F(r,\gamma T)} .
+\end{equation}
+Indeed \eqref{P} gives $P=m/(L m' F(r,t))$ and substitution
+of $\theta=\beta$ gives $P=1$. We need two monotonicities.
+
+\paragraph{Increasing the argument.}
+For fixed $0<r\le1$, $F(r,t)$ is an even power series with
+nonnegative coefficients on $|t|<\pi$. Use
+\begin{equation}\label{expand}
+  F(r,t)=\frac{\tan(t/2)}{t}
+      +\frac{t}{\sin t}\,
+              \frac{\sin(rt)/(r\sin t)-1}{t^2}.
+\end{equation}
+The first series has positive coefficients by the differential
+equation for the tangent. For the other two factors, the sine
+product gives
+\[
+  \log\frac{\sin(rt)}{r\sin t}
+      =\sum_{k\ge1}
+          \frac{\zeta(2k)(1-r^{2k})}{k\pi^{2k}}t^{2k}.
+\]
+Use also the limit $r\to0$ and exponentiate. Thus $F$ is
+increasing, and $t\,\pp_t\log F$ is nondecreasing since its
+derivative in $\log t$ is the variance of the powers under
+the normalized terms. Hence the ratio in \eqref{F} increases
+when $\gamma$ decreases or when $T$ increases at fixed $r$.
+
+\paragraph{Decreasing the first parameter.}
+It remains to decrease $r$ at fixed $T,\gamma$. We show
+that $-r\pp_r\log F(r,t)$ is nondecreasing in $t\in(0,\pi)$.
+Define
+\[
+  H(t)=\frac{\sin t-t\cos t}{t^3}
+               =\int_0^1 v^2\sinc(vt)\,dv>0.
+\]
+For $0<v\le1$, $\sinc(vt)/\sinc t$ increases weakly in $t$
+by the decrease of $u\cot u$. Hence $\sinc t/H(t)$ is
+nonincreasing. Since
+$tH'(t)/H(t)=\sinc t/H(t)-3$, the ratio
+$H(vt)/H(rt)$ is nonincreasing in $t$ for $r\le v\le1$.
+Now
+\begin{align}
+  -r\pp_r\log F(r,t)
+    &=\frac{r^2 t^2 H(rt)}{\sinc(rt)-\sinc(2t)},\notag\\
+  \frac{\sinc(rt)-\sinc(2t)}{t^2 H(rt)}
+    &=\int_r^1 v\,\frac{H(vt)}{H(rt)}\,dv+
+       \frac{\sinc t}{H(rt)}\frac{1-\cos t}{t^2}.\label{split}
+\end{align}
+In the last line split at $\sinc t$ and use
+$\sinc(2t)=\sinc t\cos t$. All terms on the right are
+nonincreasing. In particular $\sinc t/H(rt)$ is the product
+of $\sinc t/H(t)$ and $H(t)/H(rt)$. The other factor is
+$\sinc^2(t/2)/2$. This proves the claim. Thus decreasing
+$r$ increases the ratio in \eqref{F}. As $L$ increases,
+$T$ increases and $r$ decreases, which completes the proof.
+
+\section{What to read at any price}\label{prices}
+
+Take a price $w(j)\ge0$ nondecreasing in the index. The order
+of reading within a fixed list does not affect its sum. To
+guarantee absolute error at most $\ep>0$, start at $j=N$ and put
+\begin{equation}\label{greedy}
+   i=\min\{k\in\{0,1,\ldots\}:m(j)-m(k+1)\le\ep\}.
+\end{equation}
+If $i=0$, stop. Otherwise buy site $i$ and continue at $j=i$.
+
+\begin{proposition}\label{cheapest}
+The reverse list from \eqref{greedy} is no longer than any
+other feasible reverse list, and each entry is at most its
+counterpart. In particular the same list minimizes the total
+price for every such $w$.
+\end{proposition}
+\begin{proof}
+The allowable preceding indices for a fixed $j$ are given by
+Corollary~\ref{list}. Their least member increases weakly in $j$,
+so comparison from the end gives both assertions by induction.
+After at most one step the indices are finite and strictly decrease.
+\end{proof}
+
+Now take $N=\infty$, $w(j)=j^\alpha$, $\alpha\ge0$, and let
+$C_\alpha(\ep)$ be the least cost. For $0\le\alpha<2$ put
+\begin{equation}\label{I}
+ I_\alpha=\int_0^\infty\frac{x^\alpha\,dx}{1+\lfloor x^3\rfloor}
+   =\frac{1}{1+\alpha}\sum_{k=1}^\infty
+             \frac{k^{(1+\alpha)/3}}{k(k+1)} ,
+\end{equation}
+where the sum follows by integration on the consecutive steps
+and summation by parts.
+
+\begin{theorem}[Price transition]\label{alpha}
+As $\ep\downarrow0$,
+\begin{equation}\label{cost}
+ C_\alpha(\ep)\sim
+ \begin{cases}
+    I_\alpha(\pi^2/\ep)^{(1+\alpha)/3},&0\le\alpha<2,\\[2pt]
+    \dfrac{\pi^2}{6\ep}\log(1/\ep),&\alpha=2,\\[5pt]
+    \zeta(\alpha/2)\big(\dfrac{\pi^2}{2\ep}\big)^{\alpha/2},
+       &\alpha>2 .
+ \end{cases}
+\end{equation}
+In particular the optimal fixed error with $n$ observations
+is asymptotic to $\pi^2 I_0^3/n^3$, with
+$\pi^2 I_0^3=28.0154\ldots$.
+\end{theorem}
+\begin{proof}
+Write $j_0=\infty,j_1,j_2,\ldots$ for the successive indices
+of the rule down to but excluding zero. Each pair satisfies
+\begin{equation}\label{gaps}
+ m(j_{k-1})-m(j_k+1)\le\ep<m(j_{k-1})-m(j_k).
+\end{equation}
+Set $M=(\pi^2/\ep)^{1/3}$, $W=\pi/\sqrt{2\ep}$, and
+$Q(j)=\#\{k\ge1:j_k\ge j\}$. Since
+$1-m(j)\sim\pi^2/(2j^2)$ and $m'(j)\sim\pi^2/j^3$,
+\begin{equation}\label{tail}
+    Q(j)\le \frac{1-m(j)}{\ep}\le\frac{W^2}{j^2},\qquad
+     Q(1)=O(M),\qquad j_k\le W/\sqrt{k}.
+\end{equation}
+The middle estimate counts at most $\lceil M\rceil$ indices
+below $\lceil M\rceil$ and uses the first estimate above it.
+For each fixed $k$, $j_k\sim W/\sqrt{k}$. Indeed by induction
+$1-m(j_{k-1})\sim(k-1)\ep$ for $k>1$, and is zero for $k=1$.
+The new index brackets the inverse of this deficit plus $\ep$
+to within one by \eqref{gaps}. Dominated convergence over $k$
+now proves the last case of \eqref{cost}.
+
+For the first case, take any compact interval in $x>0$ avoiding
+the points $x^3\in\mathbb N$. Uniformly for $j/M=x$ there,
+for each fixed positive integer $h$,
+\[
+              \frac{m(j)-m(j-h)}{\ep}=h/x^3+o(1).
+\]
+Thus consecutive selected indices in that interval differ by
+$1+\lfloor x^3\rfloor$ for small enough $\ep$, by \eqref{gaps}.
+No such interval can be skipped, since any fixed subinterval
+has variation of order $M^{-2}$, greater than $\ep$.
+Equivalently the gaps crossing its endpoints are bounded on
+a slightly larger compact interval by the same derivative
+estimate. Hence the normalized sum of $j_k^\alpha/M^{1+\alpha}$
+there converges to the corresponding integral in \eqref{I}.
+On compacts the excluded neighborhoods can be made arbitrarily
+small by counting every integer. The same bound suffices near
+zero. Above $A M$ the dyadic ranges $[j,2j)$ cost
+$O(W^2 j^{\alpha-2})$ by \eqref{tail}, giving a normalized
+bound $O(A^{\alpha-2})$. This proves the first case.
+
+For $\alpha=2$ use $C_2=\sum_{j\ge1}(2j-1)Q(j)$.
+Besides \eqref{tail}, a lower bound follows by covering
+$[m(j),1]$ by the successive gaps down to $j$, the last one
+possibly partial. Each full gap above $j$ has length at most
+$\ep+O(j^{-3})$ by \eqref{gaps}. The last remainder has
+length at most $\ep$ since the following selected index is
+strictly less than $j$, or the procedure terminates. Thus
+\[
+      Q(j)\ge\frac{1-m(j)}{\ep+O(j^{-3})}-1 .
+\]
+Here the error in the denominator can be taken as $Cj^{-3}$
+with $C>0$. The contribution below $M$ is $O(M^3)$ and there
+are no terms above $W$. Between them the upper bound gives
+$2W^2(\log(W/M)+O(1))$. For fixed $A>1$ start the lower
+bound at $AM$ and sum to $W$. The coefficient of
+$2W^2\log(W/M)$ is at least $(1-o(1))/(1+C'/A^3)$ up to
+an additive $O_A(W^2)$ in the sum. Send $A$ to infinity and
+use $\log(W/M)=\log(1/\ep)/6+O(1)$. Finally invert the first
+case at $\alpha=0$ by monotonicity.
+\end{proof}
+
+\section{Checks and limits}\label{checks}
+
+On eight edges, exhaustive decision trees in \cite[Section 7]{path}
+suggested that for a fixed list the binary class already gave
+the worst error. A later sweep over 92,740 combinations of
+sites and replies found no exception. It did not test arbitrary
+edge values. The proof above uses neither enumeration nor an
+assumption on how many times the weight changes.
+
+The separate script \texttt{cut\_check.py} tests \eqref{oneeq}
+on 5,000 pairs with all level lengths varied and checks the
+individual index inequalities in Proposition~\ref{cheapest}
+36,266 times through eleven edges. For 44,761 numerical
+comparisons keeping the same constant weight there were 8,435
+failures of the desired derivative order. Keeping the same
+margin produced no failure above $10^{-7}$ over 46,491 comparisons
+including states where the former test was inapplicable. The
+samples were generated during development. The script is
+numerical and does not certify the inequalities.
+
+The design code in \texttt{cuts.py} evaluates differences of
+cosines as products of sines and verifies the neighboring
+integer choices after inversion. In binary64, the best list
+with three paid observations was $(1,2,4)$ for eight edges
+and $(1,2,5)$ on the half-line. On the latter the following
+numbers illustrate the approach to Theorem~\ref{alpha}.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$&16&64&256&1024&4096\\\midrule
+Last site&34&232&1755&13831&110169\\
+$n^3$ times error &14.756&23.463&26.798&27.691&27.939\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The one-cut inequality controls what a fixed list can possibly
+miss. It leaves open the leading constant with unrestricted
+deterministic feedback. With randomness and a second batch the
+order changes even at unit prices \cite[Theorem 1.1]{path}.
+The single-cut pair depends on the chosen list, so selecting it
+after the random choices would not furnish a lower bound for
+that experiment.
+
+\begin{thebibliography}{9}
+\bibitem{path}
+Jason Gray mathematics programme,
+\emph{Where to read a decreasing path},
+\href{https://github.com/Jason1649/Math/blob/bf94b3823c2de41ec03adcc71256f8652f4c07f2/research/reading-a-path/where-to-read.tex}{proof and experiments}.
+\end{thebibliography}
+\end{document}

@@ -48,3 +48,7 @@ Fresh independent execution of the exact pinned source scripts passed:
 - Probability futures: 21 high-precision numerical experiments at 80 decimal digits, 1,836 signed-spectrum comparisons, and all 21 extra-atom counterchecks. These are **numerical diagnostics**, not rigorous interval certificates or full proof verification.
 
 See [raw fresh checker output](VERIFICATION.txt), [source provenance](SOURCE-BLOBS.tsv), and [SHA256SUMS](SHA256SUMS). The complete analytic proofs are written research drafts and are not claimed independently reviewed, fully formalized in Lean, or established by the executable checks. All ten original source artifacts match Math pin `c3f05bceb1d34095b79faf46e23fab05b0807e17`. The contextual excerpt is pinned to the earlier cited source. The underlying published One Integer paper and its Lean scope are unchanged.
+
+## Decreasing weighted paths
+
+[Two further research drafts](decreasing-paths/README.md) give the exact fixed-list norm uncertainty and optimal arbitrary nondecreasing index-price placement, together with sharp fixed, deterministic adaptive, and randomized two-batch orders. This is a different exact-query model, with its own source and numerical checks.

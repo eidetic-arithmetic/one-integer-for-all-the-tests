@@ -1,0 +1,443 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\definecolor{sea}{HTML}{075F69}
+\definecolor{ink}{HTML}{1B345C}
+\definecolor{rust}{HTML}{A9421B}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dd}{\,d}
+\newcommand{\ep}{\varepsilon}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Only two counts to compare\\[4pt]
+\large Pricing an unseen path and decoding a very large grid}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A sharp error formula for locating a Bernoulli parameter on
+a fine grid involves the norm of an infinite path. It also
+identifies prior probabilities that are difficult to distinguish.
+This leaves a computational question. Can one make a sharp
+decision from a success total when the number of levels itself
+is too large to list? We give a deterministic rule with polynomial
+bit cost and asymptotically optimal worst error. It compares just
+the two levels bracketing the empirical fraction. We also find
+the sharp worst uncertainty in the norm of a decreasing path
+after reading its first $h$ edges.
+\end{abstract}
+
+\section{Which two counts?}\label{which}
+
+A population has $L$ members, of whom $i$ are marked.
+Observe $N\ge1$ independent trials, each successful with
+probability $p_i=i d$, $d=w/L$ and $0<w<1$ known. The goal
+is to recover the integer $i\in\{0,\dots,L\}$. Given $Y$
+successes, bracket $Y/N$ by two consecutive legal probabilities
+$p_{i-1},p_i$, clipping at the upper end. We will compare
+\begin{equation}\label{decision}
+  u_{L-i}^2\,p_i^Y(1-p_i)^{N-Y}\quad\hbox{and}\quad
+  u_{L-i+1}^2\,p_{i-1}^Y(1-p_{i-1})^{N-Y}.
+\end{equation}
+The $u_j$ are positive weights numbered from the top level.
+The comparison is in logarithms to vanishing absolute error.
+Use the higher level if its computed score is larger.
+At a positive grid point below the top take that point and
+its successor. Return zero for $Y=0$, the top level for
+$Y/N\ge w$, and one for $0<Y/N<d$.
+
+\begin{theorem}\label{main}
+The two constructions of Section~\ref{build} each give, for
+every sequence $w\to0$, $L\to\infty$ and arbitrary $N$,
+\[
+ \frac{\max_i\pr_i\{\text{decision wrong}\}}
+ {\inf_{\widehat i}\max_i\pr_i\{\widehat i\ne i\}}\to1,
+\]
+even allowing randomized competitors. With rational $w$ the
+decision uses polynomially many bit operations in the binary
+input length of $w,L,N,Y$. Neither trial nor level enumeration
+is needed.
+\end{theorem}
+
+The statement concerns error. With scarcely any observations a
+good relative success probability can require randomization.
+For example when $N<L$, a deterministic decoder of the total
+has worst success zero.
+
+\subsection{The mathematical input}
+
+Put $S=w/d^2$, $c=N/S$ and $z=c/L$. Let $C_i$ denote the
+Chernoff information for adjacent probabilities $p_i,p_{i-1}$
+and $C=C_L$. For $c\to\infty$ the optimal worst error is
+\begin{equation}\label{loss}
+ \frac{2e^{-NC}}{\sqrt{2\pi c}}\left(\Lambda(z)+O(w+1/L+1/c)\right)
+\end{equation}
+by \cite[Theorem 1.1]{grid}. Here $\Lambda(z)$ is the norm of
+the symmetric path $T$ on the nonnegative integers with edge
+$j,j+1$ of weight $r_j=e^{-jz/8}$. All paths in this paper
+are symmetric with zero diagonal unless explicitly stated.
+We have $1\le\Lambda(z)\le2$ and $\Lambda(0)=2$.
+An interior level can make an error in either direction.
+The role of the weights is to balance these two costs. We
+shall need only
+\begin{equation}\label{positive}
+                  Tu\le(\Lambda(z)+o(1))u
+\end{equation}
+coordinatewise, with bounded logarithmic variation.
+The vector need not be square summable.
+
+\section{How much is missing after the first few edges?}\label{windows}
+
+Write $A$ for a path with arbitrary nonincreasing weights
+$1=a_0\ge a_1\ge\cdots\ge0$.
+Let $\lambda_h$ be the largest eigenvalue on vertices $0,\ldots,h$.
+All norms below are on $\ell^2$. For a symmetric nonnegative
+matrix its norm is the supremum of the quadratic form on
+nonnegative unit vectors, by taking absolute values.
+
+\begin{theorem}[Reading a prefix]\label{prefix}
+For $h\ge1$,
+\begin{equation}\label{cut}
+        \lambda_h\le\norm A\le
+          \min\{2,\lambda_h/\cos(\pi/(h+2))\}.
+\end{equation}
+The largest possible width of the interval of compatible
+norms after seeing the first $h$ weights is exactly
+$2(1-\cos(\pi/(h+2)))$. Thus the best worst absolute error
+of an estimate from these data is $1-\cos(\pi/(h+2))$.
+\end{theorem}
+
+\begin{proof}
+On $\mathbb Z$ let $g$ be the unit first sine vector on
+$0,\dots,h$, zero elsewhere. Then
+$\sum_j g_jg_{j+1}=\cos(\pi/(h+2))$. For a finitely supported
+nonnegative vector $x$ on the half-line, localize by multiplying
+it by every translate $g_{j-k}$, $k\in\mathbb Z$. Each result
+is supported on at most $h+1$ consecutive vertices whose
+weights are bounded by those in the first window. Its quadratic
+form is at most $\lambda_h$ times its squared norm. On summing,
+the squared norms add to $\norm x^2$ and the quadratic forms
+add to $\cos(\pi/(h+2))\langle x,Ax\rangle$. This gives
+\eqref{cut}. The interval width is bounded by
+$2(1-\cos(\pi/(h+2)))$ by considering the two upper bounds.
+If the first $h$ edges are all one, setting the rest to zero
+or one gives $2\cos(\pi/(h+2))$ and two. The former follows
+from the same sine vector. Use the midpoint of \eqref{cut}
+for the estimate.
+\end{proof}
+
+The calculation applies to any collection of windows whose
+largest local norm is known. Monotonicity identified one
+window that sufficed. Without it even arbitrarily long initial
+observations can miss a distant string of unit weights.
+
+\subsection{A finite boundary condition that supplies decisions}
+
+Put a loop of weight $a_{h-1}$ at vertex $h$ of the initial
+path, meaning a diagonal entry of that size, and write $D_h$
+for the resulting matrix. Suppose $h\ge4$. Then
+\begin{equation}\label{fold}
+     \max\{\lambda_{\max}(D_h),2a_{h-1}\}\le \norm A+O(h^{-2}).
+\end{equation}
+Indeed reflect the first path across the edge from $h$ to $h+1$
+of weight $a_{h-1}$. The resulting path on $2h+2$ vertices
+has the same quadratic form on symmetrically reflected vectors,
+normalizing by $1/\sqrt2$. Every window of $\lfloor h/2\rfloor$
+edges on it has norm at most $\norm A$. For a window crossing
+the middle, all weights are bounded by the smallest of the
+first $\lfloor h/2\rfloor$ original weights. For other windows
+use their original positions. Apply the sine calculation.
+For the second entry in \eqref{fold} compare with the constant
+path of $h$ edges all of weight $a_{h-1}$.
+
+Take $\tau$ larger than the maximum in \eqref{fold} by between
+$h^{-4}$ and $2h^{-4}$. Solve the finite linear system
+\begin{equation}\label{system}
+                     (\tau I-D_h)u={\bf1},
+\end{equation}
+then set $u_j=u_h$ at all later vertices.
+The inverse is nonnegative by the geometric series and has
+norm at most $h^4$. In particular
+\begin{equation}\label{bound}
+     1/\tau\le u_j\le h^4\sqrt{h+1},\qquad Au\le \tau u .
+\end{equation}
+At the joining vertex the loop covers the next edge. On the
+constant tail the row sum is at most $2a_{h-1}$.
+Only the first $h$ edge weights went into this construction.
+
+\section{Two finite constructions}\label{build}
+
+Write $\bits(a)$ for the number of binary digits of a
+positive integer, and set
+\[
+ l=\bits(\bits(\min\{L,\lfloor1/w\rfloor\})).
+\]
+Use $u_j=1$ if $c^2<L$ or $l=1$. In the former case
+$z<1/\sqrt L$ and $\Lambda(z)\to2$ by fixed finite test
+vectors, so \eqref{positive} holds. Otherwise $l\to\infty$
+in the limit of interest, so slowly that any fixed power of
+$l$ times $w+1/L+1/c$ goes to zero.
+
+\subsection{Short walks}\label{walks}
+
+Take $h=l$ and replace $r_j$ by
+\[
+        a_j=h^{-2}\left\lceil h^2(1+jz/(8h))^{-h}\right\rceil.
+\]
+These decrease weakly, dominate $r_j$, and differ from them
+by $O(1/h)$ uniformly. Indeed for $0\le x\le h$ use
+$0\le x-h\log(1+x/h)\le x^2/(2h)$ and
+$h\log(1+x/h)\ge x/2$. For $x>h$ both terms decay
+exponentially in $h$. Let $A$ have the new weights. Use
+\[
+  \rho=h^{-2}\left\lceil h^2\left(\max_j
+         (A^h{\bf1})_j\right)^{1/h}\right\rceil,\qquad
+  u=\sum_{k=0}^{h-1}(A/\rho)^k{\bf1}.
+\]
+In computing $\rho$ it suffices to check $0\le j\le h$.
+Every walk from farther right can be translated to start
+at $h$ without decreasing its weight. For any one vertex
+only the edges within distance $h$ are needed.
+The largest row sum of $A^h$ is between $\norm A^h$ and
+$\sqrt{2h+1}\norm A^h$, by symmetry and Cauchy--Schwarz on
+the support of each row. Hence
+$\rho=\Lambda(z)+O(\log(h)/h)$, and
+\[
+ Au=\rho\{u-{\bf1}+(A/\rho)^h{\bf1}\}\le\rho u,\qquad
+               1\le u_j\le h\sqrt{2h+1}.
+\]
+This proves \eqref{positive} for the first construction.
+
+\subsection{Folding the last edge}\label{folded}
+
+Use $h=2l$ and \eqref{system}. In the first version of
+this rule use $x_j=jz/8$ in
+\[
+      a_j=h^{-4}\left\lceil h^4(1+x_j/h^2)^{-h^2}\right\rceil
+                       \qquad(0\le j<h).
+\]
+For short arithmetic we round $z$ down to multiples of
+$h^{-6}$ before forming $x_j$. The change in $x_j$ is
+$O(h^{-5})$. These rational edges dominate $r_j$ and differ
+from them by $O(h^{-2})$ by the same calculation as in
+Section~\ref{walks}. Extend for analysis by $r_j$ beyond the
+retained edges. This gives \eqref{positive} by
+\eqref{fold}--\eqref{bound} and the row sum bound.
+
+A second version uses the local variance and the midpoint
+of the two probabilities. For $y=1-j/L$ take
+\begin{equation}\label{mid}
+ z_j=\frac{z}{(1-1/(2L))(y-1/(2L))},\qquad
+ a'_j=h^{-4}\left\lceil h^4\frac{1+y}{2}\,
+                  a_j(z_j)\right\rceil,
+\end{equation}
+where $a_j(z_j)$ is the first version with argument $z_j$.
+For $j\ge L$ use $h^{-4}$, a convention needed only in small
+examples. This choice approximates the factor $\sqrt y$ and
+takes the difference of the reciprocal midpoint positions in
+the leading exponent. It changes the unrounded exponentials
+by $O(h/L)$ uniformly for $j<h$ as $h/L\to0$, since
+$\sup_{x\ge0}xe^{-x}<\infty$. The two roundings of the
+edge values cost at most $2h^{-4}$.
+To avoid multiplying a rounding error by a large weight ratio,
+note directly that
+\begin{equation}\label{compare}
+        r_j-O(h/L)\le a'_j\le r_j+O(h^{-2}+h/L)
+                           \qquad(0\le j<h).
+\end{equation}
+The edge roundings and rounding down the argument can only
+increase the computed weight. The new edges are nonincreasing.
+Apply \eqref{fold} using the extension that is zero beyond
+the retained edges. For the true path at any vertex up to
+and including $h$, \eqref{bound} and \eqref{compare} cost
+$O(h^{11/2}/L)$ in the row ratio, including the possible
+shortfall of the end loop. Farther out $u$ is constant
+and $r_j\le r_{h-1}$. This proves \eqref{positive}, with
+upper error $O(h^{-2}+h^{11/2}/L)$ in both versions.
+
+\subsection{Bit cost}\label{bits}
+
+For the walk rule, after multiplying $A$ by $h^2$ all entries
+are integers at most $h^2$. Walk sums through step $h$ are at
+most $(2h^2)^h$. A binary search comparing integer $h$th powers
+gives $h^2\rho$. The common denominator in the two vertex weights
+cancels. For the folded rule set $D=h^4$ and use binary search
+for the smallest integer $k$ with $kI-DD_h$ positive definite,
+testing successive leading principal minors. Increase $k$ to
+at least twice the last integer edge weight, then add one.
+This gives $\tau=k/D$ in the stated range. Solve by exact
+elimination. All determinants involved are of size $O(h)$
+with integer entries $O(h^4)$, so their bit lengths are
+$O(h\log h)$. Equivalently the elimination pivots are ratios
+of successive principal minors, and the right sides are ratios
+of minors with one column replaced. Forming the edges uses
+rational powers of exponent at most $h^2$ and integer rounding.
+All these operations have polynomial bit cost.
+
+Use logs for the ratio of the two sides of \eqref{decision}.
+Set $s_0=4\bits(L)$. Compute the log ratios for success and
+failure to absolute error $1/(s_0 N)$ and the log ratio
+of the vertex weights to $1/s_0$. The error in the final
+comparison is at most $3/s_0$. For an explicit elementary
+algorithm invert arguments below one and extract a power of
+two. For $1\le a\le2$, put $v=(a-1)/(a+1)$ and sum
+\[
+                    \log a=2\sum_{j\ge0}\frac{v^{2j+1}}{2j+1}.
+\]
+The remainder starting at $j$ is at most $3v^{2j+1}$. Compute
+$\log2$ the same way with allowance for its multiplier.
+Since $v\le1/3$ there are only polynomially many terms and
+all rational intermediate values have polynomial bit length.
+The rule does not require a separation bound on the two
+likelihoods, which may even coincide.
+
+\section{Why bracketing suffices}\label{prob}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take subsequences on which $c$ has a limit. If $c\to0$
+the optimal error tends to one by \cite[Theorem 1.1]{grid}.
+For $c$ tending to a strictly positive finite limit we use
+unit weights. If the true index divided by $L$ tends to some
+$y>0$, the indifference point of any adjacent pair around it
+is the midpoint of the means up to $o(d)$ in the sample
+fraction. Indeed for upper mean $p$ and lower mean $q=p-d$,
+the log likelihood ratio of the higher to the lower is
+$H(Y-Nv)$ where
+\[
+  H=\log\frac{p(1-q)}{q(1-p)},\qquad
+  v=\frac{\log((1-q)/(1-p))}{H}=p-d/2+O(d/L).
+\]
+Here $NHd\sim c/y$, so the computational tolerance changes
+the point by only $o(d)$. An empirical fraction within
+$(1/2-o(1))d$ of the true parameter therefore suffices.
+The binomial normal limit bounds the error by
+$2\Phi(-\sqrt{c/y}/2)+o(1)$, giving the required result
+by \cite[Theorem 1.1]{grid}.
+
+If instead $y\to0$ with $c$ bounded away from zero, missing
+the true level in the bracket requires deviation at least
+$d$ and has probability tending to zero by Chebyshev.
+For either neighbor the probability of a likelihood comparison
+going the wrong way is at most the affinity times the ratio of
+the rival's vertex weight to the true one and a factor
+$e^{3/(2s_0)}$, by Markov applied to the square root of the
+likelihood ratio. With unit weights use the affinity bound
+\begin{equation}\label{aff}
+  \sum_Y\sqrt{P_i(Y)P_{i-1}(Y)}
+                \le e^{-c/(8(i/L))}
+\end{equation}
+where $P_i$ is the count law and $i$ is the upper index
+of the pair. This follows from the square-root distance in
+the success coordinate. A neighbor at zero causes no problem,
+including the explicit decision at $Y=0$.
+
+It remains to handle $c\to\infty$. Missing the true level in
+the bracket now costs at most
+$2\exp\{-c/(2(1+1/(3L)))\}$ in probability by Bernstein,
+uniformly in the level. For adjacent pairs with upper level
+$i/L<1/3$ use \eqref{aff} as above. The largest ratio of
+vertex weights is at most a constant times $1+l^{9/2}$
+when the weights are used, and then $c\ge\sqrt L$.
+These errors are negligible compared to \eqref{loss}
+since $SC\to1/8$.
+
+For $y=i/L\ge1/3$ let $j=L-i$. Use the Chernoff tilt in
+\cite[eqs.~(11)--(16)]{grid}, with Bernoulli mean $v$ as above
+and minimizing exponent $\theta=1/2+O(1/L)$ on the higher law.
+When the higher law is true, losing the comparison requires
+\[
+  H(Y-Nv)\le x=2\log(u_{j+1}/u_j)+3/s_0 .
+\]
+Relative to the tilted product law, the higher law has density
+$e^{-NC_i}\exp((1-\theta)H(Y-Nv))$. Sum over the indicated
+half-lattice, using the maximal tilted atom and a geometric
+series. The probability is at most
+\begin{equation}\label{oneway}
+ \frac{(1+o(1))e^{-NC_i}}{\sqrt{2\pi Nv(1-v)}}
+                 \frac{e^{(1-\theta)x}}{1-e^{-(1-\theta)H}} .
+\end{equation}
+For the opposite comparison exchange the weights and replace
+$1-\theta$ by $\theta$. The relative $o(1)$ is uniform.
+In particular $H=O(1/L)$,
+$H\sqrt{Nv(1-v)}=(1+o(1))\sqrt{c/y}$ and
+$(\theta-1/2)x=o(1)$ by the weight bounds.
+
+Divide \eqref{oneway} by $2e^{-NC}/\sqrt{2\pi c}$.
+The resulting bound in the direction from $j$ to $j+1$ is
+\[
+ (1+o(1))\,\sqrt y\,e^{-N(C_i-C)}\,\frac{u_{j+1}}{u_j}.
+\]
+By \cite[eq.~(18)]{grid} the coefficient before the ratio is,
+apart from the common relative $o(1)$,
+$r_j+O(w+1/L+1/c)$. The additive error stays $o(1)$ even
+after multiplication by a weight ratio, by our choice of
+$l$ when weights are used. Add the two possible directions
+at the true level. The answer is bounded by
+$(1+o(1))(Tu)_j/u_j+o(1)$ there, omitting any missing
+neighbors. Now use \eqref{positive} and \eqref{loss}.
+This proves the assertion for every sample size.
+\end{proof}
+
+\section{Experiments}\label{numbers}
+
+The companion checks evaluate the actual count thresholds,
+including the log truncation, then the binomial tails on both
+sides of every level. Divide the largest error by the randomized
+minimax error from \cite[Section 2]{grid}, computed numerically.
+Here $w=1/(2L)$. Walks use Section~\ref{walks}. Fold and Mid
+use the two versions of Section~\ref{folded}.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$L$&$z$&Unit&Walks&Fold&Mid\\\midrule
+10&0.5&1.291241&1.07566&1.277655&1.151192\\
+10&4&1.359427&1.12775&1.060254&1.016218\\
+40&1&1.284836&1.12747&1.063547&1.021608\\
+160&1&1.266711&1.05432&1.015841&1.009387\\
+320&0.5&1.194455&1.05897&1.013907&1.010696\\
+320&1&1.263326&1.05393&1.007796&1.00462\\
+320&4&1.353139&1.05413&1.002454&1.00088\\
+320&10&1.234416&1.08082&1.002422&1.00085\\
+\bottomrule
+\end{tabular}
+\end{center}
+The walks use depth three in the first three rows and four
+thereafter. The fold retains twice that many edges. The first
+row illustrates one limitation of using the limiting weights on
+a small grid. The experiments informed the choice of boundary
+and midpoint correction. They are development examples.
+
+The tests \texttt{local\_check.py} and \texttt{folded\_check.py}
+also compare the integer walk calculation with dense matrix
+powers at 720 vertex pairs and check 522 linear system rows.
+At $L=2^{4096}$, $w=1/(2L)$ and $N=2L^4$ both rules recover
+four test levels at their exact means. This last check exercises
+large inputs with 13 walk steps or 26 retained edges. It makes
+no measurement of error probability on that grid.
+
+Theorem~\ref{prefix} leaves a question about the information
+available to the reader. If one may inspect $h$ weights
+anywhere on a decreasing path, what is the best worst error?
+The all-ones example no longer certifies the cost. One query
+well beyond the initial segment would separate its two extensions.
+
+\begin{thebibliography}{9}
+\bibitem{grid} Jason Gray mathematics programme,
+\emph{Recovering a rare count on a binomial grid},
+\href{https://github.com/Jason1649/Math/blob/5e799d902c583067960dbadec11d4a556ccab541/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/binomial-grids.tex}{Theorem 1.1 and Section 5},
+24 December 2026.
+\end{thebibliography}
+\end{document}
