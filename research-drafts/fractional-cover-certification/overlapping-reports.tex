@@ -1,0 +1,477 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Pth}{\mathcal P}
+\newcommand{\diff}{\mathbin{\backslash}}
+\DeclareMathOperator{\cost}{cost}
+\setlength{\emergencystretch}{2em}
+\title{Overlapping reports in a sequence of decisions\\[3pt]
+\large How much evidence forces a loss even after corrections?}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A reader chooses $d$ pages in succession. Each purchase except the last
+reveals one of $q$ reports. Several can be possible on the same task.
+Count a task once if any permitted history ends at a bad set of pages.
+Given that every policy loses at least $t$ tasks, how many tasks must
+we retain to certify it? We determine the sharp order in $q$ and $t$
+for every fixed family of legal sets in which every penultimate
+choice leaves two or more completions. With three purchases from five
+pages it is $t\min\{q^{3/2},qt,t^{10}\}$. The lower bound allows only
+one bad unordered set per task. The upper bound works even for
+unrelated losses on each ordered transcript.
+\end{abstract}
+
+\section{What a record has to prove}
+
+A searcher can open a passage, ask for a reading of it, choose another
+passage in the light of that reading, and continue. A record specifies
+the possible readings and which sets would suffice. If we fear that
+some entire records are wrong, we might ask whether even correcting
+$t-1$ of them could eliminate every failure. A positive observation
+of one successful route is different from a complete record of
+all the ways the attempt could have ended. Here we assume the latter.
+
+Fix a nonempty finite family $\F$ of $d$-element sets, $d\ge2$.
+Any order of any member is legal. A policy chooses a page extending
+the current ordered prefix towards a member of $\F$. After each of
+the first $h=d-1$ purchases it receives a symbol from $[q]$,
+$q\ge1$. At a given public history, each task permits a nonempty
+subset of symbols. The subset can depend on the task, on all
+earlier purchases and reports, and on the purchase just made.
+A task specifies a set of bad members of $\F$. It is lost by
+a policy if some allowed play reaches a bad member.
+
+For a policy $P$ let $C(P)$ denote the set of tasks it loses.
+On a subtable $Y$ its cost is $|C(P)\cap Y|$. The minimum cost
+is $v(Y)$. At threshold $t\ge1$ a certificate is a subtable
+with $v(Y)\ge t$. Write $M_\F(q,t)$ for the largest size of an
+inclusion-minimal certificate, over all finite tables. Equivalently
+this is the least uniform guarantee on the size of a certificate
+whenever the full table has value at least $t$. On a minimal one
+the value is $t$ and each row is lost by some policy of cost $t$.
+Indeed deleting a row decreases the value by at most one. The
+converse holds as well.
+
+For a legal order $P=(a_0,\ldots,a_h)$ write
+\begin{equation}\label{ranks}
+ R_i(P)=(h-i)!\,|\{E\in\F:\{a_0,\ldots,a_i\}\subseteq E\}|,\qquad
+ p_i(P)=R_i(P)-R_{i+1}(P)\quad(i<h).
+\end{equation}
+Thus $R_i$ counts ordered finishes after the purchase $a_i$ and
+$R_h=1$. The $p_i$ of them first leaving this route at the
+\emph{next} purchase form block $i$.
+
+\begin{theorem}\label{main}
+Suppose every extendible prefix of length $d-1$ leaves at least
+two possible final pages. Uniformly in $q,t$,
+\begin{equation}\label{answer}
+ \boxed{\displaystyle
+ M_\F(q,t)\asymp_\F
+ t\max_P\min\left\{ q^{\,h-1/p_{h-1}(P)},\
+                  \min_{0\le i<h} q^i t^{R_i(P)-2}\right\}.}
+\end{equation}
+Here the maximum is over legal orders and the two comparison
+constants depend only on $\F$. A single bad set per task suffices
+for the lower bound.
+\end{theorem}
+
+For all $d$-sets on $n>d$ pages use $R_i=(n-1-i)_{h-i}$,
+a falling factorial, so $p_{h-1}=n-d$. The orders agree.
+Some examples of $M_\F(q,t)/t$ up to constant factors are
+\[
+\begin{array}{ccl}
+n&d&\text{factor}\\ \midrule
+4&2&\min\{\sqrt q,t\}\\
+4&3&\min\{q,t^4\}\\
+5&3&\min\{q^{3/2},qt,t^{10}\}\\
+5&4&\min\{q^2,qt^4,t^{22}\}.
+\end{array}
+\]
+In the third row the limiting term changes at $q=t^2$ and $q=t^9$.
+The middle range comes from stopping immediately after the second
+purchase. Counting full transcripts or ignoring the alphabet each
+loses an unbounded factor there.
+
+With deterministic replies the answer for any fixed $\F$ as in
+the theorem is of order $t$, with the exact coefficient in
+\cite[Corollary on successive readings]{one}. Each purchase then
+partitions the remaining tasks. Here one task can occur in many
+children. Worse, a continuation paying for ten tasks already
+lost elsewhere may be preferable to one losing a single new task.
+The following proof never minimizes the cost of a child in isolation.
+
+\section{Paying for replacements}\label{replacements}
+
+The upper argument works with an arbitrary finite task set and
+an arbitrary subset $F_e$ of it at each terminal transcript $e$.
+In the page model take the tasks allowing all its symbols and
+failing its final set. A policy visits a history when its choices
+agree with the purchases on it. We follow all reports, even those
+possible for no task. The union of the $F_e$ at visited leaves is
+$C(P)$. We use this same union convention for continuations.
+
+Work on a minimum value $t$ table. Take optimal policies in any
+order, keeping each that adds at least one task to the union of
+losses so far. Write $C_j$ for their loss sets,
+$Z_j=\bigcup_{\ell<j}C_\ell$ and $u_j=|C_j\diff Z_j|$. We bound
+$\sum_j u_j$, hence in particular the size of a minimal table.
+
+Let $H$ be a history just before a report, with at least one more
+purchase to come. In the subsequence visiting $H$, charge the first
+visit $w_{jH}=t$. For a later visit call a leaf old if
+$F_e\subseteq Z_j$. Set
+\begin{equation}\label{charge}
+ w_{jH}=\min_Q |C_H(Q)\diff C_j|,
+\end{equation}
+where $Q$ runs over continuations from $H$ using only old leaves,
+and $C_H(Q)$ is their union of losses. Every earlier visit supplies
+such a continuation, so $w_{jH}\le t$. Oldness uses the
+\emph{global} $Z_j$.
+
+\begin{lemma}\label{cut}
+At any cut meeting each play of policy $j$ exactly once at a
+history before a report,
+\[
+                u_j\le\sum_{H\text{ on the cut}}w_{jH}.
+\]
+\end{lemma}
+\begin{proof}
+Keep the policy down to the cut. At a first visit keep its
+continuation at cost at most $t$. Else replace by a minimizer
+in \eqref{charge}. All losses of the replacements already inside
+$C_j$ belong to $C_j\cap Z_j$, of size $t-u_j$. The remaining
+cost is at most the sum displayed, including the full charges
+for the continuations kept. This policy must still cost at least $t$.
+\end{proof}
+
+\subsection{One history with many decisions left}
+
+Fix $H$ and let $R$ be the number of ordered finishes there.
+An adversary chooses one report at every report node, keeping all
+reader choices. The resulting set of terminal leaves is called
+a front. It has size $R$, one leaf per ordered finish, however
+many reports are available. A given collection of eligible leaves
+contains a whole continuation if and only if it meets every front.
+For necessity follow both strategies. For sufficiency, if the reader
+cannot stay eligible, then at a report some symbol prevents this,
+and at a reader choice every purchase prevents it. Induction gives
+an adversary avoiding the collection.
+
+\begin{lemma}\label{history}
+If $R\ge2$ then
+\[
+          \sum_{j\text{ visiting }H}w_{jH}
+          \le t+6(R-1)(t+1)^{R-1}.
+\]
+\end{lemma}
+\begin{proof}
+For a repeated visit write $C=C_j$, $Z=Z_j$.
+Each front contains an old leaf by the earlier visitor, and some
+leaf with $F_e\subseteq C$ by the current one. A front with a
+leaf satisfying both conditions needs no repair. In each remaining
+front omit the leaves that are not old, and form all edges obtained
+by choosing one task in $F_e\diff C$ for each retained leaf.
+The resulting edges are nonempty and have size at most $R-1$,
+since at least one leaf was omitted. Each earlier visitor's loss
+set meets every edge.
+
+An extra payment $D$ hits all these edges precisely when every
+front has an old leaf with $F_e\subseteq C\cup D$. Indeed if no
+such leaf exists on one front, select an unpaid element at each
+of its old leaves. By the front criterion, the least size of $D$
+is exactly $w_{jH}$. For a maximal disjoint collection of $m_j$
+edges, their union is a payment. Hence
+\[
+            w_{jH}\le (R-1)m_j,\qquad m_j\le t,
+\]
+the latter since a single earlier visitor hits them all.
+
+Mark every task independently with probability $1/(t+1)$.
+Consider missing $C_j$ and fully marking at least one of the
+$m_j$ edges. This event hits every earlier visitor's loss set,
+so the events at $H$ for different $j$ are disjoint. Its probability
+is at least
+\[
+ \left(\frac{t}{t+1}\right)^t
+ \left(1-\exp\big(-m_j/(t+1)^{R-1}\big)\right)
+ \ \ge\ \frac{m_j}{6(t+1)^{R-1}}.
+\]
+Indeed the edges are disjoint and outside $C_j$, and
+$1-e^{-x}\ge x/2$ for $0\le x\le1$. Sum and add the first charge.
+\end{proof}
+
+\subsection{One history with just one choice left}
+
+We need the sharper estimate from keeping all options at a report
+together. The marking argument of \cite[Section 2]{one} still
+works with the replacement price \eqref{charge}.
+
+\begin{lemma}\label{bottom}
+If $r\ge2$ pages are possible at the last choice, then at the
+preceding history $H$,
+\[
+       \sum_{j\text{ visiting }H}w_{jH}
+          \le t+\sum_{k=1}^{r-1}2kt\,6^{1/k}q^{1-1/k}.
+\]
+\end{lemma}
+\begin{proof}
+At a repeated visit consider the symbols lacking an old option
+already covered by $C_j$. For each such symbol $s$ the old
+options give $k_s$ nonempty differences $F_e\diff C_j$, with
+$1\le k_s\le r-1$. At least one more option is covered by $C_j$,
+so the same pair $(s,k_s)$ cannot occur on a later visit.
+The minimum size of a payment containing one entire difference
+per such symbol is $w=w_{jH}$.
+
+Reserve $a_s$ tasks in each difference of symbol $s$. Require
+disjointness across symbols only. We can arrange
+\[
+            \sum_s a_s\le w\le\sum_s k_s a_s.
+\]
+Indeed, process the symbols in any order. For each take the
+minimum remaining size, reserve that many from every difference,
+and remove their union from all later differences. The union
+at the end contains an entire difference for each symbol, so
+has size at least $w$. If $\sum_s a_s>w$, trim the reservations
+until the sum is $w$. The second inequality still holds.
+
+Use the same marking law as before. For a set of size $a\le t$
+the chance of a mark is at least $a/(t+a)\ge a/(2t)$.
+At one symbol the chance of hitting all its reservations is
+at least $(a_s/(2t))^{k_s}$ by positive association of increasing
+events. For two events condition on the last bit, apply induction
+and use that both conditional probabilities increase with that
+bit. Then iterate. Across symbols there is independence.
+Consequently missing $C_j$ and hitting all the reservations at
+some symbol has probability at least
+\[
+       e^{-1}(1-e^{-z_j})\ge z_j/6,\qquad
+       z_j=\sum_s(a_s/(2t))^{k_s}\le1/2 .
+\]
+Every earlier visitor used an old option at that symbol. Thus
+the event hits all earlier loss sets at $H$, making the events
+disjoint as $j$ varies. We obtain $\sum_j z_j\le6$. For each
+$k$ there are at most $q$ summands of that exponent. H\"older
+gives $\sum_{j,s:k_s=k}a_s\le 2t\,6^{1/k}q^{1-1/k}$. Apply
+the reservation inequalities and include the first visit.
+\end{proof}
+
+\subsection{Choosing where to stop}
+
+For a fixed ordered prefix $(a_0,\ldots,a_i)$ there are at most
+$q^i$ histories before the next report. Summing
+Lemma~\ref{history} there costs $O_\F(q^i t^{R_i-1})$.
+For $i=h-1$ we may also use Lemma~\ref{bottom} for a total
+$O_\F(tq^{h-1/p_{h-1}})$. These expressions depend only on
+the prefix. Let $B$ be the right side of \eqref{answer} without
+the comparison constants. Along every order stop at the first
+prefix where one of the expressions without its implicit constant
+is at most $B$. Such a prefix exists by the maximum of the minima
+in \eqref{answer}. These stopping decisions depend only on the
+prefix and yield a cut for every policy. There are boundedly
+many ordered prefixes for fixed $\F$. Lemma~\ref{cut} and the
+two estimates therefore give $\sum_j u_j=O_\F(B)$.
+
+\section{Giving every tuple a private task}\label{construction}
+
+Fix a maximizing order, write $R=R_0$ and distinguish its first
+page $a_0$. We first describe the losses with this page first.
+Give each of the $R$ ordered finishes its own color. The chosen
+finish is the last color. The $R-1$ other colors are partitioned
+into blocks of sizes $p_0,\ldots,p_{h-1}$. We shall need
+\begin{equation}\label{descending}
+ p_0\ge p_1\ge\cdots\ge p_{h-1}\ge1 .
+\end{equation}
+Indeed $R_i\ge(h-i)R_{i+1}$ by \eqref{ranks} and for
+$i<h-1$ this gives $p_i\ge R_{i+1}>p_{i+1}$.
+
+Start with $R\ge3$. A clause lists one task of every color.
+It requires payment of at least one listed task. Later a stack
+of identical copies can replace a task and must be paid in full
+to satisfy the clause on its behalf.
+
+\subsection{Freeing one position in each color}
+
+For each color other than the last give it $n\ge2$ positions
+$x_1,\ldots,x_n$ of that color. The lengths may vary. We recall
+the chain of \cite[Section 3]{one} because we need its behavior
+with \emph{all} the position payments prescribed. Introduce
+$z_i,w_i$ for $1\le i<n$ in two different other colors,
+respectively. Use the pairs
+\[
+   (z_i,w_i),\quad(x_i,z_i),\quad(x_{i+1},w_i)
+       \quad(1\le i<n),\qquad
+   (w_i,z_{i+1})\quad(1\le i<n-1).
+\]
+Fill every missing color in a pair by its own fresh task there.
+All tasks in distinct chains are separate.
+
+If all positions are paid the minimum chain cost is $2n-1$,
+using also one task per flag pair $(z_i,w_i)$, for example all
+the $z_i$. If any nonempty set of $s$ positions is unpaid the
+minimum cost is $2n-2$. To see the lower bound allow one payment
+per flag pair, replacing any payment of its filler by a flag.
+Between consecutive unpaid positions $a<b$ at least one extra
+payment is needed. Otherwise $z_a$ and $w_{b-1}$ are forced and
+$z_i$ forces $z_{i+1}$ along the intervening pairs. The intervals
+of flag indices $[a,b)$ are disjoint. Thus the total is at least
+$(n-s)+(n-1)+(s-1)$. For equality pay $w_i$ before the first
+unpaid position and $z_i$ thereafter. Pay a filler in
+$(x_j,w_{j-1})$ for every subsequent unpaid position $j$.
+
+For every tuple choosing one position of each of the $R-1$ colors
+add a clause consisting of those positions and a fresh private task
+in the last color. The least payment has size
+\begin{equation}\label{value}
+              t_0=1+2\sum_c(n_c-1).
+\end{equation}
+Indeed equality in the sum of chain minima leaves at least one
+position unpaid in every chain, exposing a tuple. Conversely
+leave just the positions of any desired tuple unpaid. Only its
+private task is then needed beyond the chain minima. This puts
+each private task in a minimum payment.
+
+Repeat each task $D=\lfloor t/t_0\rfloor$ times, with $t_0\le t$
+as arranged below. If $s=t-Dt_0>0$ add a separate clause with
+a fresh stack of size $s$ for each color. This gives cost exactly
+$t$. All $D\prod_c n_c$ private copies occur in minimum payments.
+
+\subsection{Reading a block at a time}\label{blocks}
+
+We implement these clauses at the distinguished start. First
+describe a tree of regular symbols with prescribed payments at
+its leaves. At each history it branches over the regular symbols
+and then over all legal purchases. For a payment to suffice, at
+each symbol there must be a choice for which it continues to
+suffice. At a leaf it must include the prescribed stack.
+
+Give each chain clause and the possible extra clause its own
+first symbol. Thereafter allow just one regular symbol at every
+report for this clause. An ordered finish requires the stack of
+its color in the clause. This implements exactly the chain and
+extra requirements.
+
+For the tuple clauses, while on the distinguished order, a regular
+symbol at level $i$ names the positions in block $i$, one per
+color there. These first symbols are separate from the clause
+symbols just allocated. On first departure from the order the
+remaining regular symbols are forced. The leaf then requires
+the named position of its color in the block of departure. Finishing
+the distinguished order requires the private stack of the tuple.
+
+A payment missing a whole tuple clause cannot suffice. Give its
+successive blocks as long as the reader follows the route. Every
+departure lands at an unpaid position, and staying to the end
+also fails. Conversely if every tuple clause is met, take a
+departure to a paid position whenever the current block offers
+one. The reader can finish in that exact order. Otherwise stay
+on the route. Reaching the end this way forces the private stack
+to be paid. This proves the required equivalence.
+
+\subsection{A single failed unordered set}\label{escape}
+
+A task of color $c$ fails the unordered set underlying $c$, and
+no other. At a history of regular reports, a task can give
+precisely the regular symbols having that task somewhere below
+them. If there is none it gives one of two reserved escape symbols.
+Fix two distinct possible final sets at this prefix. There are two
+by the hypothesis, extending first to a penultimate prefix if needed.
+Use the first symbol if its set is safe and the second otherwise.
+The reader can complete the indicated set ignoring later reports.
+After an escape specify any nonempty reply rule.
+
+Every prescribed task can travel to its leaf. Conversely a task
+following regular reports all the way is prescribed somewhere
+below the last report. At this point the remaining possible choices
+give distinct unordered sets, one per last page. Thus the only way
+this task can fail on this transcript is to be prescribed at the
+very leaf reached. This last check matters when several colors
+project to the same unordered set. With safe decisions on escapes,
+regular losses are exactly the stipulated ones. No policy can
+avoid the regular losses it selects.
+
+At any other starting page give constant reports thereafter.
+Each final set containing $a_0$ already fails on at least $t$
+tasks, since following it regardless of reports from $a_0$ costs
+at least $t$. For each member of $\F$ omitting $a_0$ add $t$
+new tasks failing just it. They can all escape at $a_0$. Every
+other start now costs at least $t$. The private copies still occur
+in optima. Delete redundant tasks until minimal. Each private copy
+must survive since a policy losing it at cost $t$ would otherwise
+cost at most $t-1$.
+
+\subsection{The sizes of the blocks}
+
+If $R=2$ then $h=1$ and the target is $t$. For bounded $t$ or
+bounded $q$ the target is also $O_\F(t)$, with the bound on
+$t$ or $q$ depending only on $\F$. In all these cases take
+constant replies and $t$ tasks failing just each legal set.
+For the remaining range write
+\[
+     N=\min\{t,q^{1/p_{h-1}}\},\qquad
+     n_c=\left\lfloor\delta\min\{t,q^{1/p_i}\}\right\rfloor
+                \quad(c\text{ in block }i)
+\]
+with a sufficiently small positive constant $\delta$ depending
+only on $\F$. After excluding those bounded ranges every length
+is at least two. By \eqref{descending} and \eqref{value},
+$t_0\asymp_\F N$ and $t_0\le t$. There are $4n_c-5$ chain
+symbols per color at the first report, at most one extra symbol,
+and at most $\delta^{p_i}q$ different tuples of positions at
+each block $i$. Since $n_c\le\delta q$, the first report fits
+in $q$ symbols, including two escapes. All later reports fit
+as well.
+
+The number of indispensable private tasks is of order
+\begin{equation}\label{product}
+        \frac{t}{N}\prod_{i=0}^{h-1}\min\{q,t^{p_i}\}.
+\end{equation}
+When $t\le q^{1/p_{h-1}}$, the factors equal to $q$ form an
+initial segment, assigning ties either way at the boundary.
+We can leave the last factor as $t^{p_{h-1}}$.
+Thus the product is the least of $q^i t^{R_i-1}$ for $0\le i<h$,
+since $\sum_{j\ge i}p_j=R_i-1$. Its last such expression
+is at most $t q^{h-1/p_{h-1}}$. When $t\ge q^{1/p_{h-1}}$
+every factor in the product can be taken to be $q$. Then
+\eqref{product} equals $t q^{h-1/p_{h-1}}$, the smallest term
+in \eqref{answer} for this path. This proves Theorem~\ref{main}.
+
+\section{Checks and limits}
+
+The accompanying \texttt{tree\_check.py} enumerates 743,512
+policies in 693 finite trees with arbitrary terminal losses.
+It checks the cheapest cut, including cuts at mixed depths, by
+recursion. It tests the marking inequalities by exact integer
+arithmetic and the two disjointness claims by sets of events.
+The companion \texttt{tuples\_check.py} computes the allowed
+reports from the proposed labels and then follows all regular
+transcripts using the unordered bad sets. In the three-purchase
+example on five pages, taking two positions in each of eleven
+colors gives $t=23$ and 2,048 indispensable private tasks.
+These finite checks test the arguments, not the asymptotic
+comparison constants.
+
+The two-completion hypothesis supplies the escapes and the
+last exponent. A forced final page can leave earlier information
+useless. Also the constants in this paper may increase with the
+family of legal sets. Determining uniform bounds as the library
+grows, or limiting the number of possible reports \emph{per task}
+throughout the tree, asks more than \eqref{answer}. Finally
+the theorem concerns the size of evidence in a complete table.
+Successive unsuccessful searches need not supply such a table.
+
+\begin{thebibliography}{9}
+\bibitem{one} Jason Gray mathematics programme,
+\emph{How many adverse records must we keep? Certificates of failure
+with doubtful observations and exceptions}, 24 December 2026.
+Companion manuscript \texttt{what-failure-costs.tex}.
+\end{thebibliography}
+\end{document}

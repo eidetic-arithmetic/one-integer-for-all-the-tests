@@ -1,0 +1,109 @@
+Mathematical source excerpt: section Several successive readings and its exact coefficient result. This is an extract from How many adverse records must we keep?; the preceding public exact-certificate-excerpt.tex supplies the model and earlier theorem. Excludes following nonessential application context.
+
+\section{Several successive readings}\label{multi}
+
+Here reports are deterministic given the task and the public
+history, and the only choices are the pages to read. A final
+unordered set of pages succeeds or fails on each task.
+Use the same threshold $t$, counting tasks missed by a policy.
+There is first a two-page result on an arbitrary finite simple
+graph without isolates. A vertex can be read first, revealing one
+of $q$ symbols, then any neighbor. Write $m$ for the number of
+edges and $\rho(S)$ for the minimum number of edges with endpoints
+covering $S$. Assume $m>0$.
+
+\begin{theorem}\label{graph}
+The largest size of a minimal certificate is $tH_q(G)$, where
+\[
+ H_q(G)=
+ \begin{cases}
+ m & q=1,\\
+ 2m-\rho(V(G)) & q=2,\\
+ 2m-\rho(\text{leaves}) & q\ge3.
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+The one-symbol case follows by charging at most $t$ per edge.
+For $q\ge2$ write $n_e$ for the number of tasks failed by edge
+$e$, and $n_{ise}$ for those giving symbol $s$ at endpoint $i$.
+Put
+\[
+             m_{is}=\min_{e\ni i} n_{ise},\qquad
+             t_i=\sum_s m_{is}.
+\]
+Then $t_i$ is the optimum cost with $i$ first, so $t_i\ge t$
+and $n_e\ge t$. Call $i$ active for $t_i=t$.
+
+Every task in a minimal certificate is missed by some optimal
+policy. Charge it to the starting endpoint $i$ and final edge $e$
+of such a policy. Only active endpoints receive charges and only
+a minimizing $e$ for the task's symbol can receive one. Thus a
+directed incidence receives at most $t$ charges. An edge with
+$n_e=t$ saves at least $t$ from the combined $2t$ bound.
+For $q\ge3$ each leaf edge either has $n_e=t$ or has an inactive
+endpoint which itself saves $t$. This proves that upper bound.
+
+For $q=2$ first count the savings on all edges with $n_e=t$.
+At any vertex still uncovered, both symbol minima cannot be
+attained simultaneously by the same incident edge if it is
+active. An inactive vertex saves at least $t$ on its incidences.
+At an active one choose two distinct edges attaining the respective
+minima. Their two outgoing charges together are at most $t$.
+Thus every uncovered vertex saves a further $t$, counting directed
+incidences separately. The edges first counted and one more edge
+per uncovered vertex cover all vertices, proving the bound.
+
+For attainment take a minimum edge cover of the required vertices.
+On each selected edge put one task failing just that edge, giving
+zero at both endpoints. On each other edge put two such tasks,
+each giving zero at one end and a nonzero symbol at the other.
+At a vertex incident to a selected edge that edge is safe on
+every nonzero symbol. An uncovered vertex has degree at least two
+and $q\ge3$. Split its incoming nonzero symbols between two values
+so each leaves some edge safe. Fill irrelevant symbols arbitrarily.
+The zero symbol alone forces one failure at each vertex, and each
+task can be the sole failure by starting from its zero endpoint.
+For $q=1$ just take one task per edge. Repeating everything $t$
+times attains the result.
+\end{proof}
+
+\begin{corollary}\label{depth}
+Let $\F$ be a nonempty family of allowed $d$-sets, $d\ge2$.
+Any ordering of an allowed set is legal. Suppose every extendible
+prefix of length $d-1$ has at least two completions. With
+history-dependent deterministic answers and $q\ge2$, the maximum
+minimal certificate size is
+\[
+                 t\sum_P H_q(G_P).
+\]
+Here $P$ runs over ordered extendible prefixes of length $d-2$
+and $G_P$ is the graph of completing pairs on the remaining
+eligible vertices. With one symbol the answer is $t|\F|$.
+\end{corollary}
+
+\begin{proof}
+Fix an optimal first purchase. Its children are disjoint task
+classes with optimal costs adding to $t$. Any task missed by a
+policy attaining $t$ through this purchase is in the corresponding
+union of optimal failure sets at a child. The upper proof in
+Theorem~\ref{graph} works for that union even without minimality.
+Induct, adding the coefficients over possible first purchases.
+A child of value zero contributes nothing.
+
+For sharpness first take $t=1$ and make a separate copy of the
+graph construction for each $P$. Each task fails just the unordered
+set of its prefix and its failed edge. Report zero while the
+first $d-2$ purchases agree with its own prefix, one at the first
+discrepancy. With no discrepancy use the graph answers. If a
+discrepancy occurs at least two purchases remain. After the next
+purchase there are at least two distinct possible final sets.
+Name the first two in public order. The report on this purchase
+tells whether the first is the unique failed set. Finish with
+the other if needed. Every remaining branch then succeeds.
+These instructions define deterministic answers using only
+the task and history. Every policy faces the tasks of its all-zero
+prefix. Each task can be made the only failure by choosing its
+prefix and using the graph strategy. Repeat $t$ times.
+\end{proof}

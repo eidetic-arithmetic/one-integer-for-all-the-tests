@@ -64,3 +64,6 @@ L above t on 5 of 7000 random tables
 5 4 (18, 4, 1) 93 19 1175 3848 0 512
 
 The last two are finite exploratory checks only, not proof of a general higher-depth bound.
+
+## December 24 standalone overlapping-report theorem
+The original overlapping-reports.pdf (7 pages) was extracted in memory using PyMuPDF 1.26.6; text and embedded metadata match a standalone mathematical manuscript. Its Git and SHA-256 identities match the pinned source. The TeX source is also exact. tree_check.py and tuples_check.py are unchanged from the complete fresh replay above; their Git identities match the private source at the standalone manuscript pin. No new Python source is required, and no separate new replay is claimed. The new sharp higher-depth statement has a written proof, not a complete independent or Lean proof audit.
