@@ -1,0 +1,516 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.87in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\X}{\mathcal X}
+\newcommand{\W}{\mathcal W}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\ord}{\mathrm{ord}}
+\title[Reading fixed annotations]{How many tasks can it take to rule out a reading policy?}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+A selector buys $d$ distinct pages one at a time, seeing a symbol on
+each. Success depends on the task and the final unordered set. How
+many tasks can be necessary to certify that no policy always succeeds?
+For fixed annotations we reduce the problem at every depth to finite
+local calculations with a convergent error bound. For three pages
+with binary annotations the maximum is
+$4\binom n3+5n^2(n-3)/54+O(n)$, with zero error on an infinite sequence.
+With at least $d$ symbols and $d\ge3$, even fixed annotations can attain
+the full number of ordered readings for all sufficiently large $n$.
+\end{abstract}
+\maketitle
+
+\section{The question}
+Given a task, a reader may be able to finish an argument after seeing
+certain sets of pages. A selector must choose the pages before learning
+which task the reader will face. Each page carries some information
+about that task. We ask how large a collection of tasks might be
+necessary to demonstrate that the selector cannot succeed.
+
+There are $n$ pages. Each task specifies a family of failing $d$-sets
+and one symbol from an alphabet of size $q$ on each page. Read
+$d$ distinct pages in sequence. The choice of the next page can
+depend on the pages and symbols so far. The order is irrelevant to
+success once the $d$ pages have been chosen. Call a class of tasks
+\emph{losing} if no policy succeeds for every task in the class.
+Let $M(n,d,q)$ be the largest size of an inclusion-minimal losing class.
+We assume $1\le d\le n$ and $q\ge1$. All guarantees are worst case.
+The model also allows each task a nonempty set of full static answer
+vectors, with success required for each possibility.
+
+\begin{lemma}\label{l:split}
+It suffices to consider deterministic tasks failing on exactly one
+$d$-set $E$. Such a task is completely specified for our purpose by
+$E$ and a word $w$ on $E$. A policy fails it precisely when the policy
+can end on $E$ on the symbols of $w$.
+\end{lemma}
+\begin{proof}
+Split each task into copies, one for each permitted vector and each
+failed set. A policy works for the original task if and only if it
+works for all the copies. Starting with a minimal losing class, choose
+a minimal losing subclass after splitting. It retains at least one copy
+of every original task, since dropping a whole group would allow a
+winning policy. Symbols off the failed set have no effect, because
+reading even one such page already guarantees success against that
+copy. Duplicate words on the same set can now be discarded.
+\end{proof}
+
+Write $W_E$ for the words on $E$ giving these failures. Failure of a
+fixed policy is witnessed by a single path. The last answer can be
+ignored. For a losing class, after each possible nonfinal purchase
+one can select a symbol leaving the class losing on that branch.
+Otherwise all the winning continuations could be combined. Do not
+supply an answer after the final purchase. For each task run a policy
+that wins after deleting it against this fixed adversary. The only
+possible failure along the resulting path is the deleted task.
+Thus different tasks yield different ordered readings and
+\[
+                 M(n,d,q)\le (n)_d=n(n-1)\cdots(n-d+1).
+\]
+The same argument applies to reports depending on previous purchases.
+For $d=1$ or $q=1$ the exact answer is $\binom nd$. The sharp
+two-page theorem and the results for changing questions are in
+\cite{adaptive}. We study fixed symbols above depth two.
+
+\section{A finite calculation at every depth}\label{s:finite}
+On an $m$-page ground set, $m\ge d$, give each set $S$ of fewer
+than $d$ pages a set $U_S$ of words. Include the empty word on the
+empty set. Require the following extension property up to size $d-1$.
+For every $u\in U_S$ and every $i\notin S$, if $|S|<d-1$ then some
+word of $U_{S\cup\{i\}}$ extends $u$. Think of the words as losing
+positions. No downward closure is required.
+
+For each $d$-set $E$ form the lines of its word cube given by fixing
+a word in $U_{E\setminus\{i\}}$ and leaving $i$ free. A line is
+\emph{reachable} if some ordering of its fixed coordinates starts at
+the empty word and at each purchase extends to that prefix of the
+specified word by the \emph{unique} extension in the corresponding
+$U$. Choose any $W_E$ meeting all lines. Score one for each member
+of $W_E$ that is alone on at least one reachable line. Let $\ell_E(U)$
+be the largest score, optimizing $W_E$ independently on this set. Put
+\[
+       L_m=\max_U\sum_{|E|=d}\ell_E(U),\qquad a_m=L_m/\binom md.
+\]
+
+\begin{theorem}\label{t:finite}
+For fixed $d,q$ the following inequalities and limit hold.
+\[
+ \begin{gathered}
+ M(m,d,q)\le L_m\le M(m+d-1,d,q),\\
+ \lim_{n\to\infty}M(n,d,q)/\binom nd=\lambda,\qquad
+       \frac{(m)_d}{m^d}a_m\le\lambda\le a_m .
+ \end{gathered}
+\]
+In particular finite enumeration computes the limit to arbitrary
+accuracy, with interval length at most
+$\min(q^d,d!)\binom d2/m$.
+\end{theorem}
+\begin{proof}
+In a minimal losing family of elementary tasks, let $U_S$ consist of
+all losing positions after reading precisely $S$ with those symbols.
+The remaining tasks capable of failing are determined by $S$ and the
+word, independently of order. Backward induction gives the extension
+property and the line cover condition.
+
+Run each deletion-winning policy through losing positions of the whole
+family. At each nonfinal choice there is only one extension in $U$.
+Two different losing answers would leave one branch unaffected by
+deleting this one deterministic task. At the last choice the deleted
+word is alone on its line. This proves the first inequality.
+
+Conversely choose maximizing sets $U$ and covers $W_E$. Supply $d-1$
+extra pages. On each $d$-set containing at least one extra page, let
+$S$ be its original pages and put in all the words in $U_S$ extended
+by zeros on the extra pages. The class loses. On original pages
+maintain a word in $U$ until the last choice, replying zero on extra
+pages. In a final set of original pages use the line cover, and in a
+mixed final set use the specified words and the extension property.
+
+Every scored task is indispensable. Follow its reachable order. On
+a different answer the original prefix word leaves $U$. Complete
+using only extra pages and no task can fail there. On the intended
+answers take the private last page. Deleting the scored task makes
+this last branch safe. Shrinking to a minimal losing class therefore
+preserves all scores.
+
+Restriction to a uniform $m$-set gives $a_n\le a_m$ for $n\ge m$.
+The first two inequalities now give the asserted limit. To get the
+lower estimate, independently label $n$ pages by uniform templates
+among the $m$ original pages. On a set of fewer than $d$ pages use
+the pullbacks of the words on the set of distinct labels. This still
+has the extension property, including repeated labels. On every
+$d$-set with distinct labels the score is exactly its template score.
+Take expectations and let $n$ grow. The error bound follows by the
+union bound for a repeated label. There are at most $q^d$ words and
+each of the $d!$ orders can witness at most one score.
+\end{proof}
+
+One can shrink the $U_S$ successively in increasing order of size,
+keeping just enough words to extend all the retained preceding
+positions. This never decreases the optimum. Every uniquely
+reachable path remains, the discarded lines need no covering, and
+the previous covers are still available. In particular a single
+symbol on each singleton suffices when optimizing $L_m$.
+
+\section{When even fixed answers realize every order}\label{s:ord}
+\begin{theorem}\label{t:ord}
+For each fixed $q\ge d\ge3$ and all sufficiently large $n$,
+\[
+                           M(n,d,q)=(n)_d .
+\]
+\end{theorem}
+\begin{proof}
+Use $d$ symbols. For each ordered prefix $P$ and unused page $i$
+assign a symbol $c(P,i)$, starting with $c(\varnothing,i)=0$.
+At every longer prefix up to length $d-1$ choose independently
+conditional on earlier levels, uniformly among symbols not already
+assigned to $i$ on proper initial segments of $P$. For each ordering
+of each $d$-set install a word by putting at each page its designated
+answer given the preceding order. Against these tasks answering by
+$c$ forces failure. Each word is alone on its prescribed last line,
+since among the remaining pages only the next one carries its current
+designated symbol.
+
+This by itself need not give minimality. A wrong answer at a
+nonfinal step could leave the selector no way to escape. We will
+alter last symbols only. On each $d$-set independently mark one of
+its pages uniformly. In an order $A,j,k,i$ ending at the marked page
+$i$, replace its last symbol by $c(A,i)$ precisely when
+\[
+                       c(Ai,k)\ne c(Aj,k).
+\]
+Here $Ai$ means append $i$ to the ordered prefix $A$, which has
+length $d-3$. The prescribed last line still contains the word.
+No new last line of another prescribed order contains it. Indeed
+the first $d-3$ choices are still forced, since the new symbol was
+avoided at the earlier stages. At $A$ the only alternative to $j$ is
+$i$. After taking $i$, page $j$ has the excluded earlier symbol
+$c(A,j)$ and $k$ has $c(Aj,k)\ne c(Ai,k)$. Neither could be the
+next page. Thus every original last line is still private.
+
+We claim that simultaneously for every prefix $P$ of length
+$p\le d-2$, next page $i$ and symbol $b\ne c(P,i)$, some $d$-set
+containing $P,i$ has no word agreeing with the prescribed prefix
+and $i=b$. Fix this request. Condition on all assignments supported
+on the pages $T$ of $P,i$. Use disjoint sets $B$ of $d-1-p$ fresh
+pages to complete $T$. Each completion has probability bounded below
+by a positive constant depending only on $d$ of having all of the
+following properties.
+\begin{enumerate}
+\item Its mark is $i$.
+\item If $b$ is still available after the assignments on the initial
+segments through $P$, hold it back for $i$ until the final position
+along every ordering of $B$ appended to $P$.
+\item For every order starting with $P$ and ending in $i$ demand
+the displayed inequality if $b$ was still available. Otherwise
+demand equality.
+\end{enumerate}
+For the second condition each nonfinal assignment still has at
+least two choices before excluding $b$. For the third, $k$ belongs
+to $B$. Given the earlier symbols on $k$, the assignments after
+$Ai$ and $Aj$ are independent choices from the same two symbols.
+For fixed $A,k$ the remaining $j$ is determined by the set, so
+these requirements on the last two-way choices are compatible.
+They do not concern assignments on $i$. Each requirement uses
+only boundedly many random choices and the ones not yet conditioned
+on involve a fresh page.
+
+In this completion any word matching the answers on $P$ must
+start with $P$, since only $i$ can have an altered symbol and
+$i$ is outside $P$. If $b$ was used earlier on $i$, it cannot occur
+again in the original word and none of these words is altered.
+Otherwise the second condition excludes $b$ at every nonfinal
+choice for $i$ and the third changes every final occurrence to
+the earlier symbol $c(A,i)$, which is different from the symbol
+held back until last. In both cases the completion is safe.
+
+Different disjoint completions are independent conditional on $T$.
+Thus the probability of failure for the fixed request is exponentially
+small in $n$. There are $O_d(n^{d-1})$ requests. Choose an outcome
+satisfying all of them. To win after deleting any word follow its
+order. At a wrong answer finish with the guaranteed completion,
+ignoring intervening replies. On the correct answers take the private
+last page. This proves minimality.
+\end{proof}
+
+\section{What one shared bit costs on triples}\label{s:binary}
+
+\begin{theorem}\label{t:binary}
+For $n\ge16$ put $B(n)=4\binom n3+5n^2(n-3)/54$. Then
+\[
+                        B(n)-O(n)\le M(n,3,2)\le B(n).
+\]
+Equality on the right holds whenever $n=3m$, $m\ge6$, and the
+pairs of $m$ points can be partitioned into triangles. In particular
+it holds for $m=2^h-1$, $h\ge3$. The limiting number per triple is
+$41/9$.
+\end{theorem}
+
+First normalize a losing answer at every initial page to zero,
+swapping its symbols for all tasks if necessary. For two pages
+$i,j$ draw an edge of a graph $G$ if, with replies $00$, some third
+page is safe. This means that for some $k$ no word on $\{i,j,k\}$
+vanishes on both $i,j$. On a nonedge, $00$ is losing in either order.
+On an edge, $01$ in either order must be losing since the initial
+zero is losing and $00$ is safe. Thus all the following lines on
+every triple $E$ must be met by $W_E$.
+\begin{itemize}
+\item A nonedge $ij$ supplies the one line $i=j=0$.
+\item An edge $ij$ supplies the two lines $(i,j)=01,10$.
+\end{itemize}
+Assign each task to the path of its deletion-winning policy against
+these replies. By Lemma~\ref{l:split} we may work with elementary tasks.
+Each assigned word has a private line in this list, private among
+\emph{all} the words on the triple. On a nonedge whose line is used
+in the order $i,j$, there must be some triple containing it where
+no word has $(i,j)=01$. Indeed the deleted task replied $00$ and
+could not have affected the alternative branch. Call such a triple
+a bypass for the order $i,j$.
+
+\begin{lemma}\label{l:charge}
+Let $t_j$ count triples spanning $j$ edges of $G$, and let $m_0$ be
+its number of nonedges. The class has size at most
+\[
+       4\binom n3+t_2-t_0+\tfrac13 t_1-\tfrac23 m_0 .
+\]
+\end{lemma}
+\begin{proof}
+A word on a triple is identified with its set of ones. Regard each
+line as an edge joining two words. According as there are $0,1,2,3$
+edges of $G$ the nonisolated part of this auxiliary graph is a
+three-leaf star, a path on five vertices, two disjoint stars with
+two and three leaves, or a six-cycle. In the two-star case with
+$ij$ the nonedge the centers are $k$ and $ij$ and the leaves are
+$\varnothing,i,j,ik,jk$.
+
+A set of words meeting all lines is a vertex cover of this graph.
+Deleting redundant vertices preserves every vertex with a private
+edge. A minimal vertex cover is the complement of a maximal
+independent set. Thus the respective upper bounds per triple are
+$3,3,5,4$. For the path and cycle at least two vertices are needed
+in a maximal independent set, and two suffice. In the two-star
+case equality requires precisely the five leaves on nonisolated
+vertices. The bounds sum to $4\binom n3+t_2-t_0-t_1$.
+
+Charge a further $2/3$ for every nonedge belonging to no one-edge
+triple. For a line used in either direction choose one bypass in
+that direction. For an unused line choose any containing triple.
+We show the charges fit inside the losses from the four bounds.
+\begin{itemize}
+\item In a two-edge triple the only nonedge is used at equality,
+by the empty word. Both alternative directions $01,10$ are present
+on that pair. To receive a charge the triple must therefore lose at
+least one.
+\item In a zero-edge triple a bypass requires the empty word,
+since the corresponding singleton is absent and its line must be
+covered. The empty word meets all three lines, leaving at most
+one assigned task. This pays even three charges. If all charges
+received are for unused lines, there is at most one assigned
+task per remaining line.
+\end{itemize}
+At most $2t_1$ nonedges were excused from paying. Subtracting the
+charges gives the claimed inequality.
+\end{proof}
+
+\begin{proof}[Upper bound in Theorem~\ref{t:binary}]
+Sample three vertices independently and uniformly, counting a loop
+as a missing edge. Write $q_0=(2m_0+n)/n^2$ for the probability of a
+missing edge, $b$ for the probability both edges at the first sampled
+vertex are missing and $\tau$ for the probability of a triangle.
+In particular $b\ge q_0^2$. Score a triple with $0,1,2,3$ edges by
+$-1,1/3,1,0$ respectively. Its expected score is
+\[
+                       F=1-\tau-2b .
+\]
+Indeed $b$ counts zero-edge triples and one third of one-edge triples.
+Repeated vertices contribute $6(\binom n2-2m_0)-n$ to the sum over
+ordered triples. Lemma~\ref{l:charge} consequently gives
+\[
+   6\big(M(n,3,2)-4\textstyle\binom n3\big)
+       \le n^3 F + n^2(4q_0-3)
+\]
+using the graph of an extremal class.
+
+For $q_0\le1/3$, inclusion-exclusion gives $F\le3q_0-4b\le5/9$.
+For $q_0\ge1/2$, $F\le1-2q_0^2\le5/9-(q_0-1/3)/4$.
+In between write $\delta=q_0-1/3=2x^2/3$ with $0\le x\le1/2$.
+Use the triangle density theorem in the weighted form of
+\cite[Claim 2.1]{reiher}, with vertex weights $1/n$, edge weights
+the adjacency indicators, $s=2$ and $\alpha=x$. Its edge density
+is $(1-q_0)/2$ and its triangle density is $\tau/6$. It gives
+\[
+ \tau\ge\tfrac29(1+x)^2(1-2x)
+       =\tfrac29-\delta(1+2x/3),\qquad
+ F\le\tfrac59-\delta(1-2x+4x^2)/3\le\tfrac59-\delta/4 .
+\]
+Since $4/n\le1/4$, the resulting upper bound is largest at
+$q_0=1/3$. This proves the assertion.
+\end{proof}
+
+\begin{proof}[Construction for Theorem~\ref{t:binary}]
+Split the pages into three parts as equally as possible and use the
+complete tripartite graph. In each part mark a collection of triples
+covering every pair. Install the following failures, one elementary
+task for each word listed.
+\begin{itemize}
+\item Within a part use just the empty word on a marked triple,
+and all three singleton words on each unmarked triple.
+\item With $i,j$ in one part and $k$ outside it, use
+$\varnothing,i,j,ik,jk$.
+\item On a triple meeting all three parts, designate one pair $ij$
+and use $i,j,ik,jk$. Make each cross pair designated at least once.
+For example, label each part surjectively by residues modulo three
+and let the sum of the three labels specify the part to omit from
+the designated pair.
+\end{itemize}
+Every required line is met. Moreover every listed word has a private
+line. In the last case these use $k$ as one of the first two pages.
+The answers $0$ followed by the edge indicator of the ordered pair
+therefore force failure. After deleting a task take its private
+order. If the first answer is one, complete a marked triple through
+that page. If the first is zero and the second is unexpected,
+complete a marked triple on a within-part pair or a triple designating
+the pair on a cross pair. No word in the chosen triple agrees with
+these answers. The intended branch uses the private line.
+This proves minimality.
+
+For a part of size $a$, one can mark $\binom a2/3+O(a)$ triples.
+Number the vertices modulo $a$ and take all triples of distinct
+vertices summing to zero. Each pair determines its third vertex,
+with at most $2a$ exceptions where it repeats a vertex. Add a
+triple for each uncovered pair. For $a=2^h-1$ use the nonzero
+binary vectors of length $h$ and take triples summing to zero
+coordinatewise modulo two. There are no exceptions in this case.
+
+Writing $h_a$ for the number marked in each part, the count is
+\[
+        4\binom n3+\sum_{\rm parts}
+        \left[\binom a2(n-a)-\binom a3-2h_a\right].
+\]
+Substitution gives $B(n)$ for three equal parts with exact pair
+decompositions. Rounding $n/3$ by bounded amounts summing to zero
+costs $O(n)$ since the linear terms of the common cubic cancel.
+The extra markings also cost only $O(n)$.
+\end{proof}
+
+\section{The exact threshold for three readings}\label{s:three}
+\begin{theorem}\label{t:three}
+For $n\ge3$ and $q\ge3$, every order can be indispensable, that is,
+$M(n,3,q)=(n)_3$, exactly when $n\ge5$ or when $n=4$ and $q\ge4$.
+\end{theorem}
+\begin{proof}
+At $n=3$ there is only one final set. Suppose there is equality
+at some $n>3$. Work with elementary tasks and a fixed adversary
+starting with zero. Let $a_{ij}$ be its second answer after $i,j$.
+Every ordered reading has its own word, private on the line given
+by its first two answers. Both $a_{ij}$ and $a_{ji}$ must be
+nonzero. Indeed a losing $00$ after the pair would let the adversary
+use that line in both orders, making equality impossible.
+
+Suppose $q=3$. For each ordered pair $i,j$, there must be a third
+page $k$ safe at $i=0$ and $j$ equal to the nonzero symbol other
+than $a_{ij}$. The policy that wins after deleting the word of
+order $i,j,k'$ needs this continuation even though the deleted
+word could not have occurred on that branch.
+
+On a fixed triple put $x_{ij}=1$ if the word with first $i$ and
+last $j$ has final symbol zero, and $x_{ij}=0$ otherwise.
+Safety as above requires $x_{ij}=1$, since this word cannot give
+$a_{ij}$ on $j$ by privacy. It also requires $x_{ki}=0$, since
+a word beginning with $k,j$ and ending in a zero on $i$ would
+have $a_{kj}\ne a_{ij}$ by the same privacy. Thus a safe pair
+is a change from zero to one on one of the two directed three-cycles
+of ordered pairs. There is at most one such change per cycle.
+Consequently $n(n-1)\le2\binom n3$, forcing $n\ge5$.
+
+We give a three-symbol construction for every $n\ge5$. Choose
+$a_{ij}\in\{1,2\}$ and assign to each unordered pair $ij$ a third
+point $f(ij)$ such that
+\begin{enumerate}
+\item $a_{ik}\ne a_{jk}$ at $k=f(ij)$,
+\item all assigned triples are distinct,
+\item every point occurs as an assigned third point.
+\end{enumerate}
+For $n=2h+1$, use the cyclic order modulo $n$. Set $a_{ij}=1$
+if the forward distance from $i$ to $j$ is at most $h$, and $2$
+otherwise. Represent the pair uniquely by $j=i+r$, $1\le r\le h$.
+Take $f(ij)=j+h$ when $r<h$ and $f(ij)=i+1$ when $r=h$.
+The distances verify the first condition. For $r<h$ the cyclic
+gaps of the triple are $(r,h,h+1-r)$. The $h$ preceded by a
+gap different from $h$ is unique. At $r=h$ the gaps are
+$(1,h-1,h+1)$, recognizable from the unique longest gap.
+This recovers the pair in each case. Translation gives $h$
+occurrences of each third point.
+
+To add one new point $z$, set $a_{zi}=1$ for all old $i$,
+$a_{0z}=1$ and $a_{iz}=2$ for $i\ne0,z$. Use $f(zi)=i-1$
+in the old cycle and change $f(\{0,h\})$ to $z$. The old pair
+$\{0,h\}$ is nonconsecutive. The new triples are therefore
+distinct and every old point is still used.
+
+Install one task per order $i,j,k$ with word
+\[
+              (0,a_{ij},b_{ijk}),\qquad
+ b_{ijk}=\begin{cases}
+              0 & f(ik)=j,\\
+              3-a_{ik}&\text{otherwise}.
+          \end{cases}
+\]
+The words force loss and all prescribed lines are private.
+Indeed a last zero on $k$ cannot imitate a first zero followed
+by $j$, since $a_{ij}\ne a_{kj}$ in that case.
+
+After deleting a word follow its order. After a correct zero on
+$i$, an unexpected zero on $j$ is safe with any third page
+other than $f(ij)$. An unexpected nonzero is safe with $f(ij)$.
+Here one uses that at most one pair is assigned to the triple.
+After an unexpected first value $b\ne0$ at $i$, take a pair
+$jk$ assigned to $i$, naming it so that $a_{ki}=b\ne a_{ji}$.
+Read $j$. If it gives zero, use $f(ij)$ by the preceding rule
+with the pair reversed. If it gives a nonzero symbol, finish with
+$k$. Only a word starting with $k$ could fail. With $i$ second
+it gives $j$ zero, and with $i$ last its value there differs from $b$.
+This proves minimality.
+
+Finally take four pages modulo four. The following tables give
+the failure words and an explicit escape check. Translate the
+first page to zero. In the left table $(j,k)$ lists the next two
+pages in order and the word is in reading order. In the right
+table $x$ is the initial reply, $j$ the second page, and entries
+are safe final pages for the respective second replies. A dash
+is the intended branch, on which the unique failed word of that
+order has been deleted.
+\[
+\begin{array}{cc|c}
+j&k&\text{word}\\\hline
+1&2&011\\1&3&010\\2&1&020\\2&3&022\\3&1&012\\3&2&013
+\end{array}
+\qquad
+\begin{array}{cc|cccc}
+x&j&0&1&2&3\\\hline
+0&1&3&-&2&2\\0&2&1&3&-&1\\0&3&2&-&1&1\\
+1&2&1&1&3&1\\2&1&2&2&3&2\\3&3&1&1&1&1
+\end{array}
+\]
+For each dash and either possible last page, just one of the
+six words on that triple has the indicated first two replies.
+Each numbered entry excludes all six words on the indicated
+triple, by rotation of the left table. This verifies loss and
+every deletion. Unused symbols cause no difficulty.
+\end{proof}
+
+\begin{thebibliography}{2}
+\bibitem{adaptive}
+\href{https://github.com/Jason1649/Math/blob/32f5b1fa8/ops/repo-map-2026-12/reusable-mathematics/continuations/adaptive.md}{How many failed tasks prove that reading cannot work?},
+sections on the sharp two-page theorem and changing questions.
+\bibitem{reiher}
+C.~Reiher, \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v184-n3-p01-p.pdf#page=4}{The clique density theorem},
+\emph{Annals of Mathematics} \textbf{184} (2016), 683--707.
+\end{thebibliography}
+\end{document}
