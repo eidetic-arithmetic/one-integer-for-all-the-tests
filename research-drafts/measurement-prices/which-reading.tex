@@ -1,0 +1,279 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{Which reading should be repeated?\\[3pt]
+\large Exact prices with bounded noise and a common budget of arbitrary errors}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Estimate a real weighted sum by measuring one coordinate at a time.
+Every reading has bounded error except for at most $e$ arbitrary
+answers, wherever they occur. With unit prices, $(e+1)d+e$
+readings of $d$ coordinates suffice to attain the same sharp
+accuracy as with no corruptions. Fewer cannot guarantee even finite
+error. A fixed schedule needs $(2e+1)d$. We determine the whole price
+curve for unequal costs, individual noise allowances and any permitted
+excess over the clean error. The strategy uses the spread between two
+order statistics that change their role after each reading.
+\end{abstract}
+
+\section{One budget of bad answers}\label{model}
+
+There are $d\ge1$ real numbers $x_i$, with no relation or bound
+assumed. One may request coordinate $i$ at price $c_i>0$. The reply
+$y$ is real and has $|y-x_i|\le r_i$, except for at most $e$ replies
+in total. Here $e$ is a nonnegative integer and each $r_i\ge0$.
+There is no independence assumption. The errors can respond to
+the choices. The same $x$ must remain possible throughout.
+
+Estimate $L(x)=\sum_i w_i x_i$. Take $w_i>0$ by changing signs
+and discarding zero coefficients. Put
+\[
+                 b_i=w_i r_i,\qquad B=\sum_i b_i.
+\]
+Even infinitely many answers all zero allow $x_i=\pm r_i$ with
+all signs the same. Thus $B$ is the least possible worst error.
+It is attained by taking $2e+1$ readings per coordinate and using
+medians. For $s\ge0$ ask for error at most $B+s$. The cost of a
+deterministic rule is its worst total price.
+
+\begin{theorem}\label{main}
+Index the prices in decreasing order, allowing equality. Set
+\[
+ H(s)=\max\big(\{c_i:b_i>s\}\cup\{0\}\big),\qquad
+ D=\max_i\left(c_i-\sum_{j>i}c_j\right).
+\]
+The optimal adaptive price is
+\begin{equation}\label{cost}
+           (e+1)\sum_i c_i+e\max\{D,H(s)\}.
+\end{equation}
+For a fixed schedule the optimal price for any finite guarantee is
+$(2e+1)\sum_i c_i$. In particular with unit prices adaptation
+costs $(e+1)d+e$ for every $s$, including $s=0$.
+\end{theorem}
+
+With prices $11,7,4,2$, contributions $1,2,4,8$ and two arbitrary
+answers, $D=2$ and $B=15$. The fixed price is 120. The adaptive
+price falls as follows.
+\begin{center}
+\begin{tabular}{c|rrrr}
+allowed error & $[15,16)$ & $[16,17)$ & $[17,19)$ & $[19,\infty)$\\
+\hline
+price &94&86&80&76
+\end{tabular}
+\end{center}
+In the last column every requested error is still finite. A large
+coordinate can be cheap to measure, while accepting a small extra
+error on a different coordinate can change the price dramatically.
+
+\section{A simultaneous test for all pairs of explanations}
+
+A possible explanation assigns values to the coordinates and
+declares at most $q$ answers bad. Only the other answers must
+respect the radii. Different explanations of the same observations
+may declare different answers bad. This is the source of both
+the factor two and the saving below.
+
+First take any nonempty collection of coordinates and an allowance
+of $q$ arbitrary answers. Ask for $q+1$ readings of each. Keep
+the answers to coordinate $i$ in increasing order
+$y_{i,1}\le\cdots\le y_{i,k_i}$. Use up to $q$ more questions.
+Before each of them, compute
+\begin{equation}\label{score}
+       h_i=w_i(y_{i,q+1}-y_{i,k_i-q}).
+\end{equation}
+Stop if all scores are zero. Otherwise take another reading of
+any coordinate with largest score, insert it in order and recompute.
+Each score is nonincreasing, since the $(q+1)$st smallest can
+only decrease and the $(q+1)$st largest can only increase.
+At $2q+1$ readings the score is zero.
+
+\begin{lemma}\label{repeat}
+For any two possible explanations $x,z$ of the resulting observations,
+\begin{equation}\label{metric}
+                     \sum_i w_i |x_i-z_i|\le2\sum_i b_i.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $k_i=q+1+a_i$ at the end, and let $M=\max_i h_i$ there.
+If the two explanations share one good reading at $i$, then
+$|x_i-z_i|\le2r_i$. At any coordinate, each value is between
+$y_{i,k_i-q}-r_i$ and $y_{i,q+1}+r_i$. Hence any excess over
+$2b_i$ after weighting is at most $M$. This proves the claim
+if $M=0$. Otherwise $\sum_i a_i=q$.
+
+The union of the two sets of bad positions has size at most $2q$.
+Since $k_i\ge q+1$, at most one coordinate $i$ has no shared good
+answer. Suppose there is such an $i$. It consumes at least $k_i$
+positions, leaving at most
+\[
+             q-1-a_i=\sum_{j\ne i}a_j-1
+\]
+on the other coordinates. Thus some $j\ne i$ loses fewer than
+$a_j$ positions. Just before the last extra reading at $j$, there
+were $q+a_j$ answers there, with weighted gap at least $M$
+between ranks $a_j$ and $q+1$. This follows from selecting a largest
+score at that earlier instant. At least $a_j$ answers were on each
+side of that gap. One on each side must still be good for both
+explanations. Intersection of their radius intervals gives
+\[
+                     w_j |x_j-z_j|\le 2b_j-M .
+\]
+This pays for all the possible excess at $i$.
+\end{proof}
+
+In particular the midpoint of the possible target values, meaning
+the midpoint between the infimum and supremum, has error at most
+$\sum_i b_i$. More generally the same observations and conclusion
+apply to any real target $F$ on a subset of the coordinate space
+satisfying $|F(x)-F(z)|\le\sum_i w_i|x_i-z_i|$. The estimator can
+use that subset in taking the extremes. The measurement choices do
+not require a way to compute the extremes.
+
+\section{When it is worth accepting more noise}
+
+It remains to avoid spending the entire extra allowance on the
+most expensive coordinate when $H(s)$ is small. Treat the initial
+segment with $c_i>H(s)$ in decreasing price order. On every one of
+these coordinates $b_i\le s$. Start with $q=e$.
+
+At such a coordinate ask for $q+1$ answers. Using only the answers
+on this coordinate, allow up to $q$ of them to be bad. Continue
+until the diameter of the possible scalar values is at most
+$4r_i$. At $2q+1$ answers every two explanations share a good
+position, so this must stop. If $q+1+a_i$ answers were used, reduce
+$q$ by $a_i$ before starting the next coordinate.
+
+\begin{lemma}\label{spend}
+Each possible explanation has spent at least $a_i$ bad answers at
+this coordinate. Among all coordinates processed this way at most
+one can have no shared good answer for any given pair of explanations.
+\end{lemma}
+\begin{proof}
+For $a_i>0$ consider the instant just before the last reading.
+Two possible values differed by more than $4r_i$. At least $a_i$
+answers were within $r_i$ of each. Every answer in one of those
+groups differs by more than $2r_i$ from every answer in the other.
+No value can accept a member of each group. This proves the spending
+claim, hence inductively the validity of the remaining $q$.
+
+If two explanations have no shared good answer here, the sum of
+their remaining budgets immediately afterwards is at most
+$2q-(q+1+a_i)=q-a_i-1$. This is below the new single budget.
+At later coordinates the sum of the two remaining budgets drops
+by at least twice each further reduction of the single budget.
+It stays below the latter, so cannot pay for the whole of another
+coordinate.
+\end{proof}
+
+The one possible excess on this initial segment is at most $2s$
+by the $4r_i$ stopping condition. For all remaining coordinates
+apply Lemma~\ref{repeat} with the remaining $q$. This proves a
+diameter bound $2(B+s)$, as needed.
+
+For the cost, each extra reading at $i$ in the initial segment
+removes one compulsory reading at every later coordinate. The
+remaining extra readings each cost at most $H(s)$. Thus above
+$(e+1)\sum c_i$ the extra cost is at most
+\[
+      \sum_{i:\,c_i>H(s)} a_i\left(c_i-\sum_{j>i}c_j\right)
+            +\left(e-\sum_{i:\,c_i>H(s)}a_i\right)H(s).
+\]
+This proves the upper bound, including an empty final segment.
+
+\section{Why no cheaper rule can work}
+
+For a fixed schedule, any coordinate with at most $2e$ readings
+can give two arbitrary values, each on at most $e$ positions.
+The observations allow either value of that coordinate, with all
+others fixed. This precludes any finite guarantee.
+
+For an adaptive rule, follow the all-zero transcript. Every
+coordinate must be requested at least $e+1$ times since otherwise
+its value could be arbitrary. Consider the order of reaching
+$e+1$ at each coordinate. Fix any $i$. At the $(e+1)$st request
+to $i$ start answering there by a very large constant $A$, and
+continue with zeros elsewhere. Until $2e+1$ requests there, both
+$0$ and $A$ remain possible values of $x_i$ with the other
+coordinates zero. Choose $w_iA>2(B+s)$. Hence $i$ must reach
+$2e+1$. Every later coordinate in the original order must be read
+at least once on this new transcript since otherwise it remains
+unbounded, even taking $x_i=A$.
+This forces price at least
+\[
+          (e+1)\sum c_j+
+               e\left(c_i-\sum_{j\text{ later than }i}c_j\right).
+\]
+The maximum difference in parentheses is minimized by decreasing
+order. Interchanging adjacent prices $a<b$ to put $b$ first
+leaves all other differences unchanged and cannot increase the
+larger of these two. This proves the $D$ term.
+
+For $b_i>s$, answer the first $e$ requests at $i$ by $-r_i$
+and the rest by $r_i$, with all other answers zero. This entire
+transcript is consistent with zero and no corruptions. Thus all
+coordinates must reach $e+1$ as before. Until $i$ reaches $2e+1$,
+the alternatives $x_i=\pm2r_i$ are possible, with the same sign
+chosen on all the other $x_j=\pm r_j$. The half-gap is
+$B+b_i>B+s$. This proves the $H(s)$ term and completes the
+proof of Theorem~\ref{main}. Notice the strict inequality. At
+equality the less expensive procedure of Section~3 is sufficient.
+
+\section{How to compute the answer}
+
+For sorted reports at one coordinate with at most $t$ of $k$
+answers discarded, it suffices to examine windows of length $k-t$.
+Any $k-t$ good readings contain between their extremes a consecutive
+window of that size compatible with the same value. For each window
+the possible values form the interval from its maximum minus the
+radius to its minimum plus the radius, omitting empty intervals.
+Keep the smallest and largest possible weighted values for each
+$t$, using infinite endpoints if $t\ge k$. For the sum combine
+these two arrays over coordinates by minimizing or maximizing over
+all allocations of at most $e$ bad answers. This is a polynomial
+calculation in $d,e$ and the rational input sizes. The constraints
+may give a disconnected set. No step needs to fill in a gap with
+a fictitious explanation.
+
+\subsection*{Two failed choices of the next reading}
+
+Both failures below have $e=2$. Each row starts with three answers
+to each coordinate and ends with two more assigned to the first or
+second coordinate. We list the final sorted data.
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+rule & $w$ & $r$ & first & second & diameter versus $2B$\\\midrule
+frozen&$(3,2)$&$(4,2)$&23444&023&33 versus 32\\
+range&$(5,5)$&$(5,3)$&467&03444&85 versus 80\\\bottomrule
+\end{tabular}
+\end{center}
+In the first row the initial lists were 244 and 023. Both scores
+were six. On the first tie choose the first coordinate and add 4.
+The updated score there is now zero. Keeping the original choice
+also assigns the next 3 there. In the second row the starting lists
+were 467 and 034. After adding 4 to the second its full range still
+has the larger weighted value. Its middle score is now only five,
+and the next 4 should go to the first coordinate.
+
+The implementation \texttt{remeasure.py} returns the midpoint and
+both extreme values. The tests in \texttt{remeasure\_check.py} compare
+with all deletion masks on 4,320 distinct terminal records and all
+orders in 11,130 price comparisons. On 10,000 shared inputs from
+the stated seed the updated rule had no failures and the other
+two had 172 each. The data here are synthetic. The guarantee
+concerns a fixed vector with at most $e$ corrupted responses. A
+change in the underlying vector between queries, or one faulty
+source affecting many replies, needs a different model.
+
+\end{document}

@@ -1,0 +1,494 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\diag}{\operatorname{diag}}
+\setlength{\emergencystretch}{2em}
+\title{Where to read a decaying signal\\[2pt]
+\large Optimal sampling with exact moments, bounded noise and arbitrary wrong answers}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider real exponential sums of order at most $m$ with unknown
+nonnegative decay rates. Supply the first $q<2m$ derivatives at zero,
+starting with the value. For fixed observation times we determine
+the minimax cost of extrapolation by polynomial approximation in
+dimension $r=2m-q$. The answer includes unequal errors and a budget
+of arbitrary wrong readings. On an interval, the sharp clean accuracy
+requires precisely $(e+1)r+e$ adaptive readings against $e$ wrong
+answers, compared with $(2e+1)r$ for a fixed design. The lower bounds
+allow the observations to move freely and hold even for positive
+mixtures. They use a common nominal signal around which all bounded
+polynomial displacements can be realized simultaneously to any
+prescribed precision, with the supplied moments preserved exactly.
+\end{abstract}
+
+\section{Observation and main conclusions}\label{statement}
+
+Write $d=2m$, $D=d-1$ and $r=d-q$, with $m\ge1$ and $0\le q<d$.
+In this paper a signal is a real function
+\begin{equation}\label{class}
+       f(t)=\sum_j P_j(t)e^{-\lambda_j t},\qquad
+       \lambda_j\ge0,\quad \sum_j(1+\deg P_j)\le m .
+\end{equation}
+One can instead require $m$ simple positive rates and positive
+amplitudes throughout without changing the answers. At the outset
+we are given $f^{(j)}(0)$ for $0\le j<q$ without error. These data
+belong to the signal. In particular, when supplied, the mass $f(0)$
+can be arbitrarily large. We also give results for prescribed mass
+one. All rates and observations are real in the main statements.
+
+The target is $\calL f=\int f\,d\mu$ for any fixed nonzero finite
+positive measure supported in a compact subinterval of $(1,\infty)$.
+This includes one later value. Readings on $[0,1]$ have positive
+absolute error allowances. At most $e$ answers can be arbitrary.
+This is a deterministic information problem, without a running
+time restriction on the estimator.
+
+The effective polynomial space is
+\[
+       \calP=\{t^q p(t):\deg p<r\}.
+\]
+For a finite list $J$ of times and allowances $(t_i,\eps_i)$ put
+\begin{equation}\label{poly}
+       M(J)=\sup\{\calL p:p\in\calP,\ |p(t_i)|\le\eps_i,\ i\in J\}.
+\end{equation}
+Use $t^0=1$ at zero.
+
+\begin{theorem}[A fixed list]\label{fixed}
+If the list $I$ is fixed before the exact data are given, the
+smallest worst absolute error is
+\begin{equation}\label{fixedvalue}
+                \max_{J\subseteq I:\,|I\setminus J|\le2e}M(J).
+\end{equation}
+Here and throughout a repeated request has its own index.
+For $e=0$ the result also holds with coefficients in a nonzero real or complex Hilbert
+space and noise measured in the Hilbert norm.
+\end{theorem}
+
+For the continuous choice of times use the same allowance $\eps$
+everywhere. Let $P$ be the polynomial of degree $D$ in $\calP$
+of uniform norm one on $[0,1]$, with positive leading coefficient
+and $r$ alternating contacts with $\{-1,1\}$. Existence and
+uniqueness are proved below. Denote the contacts by
+$\tau_1<\cdots<\tau_r$. Let $c(t)$ be a continuous positive price
+per reading.
+
+\begin{theorem}[Moving the readings]\label{moving}
+In the real model the smallest worst error with any number of
+readings is $\eps\calL P$. The least worst price achieving this
+error is
+\begin{align}
+  (e+1)\sum_{i=1}^r c(\tau_i)+e\max_i c(\tau_i)
+        &\quad\text{with adaptive choice},\label{adaptive}\\
+  (2e+1)\sum_{i=1}^r c(\tau_i)
+        &\quad\text{with a fixed schedule}.\label{static}
+\end{align}
+The first lower bound allows each request to depend on all the
+exact data and previous replies. The second holds even if the
+schedule can use the exact data. Any strictly smaller budget than
+the respective price forces a strictly larger error, uniformly
+over strategies.
+\end{theorem}
+
+\begin{corollary}[Probabilities]\label{normalized}
+Require a positive mixture of $m$ simple rates with total mass
+one, and take $q\ge1$. In Theorem~\ref{fixed} scale all $\eps_i$
+by $\delta$ and divide the risk by $\delta$. Its limit as
+$\delta\downarrow0$ is \eqref{fixedvalue}, allowing infinity.
+In Theorem~\ref{moving} the optimal error divided by $\eps$
+tends to $\calL P$ as $\eps\downarrow0$. The prices
+\eqref{adaptive} and \eqref{static} are necessary and sufficient
+for this limiting coefficient. For each strictly smaller budget
+the lower limit is strictly larger.
+\end{corollary}
+
+At $q=0$ take $P(t)=T_D(2t-1)$, where
+$T_D(\cos\theta)=\cos(D\theta)$. For a known mass and $q=1$ take
+\begin{equation}\label{known}
+ P(t)=T_D\big((1+b)t-b\big),\qquad b=\cos(\pi/(2D)).
+\end{equation}
+The deleted contact at the left has become a prescribed zero.
+Thus knowing one moment reduces the number of readings needed
+for the leading coefficient by $e+1$ in the adaptive experiment.
+
+\section{Comparing interpolation weights}\label{weights}
+
+The separated arithmetic result \cite[lines 403--445]{separated}
+uses a sampling determinant controlled by separation, arithmetic
+height and a non-torsion assumption. Here the ordered real rates
+allow us to follow the Cramer step without these assumptions.
+For complex rates the conclusion can fail even at two readings.
+The signals $A$ and $A\cos(\pi t)$ agree at all even integer times
+and disagree by $2A$ at an odd time. In a discrete complex recurrence
+the second signal can instead use the single root $-1$.
+
+Fix $r$ ordered distinct times $x_i$, positive if $q>0$. Write
+\[
+       l_i(t)=\left(\frac{t}{x_i}\right)^q
+                \prod_{j\ne i}\frac{t-x_j}{x_i-x_j},
+ \qquad \sigma_i=(-1)^{r-i},
+\]
+omitting the first factor when $q=0$. These are the cardinal
+polynomials of $\calP$. Their signs past all the nodes are
+$\sigma_i$.
+
+\begin{lemma}\label{comparison}
+Take any $d$ nonnegative rates counted with multiplicities, using
+$t^j e^{-\lambda t}$ for successive copies of a rate, starting at
+$j=0$. Interpolate in their span by the $q$ initial derivatives
+and the $r$ point values. The coefficient $l_i^\lambda(u)$ for
+value $i$, $u>\max x_j$, has sign $\sigma_i$ and satisfies
+\begin{equation}\label{comparisonbound}
+       0<\frac{l_i^\lambda(u)}{l_i(u)}\le1 .
+\end{equation}
+The ratio is nonincreasing in each decay rate and strictly less
+than one if any rate is positive. Uniformly on compact sets of
+such distinct nodes and future dates, as the maximum rate goes to
+zero it is
+\begin{equation}\label{variation}
+        1-(u-x_i)\bar\lambda+O((\max_j\lambda_j)^2),
+               \qquad \bar\lambda=d^{-1}\sum_j\lambda_j .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the times put $X=\diag(0,\ldots,0,x_1,\ldots,x_r)$ with $q$
+zeros, and $\Lambda=\diag(\lambda_1,\ldots,\lambda_d)$.
+Write $\diag$ for a diagonal matrix. In the Harish-Chandra--Itzykson--Zuber
+formula as used for exponential interpolation by Yarotsky
+\cite[equation (2)]{Y}, the determinant divided by the Vandermondes
+of the times and the exponents equals a positive dimension constant
+times
+\[
+            Z(X,\Lambda)=\int_{U(d)}
+            \exp\big(-\operatorname{tr}(\Lambda U^* XU)\big)\,dU
+\]
+with Haar probability. Repeated rows and columns follow by divided
+differences and continuity. The factorials for derivatives cancel in
+the quotient of determinants. In particular the confluent problem is
+nonsingular. Replacing row $i$ by the evaluation at $u$ contributes
+the factor $l_i(u)$ from the Vandermonde and the ratio
+$Z(X',\Lambda)/Z(X,\Lambda)$ from the integral. Here $X'$ changes
+just $x_i$ to $u$. Every integrand decreases weakly, and strictly
+almost everywhere when some rate is positive. Each squared unitary
+entry has expectation $1/d$, giving \eqref{variation} by expansion.
+
+For the monotonicity, take initially distinct exponents
+$-\lambda_j$ and arrange them in increasing order. Replace one
+by a smaller exponent, distinct from all the others. Compare the
+new cardinal function minus the old one. It vanishes at the $d$
+data, counting the derivatives. In the ordered union of $d+1$
+exponents, its coefficients must be proportional to alternating
+maximal minors of the evaluation matrix. Every such minor is
+positive by the same determinant formula. In column $k$ occupied
+by the new exponent, the coefficient has sign $(-1)^{q+i+k}$ by
+the inverse matrix formula in the new system. The old exponent
+is larger, so this is its column number in the union as well.
+At $u$ the sign of the difference is the sign of its last
+coefficient, by one more positive determinant. This gives
+$(-1)^{q+i+d+1}=-\sigma_i$. Pass to limits for coincidences.
+This comparison is related to the comparison of M\"untz spaces
+in \cite[Section 4]{BE}.
+\end{proof}
+
+\section{A common background for incompatible continuations}\label{common}
+
+An adaptive rule can move its next observation upon seeing the
+size of a previous one. To prove a lower bound it would be unsafe
+to choose arbitrarily large coefficients \emph{after} the rule
+has chosen its times. We construct one background for all the
+comparisons that might be needed.
+
+\begin{lemma}\label{tangent}
+Fix a bounded set of coefficients of polynomials $p$ of degree at
+most $D$ and an interval $[0,R]$. For every sufficiently small
+$\delta>0$ there is a common positive $m$-term signal $f_0$ of
+mass one. For each $p$ there is a positive $m$-term $f_p$ such that
+\begin{equation}\label{near}
+       (f_p-f_0)^{(j)}(0)=\delta p^{(j)}(0)\quad(0\le j\le D),
+ \qquad \norm{f_p-f_0-\delta p}_\infty=O(\delta^{1+1/D}).
+\end{equation}
+All rates are strictly positive and simple. In particular if
+$p\in\calP$ the supplied derivatives agree exactly, and $f_p$
+has mass one when $q\ge1$.
+\end{lemma}
+\begin{proof}
+Write $\delta=\eta h^D$ for a small fixed $\eta>0$. Use background
+rates $hj$, $1\le j\le m$, and amplitudes $1/m$. We want moments
+in the variable $\lambda/h$ equal to
+\[
+       s_k=\frac1m\sum_{j=1}^m j^k+
+                       (-1)^k\delta h^{-k} p^{(k)}(0)
+                         \qquad(0\le k\le D).
+\]
+Put $A=(s_{i+j})$ and $B=(s_{i+j+1})$, $0\le i,j<m$.
+At $\eta=0$, $A,B,(m+1)A-B$ are all positive definite by
+evaluation at $1,\ldots,m$. This persists uniformly for small
+$\eta$ and $h\le1$ by boundedness of the coefficients.
+
+Give polynomials of degree below $m$ the inner product with Gram
+matrix $A$. The self-adjoint operator $C=A^{-1}B$ has spectrum
+in $(0,m+1)$ and sends $t^j$ to $t^{j+1}$ for $j<m-1$.
+Thus $1$ is cyclic and its spectral measure has exactly $m$
+distinct points and positive masses. Its moments through $2m-2$
+are the entries of $A$ obtained by pairing $C^i1,C^j1$.
+The last moment is obtained by pairing $C^{m-1}1$ with $C^m1$
+using $B$. This proves the desired representation.
+
+Multiply these points by $h$ for the rates. Taylor expansion through
+$D$ gives the derivatives and leaves a uniform remainder $O(h^{D+1})$
+since the masses have bounded sum. This proves \eqref{near}.
+\end{proof}
+
+For unrestricted masses, multiply the whole construction by
+$\eps/\delta$ to realize perturbations $\eps p$ to accuracy
+$o(\eps)$ at fixed $\eps$. The background changes with the
+desired approximation accuracy but is common to the entire set
+of polynomials. This also explains why testing only a zero
+response can miss the worst case.
+
+\section{Why the fixed-list calculation is exact}
+
+If $J$ contains fewer than $r$ distinct usable points, take $t^q$
+times the product of $t-x_i$ over its distinct usable points.
+Here zero is unusable if $q>0$. The polynomial vanishes on the
+list and is positive on the support of $\mu$. Thus $M(J)=\infty$.
+
+Otherwise the weighted polynomial problem \eqref{poly} has a
+bounded feasible region. Duality for a finite linear program
+expresses $\calL$ on $\calP$ as a linear combination of evaluations,
+minimizing the sum of absolute coefficients times their allowances.
+Splitting the coefficients into positive and negative parts, a
+basic optimum uses at most $r$ nonzero entries. Fewer distinct
+usable nodes are impossible by the positive polynomial just used.
+Consequently
+\begin{equation}\label{basis}
+       M(J)=\min_{\substack{K\subseteq J\\\text{$r$ distinct usable nodes}}}
+             \sum_{i\in K} \eps_i\,|\calL l_i^K|.
+\end{equation}
+The superscript gives the node set used for interpolation.
+The absolute values can equivalently be taken inside the integral.
+
+Two explanations of the same readings share good positions $J$
+with at most $2e$ omissions. Their difference $g$ belongs to a
+system with at most $d$ rates counted with multiplicity, which
+can be padded to $d$. Its first $q$ derivatives at zero vanish.
+Lemma~\ref{comparison} applied on an optimal $K$ gives
+\[
+       |\calL g|\le\sum_{i\in K}|\calL l_i^K|\,|g(t_i)|
+                       \le2M(J).
+\]
+Taking midpoints of the possible real outputs suffices.
+
+For the reverse bound choose $J$ in \eqref{fixedvalue} and any
+$p$ feasible for \eqref{poly}. Reduce it by a factor just below
+one to allow strict slack. Use Lemma~\ref{tangent} on $p$ and $-p$.
+In the unrestricted model rescale by $1/\delta$ and in the
+probability model scale the error allowances by $\delta$.
+Use the common background readings on $J$. Split the omitted
+positions into two sets of size at most $e$, giving the exact
+answers of one alternative on each set. These readings serve both
+alternatives. Let the approximation error and then the slack tend
+to zero. In the infinite case take arbitrarily large fixed multiples
+of the vanishing polynomial. This proves the real fixed-list result
+and its probability version.
+
+\subsection{Why the complex case needs more than a diameter}
+
+For $e=0$ the same $K$ works simultaneously on every pair. For
+Hilbert-valued signals $f_a$ compatible with the same record, the
+pair estimate gives
+\[
+ \norm{\calL f_a-\calL f_b}\le
+            \sum_{i\in K}|\calL l_i^K|\,\norm{f_a(t_i)-f_b(t_i)} .
+\]
+For any finitely supported probability on the explanations, take
+the root mean square over independent $a,b$ and divide by $\sqrt2$.
+The left side becomes the standard deviation of the output and the
+right side is bounded by the corresponding weighted sum of standard
+deviations by Minkowski. Each is at most $\eps_i$ by comparison with
+the common reading. Thus the output standard deviation is at most
+$M(I)$.
+
+The radius of a finite set in Hilbert space is attained by the
+standard deviation for some probability on that set. Indeed the
+center of a smallest enclosing ball lies in the convex hull of its
+farthest points, since otherwise a small move towards that hull
+decreases the radius. Use the convex coefficients on those points.
+Thus balls of radius $M(I)$ about the possible outputs have the
+finite intersection property. Intersect inside one such ball using
+weak compactness. The scalar lower bound on any real line proves
+sharpness. With omitted readings $K$ can depend on the pair and this
+last proof need not apply.
+
+\section{Choosing the places to measure}\label{choose}
+
+Among monic polynomials of degree $D$ divisible by $t^q$, minimize
+the uniform norm on $[0,1]$ and normalize the minimizer to norm one.
+Existence follows by finite dimensionality. The minimizer has
+at least $r$ alternating contacts. Otherwise take a polynomial
+with a simple zero between each successive pair of blocks of
+opposite contacts, of degree at most $r-2$. Multiply by $t^q$ and
+choose the sign to agree with the minimizer on all contacts. A
+small subtraction decreases the norm, by compactness and the strict
+signs. For $r=1$ a contact exists immediately.
+
+The derivative has degree $D-1$, and if $q>0$ has a factor
+$t^{q-1}$ while zero cannot be a contact. Thus there are exactly
+$r$ contacts. For $q=0$ they include both endpoints. For $q>0$
+they include 1 and all others are interior. All interior extrema
+are simple zeros of the derivative and the derivative at each
+contact endpoint is nonzero. Interpolation of the leading term
+shows that the alternating signs must be $\sigma_i$. Uniqueness
+follows by averaging two monic minimizers. All contacts of the
+average must be common contacts of the same sign, so the difference
+vanishes at $r$ usable points. This proves the assertions about $P$,
+including the examples following Corollary~\ref{normalized}.
+
+In the model with the first $q$ derivatives supplied, the target
+is a well-defined function of the $r$ values at the contacts. For
+two signals with the same exact data, Lemma~\ref{comparison} gives
+a weighted Lipschitz bound with weights
+\[
+            w_i=\sigma_i\calL l_i>0,\qquad
+            \sum_i w_i=\calL P .
+\]
+Use Lemma 2.1 of \cite{repeat}. Read each contact $e+1$ times.
+At each of up to $e$ further steps take a contact with largest
+weighted gap between the $(e+1)$st smallest and $(e+1)$st largest
+answers there. This bounds the weighted sum of differences between
+any two explanations by $2\eps\calL P$. Use the midpoint of possible
+outputs. For a fixed schedule take $2e+1$ copies at each contact.
+These procedures give the two claimed upper prices. The pair
+$P,-P$ in Lemma~\ref{tangent}, with arbitrarily small slack and
+background answers everywhere, proves the optimal error even with
+arbitrarily many readings.
+
+\section{Could moving to other times save a measurement?}\label{adversary}
+
+For the remaining lower bounds a loss strictly beyond $\calL P$
+in the scaled polynomial problem is needed. We give details because
+the data may change the times and even the decision to stop.
+
+Choose disjoint relatively open intervals $U_i$ about the contacts.
+On each we can require $\sigma_iP>1/2$ and $l_i>1/2$.
+Their prices can be kept arbitrarily close to $c(\tau_i)$. Work
+in units of $\eps$ around the nominal background of
+Lemma~\ref{tangent}. A displacement $v(t)$ in the replies thus means
+a reply of $f_0(t)+\eps v(t)$, with the common rescaling of $f_0$
+understood in the unrestricted model.
+
+\subsection{If a whole neighborhood is lightly sampled}
+
+For each $i$ there exists $Q_i\in\calP$ with
+$\calL Q_i>\calL P$ and $|Q_i|<1$ uniformly outside $U_i$.
+Indeed for fixed sufficiently large $K$ and small $a>0$ take
+\[
+                 Q_i=(1-Ka^2)P+a\sigma_i l_i .
+\]
+Near the other interior contacts the gap below one is
+at least a constant times squared distance, whereas $l_i$ vanishes
+at least linearly. Completing the square gives a possible increase
+of at most a constant times $a^2$. At contact endpoints the gap is
+at least linear. On the compact remainder the unperturbed gap is
+positive. Equivalently the uniform norm outside $U_i$ of
+$P+a\sigma_i l_i$ is at most $1+o(a)$ since the perturbation
+vanishes at every remaining contact. Rescale to obtain strict
+slack. Fix the resulting polynomials once for all.
+
+Hence if a transcript of uniformly small displacements samples
+$U_i$ at most $e$ times, $Q_i$ and $-Q_i$ allow every reply outside
+it and can discard the rest. This proves the need for $e+1$ visits
+to each such neighborhood. For a fixed schedule the same argument
+forces $2e+1$. Once the exact data are supplied, partition the at
+most $2e$ visits between the two candidate signals, answering by
+each on its own part. Give zero displacement everywhere else.
+
+\subsection{One distinguished neighborhood}
+
+Take $i$ of largest contact price. For any putative smaller budget
+the number of readings is bounded by an integer $K_0$, by positivity
+of the minimum price. Set $b=\sigma_i l_i$. Answer outside $U_i$
+with zero displacement. On successive visits to $U_i$ answer with
+\[
+                    j a b(t),\qquad j=1,\ldots,K_0 ,
+\]
+where $a>0$ is small. The entire transcript is feasible for the
+nominal signal with no bad readings. Choose $a$ small enough that
+the previous neighborhood argument still applies everywhere.
+If $k$ visits were made to $U_i$ and $e+1\le k\le 2e$, consider
+\begin{align*}
+             p_+&=(1-\beta a)P+(e+1)a b,\\
+             p_-&=-(1-\beta a)P+(k-e)a b ,
+\end{align*}
+where $0<2\beta\calL P<\calL b$. Outside $U_i$ these alternatives
+fit with a uniform positive slack for small $a$. Indeed the
+perturbing polynomial $b$ vanishes at all other contacts, as above.
+Inside $U_i$, $b$ and $P$ have the same sign. The first alternative
+fits all visits $j\ge e+1$ and the second all visits $j\le k-e$,
+again with strict slack. In each required comparison the added
+term in the difference from the reading points towards zero and
+has uniformly small size. Each alternative discards at most $e$.
+The half-gap in the target is
+\[
+        (1-\beta a)\calL P+\tfrac12(2e+1-k)a\calL b>\calL P .
+\]
+Thus $2e+1$ visits are forced at this one neighborhood as well.
+
+All the comparisons use a finite family of polynomials, with a
+strict error reserve independent of the sampling locations and the
+policy. Lemma~\ref{tangent} provides a \emph{single} background and
+the common exact data before any of the replies are issued. In the
+probability model use $\delta=\eps$ there. For small enough noise
+the same strict excess in scaled error survives. In the unrestricted
+model the approximation can be made as accurate as desired at the
+given tolerance. Finally choose the neighborhoods so small that the
+forced visits cost more than the putative budget. This proves
+Theorem~\ref{moving} and Corollary~\ref{normalized}.
+
+\section{Checks and scope}
+
+The companion \texttt{movable\_check.py} uses rational arithmetic.
+It compares 1,080 cardinal coefficients with their polynomial bounds,
+including collisions of real bases. For 257 deletion patterns it
+compares the primal vertices of \eqref{poly} against \eqref{basis}.
+It checks the three moment matrices in Lemma~\ref{tangent} at all
+340 corners of four boxes of coefficients, for $m$ from one to four.
+Each entire box is certified by convexity, including its slice with
+the given moments. The comparisons involve finite synthetic data.
+
+The prices concern worst error for a single real output, with any
+positive future weights. The procedure tells which readings to take.
+It need not efficiently optimize over all compatible nonlinear
+signals. The exact value at fixed positive noise for prescribed total
+mass is a separate problem. The unrestricted lower bound uses
+arbitrarily large mass in an essential way.
+
+\begin{thebibliography}{9}
+\bibitem{BE} P. Borwein and T. Erd\'elyi,
+\href{https://people.tamu.edu/~terdelyi/papers-online/lacunary-muntz-systems.pdf}{Lacunary M\"untz systems},
+Proc. Edinburgh Math. Soc. 36 (1993), 361--374, Section 4.
+\bibitem{Y} D. Yarotsky,
+\href{https://arxiv.org/pdf/1205.5961#page=4}{Univariate interpolation by exponential functions and Gaussian RBFs for generic sets of nodes},
+J. Approx. Theory 166 (2013), 163--175, equation (2).
+\bibitem{separated} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/bfcea39786ac/research/arithmetic-clocks/separated.tex#L403-L445}{Stable recovery at arbitrary separated times},
+December 2026, in particular lines 426--445.
+\bibitem{repeat} Jason Gray mathematics programme,
+\href{which-reading.pdf}{Which reading should be repeated?},
+24 December 2026, Lemma 2.1.
+\end{thebibliography}
+\end{document}

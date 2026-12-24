@@ -1,0 +1,727 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\setlength{\emergencystretch}{2em}
+\title{The two alternations in prediction\\[3pt]
+\large Exact extrapolation from a noisy interval for finite probability mixtures}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For mixtures of at most $m$ exponential decays of total mass
+one, we give the exact minimax error of extrapolation for every
+positive noise level. If the first $q$ moments are known, including
+mass, at most $2m-q$ observations suffice to match the entire
+noisy interval. We give both a maximizing problem over rates
+and a matching minimum over observation times. A certificate can
+be valid for every allowed mixture even when the function used
+to certify it grows without bound outside a short interval.
+The proof excludes a first competing spectrum as that interval
+expands. At small noise we determine the next term of the error
+and the limiting least favorable rates. They are the extrema of
+a Chebyshev polynomial with one endpoint omitted.
+\end{abstract}
+
+\section{What can be learned from an interval?}\label{model}
+
+Let $m\ge1$, $d=2m$, $D=d-1$, $1\le q<d$ and $r=d-q$. Observe
+\[
+             f(t)=\int_{[0,\infty)}e^{-\lambda t}\,d\pi(\lambda),
+             \qquad 0\le t\le1 ,
+\]
+where $\pi$ is a probability on at most $m$ points. The initial
+derivatives of orders $0,\ldots,q-1$ are supplied exactly.
+Their values may vary with the unknown probability. Any requested
+value has absolute error at most $\eps>0$, with up to $e$ arbitrary
+replies in the whole experiment. We estimate $\calL f=\int f\,d\mu$
+for a fixed nonzero finite positive measure $\mu$ supported in a
+compact subset of $(1,\infty)$. A single later date is one example.
+All data and estimates are real.
+
+First allow any signed measure
+$\nu=\sum_{j=0}^{k-1} b_j\delta_{\lambda_j}$ on $k\le d$ distinct
+nonnegative rates. Put
+\[
+   g(t)=\int e^{-\lambda t}\,d\nu(\lambda),\qquad
+   \norm{\nu}_{\TV}=\sum_j|b_j| .
+\]
+In all uses of $g$ require $g^{(i)}(0)=0$ for $0\le i<q$.
+Define the number
+\begin{equation}\label{primal}
+   R=\sup\{\calL g:\norm{\nu}_{\TV}\le1,\quad
+                   |g(t)|\le\eps\ (0\le t\le1)\}.
+\end{equation}
+This signed problem initially allows more atoms of either sign
+than a difference of two of our probabilities.
+
+For a second description choose at most $r$ times
+$0<x_1<\cdots<x_s\le1$, real coefficients $c_i$, a polynomial
+$p$ of degree less than $q$ and $E\ge0$. Set
+\begin{equation}\label{residual}
+ F(z)=\int e^{-uz}\,d\mu(u)-\sum_{i=1}^s c_i e^{-x_i z}-p(z).
+\end{equation}
+Allow either of two certificates.
+\begin{enumerate}
+\item[(I)] $|F(z)|\le E$ for all $z\ge0$. Here $p$ must be constant.
+\item[(II)] $s=r$, $E>0$ and for $0=a_0<a_1<\cdots<a_D$,
+\begin{equation}\label{dual}
+     F(a_j)=(-1)^jE\quad(0\le j\le D),\qquad
+     F'(a_j)=0\quad(1\le j\le D).
+\end{equation}
+\end{enumerate}
+In (II) there is \emph{no} required bound after the last rate.
+
+\begin{theorem}[Exact error and observations]\label{main}
+The optimal worst absolute error is $R$ and
+\begin{equation}\label{minimum}
+        R=\min_{\mathrm{(I)}\ \mathrm{or}\ \mathrm{(II)}}
+                \left(E+\eps\sum_i |c_i|\right).
+\end{equation}
+Already the best possible error with the entire clean noisy interval
+is $R$. A minimizing certificate with $s$ nonzero coefficients gives
+that same error with $(2e+1)s$ fixed readings or, when $s>0$,
+at most $(e+1)s+e$ adaptive readings against $e$ arbitrary answers.
+In (I) one may take $s=0$ if appropriate.
+\end{theorem}
+
+The result concerns deterministic information. The minimum specifies
+where to measure. We do not assert a bit complexity for finding
+its parameters or for optimizing over all explanations of a record.
+When $\eps\ge1/2$ the answer is $\mu(\R)/2$ with no readings.
+This last assertion for arbitrary $q$ will follow below.
+
+For $m=1$, $q=1$, at a single date $u>1$ the answer is
+\[
+     \frac{1-(1-\min(2\eps,1))^u}{2}.
+\]
+Indeed $f(u)=f(1)^u$ and the largest increment of this convex power
+ends at 1. The two corresponding decays differ most at time 1 on
+the observed interval. Use a limit when a rate tends to infinity.
+
+The reason a different kind of certificate is needed can be seen
+already with $q=1$, $d=4$ and target date 2. In the computation in
+Section~\ref{experiments}, at noise $(0.005)^3$ a certificate of
+type (II) has $F(2a_D)/E$ about 202. Applying a uniform residual
+bound there would invalidate the calculation.
+
+\section{Zeros, signs and stationarity}\label{signs}
+
+We use real zeros with multiplicities. If the nonzero coefficients
+of an exponential sum in order of increasing rates have $S$ sign
+changes, the sum has at most $S$ real zeros. In fact, put one
+separator $v$ between successive blocks of like sign. Applying
+$\partial+v$ for all separators gives a function of strict constant
+sign. Each application loses at most one zero by Rolle's theorem
+after multiplication by a positive exponential. The same argument
+works for a compactly supported measure of one sign in each of
+separated, ordered blocks. A polynomial of degree below $q$
+can first be removed by $q$ differentiations.
+
+In particular $F'$ in \eqref{residual} has at most $q-1+s$ zeros.
+More precisely, let $J$ count sign changes in
+\[
+                   -c_1,\ldots,-c_s,\ 1
+\]
+with zeros dropped. Then $F'$ has at most $q-1+J$ zeros.
+It is strictly negative far to the left, by the location of $\mu$.
+
+We also use the sign of interpolation in exponentials at fixed
+rates. At $d$ distinct ordered rates, the $q$ derivatives at zero
+and $r$ time values determine the coefficients. The column giving
+the solution for value $(-1)^{r-i}$ at $x_i$ and zero at every
+other datum has strict signs $(-1)^j$ in increasing rate order
+$j=0,\ldots,D$. Indeed, reverse the rates so exponents are increasing.
+The evaluation matrix has positive determinant, as does each minor
+deleting one value row and one column. This follows from the
+confluent exponential determinant \cite[Lemma 2.1]{moving}, or
+from the zero count, evaluating the sign by coalescing the times
+at zero in increasing order. Cramer's rule gives the asserted signs.
+The future value of this column is strictly positive by the same
+argument. All these facts hold with $k$ in place of $d$ and $k-q$
+in place of $r$.
+
+\begin{lemma}[Alternation on a compact range]\label{compact}
+Maximize \eqref{primal} with all rates in $[0,B]$, $B>0$.
+For every nonzero maximizer, discard zero weights, combine coincident
+atoms and order the resulting $k$ rates. Then
+\begin{enumerate}
+\item $\lambda_0=0$, $\norm{\nu}_{\TV}=1$ and
+$\operatorname{sign} b_j=(-1)^j$.
+\item There are $s\le k-q$ time contacts $x_i$ with $|g(x_i)|=\eps$,
+coefficients $c_i$ of the signs of $g(x_i)$, a polynomial $p$ and
+a positive number $E$ such that
+\begin{align}
+ F(\lambda_j)&=(-1)^j E,\qquad F'(\lambda_j)=0\quad(0<\lambda_j<B),
+             \label{touch}\\
+ \calL g&=E+\eps\sum_i |c_i|. \label{matched}
+\end{align}
+If $\lambda_{k-1}<B$ then $s=k-q$.
+\item If $\lambda_{k-1}=B$ or $k<d$, then $|F|\le E$ throughout
+$[0,B]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A maximum exists by compactness, allowing collisions and zero
+weights. It is positive by taking a small positive multiple of
+$(1-e^{-Bt/q})^q$. Thus $k\ge q+1$ by the first $q$ moments.
+Let $S$ count sign changes of the nonzero $b_j$.
+
+\smallskip\noindent\emph{Multipliers.}
+Vary the nonzero weights and the distinct rates. The active time
+constraints are finite, since $g$ is analytic and $g(0)=0$.
+Multipliers at these contacts, the mass variation constraint and
+the moment equalities give \eqref{residual} with
+\begin{align}
+ F(\lambda_j)&=E\operatorname{sign} b_j,\qquad E\ge0,\qquad
+             E(1-\norm{\nu}_{\TV})=0,\label{stationarity}\\
+ b_j F'(\lambda_j)&=0\quad(0<\lambda_j<B).
+\end{align}
+At a left endpoint $b_j F'(\lambda_j)\le0$ and at a right endpoint
+$b_j F'(\lambda_j)\ge0$. Nonzero time multipliers are denoted by
+$c_i$ with the signs of $g(x_i)$. Multiplication by the weights
+gives \eqref{matched}.
+
+Here are details of the multiplier argument. The moment equations
+have full rank by varying $q$ weights. On their tangent space there
+is a direction strictly improving all active inequalities. Decrease
+all weights proportionally, then move any endpoint rates slightly
+inwards, correcting the $q$ weights for the induced moment error.
+The strict decreases persist. If the objective differential were
+outside the cone of the active outward differentials on this space,
+separation and a small addition of that direction would improve the
+objective while strictly improving every active inequality. Such a
+direction lifts to a curve on the moment equations by solving for
+$q$ weights. The time inequalities hold on neighborhoods of all
+contacts by continuity of the first variation, and on the remainder
+by uniform slack. This proves the assertion, with the polynomial
+accounting for the moment multipliers. The same argument allows
+adding an atom at any prescribed new rate, with prescribed sign
+and nonnegative magnitude initially zero, when $k<d$. Give its
+magnitude a small positive first variation and correct the moments
+as before.
+
+\smallskip\noindent\emph{Counting signs.}
+$g$ has at most $S$ zeros and uses at least $q$ at zero. Therefore
+the sign changes among time multipliers number at most $S-q$.
+It follows that $F'$ has at most $S$ zeros, including the case
+of no time multipliers. Each adjacent pair of like signs among
+the $b_j$ forces an additional zero of $F'$ strictly between these
+rates, by \eqref{stationarity}. Hence
+\[
+             (k-2)+(k-1-S)\le S\le k-1.
+\]
+This forces $S=k-1$. If $E=0$ all $k-1$ intervening intervals
+supply such zeros, forcing $k=2$ and both rates at the endpoints.
+Now $q=1$, $b_0>0>b_1$ by positivity of the target, and $F$ has
+two zeros. Its derivative starts negative and has only one zero,
+strictly between them. Thus $F'(B)>0$, contrary to the endpoint
+condition. We have $E>0$ and the variation constraint is tight.
+
+If $b_0<0$, positivity of the target and eventual negativity of $g$
+require another zero after time 1. The count for $F'$ falls to at
+most $k-2$ (also when there are no time multipliers). Both endpoints
+must occur. At zero we would have $F'(0)\ge0$, giving an additional
+zero on $(-\infty,0]$, impossible. Thus $b_0>0$. If $\lambda_0>0$,
+the first $k-1$ rates must be all the zeros of $F'$, each simple.
+Since $F'$ starts negative, the first rate would be a minimum,
+contradicting the decrease from $+E$ to $-E$ at the next rate.
+This proves the first assertion.
+
+Now $g'$ has at most $k-2$ zeros, since the rate zero disappears.
+The initial zeros use $q-1$, and every contact short of 1 uses
+another. There are at most $k-q$ contacts. If the last rate is
+interior, all $k-1$ zeros of $F'$ are needed, forcing $s=k-q$.
+
+\smallskip\noindent\emph{Bound on the residual.}
+Suppose the last rate is $B$. Between consecutive rates there
+is a point where $F'$ has the sign of the indicated change.
+These signs alternate. The $k-2$ intervening sign changes use
+at least $k-2$ zeros counted with multiplicity, with odd count
+between successive such points. There is room for at most one
+more zero. On the two outer pieces the endpoint inequalities
+exclude a reversal, since the endpoint signs agree weakly with
+the adjacent changes. A reversal and return would require two
+more zeros, as would a reversal with a zero endpoint. Thus the
+interior rates are all the turns and $|F|\le E$.
+
+If instead the last rate is interior and $k<d$, the multipliers
+in \eqref{stationarity} are unique. All $k-q$ contacts are used.
+The difference of two residuals has derivative in a space of
+$k-1$ functions (a polynomial of degree at most $q-2$ and $k-q$
+exponentials) and has $k-1$ derivative zeros. Thus it is constant.
+The alternating equations force this constant and the change of
+$E$ to vanish. Insert one new atom with either sign as above.
+Uniqueness makes the same residual work in each variation. The
+two one-sided conditions give $|F(z)|\le E$ at that arbitrary
+new rate $z$. This proves the lemma.
+\end{proof}
+
+\section{When a local certificate works for all rates}\label{enlarge}
+
+\begin{theorem}[A sparse inequality]\label{sparse}
+Either certificate gives, for every signed measure on at most $d$
+nonnegative rates satisfying the moment equations,
+\begin{equation}\label{bound}
+        |\calL g|\le E\norm{\nu}_{\TV}+\sum_i |c_i|\,|g(x_i)|.
+\end{equation}
+For type (II) equality with a nonzero measure requires all $d$
+rates and they must be exactly the $a_j$ in \eqref{dual}.
+\end{theorem}
+
+\begin{proof}
+Type (I) follows by integration. For type (II) the $D$ specified
+zeros of $F'$ are all its zeros and are simple. Hence $|F|\le E$
+on $[0,a_D]$, with equality just at $a_j$, and the same bound
+holds a little beyond $a_D$. No $c_i$ is zero and each has sign
+$\sigma_i=(-1)^{r-i}$ by the sign-change count for $F'$.
+
+One test measure will be useful throughout. Use the $a_j$ and
+interpolate the values $\sigma_i$ with zero initial derivatives.
+Its weights have signs $(-1)^j$ by Section~\ref{signs}. It gives
+equality in \eqref{bound} with positive target. More generally,
+equality with positive target inside the enlarged interval forces
+the measure to be supported on the $a_j$ with $\sigma_i g(x_i)\ge0$
+for all $i$. At least one value is nonzero, so the strict signs
+of the interpolation columns force every rate to occur.
+
+\smallskip\noindent\emph{Uniqueness on any interval where the
+inequality holds.}
+Suppose \eqref{bound} holds for measures on $[0,B]$, with $B>a_D$.
+Consider an equality with positive target on $k\le d$ rates
+$\beta_j$ in this interval. We show it uses precisely the $a_j$.
+
+On any fixed set of at most $d$ rates the inequality is equivalent
+to the existence of a residual $\widetilde F$ as in \eqref{residual}
+with coefficients $|\widetilde c_i|\le|c_i|$, a freely chosen
+polynomial of degree below $q$, and $|\widetilde F|\le E$ on
+that set. Indeed, separate the target vector from the sum of
+the moment span, the box of sample combinations and the coordinate
+box of radius $E$. A separating vector would be a signed measure
+violating \eqref{bound}. At equality the residual values must be
+$E\operatorname{sign} b_j$ and
+$\widetilde c_i=|c_i|\operatorname{sign}g(x_i)$ at every nonzero
+sample.
+
+For $k<d$ append any new rate. The coefficients not fixed by the
+nonzero samples correspond to the polynomial and at most $k-1-q$
+zero samples by the zero count for $g$. Their values are determined
+uniquely by the equalities at the original $k$ rates, since a
+nonzero linear combination could have at most $k-2$ zeros.
+More explicitly, take the two residuals from appending $v$ and
+$w$ separately. Their difference lies in that same smaller space
+and vanishes at all $k$ original rates. Thus it vanishes everywhere.
+As the appended point varies, one residual is bounded by $E$
+throughout $[0,B]$. Applying it to the test measure
+forces all $\widetilde c_i=c_i$ and matching residual values at
+the $a_j$, hence $\widetilde F=F$. This forces the original rates
+to be among the $a_j$, and then all $d$ are required as above.
+
+Suppose $k=d$. At these rates intersect the space of zero moments
+with $\norm{\nu}_{\TV}\le1$ and fix weak signs for all time values
+according to the equality under study. This is a polytope. The
+linear expression
+$\calL g-E\norm{\nu}_{\TV}-\sum_i |c_i|\,|g(x_i)|$
+is linear on each choice of weight signs as well, which we fix.
+Its zero face contains a nonzero vertex. Such a vertex must use
+all $d$ rates by the preceding argument. It has variation one and
+at least $r-1$ zero samples by dimension, so it is a multiple of
+one interpolation column. Its target is positive. Consequently
+its weights have signs $(-1)^j$, for $\beta_j$ in increasing order.
+
+For this vertex the residual $\widetilde F$ interpolates
+$(-1)^j E$ at the $\beta_j$. Vary one of these rates, adjusting
+the weights smoothly to keep all the moment and sample data fixed.
+The inequality holds throughout the allowed variation, with equality
+initially. Differentiating $\calL g-E\norm{\nu}_{\TV}$ gives
+$b_j\widetilde F'(\beta_j)$, since the weight derivatives cancel
+against the interpolated residual. The same interior equations and
+endpoint inequalities as in Lemma~\ref{compact} follow.
+
+If $\beta_{d-1}\le a_D$, the original bound on $[0,a_D]$ settles
+the claim. Otherwise, $\widetilde F'$ has at most $d-1$ zeros
+and starts negative far to the left. If $\beta_0>0$, stationarity
+at the first $d-1$ rates uses all those zeros. They are simple,
+so the derivative is positive from $\beta_0$ to $\beta_1$, whereas
+the values decrease from $+E$ to $-E$. Thus $\beta_0=0$.
+If the last rate is interior all positive rates are simple critical
+points of $\widetilde F$. If the
+last rate is $B$, the endpoint argument in the lemma applies.
+In either case $|\widetilde F|\le E$ up to the last rate, so we
+can test on every $a_j$. Again $\widetilde F=F$. But strict monotonicity after $a_D$
+excludes $F(\beta_{d-1})=F(a_D)$. This proves uniqueness.
+
+\smallskip\noindent\emph{Extending the interval.}
+If there were a finite right limit $B_*$ on the intervals where
+\eqref{bound} holds, the inequality would hold also on $[0,B_*]$.
+Indeed, shrink the rates of any competitor by a common factor
+tending to one. All homogeneous moment equations persist.
+Take violations on intervals decreasing to $[0,B_*]$, with
+positive targets and variation normalized to one. Pass to limits
+in the at most $d$ rates and weights, padding with zero weights.
+The limiting measure gives equality, since its variation is at
+most one and $E>0$. Its variation is therefore exactly one.
+By uniqueness it uses every $a_j$. There is no spare slot for an
+escaping rate, even one of vanishing weight. Eventually all rates
+would already be in $[0,B_*]$, a contradiction.
+\end{proof}
+
+\section{From the signed problem to measurements}\label{inference}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Every certificate bounds \eqref{primal} by Theorem~\ref{sparse}.
+Conversely let $B$ tend to infinity in Lemma~\ref{compact}. The
+compact values increase to $R$. If at any stage a maximizer uses
+all $d$ rates with its last rate interior, \eqref{touch} gives a
+certificate of type (II), and \eqref{matched} proves exactness
+even for the unlimited range.
+
+Otherwise the residuals are bounded on the expanding intervals.
+Both $E$ and $\sum_i|c_i|$ are bounded by \eqref{matched}, since
+$\eps>0$ and the target is bounded by $\mu(\R)$. Evaluating at
+$q$ fixed distinct nonnegative arguments bounds the polynomial
+coefficients as well. Pass to a subsequence of the coefficients
+and sites, allowing zero coefficients. The limiting residual is
+bounded on the whole half-line. Merge coincident sites and absorb
+any site at zero into the constant term. This gives type (I) at
+cost at most $R$, proving \eqref{minimum}.
+
+Each compact maximizer has alternating signs and variation one.
+Its positive and negative parts have mass $1/2$ each since $q\ge1$.
+Twice those parts are probabilities on at most $m$ points each,
+with the same first $q$ moments. Their signals $f_+,f_-$ have
+half-difference $g$. Replies $(f_++f_-)/2$ are within $\eps$ of
+both at every time. Thus even full data cannot beat the limit $R$.
+The same supremum holds with strictly positive rates by a small
+common positive shift of the two spectra, which preserves equality
+of the initial derivatives and decreases the absolute differences.
+
+For the upper bound use the minimizing time sites with nonzero
+weights. For two explanations of the answers their half-difference
+comes from a measure of variation at most one on at most $d$ rates.
+Read each site $2e+1$ times for a fixed schedule, so each site
+has a shared good reading. Alternatively, use the order statistics
+in \cite[Lemma 2.1]{repeat} with weights $|c_i|$. Read each site
+$e+1$ times and spend at most $e$ further readings on the largest
+current weighted gap between the $(e+1)$st smallest and $(e+1)$st
+largest at a site. Either rule gives, simultaneously for every pair,
+\[
+                  \sum_i |c_i|\,|g(x_i)|\le\eps\sum_i |c_i| .
+\]
+Now \eqref{bound} applies. Take the midpoint between the extreme
+possible targets, using infimum and supremum. The same bound
+applies directly if there are no sample terms.
+\end{proof}
+
+For $\eps\ge1/2$, take $s=0$ and $p=E=\mu(\R)/2$.
+For the lower bound take $q+1$ rates $0,H,H^2,\ldots,H^q$
+with weights proportional to the reciprocals of the derivatives
+of their monic root polynomial at those points. Normalize to
+variation one and first sign positive. Lagrange interpolation
+gives zero moments through degree $q-1$. As $H\to\infty$ the
+absolute weights at the first two points become equal in ratio,
+and all others are negligible compared to the first. Indeed each
+later point has at least one additional large factor in the product
+of its distances, compared with the product at zero.
+The two signs each carry mass $1/2$, so every time value has
+absolute value at most $1/2$, while the target tends to $\mu(\R)/2$.
+
+\subsection{Checking a fixed choice of readings}
+
+For any $r$ distinct positive times with individual allowances
+$\eps_i>0$, a type (II) residual need only be accompanied by a
+linear solve. Interpolate $g(x_i)=\sigma_i\eps_i$ at its $d$ rates
+with the required zero initial data. If the resulting weights
+have variation one, their signs give equality and the exact
+fixed-list error is $E+\sum |c_i|\eps_i$. When the full interval
+is available, also check $|g|\le\eps$ throughout it for the common
+allowance. It suffices to impose
+\begin{equation}\label{primalcontacts}
+ x_r=1,\qquad g'(x_i)=0\quad(i<r).
+\end{equation}
+Indeed $g'$ has at most $d-2$ zeros and $q-1$ are already used
+at zero. The contacts and the initial value now control the entire
+interval. Equality in \eqref{primal} determines the maximizing
+signed measure uniquely when such a certificate exists, by
+Theorem~\ref{sparse} and the interpolation equations.
+
+\section{The first loss from prescribing the mass}\label{small}
+
+Let $P$ be the degree $D$ polynomial of norm one on $[0,1]$ with
+positive leading coefficient $A$, divisible by $t^q$, with $r$
+alternating contacts $\tau_1<\cdots<\tau_r=1$ of signs
+$\sigma_i=(-1)^{r-i}$. Equivalently, minimize the uniform norm for
+a monic polynomial with the prescribed zero, then normalize.
+Existence, uniqueness, nondegenerate interior contacts and the
+nonzero endpoint derivative follow by alternation and the derivative
+count \cite[Section 5]{moving}. Put
+\begin{align*}
+ M&=\calL P,\qquad L=\calL\left[t^q\prod_{i=1}^r(t-\tau_i)\right],
+ & W&=2(D! A)^{1/D},\\
+ h&=\eps^{1/D},\qquad K=\frac{D}{d}W L A,
+ & z_j^0&=W\big(1-\cos(\pi j/d)\big),\quad 0\le j\le D.
+\end{align*}
+
+\begin{theorem}[Rates, observations and error]\label{smallthm}
+For all sufficiently small positive noise the unique maximizing
+signed measure in \eqref{primal} has $d$ atoms. Its ordered rates
+$a_j$, weights $b_j$, optimal sites $x_i$ and risk satisfy
+\begin{align}
+ a_j&=h z_j^0+O(h^2),& x_i&=\tau_i+O(h), \label{locations}\\
+ b_0&=1/d+O(h),&
+ b_j&=\frac{(-1)^j}{d}\big(1+\cos(\pi j/d)\big)+O(h)
+                 \quad(1\le j\le D),\label{masses}\\
+ R&=\eps\left(M-h K+O(h^2)\right).\label{series}
+\end{align}
+All these quantities are analytic in $h$ at zero.
+The minimum unit-price reading counts for this exact risk are
+$(e+1)r+e$ adaptive and $(2e+1)r$ fixed, for each fixed $e$ and
+all sufficiently small $\eps>0$.
+\end{theorem}
+
+\begin{proof}
+We construct the two alternations at once. First take sites
+$x_i$ near $\tau_i$ with $x_r=1$. Replace $\tau_i$ by $x_i$ in
+the definition of $L$ to obtain $L_x$. Write $P_x$ for the
+degree at most $D$ interpolant of the signs at $x_i$ with the
+required zero at zero, and $A_x$ for its leading coefficient.
+
+\smallskip\noindent\emph{Alternation in the rate variable.}
+Introduce a scale $w$ near $W$ and prescribe
+\[
+              \rho=\frac{L_x w^d}{2^D d!},\qquad E=h^d\rho .
+\]
+Choose $c_i,p$ so that the coefficients of $z^0,\ldots,z^D$
+in $F(hz)/h^d$ equal free parameters $u_0,\ldots,u_D$.
+That is, prescribe the first $d$ Taylor coefficients of $F$ as
+$h^{d-k}u_k$, $0\le k\le D$. The equations of orders $q$ to $D$
+give an invertible Vandermonde system after removing column
+factors $x_i^q$. Lower orders determine $p$. Thus the scaled
+function is analytic even at $h=0$, with limit
+\[
+              \sum_{k=0}^D u_k z^k + \frac{L_x}{d!}z^d .
+\]
+Indeed at zero the $c_i$ reproduce $\calL$ on $t^q,\ldots,t^D$,
+and the interpolation remainder for $t^d$ is $t^q\prod(t-x_i)$.
+Here $d$ is even.
+
+At $h=0$ take this polynomial to be $\rho T_d(1-z/w)$,
+$T_d(\cos\theta)=\cos(d\theta)$. Its first $d$ extrema, starting
+at zero, have positions $z_j=w(1-\cos(\pi j/d))$, $0\le j\le D$.
+Leave out the other endpoint $2w$. Solve \eqref{dual} in the
+scaled variable for the $d$ free coefficients and the $D$ positive
+positions, keeping $z_0=0$. In the first $d$ equations, variations
+of the positions contribute zero by stationarity, and the coefficient
+matrix is Vandermonde. In the derivative equations the position
+matrix is diagonal with nonzero second derivatives. The analytic
+implicit function theorem gives the desired certificate near
+$h=0$ with $a_j=hz_j$.
+
+\smallskip\noindent\emph{Alternation in time.}
+Let $Q$ solve the order $d$ equation
+\[
+       \prod_{j=0}^D(\partial_t+hz_j)Q=0,\qquad
+       Q^{(k)}(0)=0\ (k<q),\qquad Q(x_i)=\sigma_i .
+\]
+This depends analytically on the parameters. Use the fundamental
+matrix with initial derivatives as coordinates. At zero the
+interpolation system is polynomial and invertible, with $Q=P_x$.
+Write $h^D Q(t)=\sum b_j e^{-hz_j t}$ for $h>0$. The weights
+extend analytically to zero by
+\[
+             \sum_j b_j(-z_j)^k=h^{D-k}Q^{(k)}(0),
+                         \qquad 0\le k\le D .
+\]
+At zero their values are
+\[
+            b_j=\frac{(-1)^D D! A_x}
+                             {\prod_{\ell\ne j}(z_j-z_\ell)}.
+\]
+Consequently the variation at zero is
+\begin{equation}\label{variation}
+                \sum_j(-1)^j b_j=D! A_x(2/w)^D .
+\end{equation}
+To see the sum, interpolate the values $(-1)^{D-j}$ on these
+$d$ points and take the coefficient of $z^D$. The interpolant
+is $(-1)^D T_d(1-z/w)$ minus its leading coefficient times
+$\prod(z-z_j)$. That leading coefficient is $-2^D/w^d$ and
+$\sum z_j=Dw$, giving $(2/w)^D$ as claimed.
+For the individual weights the root polynomial in the coordinate
+$y=1-z/w$ is proportional to $(y-1)T'_d(y)$. At $y=1$ its
+derivative is $d^2$. At $y_j=\cos(\pi j/d)$ for $1\le j\le D$
+it is $d^2(-1)^j/(1+y_j)$ by the Chebyshev differential equation.
+This gives \eqref{masses} after normalization.
+
+At $x=\tau$ and $w=W$ the variation is one. The derivative
+of \eqref{variation} with respect to $w$ is nonzero, so solve
+for variation one analytically in $(h,x)$. Finally solve
+$Q'(x_i)=0$ for $i<r$. At $h=0$, a variation of any interior
+$x_i$ at $\tau$ does not change the interpolating polynomial
+to first order. Its variation vanishes at every site by
+$P'(\tau_i)=0$ and has the prescribed zero at zero. Thus the
+last Jacobian is diagonal with entries $P''(\tau_i)\ne0$.
+This proves existence, analyticity and \eqref{locations}.
+The criterion \eqref{primalcontacts} proves feasibility, optimality
+and uniqueness for the resulting measure. Both alternations were
+essential. A local solution of the equations alone would have given
+no bound on spectra outside its rate range.
+
+\smallskip\noindent\emph{Value and cost.}
+Differentiate the differential equation for $Q$ at $h=0$ along
+this solution. With a dot indicating that derivative,
+\[
+          \dot Q^{(d)}=-\left(\sum z_j^0\right)D! A .
+\]
+The function $\dot Q$ has the same initial zeros and vanishes
+at each $\tau_i$ by stationarity and the fixed endpoint. Thus
+\[
+              \dot Q(t)=-\frac{D W}{d} A\,t^q\prod_i(t-\tau_i).
+\]
+This proves \eqref{series}. The reading counts are attainable by
+Theorem~\ref{main}. For one fewer reading the strict lower limits
+in \cite[Corollary 1.3 and Section 6]{moving} exceed $M$ after
+division by $\eps$. This proves both exact counts.
+\end{proof}
+
+\section{How the missing endpoint was found}\label{experiments}
+
+A preliminary calculation asked a simpler question. For ordered
+points $0\le z_0<\cdots<z_D$ with sum one, which minimize
+\[
+             V(z)=\sum_j\frac{1}{\prod_{\ell\ne j}|z_j-z_\ell|}\ ?
+\]
+Up to a fixed factor this is the mass required for the leading
+polynomial term. The initial search used positive gaps, normalizing
+their partial sums to have total one and starting from equal gaps.
+For $2\le d\le12$, the largest discrepancy from
+$(1-\cos(\pi j/d))/D$ was below $2\cdot10^{-10}$ in this run.
+This suggested the degree $d$ polynomial in the proof.
+
+Here is an independent verification for every $d\ge2$.
+A positive $z_0$ can be removed by translation and rescaling,
+strictly improving $V$. On $z_0=0$ the function is strictly convex
+in the positive gaps. Each term is the exponential of a convex
+sum of negative logarithms of linear forms. In the first term
+the forms are independent, giving a positive definite Hessian.
+Moreover $V$ is the leading coefficient of the polynomial $I$
+of degree at most $D$ interpolating $(-1)^{D-j}$.
+Differentiating those equations gives
+\[
+        \partial_{z_j}V=-I'(z_j)/\prod_{\ell\ne j}(z_j-z_\ell).
+\]
+At the displayed points $I$ is the Chebyshev polynomial corrected
+by a multiple of the root polynomial as in \eqref{variation}.
+Its uncorrected derivative vanishes at every $j>0$, so these
+partial derivatives are all equal. Strict convexity proves the
+claimed unique minimum.
+
+\subsection{Finite-noise checks and a negative control}
+
+The companion \texttt{probability\_check.py} solves the two
+interpolation systems at 80 decimal digits and varies the rates,
+level and interior times to impose the stationary equations and
+unit variation. It samples both intervals on grids of 301 points.
+The table gives $(M-R/\eps)/(hK)$, which tends to one.
+For $q=1$ the target is time 2. For $q>1$ the target weights
+at $1.5,2.5$ are $3/4,1/4$.
+\begin{center}
+\begin{tabular}{rrccc}
+\toprule
+$d$ & $q$ & $h=0.005$ & $h=0.001$ & $h=0.0002$\\
+\midrule
+2&1&1.000000&1.000000&1.000000\\
+4&1&0.972637&0.994451&0.998887\\
+4&2&0.977519&0.995450&0.999088\\
+4&3&0.992047&0.998404&0.999680\\
+6&1&0.949182&0.989553&0.997899\\
+6&3&0.954234&0.990616&0.998114\\
+6&5&0.985364&0.997051&0.999409\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+There are 1,836 further comparisons with signed measures supported
+on alternative spectra, including rates beyond the last extremum.
+Every comparison passed. One extra atom broke \eqref{bound} in
+all 21 runs. These numerical checks are diagnostics.
+
+In fact, whenever $|F(v)|>E$ in type (II), a $(d+1)$st rate can
+break the inequality. Start from the test measure in the proof
+of Theorem~\ref{sparse}. Add a weight $\eta\operatorname{sign}F(v)$
+at $v$, and use the original invertible system to correct the old
+weights for \emph{all} sample values and moments. For small positive
+$\eta$ the old signs persist. The increase in the target minus $E$
+times the change in variation is exactly
+$\eta(|F(v)|-E)>0$. This explains why enlarging to arbitrary signed
+measures can give the wrong certificate.
+
+\subsection{Does another component really change the prediction?}
+
+\begin{corollary}\label{more}
+Suppose the time conditions of Section 4.1 and a type (II)
+certificate match at variation one for the entire interval.
+Holding $q,\eps$ and the target fixed, increasing $m$ to $m+1$
+strictly increases the minimax error if and only if $|F(v)|>E$
+somewhere. Otherwise no increase of the order can increase the
+error. The strict case always holds here for $q>1$.
+\end{corollary}
+\begin{proof}
+If $|F|\le E$, type (I) works for every larger order.
+When $q>1$ a constant $p$ would allow at most $r$ derivative
+zeros, fewer than $d-1$, so $F$ is unbounded.
+
+Suppose $|F(v)|>E$. A violation of the sparse inequality does
+not by itself give a pair of probabilities with a larger ambiguity
+on the whole interval. Insert the extra atom as above, this time
+also varying the last old rate and the $r-1$ interior sites.
+Keep the signed values at the moving sites and the initial zeros
+fixed by solving for the old weights. Impose variation one and
+stationarity at the moving sites.
+
+Here is the Jacobian at insertion size zero. Moving the sites alone
+does not change the old weights to first order because the old
+time derivatives vanish there. The site block for stationarity is
+diagonal with entries $g''(x_i)\ne0$ by the zero count for $g'$.
+For the variation equation interpolate $Y(a_j)=(-1)^j$ with a
+polynomial of degree below $q$ plus exponentials at the $x_i$.
+Differentiating the fixed data with respect to $a_D$ and pairing
+with the coefficients of $Y$ gives variation derivative
+$-b_D Y'(a_D)\ne0$. Indeed $Y'$ has at most $d-2$ zeros, all
+needed between points of alternating slope in consecutive gaps.
+Thus the system is nonsingular. In the implicit function theorem
+continue the added absolute mass as $\eta$, then take $\eta>0$.
+
+The nondegenerate extrema, strict endpoint slope and compact slack
+away from the contacts give feasibility on the entire interval.
+The target derivative is $|F(v)|-E$ by \eqref{dual}. The moving
+sites contribute zero by stationarity, as does the moving old rate.
+Each sign now uses at most $m+1$ atoms and has mass $1/2$,
+so the improved ambiguity is realized by two probabilities.
+\end{proof}
+
+
+The time and rate equations give a practical way to test a candidate
+optimum. The exact transition to a shorter optimal list as noise
+increases and the price of computing a guaranteed center remain
+questions for further study.
+
+\begin{thebibliography}{9}
+\bibitem{moving} Jason Gray mathematics programme,
+\href{movable-samples.pdf}{Where to read a decaying signal},
+24 December 2026, in particular Lemma 2.1 and Sections 5 and 6.
+\bibitem{repeat} Jason Gray mathematics programme,
+\href{which-reading.pdf}{Which reading should be repeated?},
+24 December 2026, Lemma 2.1.
+\end{thebibliography}
+\end{document}

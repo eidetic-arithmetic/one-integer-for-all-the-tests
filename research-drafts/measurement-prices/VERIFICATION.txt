@@ -1,0 +1,135 @@
+Fresh independent checker execution, December 24, 2026 UTC.
+These were the byte-identical pinned source scripts from Math. All three completed with assertions enabled, exit status 0. Ran in memory with Python 3 and mpmath 1.3.0, using the exact source bytes and source module imports, without modifying the scripts. The first two checkers use exact arithmetic on finite instances; the probability-futures experiments use 80-digit numerical arithmetic and are diagnostics, not a certified proof of the analytic theorem.
+
+== remeasure_check.py ==
+streams 65536 distinct records 1527 largest observed price 8 limit 8
+streams 65536 distinct records 765 largest observed price 26 limit 26
+streams 65536 distinct records 828 largest observed price 19 limit 19
+streams 16384 distinct records 1200 largest observed price 26 limit 26
+checked all deletion masks on 4320 different terminal records
+11130 price bounds against every possible order of the first e+1 repetitions
+5,000 mixed prices and allowances, 200 additional deletion checks
+10,000 common inputs, failures for updated, frozen and untrimmed [0, 172, 172]
+
+== movable_check.py ==
+1080 cardinal inequalities at rational bases, including repeated roots
+257 exact primal and dual comparisons with different omissions
+m 1 uniform remainder divided by scale at most 2.4e-09
+m 2 uniform remainder divided by scale at most 1.62e-08
+m 3 uniform remainder divided by scale at most 1.0922666666666666e-07
+m 4 uniform remainder divided by scale at most 7.440476190476191e-07
+340 exact corner certificates, including normalized interior slices
+
+== probability_check.py ==
+d 2 q 1 dates [(1, 2)] M 2.0 K 2.0
+  alpha [0.0, 2.0100672] b [0.5, -0.5]
+  times [1.0] sample dual [1.98]
+  rho 2.0 risk/eps 1.99 far dual ratio 0.9602
+  signed competitors 12 extra-atom excess / E 0.362874
+  h 0.005 correction ratio 1.0 scaled second term 9.7773035e-72
+  alpha [0.0, 2.0020027] b [0.5, -0.5]
+  times [1.0] sample dual [1.996]
+  rho 2.0 risk/eps 1.998 far dual ratio 0.992008
+  signed competitors 12 extra-atom excess / E 0.372565
+  h 0.001 correction ratio 1.0 scaled second term 2.228892436e-73
+  alpha [0.0, 2.0004001] b [0.5, -0.5]
+  times [1.0] sample dual [1.9992]
+  rho 2.0 risk/eps 1.9996 far dual ratio 0.99840032
+  signed competitors 12 extra-atom excess / E 0.374513
+  h 0.0002 correction ratio 1.0 scaled second term 6.559284421e-56
+d 4 q 1 dates [(1, 2)] M 85.56921938 K 959.8946172
+  alpha [0.0, 3.1344424, 10.782201, 18.546446] b [0.249527, -0.4264396, 0.250473, -0.07356035]
+  times [0.19403095, 0.72938737, 1.0] sample dual [27.530873, -31.91828, 19.938893]
+  rho 302.60576 risk/eps 80.901074585444 far dual ratio 202.07604
+  signed competitors 84 extra-atom excess / E 1.20642
+  h 0.005 correction ratio 0.97263693584 scaled second term 5253.1316
+  alpha [0.0, 3.1493195, 10.768547, 18.410642] b [0.2499043, -0.426709, 0.2500957, -0.07329105]
+  times [0.19572808, 0.73152196, 1.0] sample dual [29.499651, -33.827172, 20.971408]
+  rho 316.42007 risk/eps 84.614651218449 far dual ratio 221.11772
+  signed competitors 84 extra-atom excess / E 1.28872
+  h 0.001 correction ratio 0.99445100124 scaled second term 5326.454038
+  alpha [0.0, 3.1522836, 10.765788, 18.38385] b [0.2499808, -0.4267631, 0.2500192, -0.07323687]
+  times [0.19606755, 0.73194519, 1.0] sample dual [29.908186, -34.221315, 21.184102]
+  rho 319.25295 risk/eps 85.377454109592 far dual ratio 225.12466
+  signed competitors 84 extra-atom excess / E 1.30584
+  h 0.0002 correction ratio 0.99888711019 scaled second term 5341.284677
+d 4 q 2 dates [('0.75', '1.5'), ('0.25', '2.5')] M 33.35126973 K 284.2775734
+  alpha [0.0, 2.2451323, 7.7068131, 13.22794] b [0.2504671, -0.42711, 0.2495329, -0.07289001]
+  times [0.59374444, 1.0] sample dual [-20.895831, 10.613354]
+  rho 90.530065 risk/eps 31.961835577167 far dual ratio 208.63894
+  signed competitors 36 extra-atom excess / E 1.21234
+  h 0.005 correction ratio 0.97751935623 scaled second term 1278.148572
+  alpha [0.0, 2.2489745, 7.6867303, 13.136187] b [0.2500932, -0.4268427, 0.2499068, -0.0731573]
+  times [0.59560865, 1.0] sample dual [-21.940965, 11.033422]
+  rho 93.89825 risk/eps 33.068285480793 far dual ratio 222.52566
+  signed competitors 36 extra-atom excess / E 1.28989
+  h 0.001 correction ratio 0.99545048826 scaled second term 1293.324157
+  alpha [0.0, 2.2497348, 7.6827237, 13.118045] b [0.2500186, -0.4267899, 0.2499814, -0.07321013]
+  times [0.59597914, 1.0] sample dual [-22.155955, 11.119594]
+  rho 94.586391 risk/eps 33.294466070906 far dual ratio 225.41022
+  signed competitors 36 extra-atom excess / E 1.30608
+  h 0.0002 correction ratio 0.99908794219 scaled second term 1296.387899
+d 4 q 3 dates [('0.75', '1.5'), ('0.25', '2.5')] M 6.4375 K 19.42047634
+  alpha [0.0, 1.0659377, 3.6471592, 6.2394873] b [0.2507583, -0.4273119, 0.2492417, -0.07268809]
+  times [1.0] sample dual [6.3093161]
+  rho 6.370756 risk/eps 6.3411699040755 far dual ratio 219.00351
+  signed competitors 12 extra-atom excess / E 1.25663
+  h 0.005 correction ratio 0.99204668576 scaled second term 30.8914302
+  alpha [0.0, 1.0647431, 3.6368144, 6.211085] b [0.2501511, -0.4268835, 0.2498489, -0.07311652]
+  times [1.0] sample dual [6.4116577]
+  rho 6.4528318 risk/eps 6.4181105282654 far dual ratio 224.693
+  signed competitors 12 extra-atom excess / E 1.29926
+  h 0.001 correction ratio 0.99840350974 scaled second term 31.00460126
+  alpha [0.0, 1.0645043, 3.6347554, 6.2054455] b [0.2500302, -0.426798, 0.2499698, -0.07320196]
+  times [1.0] sample dual [6.4323233]
+  rho 6.4693555 risk/eps 6.4336171458242 far dual ratio 225.84757
+  signed competitors 12 extra-atom excess / E 1.30797
+  h 0.0002 correction ratio 0.99968046836 scaled second term 31.02728374
+d 6 q 1 dates [(1, 2)] M 3081.783101 K 63883.57199
+  alpha [0.0, 2.3510913, 8.8078582, 17.70814, 26.702596, 33.347737] b [0.1665589, -0.3108555, 0.2499975, -0.1667745, 0.08344367, -0.02237003]
+  times [0.071808957, 0.32581145, 0.642443, 0.90079463, 1.0] sample dual [525.76941, -488.39193, 586.90979, -722.70399, 397.32052]
+  rho 11500.349 risk/eps 2778.5973953566 far dual ratio 9070.4713
+  signed competitors 372 extra-atom excess / E 1.35477
+  h 0.005 correction ratio 0.94918207142 scaled second term 649286.1597
+  alpha [0.0, 2.3672383, 8.8413976, 17.70126, 26.579657, 33.090885] b [0.1666434, -0.3109724, 0.2499999, -0.1666899, 0.08335668, -0.02233767]
+  times [0.072602344, 0.32842126, 0.6451659, 0.90185191, 1.0] sample dual [587.78947, -543.30531, 648.24962, -792.48142, 434.23045]
+  rho 12510.673 risk/eps 3018.5669450501 far dual ratio 10403.392
+  signed competitors 372 extra-atom excess / E 1.46585
+  h 0.001 correction ratio 0.9895526235 scaled second term 667415.729
+  alpha [0.0, 2.3704703, 8.8480664, 17.699825, 26.555278, 33.040264] b [0.166662, -0.3109978, 0.25, -0.1666714, 0.08333805, -0.02233083]
+  times [0.072761517, 0.32894248, 0.64570664, 0.90206091, 1.0] sample dual [601.01428, -554.98379, 661.2492, -807.223, 442.01835]
+  rho 12723.061 risk/eps 3069.0332321388 far dual ratio 10692.65
+  signed competitors 372 extra-atom excess / E 1.48935
+  h 0.0002 correction ratio 0.9978988944 scaled second term 671130.6553
+d 6 q 3 dates [('0.75', '1.5'), ('0.25', '2.5')] M 1062.939279 K 19326.51999
+  alpha [0.0, 1.706374, 6.3853349, 12.81756, 19.297166, 24.070891] b [0.1673371, -0.3119201, 0.2499999, -0.1659962, 0.08266291, -0.02208371]
+  times [0.46211872, 0.85648551, 1.0] sample dual [440.17553, -337.76019, 175.20855]
+  rho 3516.9741 risk/eps 970.72914047126 far dual ratio 9555.6628
+  signed competitors 84 extra-atom excess / E 1.35136
+  h 0.005 correction ratio 0.95423426569 scaled second term 176898.4758
+  alpha [0.0, 1.7112094, 6.389726, 12.788767, 19.197142, 23.894327] b [0.1667998, -0.311186, 0.25, -0.1665336, 0.08320024, -0.02228038]
+  times [0.46425078, 0.85753764, 1.0] sample dual [482.80846, -367.38728, 189.80538]
+  rho 3792.9899 risk/eps 1043.7941106041 far dual ratio 10511.927
+  signed competitors 84 extra-atom excess / E 1.46499
+  h 0.001 correction ratio 0.99061641371 scaled second term 181352.0681
+  alpha [0.0, 1.7121678, 6.3905782, 12.783017, 19.177317, 23.85945] b [0.1666932, -0.3110405, 0.25, -0.1666401, 0.08330675, -0.02231937]
+  times [0.46467521, 0.85774603, 1.0] sample dual [491.81381, -373.62361, 192.8737]
+  rho 3850.7322 risk/eps 1059.0812650192 far dual ratio 10714.849
+  signed competitors 84 extra-atom excess / E 1.48916
+  h 0.0002 correction ratio 0.99811386342 scaled second term 182262.2812
+d 6 q 5 dates [('0.75', '1.5'), ('0.25', '2.5')] M 30.109375 K 171.3714104
+  alpha [0.0, 0.69920556, 2.6115169, 5.2286274, 7.851337, 9.7748465] b [0.1673793, -0.3119764, 0.2499977, -0.165954, 0.08262297, -0.02206957]
+  times [1.0] sample dual [29.09868]
+  rho 33.275655 risk/eps 29.265058709897 far dual ratio 10397.115
+  signed competitors 12 extra-atom excess / E 1.42386
+  h 0.005 correction ratio 0.98536423089 scaled second term 501.6304789
+  alpha [0.0, 0.69828387, 2.6064371, 5.2139842, 7.8226416, 9.7330152] b [0.1668086, -0.311198, 0.2499999, -0.1665248, 0.08319152, -0.02227721]
+  times [1.0] sample dual [29.904437]
+  rho 34.072327 risk/eps 29.938508944665 far dual ratio 10691.259
+  signed competitors 12 extra-atom excess / E 1.48066
+  h 0.001 correction ratio 0.99705111209 scaled second term 505.3550801
+  alpha [0.0, 0.69809956, 2.6054242, 5.21107, 7.8169375, 9.7247054] b [0.166695, -0.311043, 0.25, -0.1666383, 0.08330498, -0.02231872]
+  times [1.0] sample dual [30.068274]
+  rho 34.233801 risk/eps 30.075120962089 far dual ratio 10751.177
+  signed competitors 12 extra-atom excess / E 1.49235
+  h 0.0002 correction ratio 0.99940934803 scaled second term 506.1043098

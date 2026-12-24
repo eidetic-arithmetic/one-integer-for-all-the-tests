@@ -1,0 +1,82 @@
+\section{Prediction with arbitrary errors on a subset}
+Let $\mathcal P$ be a set of possible nonzero modes,
+each of degree at most $b$, height at most $A$, and
+absolute value at most one. Require that no two
+\emph{in the entire set} have torsion quotient. A
+signal is
+\[
+                  f(t)=\sum_{\alpha\in\mathcal P}
+                                   P_\alpha(t)\alpha^t,
+                        \quad t\in\Z ,
+\]
+with arbitrary complex coefficients and
+$\sum_{P_\alpha\ne0}(1+\deg P_\alpha)\le m$.
+For unit-modulus modes suppose also
+$\deg P_\alpha\le q$, $0\le q<m$. One may always take
+$q=m-1$. Use observations at $u_1<\cdots<u_L$
+separated by at least $G$, now taking the maximum
+of the constants for orders through $2m$. Let
+\[
+       T=u_L-u_1,\qquad B=2+A+\log(2+T).
+\]
+A good reading differs from $f(u_j)$ by at most $\eps$.
+The other readings are arbitrary and unknown.
+
+\begin{theorem}\label{pred}
+Suppose $L\ge 2m+2e$ and at most $e$ readings are bad.
+At every integer $n\ge u_L$ any two admissible signals
+differ by at most
+\[
+            \eps\, e^{B^C} (1+n-u_1)^q                       \tag{12}
+\]
+for a constant depending only on $m,b$. The count
+$2m+2e$ is necessary in the worst case, even with
+positive rational modes, exact good readings, and
+arbitrarily large gaps.
+
+For an explicit finite list $\mathcal P$ of algebraic
+numbers, given by polynomials and isolating regions,
+there is a deterministic algorithm giving a prediction
+within (12) of the true signal, with a possible increase
+in $C$. For fixed $m,b$ its bit cost is polynomial in
+the length of the list and observations, including the
+binary times and the requested target time. For this
+algorithm take complex rational readings and rational
+$\eps>0$.
+\end{theorem}
+
+\begin{proof}
+First fix a multiset of modes and their orders of total
+size $s\le 2m$. Given the values on any $s$ of the
+sample times $t_1<\cdots<t_s$, express the value at
+a later $n$ by Cramer's rule. Translate the earliest
+time to zero, which preserves the model by changing
+its arbitrary coefficients. Each interpolation weight
+is a sampling determinant with one row replaced by
+the target row, divided by the original determinant.
+Let $U_{\max}=\max_a |U_a|$ for these sample times.
+In every numerator term assigning $\alpha$ to the
+target row, the exponential product has magnitude at
+most
+\[
+                         U_{\max}|\alpha|^{n-t_s}.
+\]
+Indeed first replace $n$ by $t_s$, and then decrease
+that row's time to the original time, only increasing
+the magnitude. All other polynomial factors cost at
+most $(2+T)^{s^2}$. At the target row a unit mode
+costs at most $(1+n-u_1)^q$. For $|\alpha|<1$, the
+height bound on $1-\alpha\overline\alpha$ and bounded
+degree imply $1-|\alpha|\ge e^{-C_b(1+A)}$. Hence
+\[
+       (1+n-t_1)^{s-1}|\alpha|^{n-t_s}\le e^{O_{s,b}(B)}
+\]
+by maximizing a fixed power times a decaying exponential.
+Divide by (1). This proves the asserted bound on the
+weights with $\eps$ removed. For the difference of two
+signals the multiset takes the maximum multiplicity
+of each mode. It has size at most $2m$ and satisfies
+the same constraint $q$. There are at least $2m$
+common good readings with differences at most $2\eps$.
+The triangle inequality proves (12), also for the
+zero difference.
