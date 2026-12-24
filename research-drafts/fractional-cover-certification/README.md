@@ -50,3 +50,14 @@ Fresh replay of the mathematical tests completed with zero exit: exact rational 
 The monotone-density coupling input was checked against Wang and Wang's paper, including the boundary mean 1/3 case at n=3. The numerical threshold margins were separately checked. This is evidence supporting the stated proof, not a complete independent specialist proof audit, a priority claim, or a Lean formalization.
 
 The original half-fiber manuscript/PDF and pure mathematical helper code are byte-identical to their pinned source blobs. The companion is a mathematics-only edition: one unrelated application paragraph is omitted, the checker omits the corresponding application replay, and its exact-certificate dependency is an excerpt retaining the relevant theorem and proof. No other mathematical sections or synthetic checks were changed. The companion and the predecessor excerpt PDFs were rebuilt twice with pdfTeX 1.40.26; the final logs have no undefined references. They are labeled derivatives, not copies of the original private PDFs. [Source table](SOURCE-BLOBS.tsv) documents the exact original and edited identities.
+
+## Continuation: exact certificates from overlapping observations
+
+[Mathematical proof note](overlapping-observations.md) · [binary overlap checker](overlap_check.py) · [three-report checker](three_reports.py)
+
+Two exact finite results concern adversarial ambiguity (each task is charged only once, even if multiple possible replies can fail).
+
+- For any simple graph without isolated vertices, with m>0 edges and minimum edge-cover size ρ, a two-step policy chooses a vertex, receives a bit (either or both bits may be possible), then chooses an incident edge. Every task has a fixed set of bad final edges **independent of the reported bit**. The largest minimal certificate for threshold t is exactly (2m−ρ)t for every positive integer t. This extends deterministic binary overlap to adversarial ambiguity, not arbitrary report-dependent bad-edge sets.
+- In the one-report model with three possible reports, each allowing up to r options with arbitrary failure sets, the largest minimal certificate for threshold t is exactly rt+max(0,r−3)⌊t/2⌋. The triangle extremizer reaches it. Reusing a first report count before a policy is chosen does not establish the same bound for general observation histories.
+
+The note also contains two finite exploratory checks ([tree replacement cuts](tree_check.py), [tuple construction](tuples_check.py)). They test synthetic overlapping-history examples; no unrestricted higher-depth theorem is asserted. Independently reran all four exact code files with Python 3 and assertions enabled; see [the check receipt](VERIFICATION.txt). The note is an edited mathematics-only excerpt, including the predecessor's deterministic sharpness construction so it is self-contained; the checker sources are exact. No full proof or Lean audit.

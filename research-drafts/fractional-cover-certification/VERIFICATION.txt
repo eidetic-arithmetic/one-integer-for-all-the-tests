@@ -37,3 +37,30 @@ NumPy 2.3.5, SciPy 1.17.0; exit 0. All 15 finite LPs passed.
 The preceding check is diagnostic, not a proof of the measure theorem or any asymptotic rate. Default checks verified only finite identities and examples.
 
 Mathematics-only PDFs rebuilt twice from the stated edited sources using pdfTeX 1.40.26, no undefined references in the final logs: keeping-a-fraction.pdf 8 pages, exact-certificate-excerpt.pdf 6 pages. Text extraction confirmed titles and excerpt scope.
+
+## December 24 overlapping-observations continuation
+Fresh exact standard-library replay (assertions enabled), all four scripts exited 0. 
+
+== overlap_check.py ==
+local 34215
+graphs 8400 5249
+
+== three_reports.py ==
+150 achieve
+L above t on 5 of 7000 random tables
+
+== tree_check.py ==
+(4,) 4 250 64000 474 292
+(2, 2) 2 250 16000 457 423
+(2, 3) 2 150 48600 298 313
+(3, 2) 3 35 483840 84 94
+(2, 2, 2) 2 8 131072 19 38
+
+== tuples_check.py ==
+4 2 (2,) 33 23 166 93 128 24
+4 3 (4, 1) 33 11 123 218 1024 32
+4 3 (4, 1) 46 41 494 312 2048 144
+5 3 (9, 2) 547 23 2514 11148 0 2048
+5 4 (18, 4, 1) 93 19 1175 3848 0 512
+
+The last two are finite exploratory checks only, not proof of a general higher-depth bound.
