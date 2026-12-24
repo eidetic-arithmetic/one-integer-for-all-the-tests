@@ -1,0 +1,479 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\st}{\star}
+\newcommand{\PP}{\mathcal P}
+\DeclareMathOperator{\Var}{Var}
+\title[The two prices of exact exchange]{The two prices of exact exchange can conflict}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+A finite experiment must reproduce exactly the change in feasible
+promises brought about by a new operation. One can minimize its
+alphabet or maximize the least probability mass shared by cases
+whose conflict persists. Pair conflicts admit a simultaneous optimum
+in exponential rate. We show that a single persistent triple can
+prevent it. In an eight-case example the separate growth factors
+are $7$ and $4$. At alphabet growth $7$ the least possible reciprocal
+common mass has growth $4(3/2)^{3/7}$. The proof uses a finite
+description of the entire joint region when the legal boxes are
+specified one coordinate at a time. A box chosen for a whole tuple
+must also be charged to each of its slots.
+\end{abstract}
+\maketitle
+
+\section{An experiment on eight cases}
+Consider four colors, a special case $\st$, and three further cases
+called services. Write $U=\{1,2,3,4,\st\}$ and let $T$ be the set
+of services. An old method can handle any set of cases subject to
+two restrictions.
+\begin{enumerate}
+\item It cannot handle $\st$ together with three distinct colors.
+\item It cannot handle all three services together.
+\end{enumerate}
+A new operation removes the first restriction. In $n$ independent
+coordinates a promise is any set of words in $(U\cup T)^n$.
+It is feasible if its projection in each coordinate obeys the relevant
+restrictions. The coordinates can have different methods. A promise
+can correlate them arbitrarily.
+
+Instead of buying the new operation, read a record $y$ with law
+$Q(y\mid u)$ at word $u$. One old method per coordinate may be chosen
+after seeing the record and the promise. We require \emph{exact
+exchange}: for every promise, all its nonempty intersections with
+record supports must be old-feasible if and only if the promise
+is new-feasible. Thus every minimal conflict left in force by the new
+operation must survive in at least one record.
+
+Let $p$ count the records. A minimal new failure $C$ consists of
+three words realizing all three services in some coordinate.
+Set
+\[
+ \delta=\min_C\sum_y\min_{u\in C} Q(y\mid u).
+\]
+Exactness requires some record common to each such triple.
+We price both the total number of records and the rarity of these
+coincidences. A pair $(R,S)$ is achievable if one sequence of exact
+experiments has upper limits of $n^{-1}\log p$ and
+$n^{-1}\log(1/\delta)$ at most $R,S$ respectively. Logs are natural.
+
+\begin{theorem}\label{t:main}
+In this example
+\[
+  \min R=\log 7,\qquad \min S=\log 4,\qquad
+  \min\{S:(\log7,S)\text{ achievable}\}
+       =\log 4+\tfrac37\log(3/2).
+\]
+In particular no sequence attains both separate minima. At the
+least alphabet rate the loss in common mass is exponential.
+\end{theorem}
+
+These minima allow all joint readings and arbitrary real probabilities.
+The third assertion concerns the infimum with the \emph{rate} fixed.
+It allows subexponential overhead in $p$. The corresponding growth
+factor $4.75913\ldots$ lies strictly between the best unrestricted
+factor $4$ and the factor $6$ from repeating a smallest one-copy cover.
+
+\subsection{Why boxes suffice}
+We recall the reduction in \cite[Joint rate region]{work}, specialized
+here to make explicit what is charged. A box at length $m$ consists
+of three nonempty factors $V_j\subseteq U^m$. It must satisfy
+\[
+ \text{in each coordinate the projection of any two factors together
+ contains no $\st$ with three colors.}                         \tag{*}
+\]
+Cover all ordered triples of words in $U^m$ by such boxes. Let $N$
+be the number used and $J$ the largest number containing a given
+word in a given slot. The rate region for $(N,J)$ is the one for
+$(p,1/\delta)$.
+
+Indeed take $m=n-1$, fix a coordinate, and section each record
+support above the three services there, with all remaining letters
+in $U$. A union over two services is new-feasible, hence old-feasible.
+This gives (*). Each triple must occur together in some record.
+Conversely pull the factors back to all words by mapping the
+additional letters in the tails to one fixed color. Install the
+three labelled sections of each box as one support, for each choice
+of coordinate. Any new-feasible subset misses at least one label
+there, so the subset is old-feasible. Every minimal new failure is
+contained in some support. To cover any remaining words use the
+first factors alone above each possible first letter, with the
+same pullback. This multiplies both bounds by at most $n+8$.
+Uniform choice among incident supports gives common mass at least
+$1/((n+8)J)$.
+
+For the reverse comparison one must control $N$ and $J$ together.
+Discard probabilities below $\delta/(2p)$, round others down to
+powers of two and split each record into nested supports at these
+levels, weighted by level differences. At each triple the retained
+common weight is at least $\delta/4$. The total weight at a word
+is at most one. Section as above, omit empty boxes and multiply
+weights by $4/\delta$, capping at one. We have a fractional cover
+of load at most $4/\delta$ on $O(p(1+\log(p/\delta)))$ boxes.
+In each of $k$ trials take every box independently with probability
+its weight. A fixed triple is missed with probability at most $e^{-k}$.
+For each slot and word, the exponential moment of the incidence
+at parameter one is at most $\exp(4(e-1)k/\delta)$. Thus incidence
+above $12k/\delta$ has probability at most $e^{-k}$.
+Take $k=O(m+1)$ large enough for a union bound. These losses cost
+zero in finite exponential rates.
+
+\section{A finite formula for both charges}\label{s:types}
+Here is a general tool. Let $\D\subseteq U_1\times\cdots\times U_t$
+be a nonempty finite set of demanded tuples. Let $\B$ be a finite
+family of boxes $b=b_1\times\cdots\times b_t$ covering $\D$.
+At length $m$ cover $\D^m$. Each allowed box has a label word
+$b^m\in\B^m$ and factors
+\[
+                         V_j\subseteq\prod_{i=1}^m b_{ij}.
+\]
+Arbitrary shrinking of each factor is allowed. Count the boxes and
+the maximum incidence at one slot and one word. No consistency
+between the choices of labels for different boxes is required.
+For (*) take $\D=U^3$ and $\B$ the maximal one-coordinate boxes.
+Condition (*) is precisely what makes this description exact.
+
+\begin{theorem}\label{t:types}
+A pair $(R,S)$ is achievable if and only if for every law of
+$X=(X_1,\ldots,X_t)$ on $\D$ there is a joint law with a label $B$
+such that
+\begin{equation}\label{eq:rates}
+ X\in B\ \text{almost surely},\qquad I(X;B)\le R,\qquad
+            I(X;B\mid X_j)\le S\quad(1\le j\le t).
+\end{equation}
+All the inequalities must hold for the same law. The formula remains
+valid with a different local budget $S_j$ in each slot.
+\end{theorem}
+\begin{proof}
+Draw the $m$ tuples independently from the specified law. Choose
+one containing box indexed by $Z$ in the cover and let $B^m$
+be its label. The log count bounds $H(Z)$, and $\log J$ bounds
+$H(Z\mid X_j^m)$ since only incident boxes can be used. In particular
+\[
+ \log J\ge I(X^m;B^m\mid X_j^m)
+       \ge\sum_i I(X(i);B(i)\mid X_j(i))
+       \ge m I(X(I);B(I)\mid X_j(I))
+\]
+where $I$ is an independent uniform position. The middle step uses
+independence across positions and conditioning. The last reveals
+$I$ on the box side and then drops it. Omit the conditioning for
+the total bound. Take a convergent subsequence of the joint laws
+on the finite alphabets, keeping the same subsequence for all slots.
+
+For the converse use the type count in \cite[GR2]{global}. Group
+the input words by empirical law. For each law choose a channel as
+in \eqref{eq:rates}. Round the joint counts within each input row
+to integers with unchanged row sum, preserving the allowed support.
+The joint law moves by $O(1/m)$ and each information by
+$O(\log(m+1)/m)$ uniformly, by the modulus of $-x\log x$.
+Sample a label word uniformly among those with the prescribed label
+counts. For a fixed input of this type, the probability of the full
+joint counts is
+\[
+ p=\frac{\prod_x n_x!\prod_b n_b!}{m!\prod_{x,b}n_{xb}!}
+    =\exp\{-m I(X;B)+O(\log(m+1))\}.
+\]
+Use the rounded law in the exponents.
+
+\emph{Shrink the $j$th factor to the words having the prescribed
+joint counts with the entire label word}. These words fit the factor
+by allowed support. Every input counted by $p$ still fits all slots.
+For a fixed slot word of the right marginal type the probability of
+remaining in that factor is now
+\[
+ q_j=\frac{\prod_u n_{ju}!\prod_b n_b!}{m!\prod_{u,b} n_{ju,b}!}
+     =\exp\{-m I(X_j;B)+O(\log(m+1))\},
+\]
+where $n_{ju,b}$ counts $X_j=u,B=b$. For other types it is zero.
+Charging $p$ here would count whole tuples. Using just the $j$th
+factor label in the counts can also lose information.
+
+Take $K=\lceil C(m+1)/p\rceil$ independent samples. Each demand
+of this type is missed with probability at most $e^{-C(m+1)}$.
+The incidence of any slot word has exponential moment at parameter
+one at most $\exp((e-1)Kq_j)$. Thus a bound of
+$2Kq_j+C(m+1)$ holds simultaneously with coverage for some draw
+by the union bound if $C$ is large enough. The exponent of $q_j/p$
+is $I(X;B)-I(X_j;B)=I(X;B\mid X_j)$. Uniting the covers for the
+polynomially many types completes the proof.
+\end{proof}
+
+
+\subsection{Computing the region}
+Write $X_0$ for a constant and $s=(R,S_1,\ldots,S_t)$.
+For $\lambda$ in the probability simplex on $\{0,\ldots,t\}$ define
+\[
+ F(\lambda)=-\log \max_{q}\min_{x\in\D}
+    \sum_{b\ni x}\prod_{j:\lambda_j>0}
+                 q_j(b\mid x_j)^{\lambda_j}.                 \tag{R}
+\]
+Each $q_j$ is a table of probability rows on $\B$. The inner
+optimization maximizes a concave function over a product of simplices.
+Then the rate region consists exactly of
+\[
+                      \lambda\cdot s\ge F(\lambda)
+                             \quad\text{for all }\lambda.
+\]
+Indeed for fixed input law the achievable information vectors with
+upward closure are closed convex by compactness and mixing channels.
+Separate by nonnegative functionals. For each such functional the
+required price is the maximum over input laws of the minimum weighted
+information. Each conditional information equals the minimum over
+$q_j$ of the mean relative entropy of the channel row at $x$ from
+$q_j(\cdot\mid x_j)$, by the chain rule. The minimizing reference
+row is the conditional output law. Minimize now over the channel
+rows with the reference rows fixed. A row must live on boxes
+containing $x$, so normalizing the displayed geometric product
+gives the optimum and the cost is minus the log of its sum.
+If that sum is zero the row cost is infinite.
+One can first bound the reference entries below by
+$\epsilon/|\B|$. The negative log is then continuous convex in the
+reference tables and its average is linear in the input law.
+The finite-dimensional minimax theorem exchanges these two choices.
+Mixing reference rows with $\epsilon$ of the uniform law increases
+the cost by at most $-\log(1-\epsilon)$, uniformly. Let
+$\epsilon\downarrow0$ to obtain (R).
+
+In particular $F$ is $\log|\D|$-Lipschitz in $\ell^1$ by the
+weighted-information representation. Cap the budgets at $\log|\D|$
+without affecting feasibility. Testing a net of radius $\eta$
+with inner value errors at most $\epsilon$ can miss a violation
+by at most $2\eta\log|\D|+\epsilon$. For rational $\lambda$ the
+unlogged optimization can even be tested at rational levels by
+polynomial inequalities, using nonnegative auxiliary roots. This
+is a finite accuracy guarantee irrespective of the required block
+length. If projections of legal long boxes need not be legal,
+Theorem~\ref{t:types} does not justify replacing them by products.
+
+\section{The smallest alphabet forces a local loss}\label{s:loss}
+We return to the five letters in $U$. Below $ij$ denotes the set
+$\{i,j\}$ of two different colors. Three families will suffice for
+the constructions.
+\begin{itemize}
+\item $A$ allows all four colors in every slot.
+\item $B_{ij}$ allows $\{\st,i,j\}$ in every slot.
+\item $C$ has $\{\st\}$ in one slot and an ordered partition
+of the four colors into pairs in the other two.
+\end{itemize}
+All satisfy (*). The seven boxes $A,B_{ij}$ cover. To reduce the
+load, fix a partition into two pairs. Take $A$, the two $B$'s for
+those pairs and the six $C$'s for this partition, using both orders
+and all three special slots. They cover, since two colors alongside
+$\st$ either belong to one pair or lie in opposite pairs. Each letter
+in each slot has load four. In the opposite direction fix the first
+word at $\st^m$ and let the other two be arbitrary color words.
+A box there allows at most two colors in each remaining slot per
+coordinate. Thus $16^m/4^m=4^m$ incident boxes are necessary.
+
+\subsection{A distribution that forces the labels}
+Choose $1/3\le v<1/2$. Draw a label $Y$ uniformly from $A$ and the
+six $B_{ij}$. For $A$ choose a uniform ordered triple of distinct
+colors. For $B_{ij}$ choose a permutation of $(\st,i,j)$ with $\st$
+in the first slot with probability $v$, in either other slot with
+probability $(1-v)/2$ each, and the two colors in uniform order.
+Call the resulting tuple $X$. It determines $Y$.
+
+\begin{lemma}\label{l:pack}
+Each of the seven boxes has probability $1/7$. Every other maximal
+box has probability at most $2v/7$ and meets at most four possible
+values of $Y$ on this support.
+\end{lemma}
+\begin{proof}
+Count in units of $1/7$. If no factor contains $\st$ the box is in
+$A$. If the union uses at most two colors it is in a $B$. Otherwise
+one of the following occurs, up to permuting slots and colors.
+\[
+\begin{array}{clcc}
+ &\text{first factor}&\text{second factor}&\text{third factor}\\
+ \mathrm{I}&\{\st\}&12&34\\
+ \mathrm{II}&\{\st,1\}&12&13\\
+ \mathrm{III}&\{\st,1\}&\{\st,2\}&\{\st,3\}
+\end{array}
+\]
+Indeed if at least two factors contain $\st$, every pair of factors
+uses at most two colors. Each must contribute a private color and
+no others. All factors can include $\st$. With just one special
+factor, two colors in that factor force the whole box into a $B$.
+One color forces row II. With none, enlarge the other two color
+sets to pairs. If they intersect one can still enlarge the special
+factor, leaving row I in the maximal case.
+
+Row I contains four permutations with $\st$ in a specified slot,
+of total weight at most $2v$. Row II has at most three such
+permutations and one all-color triple, of weight at most
+$3v/2+1/24\le 2v$. Row III has one permutation for each location
+of $\st$, of weight $1/2$. This also proves the label count.
+\end{proof}
+
+By Theorem~\ref{t:types} any achievable pair has a channel from
+$X$ to maximal boxes $B$ satisfying \eqref{eq:rates}. If $a$ is
+the probability that $B$ lies outside the seven, then
+\begin{align}
+ R\ \ge\ I(X;B)
+   &\ge \sum_b \Prb(B=b)\log\frac1{\Prb(X\in b)}
+    \ge\log 7+a\log(1/(2v)),                                      \label{eq:waste}\\
+ S\ \ge\ I(X;B\mid X_1)
+   &\ge H(Y\mid X_1)-a\log4.                                      \label{eq:inc}
+\end{align}
+The first inequality on relative entropy uses support in $b$,
+by comparison with the input law conditioned on $b$. The second
+line uses the fact that $Y$ is determined by $X$ and by any of
+the seven allowed labels covering $X$. The other labels leave
+at most four possibilities.
+
+This proves the first two minima by the two covers above. At
+$R=\log7$ we must have $a=0$. Let $v$ tend to $1/2$. Then
+$\Prb(X_1=\st)\to3/7$. Given $\st$ the six pairs are equiprobable.
+Given a color, $A$ and its three incident pairs become equiprobable.
+Hence
+\[
+                    S\ge\tfrac37\log6+\tfrac47\log4.
+\]
+This limiting argument first fixes $v<1/2$. At equality in $v$
+some row I boxes also attain the packing bound.
+At $v=1/3$, \eqref{eq:waste}--\eqref{eq:inc} already imply
+\[
+ R\ \ge\log7+\frac{\log(3/2)}{\log4}
+  \left(\frac{2\log6+\log5+4\log(15/4)}7-S\right).
+\]
+In particular at $S=\log4$ the alphabet factor exceeds $7.23$.
+
+
+\section{Attaining the local bound at minimum alphabet rate}
+\label{s:attain}
+Fix an arbitrary law on triples. Write
+\[
+ b=3/7,\quad h=\log(3/2),\quad
+ w=\Prb(\st\text{ occurs}),\quad x_i=\Prb(X_i=\st).
+\]
+Let $y_i$ be the probability that slot $i$ has $\st$ and the other
+two slots have distinct colors. Put $u=w-\sum_i y_i$. Thus
+$0\le x_i-y_i\le u$. Use $H_2$ for binary entropy in nats.
+
+Initially send $A$ if no star occurs. Otherwise choose uniformly
+among all $B$'s containing the triple. The latter choice has at
+least three possibilities on the residual event of probability $u$.
+Consequently the global and local information costs are at most
+\begin{align}
+ H_2(w)+w\log6-u\log3
+     &=\log7-D(w\Vert 2b)-u\log3,                         \label{eq:base}\\
+ (1-x_i)\log4+x_i\log6-u\log3
+     &=\log4+x_i h-u\log3,                               \label{eq:local}
+\end{align}
+where $D$ is binary relative entropy. Indeed, given a color there
+are at most four possible labels. Given a star there are at most
+six. In both bounds subtract the lower bound on $H(B\mid X)$.
+
+If $\max_i y_i\le b$, these costs suffice. Otherwise fix a maximizing
+slot $j$, write $y=y_j$ and $z=y-b$. Only on the event counted by
+$y$, switch with probability $z/y$ to a uniform choice between the
+two labels $C$ containing the triple with that star position.
+The other two colors have to go in separate pairs and the two unused
+colors can be assigned in either order. We show the same channel
+meets all four bounds.
+
+For $q\ge y$ set
+\[
+ F(q)=qH_2(z/q)-yH_2(z/y)-z\log2
+     =\int_0^z\log\frac{q-t}{2(y-t)}\,dt.
+\]
+The new upper bounds are obtained by adding $F(w)$ to
+\eqref{eq:base}, $F(x_j)$ to \eqref{eq:local} for slot $j$ and
+$F(w-x_i)$ to \eqref{eq:local} for $i\ne j$.
+To see this, the extra conditional entropy given the full input is
+$yH_2(z/y)+z\log2$. In the global output entropy first specify
+whether a star occurred. Among the star rows, flag the switch,
+then use at most six labels in either branch. At slot $j$ the flag
+is needed only given a star, again with six possibilities either way.
+At a different slot $i$, given a color, first distinguish no star
+from a star elsewhere. In the latter group flag the switch. In each
+branch there are at most three compatible labels for the given color.
+Concavity bounds the entropy of this flag by
+$(w-x_i)H_2(z/(w-x_i))$ after averaging over colors. Ignoring the
+flag, the initial no-star alternative and the three ordinary pair
+choices together cost at most $\log4$ as in \eqref{eq:local}.
+There is no switch given a star at this other slot.
+
+\paragraph{Total cost.}
+Using $y=b+z$, $y-t\ge b$ and $\log(1+a)\le a$ gives
+\[
+ F(w)\le\frac{z(w-2b-z)_+}{2b}
+     \le\frac{(w-2b)^2}{8b}\le D(w\Vert2b).
+\]
+The last inequality follows from second derivative at least four
+and zero value and slope at $2b$. Thus the total cost fits.
+
+\paragraph{The chosen slot.}
+Subtract $\log4+b h$ from the updated local bound. Use
+\[
+ F(x_j)\le -z\log2+(x_j-y)\log(y/b)
+\]
+by integrating $\log(1+(x_j-y)/(y-t))$. Since $u\ge x_j-y$,
+the surplus is at most
+\[
+             -z\log(4/3)+(x_j-y)\log(y/(2b)).
+\]
+It is nonpositive for $y\le 2b$. Above $2b$ one has
+$x_j-y\le1-y<z$ and $y/(2b)\le7/6<4/3$.
+
+\paragraph{Every other slot.}
+Write $x=x_i$. We have
+\[
+                 F(w-x)\le z\log\frac{1-x}{2b}.
+\]
+If $x\ge b$, this is at most $-zh$. The remaining excess is at
+most $(x-y)h-u\log3\le0$ since $y_i\le y$.
+For $1/7\le x\le b$ the added term is nonpositive.
+For $x<1/7$ the excess is at most
+\[
+              -\tfrac27\log(3/2)+\tfrac47\log(7/6)<0.
+\]
+This proves the upper bound in Theorem~\ref{t:main} by
+Theorem~\ref{t:types}. The modification depends on the type of the
+whole demand, which can be accounted for with polynomially many
+covers. No single distinguished slot need work for all demands.
+\hfill$\square$
+
+\section{How large can the conflict be?}
+Keep just one persistent triple. For a fixed $k$ replace $U$ by
+$U^k$. Forbid any set of ordinary letters projecting in any inner
+coordinate onto a star and three colors. Services remain separate.
+The minimal repaired conflicts still have size four. On ordinary
+letters the $m$-column box problem now is exactly the old
+$km$-column problem by flattening the two indices. Pullback of
+services to one fixed ordinary letter works as before.
+Restricting lengths to multiples of $k$ does not change rates per
+old column, since bounded remainders can be appended with fixed
+covers. Both log rates scale by $k$. Thus the loss factor per
+copy at the minimum alphabet rate, $(3/2)^{3k/7}$, is unbounded even at
+these fixed conflict sizes as the case space grows.
+
+\medskip
+The finite companion \texttt{two\_prices\_check.py} enumerates legal
+boxes directly and checks the covers and the packing, independently
+of the classification. Formula (R) describes the full region. The
+exact least alphabet rate at the other endpoint $S=\log4$ remains
+between $\log(7.23)$ and $\log9$.
+
+\begin{thebibliography}{9}
+\bibitem{work}
+J.~Gray, \emph{What a Work Makes Possible}, sections
+\href{https://github.com/Jason1649/Math/blob/74dccc0eb/research/what-a-work-makes-possible/exchange.tex\#L221-L337}{Price of exact exchange}
+and
+\href{https://github.com/Jason1649/Math/blob/74dccc0eb/research/what-a-work-makes-possible/parallel.tex\#L19-L77}{Joint rate region}.
+\bibitem{global}
+\href{https://github.com/Jason1649/Math/blob/2def83233/research/arithmetic-to-physics/continuation-selected-renormalization/Global-rate.md\#L70-L83}
+{Global rate, GR2}, independent block converse and the factorial
+count for a joint type.
+\end{thebibliography}
+\end{document}
