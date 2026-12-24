@@ -1,0 +1,1070 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,tikz}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\,d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\vct}[1]{\boldsymbol{#1}}
+\definecolor{sea}{RGB}{0,99,100}
+\definecolor{ink}{RGB}{35,52,90}
+\definecolor{rust}{RGB}{180,70,26}
+\setlength{\emergencystretch}{2em}
+\title{The first singular sample\\[4pt]
+\large The sharp universal aperture for irregular Fourier matrices of order at least three}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $Q$ be the product of the diameters of the time and
+frequency lists. A square matrix $(e^{i a_j b_k})$ of order
+at least three with distinct times and distinct frequencies is
+nonsingular up to and including $Q_*=8.9868189\ldots$, twice
+the first positive root of $\tan z=z$. This is sharp. The first
+failure in the closure of normalized determinants occurs in
+order four, with three times coming together and the frequencies
+coalescing in two pairs, up to symmetries. We determine the rate
+of degeneration and give two-sided estimates for all singular
+values of rectangular matrices up to that endpoint. We also
+determine the least number of consecutive power sums needed
+for each such estimate. The proof
+uses the orbital integral, a three-variable cosine identity in
+order four, and finite integer certificates for a moment
+inequality uniform in the order.
+\end{abstract}
+
+\section{The aperture}
+
+Take finite lists of real numbers $a,b$ with no repetitions
+within either list. Write
+\begin{equation}\label{matrix}
+ A(a,b)=(e^{i a_j b_k})_{j,k},\qquad
+ Q=\diam(a)\diam(b),\qquad n=\min(\#a,\#b).
+\end{equation}
+There is no lower bound on any gap. These are deterministic
+sampling questions. For comparison with a rank question in
+nonuniform delay sampling see Ng and Kutz \cite{NK} and the
+discussion of sampling laws in \cite[Section 1]{old}.
+
+\begin{theorem}\label{main}
+Let $z_*$ be the root of $\tan z=z$ in $(\pi,3\pi/2)$ and
+let $Q_*=2z_*$. For $n\ge3$ and $Q\le Q_*$ the rank is $n$.
+For every $\ep>0$ there is a singular square matrix of order
+four with distinct lists and $Q_*<Q<Q_*+\ep$.
+\end{theorem}
+
+In order two the first singular aperture is $2\pi$, attained
+by a pair of frequencies that agree at both times. In order
+three alone it is $4\pi$, again attained. For orders at least
+five our proof gives full rank through $Q=9$ with a quantitative
+bound. The theorem identifies the first singularity when only
+orders one and two are excluded.
+
+\subsection{Normalized determinants}
+
+For two lists of the same length $l\ge2$, put each on the
+unit interval by its own increasing affine transformation.
+Denote the resulting lists by $x,y$, each including $0,1$.
+For $\bar x=l^{-1}\sum x_j$ write $x^\circ=x-\bar x$ and put
+$\Delta(x)=\prod_{j<k}(x_k-x_j)$, $N=l(l-1)/2$,
+$K_l=\prod_{j=0}^{l-1}j!$. Define
+\begin{equation}\label{hciz}
+ F_l(x,y;q)=
+ \frac{K_l\det(e^{i q x_j^\circ y_k^\circ})}
+      {(i q)^N\Delta(x)\Delta(y)}
+ =\E e^{i q\Tr(XUYU^*)},
+ \quad X=\operatorname{diag}(x^\circ),\
+       Y=\operatorname{diag}(y^\circ).
+\end{equation}
+The identity is the Harish-Chandra--Itzykson--Zuber formula,
+with $U$ Haar uniform on the unitary group
+\cite[formula (12)]{O}. The integral extends the expression
+continuously to repeated entries and $q=0$. In particular
+$|F_l|\le1$. Before taking the closure, translation of
+either list changes only phases, so that
+\begin{equation}\label{volume}
+     |\det A(a,b)|=\frac{|\Delta(a)\Delta(b)|}{K_l}
+                               |F_l(x,y;Q)|.
+\end{equation}
+For a submatrix use its own aperture and its own normalized
+lists. In order four write $x=(0,s,t,1)$, $y=(0,u,v,1)$,
+with $s,t,u,v\in[0,1]$. Order within a list does not affect
+$F_l$. In this four-dimensional cube let $\mathcal E$ be the
+vertices at which one pair of coordinates $(s,t)$ or $(u,v)$
+is constant and the other has entries $0,1$. Let $\delta$
+be the $\ell^1$ distance to $\mathcal E$.
+
+\begin{theorem}\label{det}
+The following bounds include the closures of the normalized lists.
+\begin{enumerate}
+\item $|F_3|$ is bounded below by a positive constant depending
+only on $\eta>0$ for $0\le q\le4\pi-\eta$.
+\item For $0\le q\le Q_*$ there are absolute comparisons
+\begin{equation}\label{edge}
+         \Rea F_4\ \asymp\ |F_4|\ \asymp\ Q_*-q+\delta .
+\end{equation}
+\item For every $l\ge5$ and $0\le q\le9$,
+$\Rea F_l\ge1/100$.
+\end{enumerate}
+\end{theorem}
+
+These estimates separate a small determinant caused by the
+ordinary Vandermonde factors from extra cancellation of the
+phases. The variance of the scalar observation in \eqref{hciz}
+gives a uniform lower bound on the modulus for $q$ below
+$\sqrt5\pi$ with any fixed margin \cite[Sections 2--3]{old}.
+The large-order estimate of \cite{growth} treats even growing
+apertures at high index. Novak \cite[Theorem 1.2]{N} states
+a dimension-dependent nonvanishing result with an unspecified
+absolute constant. We use direct finite estimates below.
+
+\subsection{Where the first loss occurs}
+
+A rank-one projection against a rank-two projection in order
+four gives the scalar observation in \eqref{hciz}, up to
+centering, at any vertex of $\mathcal E$. The sum of two of
+the squared moduli in a row of $U$ has density $6w(1-w)$ on
+$[0,1]$. Indeed normalize four independent standard complex
+Gaussians by their Euclidean length and take the ratio of the
+sum of two independent exponentials to the sum of all four.
+Consequently at every such vertex
+\begin{equation}\label{bad}
+ F_4=H(q)=\int_0^1 e^{iq(w-1/2)}6w(1-w)\dd w
+       =3\frac{\sin z-z\cos z}{z^3},\qquad z=q/2 .
+\end{equation}
+Since the numerator has derivative $z\sin z$, the first
+positive zero $z_*$ is simple. It lies between $4.49$ and
+$4.50$ by direct Taylor bounds for sine and cosine. Thus
+$Q_*<9$ and $H(q)\asymp Q_*-q$ for $0\le q\le Q_*$.
+
+\begin{center}
+\begin{tikzpicture}[x=7.3cm,y=0.76cm,thick]
+\foreach \y/\s in {2/times,1/frequencies}{
+ \draw[gray!70] (0,\y)--(1,\y);
+ \node[left=8pt,ink] at (0,\y) {\s};
+}
+\foreach \x in {0,.045,.09,1} \fill[sea] (\x,2) circle(2.6pt);
+\foreach \x in {0,.045,.955,1} \fill[rust] (\x,1) circle(2.6pt);
+\draw[sea,->] (.1,2.35)--(.003,2.35);
+\draw[rust,->] (.065,.67)--(.003,.67);
+\draw[rust,->] (.935,.67)--(.997,.67);
+\node[below,ink]at (0,.58){$0$};
+\node[below,ink]at (1,.58){$1$};
+\node[sea]at (.5,2.37){$3+1$};
+\node[rust]at (.5,.63){$2+2$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Theorem~\ref{det}]
+For $Q\le Q_*$ every square submatrix of order at least three
+has nonzero determinant by \eqref{volume}, since distinct
+entries give $\delta>0$ in order four. Take any maximal minor.
+Conversely take normalized lists
+\[
+       x=(0,h,2h,1),\qquad y=(0,h,1-h,1).
+\]
+For $0<h<1/2$ the second list is symmetric about its mean.
+Thus $F_4$ is real by reflection and permutation, and tends
+to $H(q)$ as $h\to0$ at each fixed $q$. For any $q$ just above
+$Q_*$ this is negative for small enough $h$. At $Q_*$ it is
+strictly positive by \eqref{edge}. A zero lies between, and
+we may take $a=x$, $b$ the corresponding multiple of $y$.
+\end{proof}
+
+\section{Order three}
+
+Use $x=(0,s,1),\ y=(0,t,1)$ with $0\le s,t\le1/2$, by
+independent reflections. Reflecting a list can conjugate the
+normalized determinant, preserving its modulus. Set $z=q/2$.
+Before centering the lists the determinant, up to a nonzero
+constant and phase, is
+\[
+  e^{iz(1-s)(1-t)}\sin(zst)\sin z-\sin(zs)\sin(zt).
+\]
+This follows by subtracting the first row from the other two.
+Divide by $st$ with continuous extension at zero. For
+$0<z<2\pi$ the second product after division is strictly positive.
+A zero requires $z(1-s)(1-t)$ to be a multiple of $\pi$, hence
+exactly $\pi$. This forces $s,t<1/2$. Put
+\[
+  A=\frac{\pi s}{1-s},\quad B=\frac{\pi t}{1-t},\quad C=zst.
+\]
+Then $zs=A+C,\ zt=B+C,\ z=\pi+A+B+C$. But
+\begin{equation}\label{triple}
+  \frac{\sin(A+C)\sin(B+C)-\sin C\sin(A+B+C)}{st}
+                  =\frac{\sin A}{s}\,\frac{\sin B}{t}>0 ,
+\end{equation}
+including the continuous limits. At the boundary the algebra
+in \eqref{triple} extends by taking $z=\pi/((1-s)(1-t))$
+throughout. Thus the two products cannot agree. The remaining
+normalizing factors are nonzero for $q>0$. At zero use
+\eqref{hciz}. Compactness proves the first assertion of
+Theorem~\ref{det}. At $q=4\pi$, both normalized lists
+$(0,1/2,1)$ give equal end columns before centering.
+
+\section{Order four}
+
+Here and below a finite sign test is part of the proof. All
+tests use integer operations. We give the polynomials,
+coefficient rules, bounds and replay information. In the
+Bernstein basis
+$B_{D,r}(x)=\binom Dr x^r(1-x)^{D-r}$ on $[0,1]$, the
+coefficient of the monomial $x^j$ at label $r$ is
+\begin{equation}\label{bern}
+       \binom rj/\binom Dj\qquad(0\le j\le D).
+\end{equation}
+This is the binomial factorial moment identity. The basis
+functions are nonnegative and sum to one. We use products
+of these bases in several variables.
+
+\subsection{A cosine determinant}
+
+On the centered hyperplane $\sum a_i=0$ in $\RR^4$ the map
+\[
+      a\mapsto (a_1+a_2,a_1+a_3,a_1+a_4)
+\]
+is an isometry onto $\RR^3$. It carries permutations of four
+coordinates to permutations of three coordinates and changes
+of an even number of signs. Indeed a permutation permutes the
+three partitions into two pairs, replacing individual pair sums
+by themselves or their negatives. Transpositions among the last
+three coordinates act by a swap. Swapping the first two acts by
+a swap with two sign changes. The action on the hyperplane is
+faithful, giving all $24$ possibilities. The determinant of
+this action is the original permutation sign, hence the sign of
+the new three-coordinate permutation.
+
+Let $A,B$ denote the images of $x^\circ,y^\circ$. In the
+alternating sum in \eqref{hciz}, the real part of the sum over
+four sign choices equals four times the product of the three
+cosines, by adjoining the four conjugate choices. Also
+$\Delta(A^2)=\pm\Delta(x)$ with the same sign for both
+lists, by factoring differences of squares. Squares of lists
+are taken entrywise. Since $i^6=-1$,
+\begin{equation}\label{cosdet}
+    \Rea F_4=-48\,\frac{\det(\cos(q A_j B_k))_{1\le j,k\le3}}
+                           {q^6\Delta(A^2)\Delta(B^2)} .
+\end{equation}
+In particular
+\[
+       4A^2=\big((1-s+t)^2,(1+s-t)^2,(1-s-t)^2\big).
+\]
+The expression extends to all our shapes by continuity.
+
+Write $P$ for the real Taylor polynomial of \eqref{hciz}
+in $q$ through degree 30. By Cauchy--Binet in \eqref{cosdet},
+with $\lambda=(p,r,h)$ a partition, padding by zeros, it is
+\begin{equation}\label{poly4}
+ P=\sum_{j=0}^{15}48(-q^2/16)^j
+        \sum_{\substack{p\ge r\ge h\ge0\\p+r+h=j}}
+        \frac{s_\lambda(4A^2)s_\lambda(4B^2)}
+                  {(2p+4)!(2r+2)!(2h)!}.
+\end{equation}
+Here $s_\lambda$ is the Schur polynomial, the alternant
+of the powers $p+2,r+1,h$ divided by the alternant of the
+powers $2,1,0$. In particular the constant term is one.
+
+\subsection{Keep the exact value at eight vertices}
+
+In \eqref{poly4} use degree 30 in each of $s,t,u,v$ and
+degree 15 in $q^2/81$. The following is the first integer test.
+
+\begin{lemma}\label{fourcheck}
+Every Bernstein coefficient of $P$ is at least $6/1000$
+except possibly at labels where the first four indices
+divided by 30 form a vertex in $\mathcal E$.
+\end{lemma}
+\begin{proof}
+The finite verification is in \texttt{four\_nodes.py}.
+For clarity the following rules specify the calculation.
+For $4A^2$ compute its elementary functions $e_1,e_2,e_3$,
+then the complete functions from
+$h_i=e_1h_{i-1}-e_2h_{i-2}+e_3h_{i-3}$ with $h_0=1$ and
+negative indices zero. Use
+\[
+ s_{(p,r,h)}=e_3^h(h_{p-h}h_{r-h}-h_{p-h+1}h_{r-h-1})
+\]
+omitting the second term if $r=h$. This is the two-row
+Jacobi--Trudi formula after removing the common power.
+Convert to Bernstein coefficients by \eqref{bern} in the
+two variables, giving a vector $V_\lambda$. By exchange and
+simultaneous reflection of these variables retain indices
+$0\le i\le k\le30-i$, in all 256 shapes. At label $b$ for
+$q^2/81$ the matrix to test is
+\[
+  \sum_{j=0}^b\frac{\binom bj}{\binom{15}j}
+  \,48(-81/16)^j\!\!\sum_{\lambda\vdash j,\ \ell(\lambda)\le3}
+       \frac{V_\lambda V_\lambda^t}{(2p+4)!(2r+2)!(2h)!}.
+\]
+Omit the pair $(0,0),(0,30)$ in both orders. The least of
+the $16(256^2-2)$ entries, multiplied by $10^6$ and rounded
+down, is $6256$. This calculation uses a positive common
+denominator for all entries.
+\end{proof}
+
+Let $w=(s,t,u,v)$ and let $I$ be the vector of four independent
+binomial counts with parameters $(30,w_j)$, divided by 30.
+Put $W=\Pr(I\in\mathcal E)$. The shape functions multiplying
+the Bernstein coefficients are the probabilities of $I$.
+At a vertex the shape coefficient, after summing the aperture
+variable, is just the value of $P$ there. Thus
+\[
+   P(w)\ge .006(1-W)+\E[\mathbf1_{\mathcal E}(I)P(I)].
+\]
+We suppress $q$. Let $R(w)=\Rea F_4(w)-P(w)\ge0$ by the
+global lower Taylor bound on cosine. This bound follows by
+integrating $1-\cos t\ge0$ twice at each step to get alternating
+upper and lower bounds. In \eqref{hciz} the coefficient of $q$
+in the phase has modulus at most one by the Hilbert--Schmidt
+inequality, since each centered sum of squares is at most
+$4/4=1$. Its derivative in each shape coordinate also has
+modulus at most one, since the centered coordinate vector has
+norm at most one. The sine remainder therefore gives
+\begin{equation}\label{gradient}
+          |\partial_j R|\le 9^{32}/31!\quad(0\le q\le9).
+\end{equation}
+For each coordinate, convexity of absolute value on the
+unit interval gives
+\[
+     \E |I_j-w_j|\le2w_j(1-w_j)
+       \le1-w_j^{30}-(1-w_j)^{30}\le1-W.
+\]
+Now $R(w)\ge W R(w)$, so the error in replacing $P(I)$ by
+the full value on the exceptional vertices costs at most
+$4(9^{32}/31!)(1-W)<.002(1-W)$. We obtain
+\begin{equation}\label{vertex}
+           \Rea F_4(w)\ge .004(1-W)+W H(q).
+\end{equation}
+The quantity $1-W$ vanishes precisely on $\mathcal E$.
+Indeed the support of $I$ otherwise contains a nonexceptional
+label. Near each exceptional vertex it equals
+$30\delta+O(\delta^2)$ by the product probabilities. Thus
+$1-W\asymp\delta$ by compactness. Use \eqref{bad} for the
+lower bound in \eqref{edge}, splitting at $W=1/2$.
+The upper bound on the modulus follows by comparing with the
+nearest exceptional vertex at $Q_*$ using the bounded first
+derivatives of \eqref{hciz}. This proves \eqref{edge}, including
+the order of vanishing.
+
+\section{A common moment calculation for orders at least five}
+
+For the rest of the determinant proof write $n=l$. Allow
+lists $a,b$ in $[-1,1]^n$ with repetitions. Write
+\[
+ T=\Tr\big(\operatorname{diag}(a^\circ)\,U
+             \operatorname{diag}(b^\circ)\,U^*\big).
+\]
+It suffices to show
+\begin{equation}\label{goal}
+                  \E\cos(9T/4)\ge1/100
+\end{equation}
+for every such pair. Indeed take $a=2x-1$,
+$b=(q/9)(2y-1)$ in \eqref{hciz}.
+
+\subsection{An elementary one-sided approximation}
+
+Use the polynomial $P_0(y)=10^{-14}\sum_{j=0}^5 c_j y^j$ with
+\begin{align*}
+ (c_0,c_1,c_2)&=(99649395590098,-49613106508296,4022988533204),\\
+ (c_3,c_4,c_5)&=(-122191430064,1651018299,-8496930).
+\end{align*}
+Then
+\begin{equation}\label{minorant}
+                    \cos t\ge P_0(t^2)\qquad(t\in\RR).
+\end{equation}
+For $t^2\ge81$ expand $1+P_0(81+y)$, whose coefficients
+are negative. On $[0,81]$ take
+$\sum_{j=0}^{19}(-1)^j y^j/(2j)!-P_0(y)$.
+Its degree-19 Bernstein coefficients on each unit interval
+are positive, by \eqref{bern} after translation. The
+$1620$ integer sign tests are in \texttt{cosine\_moments.py}.
+The Taylor bound proves \eqref{minorant}. To find this
+polynomial we interpolated $\cos t$ and its derivative
+at the three positive roots of the probabilists' sixth
+Hermite polynomial multiplied by $\sqrt5$, in even powers of
+$t$. Rounding and lowering the constant gave the displayed
+coefficients. The sign tests are independent of this choice
+procedure.
+
+\subsection{Exact expectation}
+
+Write $m_r(a)=n^{-1}\sum(a_i-\bar a)^r$, and
+$m_\rho(a)=\prod_{r\in\rho}m_r(a)$ for a partition $\rho$,
+using the empty product one. Write $z_\rho=\prod_r r^{k_r}k_r!$
+if $r$ has multiplicity $k_r$, and
+$D_\lambda(n)=\prod_{(i,j)\in\lambda}(n+j-i)$ for boxes of
+the Young diagram. Write $\chi_\lambda(\rho)$ for the
+symmetric group character. Let
+\[
+   \mathcal P_d=\{\rho\vdash d:1\notin\rho\},\qquad
+   A_d=\frac{c_{d/2}}{10^{14}}(9/4)^d\,d! \quad(d=0,2,\ldots,10).
+\]
+Use the symmetric matrix
+\begin{equation}\label{kernel}
+ M^{(n)}_{\rho\sigma}=
+   \frac{A_d n^{\ell(\rho)+\ell(\sigma)}}{z_\rho z_\sigma}
+   \sum_{\lambda\vdash d,\ \ell(\lambda)\le n}
+   \frac{\chi_\lambda(\rho)\chi_\lambda(\sigma)}{D_\lambda(n)}
+      \qquad (\rho,\sigma\in\mathcal P_d)
+\end{equation}
+and zero entries between different degrees. It has size
+$1+1+2+4+7+12=27$. Then
+\begin{equation}\label{average}
+     \E P_0((9T/4)^2)=
+           \sum_{\rho,\sigma} M^{(n)}_{\rho\sigma}m_\rho(a)m_\sigma(b).
+\end{equation}
+
+Indeed the coefficient of $w^d$ in $\E\exp(wT)$ is
+\[
+   \sum_{\lambda\vdash d,\ \ell(\lambda)\le n}
+          \frac{s_\lambda(a^\circ)s_\lambda(b^\circ)}{D_\lambda(n)}
+\]
+by Cauchy--Binet in \eqref{hciz}. The increasing powers,
+written in reverse order, are $\lambda_i+n-i$, so the
+factorial ratio gives exactly the denominator. Expand each
+Schur polynomial by the Frobenius formula
+$s_\lambda(a^\circ)=\sum_{\rho\vdash d}
+ \chi_\lambda(\rho)n^{\ell(\rho)}m_\rho(a)/z_\rho$.
+Parts equal to one vanish. This proves \eqref{average}.
+
+For an elementary way to verify the expansion, multiply
+the power-sum product by the Vandermonde alternant.
+The coefficient at the strictly decreasing powers
+$\lambda_i+m-i$ for $m\ge\ell(\lambda)$ is
+$\chi_\lambda(\rho)$. To compute it, subtract the first part
+of $\rho$ from any one exponent. Omit negative entries or
+ties, otherwise sort back with the permutation sign and
+recurse on the remaining parts. End at the bare Vandermonde.
+Padding by another zero part of $\lambda$ has no effect, as
+the new last exponent is zero. Orthogonality of these columns
+with squared lengths $z_\rho$ gives the inverse expansion by
+dividing the alternating polynomials by the Vandermonde.
+This orthogonality too is checked for every $d\le10$.
+For a list shorter than $d$, set the added variables to zero.
+
+We give two different finite verifications that the right
+side of \eqref{average} is at least $1/100$. The first keeps
+the exact dependence between the samples. The second keeps the
+original variance of each population.
+
+\section{Orders five through fifteen}
+
+Put $k=\min(n,10)$. For a list $a$ let $p_j=n^{-1}\sum_i a_i^j$
+and $p_\nu=\prod_{j\in\nu}p_j$. Use
+\begin{equation}\label{central}
+   m_r=\sum_{j=0}^r\binom rj(-p_1)^{r-j}p_j,\quad p_0=1.
+\end{equation}
+Let $M_\nu(a)$ be the average of
+$a_{i_1}^{\nu_1}\cdots a_{i_s}^{\nu_s}$ over ordered
+\emph{distinct} indices when $\ell(\nu)=s$. Thus
+\begin{equation}\label{distinct}
+   p_\nu(a)=\sum_{\pi}
+         \frac{(n)_{|\pi|}}{n^s}\, M_{\nu/\pi}(a),
+\end{equation}
+where $\pi$ runs over set partitions of $s$ labelled positions,
+$\nu/\pi$ lists the sums over its blocks, and $(n)_j$ denotes
+the falling factorial. Omit partitions with too many blocks.
+This is the partition by equal indices in the product of sums.
+
+Every $M$ needed here has at most $k$ positions and is exactly
+the expectation of the corresponding distinct-index average
+on a uniformly drawn $k$-subset of the $n$ indices. Draw such
+subsets independently in the two lists. Use
+\eqref{central}--\eqref{distinct} to define the 27 polynomials
+$X_\rho$ on the sampled list by replacing each distinct-index
+average by its sample version. Thus
+\[
+      \E X_\rho=m_\rho,\qquad
+      \E\big[X(a_{\rm sample})^t M^{(n)}X(b_{\rm sample})\big]
+                     =\E P_0((9T/4)^2).
+\]
+The coefficients in \eqref{distinct} still use $n$, even
+when only ten positions are drawn.
+
+\paragraph{Testing all possible samples.}
+For the polynomial in each sampled list use Bernstein
+degree ten in each variable, after writing its entries as
+$2x_i-1$. At label $i$ the coefficient for the power $r$
+of such an entry is
+\begin{equation}\label{weights}
+      \frac{1}{\binom{10}r}\sum_{j=0}^r
+                  (-1)^{r-j}\binom ij\binom{10-i}{r-j}.
+\end{equation}
+For example one may average products of $r$ distinct signs
+in ten independent trials with probability $x$ of a plus,
+conditioning on the number of pluses. For $M_\nu$ average
+the products of \eqref{weights} over injections of the parts
+into the $k$ slots. This gives the required vector $X_I$ at
+a label list $I$, by the same linear expansions as above.
+Sort labels and keep only lists of sum at most $5k$, since
+reflection sending each label $i$ to $10-i$ preserves every
+even total degree.
+
+For each $n$ in the table, the integer test in
+\texttt{ten\_slots.py} proves
+\begin{equation}\label{finite}
+        X_I^t M^{(n)} X_J\ge1/100\qquad\text{for all labels } I,J .
+\end{equation}
+Here are the full comparison and bounds on the arithmetic.
+Put $s=2\,000\,000$ and compute
+$u_I=\lfloor s X_I\rfloor$, $v_J=\lfloor sM^{(n)}X_J\rfloor$
+coordinatewise by integer division. The computation checks
+$\|u_I\|_\infty\le100s$ and $\|v_J\|_\infty\le20s$.
+Thus the error in the dot product after division by $s^2$
+is at most $27(120s+1)/s^2<.002$.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Order & Label lists & Final boxes & Lower bound on
+ $10^6 u_I^t v_J/s^2$\\
+\midrule
+5&1572&75&14168\\
+6&4173&188&13984\\
+7&10091&104&13219\\
+8&22636&190&12350\\
+9&47656&106&12082\\
+10&95102&122&13120\\
+11&95102&108&13095\\
+12&95102&116&12650\\
+13&95102&136&12783\\
+14&95102&147&12545\\
+15&95102&160&12045\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To reproduce the last column start with all $u_I$ in one
+group. Use the coordinatewise minima $L$ and maxima $H$ of
+a group, and test the lower bound
+\[
+   \min_J\sum_j\min\{L_j(v_J)_j,H_j(v_J)_j\}
+                                 \ \ge\ .012s^2.
+\]
+If it fails, split the group at the midpoint of a coordinate
+maximizing $(H_j-L_j)\max_J|(v_J)_j|$. Repeat on both parts,
+checking both are nonempty at each split. Each reported
+minimum is rounded down. This covers every pair. The integers
+used in the injection sums before normalization are bounded
+by $10!\,10^{10}$, since the absolute numerator of
+\eqref{weights} is at most $\binom{10}r\le10^r$.
+The dot products and all their partial sums are bounded by
+$27\cdot100\cdot20s^2$. Both fit in signed 64 bits, and
+the intervening transforms use unbounded integer arithmetic.
+This proves \eqref{finite}. The Bernstein weights sum to
+one. Taking expectations over the two samples proves
+\eqref{goal} in these orders.
+
+There is a price for asking every individual sample to
+pass. In development the ten-slot comparison gave a negative
+coefficient on a pair of balanced endpoint samples at order
+17. With the displayed polynomial it lies between $-.000905$ and
+$-.000904$ there. At orders 10 through 16 the corresponding
+coefficient is positive. See \texttt{moment\_check.py}. This
+does not refute the bound on the original lists.
+
+\section{All orders at least sixteen}
+
+Write $v=m_2(a)$ and $w=m_2(b)$. If one is zero then $T=0$,
+so suppose both are positive. For the first list let
+$Z$ be a uniformly chosen entry minus the mean, and set
+$z_j=\E Z^j/v$. We may assume $z_3\ge0$ by reflection.
+The following bounds use the original list directly:
+\begin{align}
+     0\le v\le1,\qquad 0\le z_3&\le2\sqrt{1-v},\label{Z3}\\
+     |z_j|&\le (4-3v)(1+\sqrt{1-v})^{j-4}
+                                  &&(j\ge4),\label{Z4}\\
+     z_j&\ge v^{j/2-1} &&(j\ge4\text{ even}).\label{lowerZ}
+\end{align}
+Indeed for an independent copy $Z'$,
+$\E (Z-Z')^4\le4\E (Z-Z')^2$, so $m_4+3v^2\le4v$.
+Covariance Cauchy--Schwarz for $Z,Z^2$ gives
+$m_3^2\le v(m_4-v^2)$. Also $|\bar a|\le\sqrt{1-v}$ by
+the uncentered second moment. This proves the two upper bounds.
+The last follows from Jensen. Use the same notation with
+primes for the other list, replacing $v$ by $w$.
+
+Delete all parts equal to two from $\rho$ to obtain $p$.
+Then $m_\rho(a)=v^{\ell(\rho)}Z_p$ where
+$Z_p=\prod_{j\in p}z_j$. Do this on both sides of
+\eqref{average} and \emph{collect all terms with the same
+two shortened partitions before applying any bounds}.
+They can involve different degrees in the cosine approximation.
+
+\begin{lemma}\label{big}
+At $n\ge16$ the right side of \eqref{average} exceeds $.0329$.
+\end{lemma}
+\begin{proof}
+We give the integer certificate of \texttt{many\_nodes.py}.
+Let $D(n)$ be the product of the linear factors in all
+$D_\lambda(n)$ for $|\lambda|\le10$, each with its maximum
+multiplicity. It suffices to use diagrams with ten boxes as
+every smaller one can be extended. Explicitly
+\[
+ D(n)=n^3\prod_{j=1}^3(n^2-j^2)^2\prod_{j=4}^9(n^2-j^2).
+\]
+Write $n=16+y$. Every coefficient of $D(16+y)$ is positive.
+Multiply \eqref{average} by $D(n)$ and group as above to obtain
+\begin{equation}\label{grouped}
+           \sum_{p,q} R_{pq}(y,v,w) Z_p Z'_q .
+\end{equation}
+Here $R_{pq}$ is a polynomial of degrees at most $27,5,5$,
+since $\ell(\rho)+\ell(\sigma)\le d$ in \eqref{kernel}.
+For each $i,h\in\{0,\ldots,9\}$ take
+$v=(i+s)/10,\ w=(h+t)/10$ for $s,t\in[0,1]$.
+Use ordinary powers of $y$ and Bernstein degree five in $s,t$.
+The conversion of $v^a$ at label $b$ is
+\begin{equation}\label{conversion}
+   10^{-a}\sum_{j=0}^{\min(a,b)}
+         \binom aj i^{a-j}\frac{\binom bj}{\binom5j}.
+\end{equation}
+
+For each such interval bound $Z_p$ above in absolute value
+by multiplying the upper bounds \eqref{Z3}--\eqref{Z4}
+at $v=i/10$. For rounding, replace $\sqrt{1-v}$ there by
+$(1+\lfloor\sqrt{(1-i/10)10^{14}}\rfloor)10^{-7}$.
+Round the product upwards to a multiple of $10^{-7}$.
+Use its negative as the lower bound unless one of the following
+improvements applies.
+\begin{itemize}
+\item For all even parts, use \eqref{lowerZ} multiplied at
+$v=i/10$ and rounded down to a multiple of $10^{-7}$.
+The empty product gives one.
+\item If every odd part other than three has even multiplicity,
+use zero for a product including an odd part.
+\end{itemize}
+Treat $Z'_q$ in the same way and bound their product by the
+extreme endpoint products. For each coefficient of each
+$R_{pq}$ multiply by the appropriate endpoint to get a lower
+bound and sum over $p,q$. For every one of the
+$28\cdot60^2=100800$ choices of power and interval labels,
+divide this lower bound by the coefficient of the same power
+of $y$ in $D(16+y)$. The least ratio multiplied by $10^6$
+and rounded down is $32958$. The calculation clears also
+the common positive scalar $10^{14}4^{10}(10!)^2$ in
+\eqref{kernel}, and compares integers. Thus \eqref{grouped}
+is bounded below by $.032958 D(n)$, since the Bernstein
+weights sum to one and $y\ge0$. This proves the lemma.
+\end{proof}
+
+Combining the lemma with \eqref{finite} and \eqref{minorant}
+proves \eqref{goal} and finishes Theorem~\ref{det}.
+
+\section{All singular values up to the endpoint}
+
+What does the four-point collision do to a large rectangular
+matrix? There are two possible losses, and each affects a
+pair of adjacent orders. Both correction factors can be
+computed from power sums through degree eight of each list.
+
+Let $h_k(a)$ be the minimum Euclidean norm of evaluations
+of a monic polynomial of degree $k$ on $a$. Use the whole
+lists normalized to $[0,1]$, denoted by $x,y$. For a size
+$j$, choose independent subsets $I,J$ of the two lists with
+laws
+\begin{equation}\label{law}
+ \Pr(I)=\Delta(x_I)^2/Z_j(x),\qquad
+        Z_j(x)=\sum_{|S|=j}\Delta(x_S)^2 ,
+\end{equation}
+and likewise for $J$. In the definitions below
+\emph{do not renormalize} a sublist. Take $r_j=1$ except
+at $j=2,4$, and set, when the sizes are available,
+\begin{equation}\label{factor2}
+   r_2=\left(\E\left[1-
+       \frac{Q^2}{4\pi^2}\Delta(x_I)^2\Delta(y_J)^2\right]^2
+         \right)^{1/2}\qquad (|I|=|J|=2),
+\end{equation}
+where the square is inside the expectation. For four entries
+$v$ let $p_k(v)$ be the probability of $k$ successes in
+four independent trials with the given success probabilities.
+Write $p_{13}=p_1+p_3$ and
+\begin{align}
+   L(v,w)&=1-p_{13}(v)p_2(w)-p_2(v)p_{13}(w),\notag\\
+   r_4&=\left(\E\big[(Q_*-Q+L(x_I,y_J))^2\big]\right)^{1/2}
+                                     \quad (|I|=|J|=4).\label{factor4}
+\end{align}
+
+\begin{theorem}\label{sv}
+For $n\ge3,\ 0<Q\le Q_*$, with absolute constants,
+the decreasing singular values satisfy
+\begin{equation}\label{all}
+          \sigma_j(A)\asymp
+          \frac{h_{j-1}(a)h_{j-1}(b)}{(j-1)!}\,
+                  \frac{r_j}{r_{j-1}},\qquad 1\le j\le n.
+\end{equation}
+Here $r_0=1$. Both factors $r_2,r_4$ are strictly positive
+when defined, and when $n\ge4$ their sum is bounded away
+from zero. Apart from the two list lengths and the endpoints,
+the first eight power sums of each list determine both factors.
+\end{theorem}
+
+\begin{proof}
+The order-two normalized modulus is
+$|\sinc(q/2)|$, with $\sinc t=\sin t/t$ and the submatrix's
+own aperture $q$. On $[0,Q_*]$ this is comparable to
+$|1-q^2/(4\pi^2)|$ since both have only the one simple
+zero before taking absolute values.
+
+In order four the modulus for sublists $v,w$ of the
+whole normalized lists is comparable to $Q_*-Q+L(v,w)$.
+To see this, let $\mathcal V$ be the vertices of $[0,1]^8$
+with counts of ones $(1,2),(3,2),(2,1)$ or $(2,3)$.
+The probability $L$ of missing these vertices is comparable
+to the distance to $\mathcal V$. Indeed no two such vertices
+are joined by an edge, so a product law supported on them
+has all coordinates deterministic. Near each such vertex
+$L$ is the $\ell^1$ distance plus a quadratic remainder.
+Normalize each sublist separately and let $c,d$ be its
+original ranges. At a possible zero $q=Qcd=Q_*$ forces
+$Q=Q_*$ and $c=d=1$. Near such points the loss in aperture
+$Q_*-Qcd$ is comparable to $Q_*-Q+(1-c)+(1-d)$. The
+endpoint displacements of $v,w$ sum to $(1-c)+(1-d)$, and
+renormalizing moves each interior entry by at most the
+corresponding range loss. This gives the desired comparison
+from \eqref{edge} near the zero set. Elsewhere it follows by
+compactness, including a sublist of zero range by \eqref{hciz}.
+
+Let $s_i=\sigma_i^2$ and let $E_j$ be their $j$-th
+elementary symmetric function, $E_0=1$. By Cauchy--Binet
+and \eqref{volume}, $E_j K_j^2/(Z_j(a)Z_j(b))$ equals the
+expected squared normalized modulus under \eqref{law}.
+Affine changes of scale preserve that law. By the preceding
+comparisons and Theorem~\ref{det},
+\begin{equation}\label{volume2}
+     E_j\asymp r_j^2\frac{Z_j(a) Z_j(b)}{K_j^2},\qquad
+               Z_j(a)=\prod_{i=0}^{j-1} h_i(a)^2 .
+\end{equation}
+For $j=1$ this is exact. The product formula is the Gram
+determinant of the first $j$ powers. Positivity of the factors
+follows from full rank.
+
+We recall the dimension-free step from \cite[Section 4]{old}.
+Multiplication by the coordinate minus the midpoint gives
+$h_i(a)\le(\diam(a)/2)h_{i-1}(a)$, hence for $6\le j<n$,
+\[
+          E_{j-1}E_{j+1}/E_j^2\le C/j^2.
+\]
+For large $j$ take independent Bernoulli trials with odds
+$s_i\sqrt{E_{j-1}/E_{j+1}}$. For their sum $S$, probabilities
+at offsets $k$ from $j$ are at most $(\sqrt C/j)^{|k|}$
+times the one at $j$ by log concavity of the $E_i$.
+Thus $\E(S-j)^2=O(1/j)$. The sum of the smaller of the
+two probabilities in each trial is at most twice the variance,
+so exactly the first $j$ trials favor success for large $j$,
+by comparing the number favoring success to $\E S$. The
+probability of the favored configuration tends to one. Given
+$S=j$ it is $s_1\cdots s_j/E_j$. This proves
+$E_j\asymp s_1\cdots s_j$ above an absolute cutoff, including
+$j=n$ by equality.
+
+For fixed smaller indices take $k$ at the cutoff if available.
+The terms of $E_k$ using $1,\ldots,k-1$ give
+$\sum_{i>k}s_i\le C' s_k$. Expand $E_j$ for $j<k$ by the
+number $u$ of tail factors. Their sum of products is at most
+$(C's_k)^u/u!$, and the first $k$ contribute at most
+$\binom{k}{j-u}s_1\cdots s_{j-u}$. This gives the same
+comparison. If $n<k$ the binomial bound alone suffices.
+Divide consecutive estimates in \eqref{volume2} to obtain
+\eqref{all}.
+
+The two factors cannot both tend to zero. Couple the size
+two subsets with size four subsets containing them separately
+on each list \cite[Section 4]{growth}. For a direct proof,
+orthonormalize the first four power vectors on the list.
+The squared coefficients of the wedge of the first $j$
+orthonormal vectors give \eqref{law}. Contracting with
+the last vector has norm at most one and gives the preceding
+wedge up to sign. Thus the mass of any family of smaller
+subsets is at most the mass of its upper neighbors, which
+is the finite transport criterion for a coupling. Apply
+twice. If $r_4\to0$, then $Q\to Q_*$ and the two size four
+lists approach $\mathcal V$ in probability. The aperture of
+the included pair of size two subsets must approach the set
+$\{0,Q_*\}$. Neither value is $2\pi$, so $r_2$ is bounded
+away from zero.
+
+Finally \eqref{factor2} uses sums of even powers of pairwise
+differences through degree six, including the sampling weight.
+For a size four sample the polynomial
+$\prod_{j\in I}(1-x_j+x_j z)$ generates the $p_k(x_I)$.
+All their first and second moments follow from
+\begin{equation}\label{eight}
+  \frac{1}{Z_4(x)}
+     \det\left[\sum_i x_i^{h+k}
+            (1-x_i+x_i z)(1-x_i+x_i t)\right]_{0\le h,k\le3}
+\end{equation}
+by Cauchy--Binet, taking $t=1$ for first moments.
+The degree in each entry of the list inside the sum is at
+most eight. Independence now gives \eqref{factor4} with a
+fixed number of arithmetic operations after accumulating
+the moments.
+\end{proof}
+
+\subsection{Both exceptional pairs occur}
+
+At $Q=2\pi$, take $x=y=(0,h,1)$ and let $h\downarrow0$.
+Pairs containing the two nearby points have probability
+$O(h^2)$ under \eqref{law}, and the other pairs have ranges
+$1$ or $1-h$, both with probabilities bounded below. Thus
+$r_2\asymp h$, recovering the exceptional factors $h,1/h$
+in orders two and three \cite[Section 6]{old}.
+
+At $Q=Q_*$ take
+\begin{equation}\label{five}
+           x=(0,h,2h,3h,1),\qquad y=(0,h,2h,1-h,1).
+\end{equation}
+For a size four subset of five the omitted site has weight
+proportional to the inverse squared product of the differences
+from that site to the other four. Thus $x$ loses a member of
+the four-point cluster except with probability $O(h^6)$.
+The list $y$ loses a member of its three-point cluster except
+with probability $O(h^2)$. On the main event the distance to
+$\mathcal V$ is comparable to $h$. Hence $r_4\asymp h$ and
+the extra factors in orders four and five are $h,1/h$.
+In particular the ordinary comparison without correction for
+all orders $j\ge4$ holds up to $Q_*-\eta$ for every
+$\eta>0$, and fails at the endpoint for each of $j=4,5$.
+For $j\ge6$ it holds even through $Q=9$ provided the relevant
+orders of minors are available, by Theorem~\ref{det} and
+the same proof with $j-1,j\ge5$.
+
+\section{How many moments must be retained?}
+
+Fix the aperture $Q\in(0,Q_*]$ and an index $j$. Suppose we
+are given the lengths and endpoints of both lists, and the
+first $D$ power sums of each. We want to estimate $\sigma_j$
+within a multiplicative constant independent of the lengths
+and spacings for all $n\ge\max(3,j)$. There is no restriction
+on the function used. All data have exact precision.
+
+\begin{theorem}\label{minimum}
+The smallest $D$ is
+\[
+ \begin{cases}
+    4       & j=2,\quad 2\pi\le Q\le Q_* ,\\
+    8       & j=4,\quad Q=Q_* ,\\
+    2j-2    & \text{otherwise}.
+ \end{cases}
+\]
+The lower bounds hold even if the second list is given
+in full. In each exceptional case there are pairs matching
+through degree $2j-1$ whose $j$-th singular values have
+unbounded ratio despite having identical monic predictions.
+\end{theorem}
+
+\subsection{Reducing six to four for the pair}
+
+Draw $X$ uniformly from the first normalized list, subtracting
+its mean. Put $m_i=\E X^i$, $v=m_2>0$, $u=m_3/v$, and
+\[
+ R=X^2-uX-v,\quad B=\E R^2/v=m_4/v-u^2-v,\qquad A=m_4/v+3v.
+\]
+Use primes for the second list. With $c=Q^2/(4\pi^2)$ we claim
+\begin{equation}\label{short}
+    r_2^2\asymp (1-cAA')^2+c^2(B+B')
+\end{equation}
+with absolute constants over the full aperture range.
+
+Indeed if $D_2$ is the squared gap under the pair law
+\eqref{law}, then $\E D_2=A$ and
+\begin{align}
+  V=\operatorname{Var}(D_2)
+    &=m_6/v+15m_4-10m_3^2/v-A^2\notag\\
+    &=9vB+\E[(X+u)^2R^2]/v-B^2. \label{residual}
+\end{align}
+For the first equality, take two independent copies, weighting
+by the squared difference divided by $2v$. For the second,
+$R$ is orthogonal to $1,X$ and the projection of $(X+u)R$
+on the span of $X$ is $BX$. The remainder equals
+$X^3-(m_4/v)X-m_3$. Thus
+$9vB\le V\le13B$ since $|X|,|u|\le1$.
+
+We also have $B\le C V$ whenever $A\ge 2/5$.
+Otherwise there is a sequence with $B>0$ and $V/B\to0$.
+Then $v\to0$ and $V\to0$ since $B\le A\le1$.
+Under the law tilted by $X^2/v$ the mean of $X$ is $u$,
+the second moment is $A-3v$, and the variance of $X^2$
+tends to zero by the first line of \eqref{residual}
+(use $m_4\le v$, $|m_3|\le v$). Pass to a subsequence
+with $A\to a\ge2/5$ and the tilted laws converging weakly
+on $[-1,1]$. The limit is supported on $\{\pm\sqrt a\}$
+in an interval of length one. It is a point mass. Hence
+$|u|\to\sqrt a$ and $B\to0$. But
+$|X+u|\ge2|u|-1$ since $u$ lies in the convex hull of
+the support. By \eqref{residual} this contradicts $V/B\to0$.
+
+Independence gives
+\[
+ r_2^2=(1-cAA')^2+c^2(A^2V'+(A')^2V+VV').
+\]
+If $\min(A,A')<2/5$ the first term is bounded away from
+zero because $(2/5)Q_*^2/(4\pi^2)<1$. Otherwise the
+two variance comparisons apply. This proves \eqref{short}.
+
+The Gram determinants for $h_{j-1}$ use moments through
+degree $2j-2$. Use \eqref{short} whenever $r_2$ is needed
+in \eqref{all}, dropping this factor entirely for fixed
+$Q<2\pi$. Use \eqref{eight} for $r_4$ at $Q=Q_*$ and drop
+it for fixed smaller $Q$. This proves every upper bound.
+
+\subsection{From atoms to distinct points}
+
+We use finite atomic probabilities on $[0,1]$ with rational
+masses. Suppose two have identical moments through degree
+$m\ge1$. They are simultaneous weak limits of pairs of uniform
+empirical measures on distinct points of the same cardinality,
+each including $0,1$, still matching exactly through $m$.
+
+To prove this, clear the masses to integer multiplicities
+of total $N$ on either side. Choose a base $b>N$. Partition
+the integers $0\le i<b^{m+1}$ by the sum of their digits
+modulo $b$. All $b$ classes have size $b^m$ and equal
+power sums through $m$. Indeed conditioning on a class
+leaves any $m$ digits jointly uniform, and each monomial of
+degree at most $m$ uses at most $m$ digits. For each copy
+of an atom $t$ take a different class at that atom, replacing
+the copy by
+\[
+            \eta+(1-3\eta)t+\eta i/b^{m+1}
+\]
+over its class. For small $\eta>0$ the intervals for distinct
+atoms are disjoint. Adjoin $0,1$ to both lists. The binomial
+theorem proves the claimed equality of moments. Take
+$b\to\infty$ and $\eta\to0$ (one can always use more digits).
+
+For fixed distinct knots $t_0<\cdots<t_{2k}$ use weights
+\begin{equation}\label{weights2}
+       w_i=\prod_{s\ne i}|t_i-t_s|^{-1}.
+\end{equation}
+The odd and even indices with these weights have identical
+moments through $2k-1$, including the total mass, by taking
+the leading coefficient in Lagrange interpolation.
+Their normalized weights are rational if the knots are
+rational up to a common affine transformation.
+
+First take $j\ge2$, $k=j-1$ and equally spaced knots on
+$[0,1]$. The odd law has only $j-1$ atoms, the even one $j$.
+Fix the second list at $\max(3,j)$ equally spaced points
+of $[0,Q]$. Dividing the Fourier matrix by the square root
+of the first list length, its column Gram matrix converges
+under the above construction to the Gram matrix of the
+exponentials in the corresponding atomic law. At the even
+law the first $j$ columns are independent by Vandermonde,
+since $Q/(\max(3,j)-1)<2\pi$. At the odd law the rank is
+at most $j-1$. This proves the lower bound $2j-2$.
+
+\subsection{Matched monic predictions and different losses}
+
+For $k=2$ or $4$ take small rational $h>0$. Start with
+the $2k+1$ knots
+\[
+  0,h,2h,\ldots,(2k-3)h,\quad 1/2,\quad 1-h,\quad 1 .
+\]
+For $k=2$ multiply every knot by $2\pi/Q$, with $Q\ge2\pi$,
+and use $y=(0,h,1)$ as the normalized second list.
+For $k=4$ take $Q=Q_*$ and $y=(0,h,1-h,1)$. Use
+$a=x,\ b=Qy$, where $x$ will be the distinct approximating
+list with both endpoints. The two first lists have identical
+moments through $2k-1$ by \eqref{weights2}. In particular
+$h_{k-1}$ is the same for both.
+
+For fixed $h$, \eqref{law} on the approximating lists
+converges on sampled locations to the law on subsets of
+atoms with weights $\Delta^2$ times the product of the
+atomic masses. Indeed integrate the continuous Vandermonde
+square against $k$ independent draws, then normalize. Ties
+contribute zero and each limiting support has at least $k$
+points. In taking the limit keep the global normalization,
+even when the limiting atoms no longer contain the endpoints.
+
+The odd law selects all $k$ atoms. For $k=2$ the selected
+gap is $(2\pi/Q)(1-2h)$, and all but $O(h^2)$ of the
+second-list pair mass has gap $1$ or $1-h$. Thus $r_2^2
+\asymp h^2$. For $k=4$ the distance to $\mathcal V$
+in the proof of Theorem~\ref{sv} is comparable to $h$,
+so $r_4^2\asymp h^2$.
+
+The even law omits one of $k+1$ atoms. Its omission
+weights are proportional to
+\[
+       \left(w_i\prod_{s\ne i,\ s\ {\rm even}}|t_i-t_s|^2
+       \right)^{-1}.
+\]
+For the middle atom this is of constant order. For each
+left atom, $w_i\asymp h^{-(2k-3)}$ and the product is of
+order $h^{2k-4}$. At the right atom $w_i\asymp h^{-1}$
+and the product is of constant order. Thus the middle
+atom is \emph{retained} with probability comparable to $h$.
+When retained, it forces a loss bounded away from zero,
+by \eqref{factor2} or \eqref{factor4}. Otherwise the
+mean squared loss is $O(h^2)$. Hence $r_k^2\asymp h$.
+
+For each $h$ take the distinct approximations sufficiently
+far along for these estimates to persist. Since $r_{k-1}=1$,
+\eqref{all} gives a singular value ratio of order
+$h^{-1/2}$. This proves Theorem~\ref{minimum}. \hfill$\square$
+
+
+\section{Reproducing the calculations}
+
+The \href{https://github.com/Jason1649/Math/tree/c9ab10c50/research/dynamical-recovery}{integer checks}
+use Python 3.12 with python-flint 0.9 and NumPy. Run from
+that directory with assertions enabled.
+\begin{verbatim}
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+leancap-run python3 -B four_nodes.py
+leancap-run python3 -B cosine_moments.py
+leancap-run python3 -B ten_slots.py
+leancap-run python3 -B many_nodes.py
+\end{verbatim}
+Outside the shared repository environment omit the
+\texttt{leancap-run} scheduling prefix. In the same folder
+\texttt{aperture\_check.py} uses mpmath for two-cluster limits
+and then the determinants of distinct lists. The experiment
+located the exceptional vertices before the sign tests.
+The additional \texttt{moment\_check.py} compares \eqref{kernel}
+with the direct permutation expansion of the original
+determinant on small integral grids, and with the product
+of hyperbolic sines when one grid is equally spaced. It also
+checks the order-four formula through degree 30. These tests
+of identities on examples play no part in the finite bounds.
+
+Run \texttt{eight\_moments.py} to check the moment calculations
+against exact subset enumeration and the resulting estimates
+against 180-digit numerical singular values. At $h=10^{-12}$
+in \eqref{five}, the fourth and fifth singular values divided
+by the ordinary monic estimates are about $9.23\cdot10^{-12}$
+and $7.23\cdot10^{10}$. With the corrections in \eqref{all}
+these ratios are $1.21$ and $0.553$ to three significant digits.
+Run \texttt{same\_moments.py} for exact matched inputs in
+Theorem~\ref{minimum} at $2\pi$ and $Q_*$. It computes the sums
+over nine-digit classes symbolically after enumerating two
+small bases as a check. At $h=10^{-10}$ the two order-four
+correction factors differ by a ratio exceeding $11000$.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{old} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/c9ab10c50/research/dynamical-recovery/fourier.md}{The singular spectrum of an irregular Fourier rectangle},
+13 December 2026.
+\bibitem{growth} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/c9ab10c50/research/dynamical-recovery/growing.md}{Fourier singular values at growing aperture},
+13 December 2026.
+\bibitem{NK} F.~Ng and J.~N.~Kutz,
+\href{https://arxiv.org/abs/2608.14001}{Stable Takens' embedding theorem for non-uniformly-sampled linear systems}, Conjecture 1.
+\bibitem{N} J.~Novak,
+\href{https://arxiv.org/abs/2203.10746}{Topological expansion of oscillatory BGW and HCIZ integrals at strong coupling}, Theorem 1.2.
+\bibitem{O} G.~Olshanski,
+\href{https://arxiv.org/abs/1302.7116}{Projections of orbital measures, Gelfand--Tsetlin polytopes, and splines}, formula (12).
+\end{thebibliography}
+\end{document}
