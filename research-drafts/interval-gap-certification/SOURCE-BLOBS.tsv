@@ -1,0 +1,7 @@
+public_path	private_revision	private_path	private_blob_sha	transfer
+intervals.tex	f68358f8939253dadb19a4487bec484c0b954c93	ops/repo-map-2026-12/reusable-mathematics/continuations/gaps/intervals.tex	17db53d7735abe853bdf586b5976ea80ee7bc13c	exact
+intervals.pdf	f68358f8939253dadb19a4487bec484c0b954c93	ops/repo-map-2026-12/reusable-mathematics/continuations/gaps/intervals.pdf	9115279f4dd2c2a638679f307662717fb90b5cce	exact
+join.py	f68358f8939253dadb19a4487bec484c0b954c93	ops/repo-map-2026-12/reusable-mathematics/continuations/gaps/join.py	54c40a49e6658230c72c1f279dfc78de0d8d808b	exact
+noise.py	f68358f8939253dadb19a4487bec484c0b954c93	ops/repo-map-2026-12/reusable-mathematics/continuations/gaps/noise.py	19d864a2fc21a485982fdc3dde0da757b2ada92a	exact
+check.py	f68358f8939253dadb19a4487bec484c0b954c93	ops/repo-map-2026-12/reusable-mathematics/continuations/gaps/check.py	ffaead21ac462228cecd0bbc5b996f05ebdaec16	math-only extraction, original transcript checks omitted
+finite-difference.md	54dc55ec02f04a206ce1ba0a3e6bc5d61f0c1f19	ops/repo-map-2026-12/reusable-mathematics/continuations/intervention/proof.md	7f0104be54f3a39191bf56f77bcc81458cbf8f95	math-only excerpt, opening protocol reference removed

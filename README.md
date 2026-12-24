@@ -88,3 +88,5 @@ Part of the `eidetic-arithmetic` release series.
 
 - [How many trials reveal what one action can do?](research-drafts/anonymous-trial-complexity/README.md): adaptive versus nonadaptive recovery of partial-partition catalogues, and two-batch monotone Boolean membership bounds. Written research proof with finite diagnostic checks; no full Lean verification claimed.
 - [The two prices of exact exchange can conflict](research-drafts/two-prices-exact-exchange/README.md): exact alphabet versus common-mass rate tradeoff for persistent triples, with the finite joint information region; written research draft and finite checker, no full Lean replay.
+
+- [Can values certify a gap?](research-drafts/interval-gap-certification/README.md): an exact interval-emptiness test from the differential point defect, sharp critical sampling cost for a truncated cubic, and the joint asymptotic price of sample count and noisy values. Written research draft with exact rational and numerical regressions; no new Lean verification.

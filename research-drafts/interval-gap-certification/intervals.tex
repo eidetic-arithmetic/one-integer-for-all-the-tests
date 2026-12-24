@@ -1,0 +1,816 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.88in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\dif}{\mathop{}\!d}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\spanop}{span}
+\title[Can values certify a gap?]{Can values certify a gap?\\A criterion at the join of two formulas}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+Can samples of a convolution certify that a positive measure gives zero
+mass to an open interval? The kernel is continuous and given by an
+exponential polynomial on either side of zero. On each closed interval
+we prove a dichotomy. Either two positive measures, only one of them
+charging the interior, give the same entire response there, or one
+finite linear combination of values is a strict test. A differential
+equation at the join decides which. The result allows repeated and complex
+exponents and common modes on the two sides. For a truncated cubic
+with a linear term, testing is impossible through length $\pi$. At length
+$\pi+\delta$ we find the sharp leading cost as $\delta$ tends to zero,
+allowing even adaptive readings. With a fixed interior mass floor
+away from the endpoints, the optimal absolute error tolerance grows
+cubically in the excess length. We give its joint limit with the
+number of readings.
+\end{abstract}
+\maketitle
+
+\section{The observation problem}\label{s:question}
+An instrument returns values
+\[
+                 Y(t)=\int_{\RR}K(t-u)\,\dif\mu(u)
+\]
+at chosen locations in $I=[a,b]$, $a<b$. Here $\mu$ is an arbitrary
+finite nonnegative measure for which the observations are absolutely
+convergent. We ask whether $\mu((a,b))=0$. There is no prior range or
+support count. All observations are exact. We count real scalar values,
+allowing fixed real locations and coefficients depending on $I,K$.
+The existence claims below do not assert that unspecified real inputs
+are computable.
+
+For example consider $K_c(s)=ce^{-|s|}-e^{-2|s|}$. Five samples
+are necessary and sufficient for $c=2$. At $c=3$ even the whole
+curve on $I$ is insufficient. Both kernels have exactly the same
+four exterior modes. The change occurs in the derivative jumps.
+A second example is
+\[
+                  K(s)=s_++s_+^3/6,\qquad s_+=\max(s,0).
+\]
+Here the answer depends on $L=b-a$. Write $n(L)$ for the least
+worst-case number of values, with deterministic adaptation allowed.
+We will prove
+\begin{equation}\label{eq:cost}
+ n(L)=\infty\quad(0<L\le\pi),\qquad
+ \lim_{\delta\downarrow0}\sqrt{\delta}\, n(\pi+\delta)
+ =\frac1{\sqrt{12}}\left(\int_0^\pi\sin^{2/3}x\,\dif x\right)^{3/2}.
+\end{equation}
+The constant is about $0.9681$. Unequal spacing matters.
+
+\subsection{What to calculate}
+Take a real continuous $K$ given by exponential polynomials $K_-,K_+$
+on the two open half-lines. A term is $p(s)e^{rs}$, with conjugate
+pairs allowed. Combine equal exponents and discard zeros. With $D$
+denoting differentiation, form the least common monic annihilator
+\[
+ P(D)=\prod_r(D-r)^{m_r},\quad d=\deg P,
+\]
+where $m_r$ is one plus the largest degree at $r$ in either expression.
+For $K=0$ put $P=1$. If $P(z)=\sum p_i z^i$, set
+\begin{equation}\label{eq:jump}
+ J_i=K_+^{(i)}(0)-K_-^{(i)}(0),\qquad
+ Q(z)=\sum_{j=0}^{d-1}z^j\sum_{i=j+1}^d p_i J_{i-j-1}.
+\end{equation}
+Each jump contributes a point mass under differentiation, so in
+distributions $P(D)K=Q(D)\delta_0$. Continuity gives $J_0=0$,
+hence $\deg Q\le d-2$ when $Q\ne0$. Keep common factors of $P,Q$.
+The two exterior pieces must each be canceled.
+
+\begin{theorem}[Test or indistinguishable pair]\label{t:gap}
+Exactly one alternative holds.
+\begin{enumerate}
+\item $Q(D)q=0$ has a nonzero real solution nonnegative on $I$.
+Two compactly supported positive measures can have identical
+observations on all of $I$ although just one charges $(a,b)$.
+One measure can be taken on at most $d$ exterior points, the other
+on exterior points and with density $q$ inside.
+\item No such solution exists. There are finitely many $t_i\in I$
+and real $c_i$ such that
+\[
+            F(u)=\sum_i c_i K(t_i-u)
+\]
+is strictly positive on $(a,b)$ and zero elsewhere. Thus
+$\sum c_iY(t_i)=0$ decides the question. Apart from $a,b$, the
+locations can be required to belong to any prescribed dense set.
+\end{enumerate}
+\end{theorem}
+For $Q=0$ use $q=1$. A nonzero constant $Q$ always gives the
+second case. The distinction concerns the equation for $Q$.
+A positive solution of $P(D)q=0$ alone does not obstruct a test.
+
+\section{Proof of the dichotomy}\label{s:proof}
+\begin{lemma}\label{l:exterior}
+The functions on $I$ obtained by placing a unit atom strictly outside
+$I$ span $\EE=\ker P(D)$ restricted to $I$.
+\end{lemma}
+\begin{proof}
+The translates of either whole formula as its center ranges over
+any open interval span its own mode space. Indeed the span is closed
+in that finite-dimensional space and contains all derivatives at a
+fixed interior center. Their span has dimension the degree of the
+least annihilator, by the definition of a least relation. The
+annihilator has the stated multiplicities because $D-r$ lowers
+polynomial degree on its own mode and is invertible on every
+other mode. Take atoms to the left for $K_+$ and to the right
+for $K_-$. Summing the two spaces takes the larger multiplicity
+at each exponent.
+\end{proof}
+
+\begin{proof}[Proof of the first alternative]
+Extend the density $q|_{(a,b)}$ by zero and call its response $W$.
+On the open interval, in distributions,
+\[
+                   P(D)W=Q(D)q=0 .
+\]
+Possible boundary terms are outside that open interval.
+Thus $W$ lies in $\EE$ there, and it extends continuously to the
+closed interval. By Lemma~\ref{l:exterior} write $W$ there as the
+response of a signed measure $\sigma$ on at most $d$ exterior points.
+Now $\sigma^+$ and $\sigma^-+q1_{(a,b)}\,\dif u$ have the required
+properties. For $Q\ne0$ we used that homogeneous solutions of
+constant-coefficient ordinary differential equations are analytic,
+also in the distributional interpretation. This follows by factoring
+into first-order operators and integrating after removal of the
+exponential. For $Q=0$ take the indicated constant density.
+\end{proof}
+
+The converse has two difficulties. An arbitrary compactly supported
+positive function need not lie in the range of convolution by $K$.
+Even a good smooth input would demand an integral of readings.
+We arrange the boundary behavior before discretizing.
+
+\begin{lemma}\label{l:range}
+Let $Q\ne0$. Write $A(D)=Q(-D)$ and $B(D)=P(-D)$.
+If $\ker Q(D)$ contains no nonzero function nonnegative on $I$,
+there is a continuous $F$ positive on $(a,b)$ and zero elsewhere,
+of the form $A(D)g$ with $\supp g\subset I$. Moreover $B(D)g$
+is a finite signed measure made of atoms at $a,b$ and a smooth
+density supported in a compact subinterval of $(a,b)$.
+\end{lemma}
+\begin{proof}
+Write $m=\deg Q$. Begin at $a$ with the right-sided fundamental
+solution $G_a$ of $B(D)G_a=\delta_a$ and at $b$ with the left-sided
+one $G_b$. These are obtained by taking the homogeneous solution
+on the specified side with zero derivatives through order $d-2$
+and the jump of derivative $d-1$ equal to the reciprocal of the
+leading coefficient. Extend by zero on the other side. Consequently
+$A(D)G_a$ has nonzero leading term of degree $d-1-m\ge1$
+in $u-a$ just inside, and likewise at $b$ in $b-u$.
+Choose signs independently so both germs are positive.
+Choose a continuous $F_0$, smooth and strictly positive inside $I$,
+zero outside, agreeing with these signed germs near the endpoints.
+One can splice each to the constant one by a smooth cutoff.
+
+Let $v(u)$ be a column of a real basis of $\ker Q(D)$. We can add
+nonnegative smooth bumps supported strictly inside to make
+\begin{equation}\label{eq:mom}
+                    \int_I v(u)F(u)\,\dif u=0.
+\end{equation}
+Indeed every nonzero linear functional on the columns takes a
+strictly negative value somewhere in the interior. By continuity
+it takes a negative value on the integral of $v$ against a suitable
+nonnegative bump. Compactness of the sphere of functionals gives
+a finite set of such integrals whose convex hull has zero in its
+interior by separation. Their nonnegative cone is the whole
+space. Thus we can cancel the moments of $F_0$. When $m=0$ this
+step is vacuous.
+
+Solve $A(D)g=F$ with zero past by convolution with the right-sided
+fundamental solution at zero. For $u>b$ its convolution kernel as
+a function of the integration variable on $I$ lies in $\ker Q(D)$,
+so \eqref{eq:mom} gives $g(u)=0$. For $m=0$ just divide by the
+constant. Near $a$ the solution is exactly the chosen signed $G_a$
+by uniqueness with zero past. Near $b$ use uniqueness with zero
+future to get the signed $G_b$. In the interior it is smooth.
+This proves the claim about $B(D)g$.
+\end{proof}
+
+\begin{proof}[Proof of the second alternative]
+Let $H(u)=K(-u)$ and $\eta=B(D)g$ from Lemma~\ref{l:range}.
+By moving a derivative in a convolution with a compactly supported
+distribution,
+\[
+       H*\eta=(B(D)H)*g=A(D)g=F.
+\]
+Every moment of $\eta$ against $\EE$ is zero by integration by parts.
+Choose an interior closed subinterval $J$ of positive length
+containing the support of the smooth density in its interior.
+Keep the endpoint atoms of $\eta$ fixed. Replace the part on $J$
+by finite signed atomic measures approximating it weakly with
+bounded total variations and all $\EE$ moments exact. To do this,
+first use Riemann sums on the prescribed dense set. Correct their
+moment errors on $d$ fixed points from the same set in $J$ with
+invertible evaluation matrix. Such points exist by linear independence
+on every open interval and continuity. The correcting weights tend
+to zero.
+
+Let $\eta_n$ be these discretizations. On $I$ we have
+$H*\eta_n\to F$ uniformly, by uniform continuity and the variation
+bound. Thus the convolutions are eventually strictly positive on $J$.
+For $u$ outside $J$ the change is \emph{exactly zero}. Indeed
+$t\mapsto K(t-u)$ on $J$ uses a single formula and belongs to
+$\EE$ there. This preserves even the signs arbitrarily close to the
+endpoints. The atoms of one sufficiently fine discretization now
+give the claimed finite test. Such a test separates the two classes
+of measures, so the alternatives are mutually exclusive.
+\end{proof}
+
+\section{Which lengths work?}\label{s:length}
+Let $L_*(Q)$ be the supremum of positive interval lengths on which
+some nonzero solution of $Q(D)q=0$ stays nonnegative, with empty
+supremum zero. Use $\infty$ for $Q=0$. If $0<L_*<\infty$ the
+supremum is attained. Nest the intervals at the same left endpoint
+and normalize the initial data to a unit vector. A convergent
+subsequence gives the required solution by continuous dependence.
+Thus Theorem~\ref{t:gap} gives a finite test exactly for $L>L_*$.
+
+\begin{cor}\label{c:length}
+Arbitrarily short intervals admit tests exactly when $Q$ is a
+nonzero constant. No interval admits a test exactly when $Q=0$
+or $Q$ has a real zero. Otherwise, writing the roots of $Q$ as
+pairs $\alpha_j\pm i\omega_j$, $\omega_j>0$, with repetitions,
+\[
+           \max_j\frac{\pi}{\omega_j}\ \le L_*(Q)\le
+           \sum_j\frac{\pi}{\omega_j}.
+\]
+\end{cor}
+\begin{proof}
+A real zero gives an everywhere positive exponential.
+One pair gives a tilted half sine. For the upper bound let $T_h$
+denote forward shift. The product over the pairs of
+$T_{h_j}+e^{\alpha_j h_j}$, $h_j=\pi/\omega_j$, kills the
+solution space. Each indicated factor kills the two pure modes and
+reduces the polynomial degrees on their repeated modes by one.
+All coefficients are positive, including the constant one.
+If the length exceeds the sum, applying the product at each point
+of a nonempty initial open segment forces the solution to vanish
+there and hence identically.
+\end{proof}
+
+\paragraph{Two sharp families.}
+For a single pair repeated $r$ times, the upper bound $r\pi/\omega$
+is attained. Multiply $e^{\alpha u}\sin(\omega u)$ by a real
+polynomial with simple roots at the $r-1$ internal multiples
+of $\pi/\omega$, choosing the overall sign.
+
+For $Q(z)=\prod_{j=1}^r(z^2+j^2)$ we instead get
+$L_*=2\pi r/(r+1)$. Put $h=2\pi/(r+1)$.
+A solution sums to zero over $r+1$ successive points spaced by $h$,
+giving the upper bound by the same argument. On $[0,rh]$ take
+\[
+  \big(\cos(u-rh/2)-\cos(rh/2)\big)
+       \prod_{j=1}^{r-1}\big(1-\cos(u-jh)\big).
+\]
+This nonzero function is nonnegative there. It has degree at most
+$r$ as a trigonometric polynomial and vanishes on the $r+1$ points
+$0,h,\ldots,rh$. Their average equals its constant coefficient,
+so it lies in the required solution space.
+
+\section{When each factor gives an allowed shift}\label{s:shift}
+For the basic exponential B-spline construction see
+Unser and Blu \cite[\S III.A, (10)--(11)]{unser}. Here is the
+sampling proof in the displacement convention of this problem.
+
+\begin{theorem}\label{t:count}
+If $Q$ is a nonzero constant and $P$ has only real roots, the
+minimum worst-case number of readings is $d+1$ on every interval.
+Equal spacing suffices. Even with nonreal roots the same conclusion
+holds on all sufficiently short intervals for a fixed $P$.
+\end{theorem}
+\begin{proof}
+Take $h=L/d$. Use the polynomial in shifts
+\[
+                  S_h(T_h)=\prod_r(T_h-e^{rh})^{m_r}.
+\]
+For each factor,
+\[
+ (T_h-e^{rh})g(t)=\int_0^h e^{r(h-v)}(D-r)g(t+v)\,\dif v .
+\]
+The identity follows by differentiation under the integrating
+factor, and holds distributionally by convolution. Hence
+$S_h(T_h)K(a-u)$ is $Q$ times the density at $u-a$ obtained by
+convolving the $d$ weights $1_{[0,h]}(v)e^{r(h-v)}$. It is continuous
+since $d\ge2$. For real roots this density is strictly positive
+inside $(0,L)$ and zero elsewhere, including the endpoints. For
+a conjugate pair $\alpha\pm i\omega$ its two weights convolve at
+$0<v<2h$ to
+\[
+       e^{\alpha(2h-v)}
+         \frac{\sin(\omega\min(v,2h-v))}{\omega}.
+\]
+This is positive for $h<\pi/|\omega|$. Grouping the pairs proves
+the upper bounds.
+
+For real roots, a nonzero member of $\EE$ has fewer than $d$
+distinct zeros. Divide out one real exponential, differentiate and
+use Rolle's theorem inductively. For complex roots the same holds
+on sufficiently short intervals. Otherwise translate arbitrarily
+short examples to start at zero, normalize the initial derivatives
+through order $d-1$, and pass to a limit. Repeated Rolle forces
+every one of the limiting initial derivatives to vanish.
+Consequently evaluation at any $k\le d$ distinct allowed locations
+has rank $k$ by enlarging the list to $d$ locations.
+
+Before the first reading fix a measure giving positive weight to
+each of $d$ exterior atoms realizing a basis in
+Lemma~\ref{l:exterior}. On its adaptive transcript of length at most
+$d$, a small positive interior atom can be canceled in every reading
+by small changes of these exterior weights, by the rank assertion.
+The weights stay positive. The strategy thus follows the same
+transcript through its decision, a contradiction.
+\end{proof}
+
+For $K_c$, $c=2,3$, the tail polynomial is $(z^2-1)(z^2-4)$.
+The first four jumps are $0,4-2c,0,16-2c$, giving
+\[
+                        Q(z)=8c-4+(4-2c)z^2 .
+\]
+At $c=2$ use Theorem~\ref{t:count}. At $c=3$ use
+$q(u)=e^{\sqrt{10}u}$ and Theorem~\ref{t:gap}. On the latter
+interval the four exterior modes are generated by two atoms to
+each side. Left atoms have coefficient pairs $(3e^u,-e^{2u})$
+for $e^{-t},e^{-2t}$, and right atoms give the reflected formula.
+A test based on cancellation of exterior modes alone misses
+this distinction.
+
+For the kernel $e^s$ below zero and its Taylor polynomial of
+degree $n\ge1$ above zero, $P(z)=z^{n+1}(z-1)$ and $Q=-1$.
+This gives the exact local cost $n+3$, including necessity
+against adaptive reading. The earlier finite certificate
+\cite{sample} uses the resulting empty cells to identify an
+unknown finite set of atoms against general positive competitors.
+
+\section{How the cost diverges at the first possible length}\label{s:cubic}
+Take $K(s)=s_++s_+^3/6$, $I=[0,L]$. Now $P(z)=z^4$ and
+$Q(z)=1+z^2$. Theorem~\ref{t:gap} and Corollary~\ref{c:length}
+give the exact feasibility threshold $\pi$. A decision rule can
+be nonlinear and adaptive. The next lemma lets us count its
+readings using a possibly weaker linear test.
+
+\begin{lemma}\label{l:weak}
+For any kernel of Theorem~\ref{t:gap}, if a deterministic test
+terminates correctly on every admissible input, there is a
+transcript whose queried locations support a nonzero combination
+$F$ of translates, zero outside $(a,b)$ and nonnegative inside.
+Strict positivity is not asserted.
+\end{lemma}
+\begin{proof}
+Use as null input a fixed positive combination of exterior atoms
+realizing a basis of $\EE$. Let $V$ be the image of $\EE$ at the
+locations on this transcript. Project the column of responses of
+each interior atom to the quotient by $V$. The convex hull of
+these projected columns cannot contain zero. Otherwise some
+interior probability measure of finite support has a column in $V$.
+A small multiple can be added and every reading compensated by
+reweighting the fixed atoms, still positively. Separate the convex
+hull weakly from zero in the linear span of the projected columns.
+Such separation is available even for a nonclosed convex hull by
+separating its relative interior, or its affine hull if that misses
+zero. The linear functional is nonzero on at least one column.
+Pulling back gives the required combination. Continuity includes
+the endpoints among the zeros.
+\end{proof}
+
+\begin{theorem}\label{t:cost}
+Formula \eqref{eq:cost} holds for the truncated cubic with linear term.
+The leading upper bound is realized by predetermined locations.
+\end{theorem}
+
+\subsection{Why a weak test needs many knots}\label{s:lower}
+Normalize the combination $F$ from Lemma~\ref{l:weak} by
+$\int_0^L F=1$. Put
+\begin{equation}\label{eq:spline}
+          g(u)=\sum_i c_i(t_i-u)_+^3/6,\qquad F=g''+g .
+\end{equation}
+This $C^2$ cubic spline vanishes off $[0,L]$. To the left it is
+a polynomial satisfying $g''+g=0$, hence zero. Conversely every
+such compactly supported $C^2$ piecewise cubic is represented this
+way by taking the jumps of $g'''$ as weights. The fourth derivatives
+agree, and the polynomial difference vanishes on a right half-line.
+
+Take $L=\pi+\delta$. Then
+\begin{equation}\label{eq:sin}
+ \int_0^L e^{iu}F(u)\,\dif u=0,\qquad
+ g(x)=\int_0^x\sin(x-u)F(u)\,\dif u .
+\end{equation}
+The first identity follows by integration by parts and the second
+from zero initial data. Along any sequence $\delta\downarrow0$ the
+probability measures $F\,\dif u$ converge weakly to
+$(\delta_0+\delta_\pi)/2$. Indeed any limit on $[0,\pi]$ must
+integrate sine and cosine to zero. Consequently $g$ tends to
+$\tfrac12\sin x$ uniformly on $[0,\pi]$, by the continuous integral
+kernel in \eqref{eq:sin} cut off at $u=x$ and equicontinuity.
+For $w(u)=\sin(u-\delta/2)+\sin(\delta/2)$ we have
+\[
+          w\ge0\ \text{on }I,\qquad
+          \int_0^L w(u)F(u)\,\dif u=\sin(\delta/2).
+\]
+
+Fix $0<\alpha<\pi/2$ and divide $[\alpha,\pi-\alpha]$ at the
+reading locations. In the interior of each resulting span $J$
+of length $h$, $-F''+F=g$, since $g$ is cubic there.
+The solution with constant right hand side $\min_J g$ and zero
+boundary data is a lower bound for $F$ by the minimum principle.
+With $x_J$ the midpoint this solution is
+\[
+     (\min_J g)\left(1-\frac{\cosh(u-x_J)}{\cosh(h/2)}\right).
+\]
+Thus
+\[
+        \int_J w F\ge(\min_J w)(\min_J g)
+                         \big(h-2\tanh(h/2)\big).
+\]
+For small $\delta$ both minima are bounded below uniformly on the
+trimmed interval. The longest span must tend to zero. The last
+factor is $(1+o(1))h^3/12$ uniformly. If $n$ readings suffice there
+are at most $n+1$ spans. By the power mean inequality,
+\[
+ (n+1)^2\sin(\delta/2)
+ \ \ge\ \frac{1-o(1)}{12}
+       \left(\sum_J h\,\big((\min_J w)(\min_J g)\big)^{1/3}\right)^3 .
+\]
+The sum tends to $2^{-1/3}\int_\alpha^{\pi-\alpha}\sin^{2/3}u\,\dif u$.
+Now send $\alpha$ to zero to obtain the lower bound in
+\eqref{eq:cost}.
+
+\subsection{Recovering the constant by a choice of locations}\label{s:upper}
+We first explain a finite construction on a symmetric mesh of
+$n$ intervals in $[0,\ell]$, $n\ge2$. Let $U$ be the space of
+continuous piecewise linear functions on the mesh with zero endpoint
+values. Define
+\[
+                  \lambda=\min_{0\ne v\in U}
+                      \frac{\int |v'|^2}{\int v^2}.
+\]
+Suppose $\lambda\le1$. Choose a minimizer $v$ positive inside and
+symmetric. Indeed replacing nodal values by their magnitudes cannot
+increase the numerator or decrease the denominator. An interior zero
+would force the neighboring values to vanish, testing
+$\int v'\phi'=\lambda\int v\phi$ against the corresponding hat
+function. Reflection preserves the equation, so add the reflection.
+
+Solve $-G''=\lambda v$ with zero endpoint data. The resulting
+$C^2$ cubic spline interpolates $v$ at the nodes. In fact
+$\int(G'-v')\phi'=0$ for $\phi\in U$, and replacing $G$ here by
+its piecewise linear interpolant leaves the integral unchanged.
+Hence that interpolant equals $v$. Concavity gives
+$G''+G=G-\lambda v\ge0$. The endpoint slopes are $s,-s$ with $s>0$
+and both endpoint second derivatives vanish.
+
+Put this spline on $[\eta,L-\eta]$ with $\ell=L-2\eta$, and raise it
+by the constant $s\eta/2$. Attach a cap on $[0,\eta]$, starting with
+zero value and slope and with second derivative a symmetric piecewise
+linear tent, zero at both ends and of integral $s$. At $\eta$ its slope
+is $s$ and its value $s\eta/2$. Reflect the cap at the other end
+and extend by zero. This gives a compactly supported $C^2$ cubic $g$
+with $g''+g$ strictly positive throughout $(0,L)$, including the
+joins. By \eqref{eq:spline}, at most $n+5$ readings suffice.
+
+It remains to choose the mesh. Put $\eta=\delta^2$, and fix any
+continuous strictly positive symmetric probability density $\rho$ on
+$[0,\pi]$. Use $n$ equal-mass intervals there, scaled to $[0,\ell]$.
+Write $p(x)=\sin(\pi x/\ell)$, $k=\pi/\ell$, and $e=v_h-p$ where
+$v_h$ is the linear interpolant of $p$. Integration by parts gives
+\begin{equation}\label{eq:rayleigh}
+      \lambda \le k^2+\frac{\int |e'|^2-k^2\int e^2}{\int v_h^2}.
+\end{equation}
+On a span of length $h$ centered at $x$ the integral of $|e'|^2$
+is $p''(x)^2 h^3/12+O(h^4)$ by Taylor expansion around the mean
+of $p'$ on the span. For fixed $\rho$ all lengths are $O(1/n)$.
+If $y=\pi x/\ell$, the equal-mass rule gives uniformly
+$nh=(\ell/\pi)(1/\rho(y)+o(1))$. Hence, as $\delta\downarrow0$
+and $n\to\infty$,
+\[
+ n^2\int |e'|^2\longrightarrow\frac{1}{12}
+       \int_0^\pi\frac{\sin^2 y}{\rho(y)^2}\,\dif y,\qquad
+             \int v_h^2\longrightarrow\pi/2.
+\]
+Since $k^2=1-2\delta/\pi+O(\delta^2)$, we may take
+$n=\lceil C/\sqrt\delta\rceil$ provided
+\[
+            C^2>\frac1{12}\int_0^\pi
+                          \frac{\sin^2 y}{\rho(y)^2}\,\dif y.
+\]
+Take $\rho$ proportional to $(\sin^2 y+\tau^2)^{1/3}$, with
+$\tau>0$ fixed first. As $\tau\downarrow0$ the last right hand side
+tends to $\tfrac1{12}(\int_0^\pi\sin^{2/3}y\,\dif y)^3$ by dominated
+convergence. This proves the matching upper bound.
+\hfill$\square$
+
+\section{A joint price for readings and precision}\label{s:noise}
+For the same cubic, arbitrary small positive masses cannot be
+distinguished from zero with a positive absolute error allowance.
+An interior atom can also approach the right endpoint invisibly.
+Fix $0<\alpha<\pi/2$ and set $L=\pi+\delta$.
+Assume one of the two promises
+\[
+       \mu((0,L))=0\qquad\text{or}\qquad \mu(A)\ge1,
+       \qquad A=[\alpha,L-\alpha].
+\]
+The alternative may include arbitrary extra mass anywhere.
+There is no upper bound on either law. Let $R_N$ be the supremal
+absolute error per value at which a deterministic strategy using at
+most $N$ readings always decides correctly. Set it to zero if even
+exact readings do not suffice. The errors may vary adversarially
+between readings. A mass floor $\beta$ in place of one multiplies
+$R_N$ by $\beta$.
+
+\begin{theorem}\label{t:noise}
+Put $C_*^2=(\int_0^\pi\sin^{2/3}x\,\dif x)^3/12$.
+For any finite integer budgets $N=N(\delta)$ with
+$N\sqrt\delta\to c\in(0,\infty]$,
+\begin{equation}\label{eq:joint}
+        \lim_{\delta\downarrow0}\frac{R_N}{\delta^3}
+         =\frac{(1-C_*^2/c^2)_+^3}{768\cos\alpha}.
+\end{equation}
+The leading bound is attained using fixed lists. Even arbitrarily
+large finite budgets cannot improve on the limit at $c=\infty$.
+\end{theorem}
+
+The next proof keeps track of a factor of two. To defeat an adaptive
+strategy we will use a \emph{single} function of the reading location
+as the error on the null transcript, before knowing which locations
+the strategy will choose.
+
+
+\subsection{An error function common to every list}\label{s:dual}
+Here the $c_i$ are the weights of a combination $F$ as in
+Lemma~\ref{l:weak}, normalized by $\sum|c_i|=1$ instead of area.
+Write $M=\int F$, $m=\min_A F$, $H=2\cos\alpha$ and
+$w(x)=\sin(x-\delta/2)+\sin(\delta/2)$ as before.
+Use at most $N$ locations, with repetitions allowed.
+All such combinations satisfy
+\begin{equation}\label{eq:area}
+        M=O(\delta^2),\qquad \int|g''|=O(M).
+\end{equation}
+Indeed with $d(x)=\min(x,L-x)$, $w\ge c_0d(x)$ for a fixed
+$c_0>0$ and small $\delta$. Since $\int w F=M\sin(\delta/2)$,
+at least half the area lies within $O(\delta)$ of the two ends.
+There $F(x)=O(d(x))$ by the bounded Lipschitz constant of the
+kernel on $[-L,L]$ and the zero endpoint values. This gives the
+first estimate. The second follows from \eqref{eq:sin} and $g''=F-g$.
+
+Fix $s>(1-C_*^2/c^2)_+$ and write $\ell=s\delta$. Define
+\begin{equation}\label{eq:equi}
+ \Psi(x)=\ell^3 B(d(x)/\ell),\quad
+ B(z)=
+ \begin{cases}
+ 1/192-3z/32+z^2/4-z^3/6,&0\le z\le 3/4,\\
+ 1/192,&z\ge3/4 .
+ \end{cases}
+\end{equation}
+This is $C^1$ and $\|\Psi\|_\infty=\ell^3/192$. The successive
+extrema are at $0,1/4,3/4$ in the scaled variable.
+We claim that uniformly over all such lists,
+\begin{equation}\label{eq:bounddual}
+                 Hm\le \sum_i c_i\Psi(t_i)+o(\delta^3).
+\end{equation}
+
+Here are the details. Along any sequence with $M>0$ apply
+\eqref{eq:sin} to $F/M$ as in Section~\ref{s:lower}.
+Thus $g/M\to\tfrac12\sin x$ uniformly on $[0,\pi]$ and
+$m=O(M\delta)$ by the weighted integral. Take a fixed
+$0<\gamma<\alpha$, put $J_0=[\gamma,L-\gamma]$, and split
+at the two ends of $A$ as well as the reading locations. On spans
+inside $A$ apply the same minimum principle to $F-m$ with right
+hand side $g-m$, and elsewhere to $F$ with right hand side $g$.
+The longest span tends to zero by the same positive lower bound on
+$g/M$. The power mean estimate with at most $N+3$ spans gives
+\begin{equation}\label{eq:inside}
+ \int_{J_0}w F\ \ge\
+ m\int_A w+\frac{M}{24(N+3)^2}
+             \left(\left(\int_\gamma^{\pi-\gamma}
+                           \sin^{2/3}x\,\dif x\right)^3-o(1)\right).
+\end{equation}
+Choose $\gamma$ small enough that subtracting this last cost from
+$M\sin(\delta/2)$ leaves at most $M\ell/2$ for small $\delta$.
+This uses the strict choice of $s$. If the estimates contradict
+$M>0$ there is no such combination to check. Since
+$\int_A w=H+O(\delta)$ and $\int_{J_0} F=O(M\delta)$ we obtain
+\[
+ Hm\le \int_{I\setminus J_0}(\ell/2-w)F +o(\delta^3).
+\]
+Outside $d\le3\ell/4$ the displayed integrand is nonpositive.
+Inside that layer $w=d+O(\delta^3)$ and $\Psi''=\ell/2-d$.
+Elsewhere $\Psi''=0$. Integration by parts twice now gives
+\[
+ Hm\le \int_I \Psi'' F+o(\delta^3)
+     =\sum_i c_i\Psi(t_i)+\int_I\Psi g''+o(\delta^3).
+\]
+Here $F''=\sum c_i\delta_{t_i}+g''$ on the line, including the
+endpoint masses. Extend $\Psi$ smoothly past the endpoints for
+the pairing. The last integral is negligible by \eqref{eq:area}.
+This proves \eqref{eq:bounddual}, since the argument applied to
+every sequence. A zero combination $F$ has $g=0$ and gives the
+same inequality.
+
+\subsection{From the common error to an adaptive impossibility}\label{s:adaptive}
+Set $e(x)=\Psi(x)/(2H)$ and take an error allowance
+$\eta=\|e\|_\infty+\epsilon\delta^3$ with any fixed $\epsilon>0$.
+For every ordered $N$-tuple of locations in $I$, there is a positive
+interior measure of finite support with at least unit mass in $A$,
+plus a \emph{signed} weight vector on four fixed exterior basis atoms,
+whose combined response differs from $e$ by strictly less than $\eta$
+at every location.
+
+Otherwise separate the convex set of such response vectors from
+the open box about the vector of $e$-values of radius $\eta$.
+Normalize the separating weights by $\sum|c_i|=1$ and orient them
+so the response vectors lie above the box. They must annihilate the
+exterior basis and have $F\ge0$ on $(0,L)$ since arbitrary extra
+positive mass is allowed. Thus $F$ vanishes outside by
+Lemma~\ref{l:exterior}, and the infimum over response vectors is
+$m$. Separation would give
+\[
+        m\ge \sum c_i e(t_i)+\eta .
+\]
+But \eqref{eq:bounddual} gives $m\le 2\sum c_i e(t_i)+o(\delta^3)$,
+which is impossible for small $\delta$.
+
+For fixed $\delta,N$ each such witness works on an open neighborhood
+of its tuple by strictness and continuity. Compactness of $I^N$
+therefore gives finitely many witnesses covering every possible
+tuple. Choose one positive baseline on the four exterior atoms
+large enough to absorb all their negative weights. Answer the
+strategy using this baseline plus the fixed noise $e(t)$. Pad the
+realized transcript to $N$ entries if necessary. The corresponding
+witness added to the baseline is an admissible alternative giving
+the same transcript within the error allowance. This proves the upper
+bound in \eqref{eq:joint} on sending $\epsilon$ down to zero and $s$
+down to its limiting value. The absence of a mass cap was used
+when choosing the baseline.
+
+\subsection{An explicit family of noisy tests}\label{s:construct}
+Suppose $C_*<c<\infty$. The case $c=\infty$ follows by using a
+smaller budget with arbitrarily large fixed limiting $c$.
+Let $\rho$ be as in Section~\ref{s:upper}, chosen so that
+\[
+             D_\rho=\frac1{12c^2}\int_0^\pi
+                   \frac{\sin^2x}{\rho(x)^2}\,\dif x<1,
+      \qquad s=1-D_\rho,\qquad \ell=s\delta .
+\]
+Take the largest even $n$ with $n+5\le N$. On
+$[3\ell/4,L-3\ell/4]$ use $n$ equal-mass spans scaled from $\rho$
+on $[0,\pi]$. Add $0,\ell/4$ and their reflections.
+Write $I_h$ for piecewise linear interpolation at these knots.
+
+Prescribe the nodal values $f_i$ of $F=g''+g$ as follows. The two
+knots at distance $\ell/4$ from an endpoint have height $\ell/24$.
+To this pair of tents add the nodal values of $y\delta^3\psi$,
+where $\psi$ is nonnegative, smooth, symmetric about $L/2$, and
+one on $A$. Take it supported on a slightly larger interval strictly
+inside $I$ with a fixed small transition width. Use a fixed shape
+translated with the center, equal to one on a neighborhood of the
+limiting core. Then
+$H_\psi=\lim\int_0^L\sin(x-\delta/2)\psi(x)\,\dif x$
+can be made arbitrarily close to $H$.
+
+On $[0,L/2]$ construct a cubic spline from zero initial data by
+\[
+                  g''=I_h f-I_h g .
+\]
+There is a unique forward solution. If $z_i=f_i-g_i$ and $h$
+is the next length, integrate the linear second derivative to get
+\[
+   (1+h^2/6)g_{i+1}=g_i+h g'_i+h^2(2z_i+f_{i+1})/6,
+   \qquad g'_{i+1}=g'_i+h(z_i+z_{i+1})/2 .
+\]
+We choose $y$ to make $g'(L/2)=0$, then reflect about the center.
+
+\paragraph{Cost of interpolation.}
+The left tent has area $m_0=\ell^2/64$ and centroid $\ell/3$.
+Uniformly for bounded $y$, $|g|+|g'|=O(\delta^2)$ on the half
+interval. Indeed the update of $(g,g')$ has norm at most $1+Ch$
+plus an additive contribution at most $Ch(|f_i|+|f_{i+1}|)$,
+which sums to $O(\delta^2)$. With $E=g-I_h g$, the effective
+right hand side in $g''+g$ is $I_h f+E$. On the cap of length
+$3\ell/4$, $|g''|=O(\delta)$, so $E=O(\delta^3)$.
+Off the cap $|g''|=O(\delta^2)$ and $h=O(\sqrt\delta)$, again
+giving $E=O(\delta^3)$. Variation of constants as in
+\eqref{eq:sin} therefore gives, uniformly from the end of the cap
+to the center,
+\[
+            g/m_0=\sin x+o(1),\qquad
+            g'/m_0=\cos x+o(1),\qquad
+            g''/m_0=-\sin x+o(1).
+\]
+For the last equality use the defining interpolation. On each
+central span with midpoint $x_J$, integrating the error of linear
+interpolation of $g$ against $\sin(x-\delta/2)$ gives
+\[
+   \int_J \sin(x-\delta/2) E(x)\,\dif x
+      =\frac{m_0 h^3}{12}\big(\sin^2 x_J+o(1)\big).
+\]
+This follows by replacing $g''$ by its constant approximation
+$-m_0\sin x_J$ on that span, with uniform error $o(m_0)$.
+Summing as for \eqref{eq:rayleigh}, twice the half-interval
+contribution is $m_0\delta D_\rho+o(\delta^3)$.
+
+Now $g'(L/2)$ is the integral of the effective right hand side
+against $\cos(L/2-x)=\sin(x-\delta/2)$ on the half interval.
+The cap interpolation error contributes $o(\delta^3)$. Hence
+\begin{align*}
+  2g'(L/2)
+    &=2m_0(\ell/3-\delta/2)+m_0\delta D_\rho
+             +y\delta^3 H_\psi+o(\delta^3)\\
+    &=\delta^3\big(-s^3/192+yH_\psi+o(1)\big).
+\end{align*}
+By linearity in the prescribed nodal data there is a choice
+$y\to s^3/(192H_\psi)>0$ giving exact zero center slope.
+
+\paragraph{Sign and total weight.}
+The resulting $g$ is nonnegative. On the first span $g''$ rises
+linearly from zero to $\ell/24-O(\delta^2)>0$. On the second
+it is linear with final value $O(\delta^2)$, so the slope stays
+positive since its initial value is of order $\delta^2$ and the
+possible loss is $O(\delta^3)$. Up to a fixed small positive distance
+from the endpoint use the approximation for $g'$ past the cap,
+then the one for $g$ itself. Reflect and extend by zero. This gives
+a compactly supported $C^2$ spline.
+
+On any span, with relative position $0\le r\le1$, we have
+$g''\le I_h f$. Comparing with a parabola of constant curvature
+$\max(f_i,f_{i+1})$ gives
+\[
+ I_h g-g\le\tfrac12 h^2 r(1-r)\max(f_i,f_{i+1})
+                        \le\tfrac12 h^2 I_h f.
+\]
+Thus $F=I_h f+E\ge0$ everywhere and $F\ge (1-o(1))y\delta^3$
+on $A$. The weights are the jumps of $g'''$, that is, the atoms
+of $(I_h f)''-(I_h g)''$ with zero extension. The two tents in
+$I_h f$ have combined total variation of second derivative one.
+Indeed each has slopes $1/6$ and $-1/12$, with zero slopes outside.
+The smooth addition contributes $O(\delta^3)$ and $I_h g$
+contributes $O(\delta^2)$. For these bounds, a slope jump of an
+interpolant is the integral of the original second derivative
+against the corresponding hat function, also at the endpoints
+under zero extension. Sum the absolute values and use
+$\int |g''|=O(\delta^2)$.
+
+The total absolute weight is therefore $1+O(\delta^2)$. A threshold
+at half the guaranteed alternative signal allows every absolute error
+below half that signal divided by the total absolute weight.
+Send $H_\psi$ to $H$ and take $\rho$ successively closer to the
+density proportional to $\sin^{2/3}$ as in Section~\ref{s:upper}.
+This proves \eqref{eq:joint}.
+\hfill$\square$
+
+\paragraph{Scope of the price.}
+The test is exact in its locations and weights. With unbounded
+exterior masses, rounding a weight can reintroduce an arbitrarily
+large exterior response. The tolerance applies to errors in values.
+A bound on exterior moments would be needed to charge imprecise
+cancellation by the same reasoning.
+
+\subsection{Planning a measurement}
+Suppose the requested tolerance is a fixed fraction $0<\theta<1$ of
+$\delta^3/(768\cos\alpha)$. If $N_\theta$ is the smallest sufficient
+budget then
+\[
+       N_\theta\sqrt\delta\longrightarrow
+       \frac{C_*}{\sqrt{1-\theta^{1/3}}}.
+\]
+Indeed, budgets just above and just below this constant on the scaled
+axis give strict inequalities by Theorem~\ref{t:noise}. Even half
+of the limiting tolerance requires about $2.20$ times the leading
+cost of deciding the exact problem. A test designed just to minimize
+the number of readings can be unusable at the requested precision.
+
+For a numerical illustration take $\alpha=\pi/4$ and
+$\delta=(c/(N-5))^2$. The companion program \texttt{noise.py}
+uses the limiting density for the central nodes and a nodal plateau
+starting at the last node at or before $\alpha$, reflected about
+$L/2$. It checks the cubic extrema on every span. Here are the
+resulting allowances divided by $\delta^3$ and multiplied by $10^6$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ $c$ & $N=37$ & $133$ & $2053$ & limit in \eqref{eq:joint}\\
+\midrule
+ $1.25$ & $100.56$ & $114.14$ & $117.72$ & $117.99$\\
+ $1.75$ & $552.18$ & $602.80$ & $614.47$ & $615.40$\\
+ $3$    & $1206.98$ & $1301.87$ & $1322.29$ & $1323.96$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These floating point checks illustrate the scale. They neither certify
+the printed weights nor replace the limiting argument with smooth
+profiles and strictly positive mesh densities.
+
+\begin{thebibliography}{9}
+\bibitem{unser}
+M.~Unser and T.~Blu,
+\href{https://bigwww.epfl.ch/publications/unser0503.pdf\#page=4}
+{Cardinal exponential splines, Part I: Theory and filtering algorithms},
+IEEE Trans. Signal Process. \textbf{53} (2005), 1425--1438.
+\bibitem{sample}
+\href{https://github.com/Jason1649/Math/blob/54dc55ec0/ops/repo-map-2026-12/reusable-mathematics/continuations/intervention/proof.md\#an-empty-interval-in-one-test}
+{A finite difference that detects hidden mass}, especially the
+shifted difference and the extraction of grouped moments.
+\end{thebibliography}
+\end{document}
