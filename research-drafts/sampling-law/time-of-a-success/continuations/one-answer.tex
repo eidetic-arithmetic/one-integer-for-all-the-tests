@@ -1,0 +1,876 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\definecolor{sea}{HTML}{075F69}
+\definecolor{ink}{HTML}{1B345C}
+\definecolor{rust}{HTML}{A9421B}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dd}{\,d}
+\newcommand{\ep}{\varepsilon}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\DeclareMathOperator{\Poi}{Pois}
+\newcommand{\suc}{\mathsf{S}}
+\newcommand{\timed}{\suc_{\rm time}}
+\newcommand{\mem}{\suc_{\rm memory}}
+\newcommand{\sched}{\suc_{\rm schedule}}
+\newcommand{\pub}{\suc_{\rm public}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\obs}{\mathcal I}
+\newcommand{\Pp}{\mathsf{P}}
+\newcommand{\ind}{\boldsymbol 1}
+\title{When almost every guess is wrong\\[4pt]
+\large The sharp price of one answer about a success time}
+\author{Jason Gray mathematics programme}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A growing record consists of unknown counts in populations on
+successively rarer dates. Each independent trial reports failure
+or one label about the date of a success. A public binary question
+can match the best error with all success dates disclosed, to
+vanishing relative error at every confidence. Can it also match
+the probability of a completely correct record? On the arithmetic
+clock the sharp worst ratio is one half. On a larger class of
+clocks it is $1/(3\sqrt3)$. Single schedules attain the guarantees
+without knowing the horizon or deadline. The converse allows both
+in advance, arbitrary stochastic labels and feedback. A labeler
+with private memory and a known horizon and deadline can attain
+ratio one with one bit. The proof includes a product formula for
+vanishing successes, an inequality for Poisson decisions and a
+likelihood bound uniform over adaptive policies.
+\end{abstract}
+
+\section{Two relative errors}\label{answers}
+
+A full observation has probability $.002$ of getting everything
+right. A second instrument has probability $.001$. Their error
+probabilities differ by only about one part in a thousand in
+relative terms. Their chances of getting the answer right
+differ by a factor of two. We give an experiment in which
+this distinction persists at the optimum.
+
+Fix an infinite sequence of positive known weights satisfying
+\begin{equation}\label{clock}
+ w_1\le1/8,\qquad w_{i+1}\le\min(w_i/8,w_i^{3/2}).
+\end{equation}
+As in the population encoding of HC80 and its sampling version
+\cite{time}, put
+\begin{equation}\label{record}
+ L_i=\left\lfloor\frac{w_i}{w_{i+1}+4w_{i+2}}\right\rfloor,\quad
+ d_i=w_i/L_i,\quad S_i=L_i^2/w_i,\quad
+             m_i\in\{0,1,\ldots,L_i\}.
+\end{equation}
+There are $N$ independent trials. In each, success at date
+$i\le n$ has probability $m_i d_i$. All remaining mass gives
+failure. We want the whole vector $(m_1,\ldots,m_n)$.
+The decoder knows $n,N$ and can randomize. Success in the
+following scores means a \emph{correct vector}. A success of
+an individual trial is only an observation.
+
+\begin{itemize}
+\item With all success dates disclosed, write $\timed$ for
+the largest worst probability of a correct vector. No experiment
+here sees the date of a failure.
+\item With $K$ success labels a public policy chooses a stochastic
+matrix before each trial, based on public randomness and previous
+replies. On success at $i$ a fresh sample from row $i$ is returned.
+There is no private state from earlier dates. The negative answer
+to a binary question still signals a success. Write $\pub(K)$ for
+the optimum, even allowing the policy to know $n,N$.
+\item A fixed schedule specifies all the matrices in advance.
+We give one infinite schedule per clock and $K$, used by taking
+prefixes, with score $\sched(K)$ using its best decoder.
+\item In a separate experiment a binary labeler can remember
+previous success dates privately. It can send one bit on each
+success, and nothing on failure. It knows $n,N$. Denote the
+optimum by $\mem$.
+\end{itemize}
+
+The earlier result \cite[Theorem 1.1]{last} gives
+$(1-\pub(2))/(1-\timed)\to1$ uniformly over $N$ as $n\to\infty$,
+even with a particular public policy independent of $n,N$.
+Here we take $n,N\to\infty$ jointly, without any relation.
+Our limits are for each fixed clock, and $K\ge2$ is fixed.
+
+\begin{theorem}[Sharp success guarantees]\label{main}
+Set $D=3$ under \eqref{clock}. One may take $D=2$ if
+\begin{equation}\label{twowindow}
+                 i^4(i+2)^3 S_i w_{i+2}\longrightarrow0.
+\end{equation}
+This holds in particular on the arithmetic clock of HC79--80
+on the tail specified in \cite[Section 5]{time}. There is a
+fixed schedule with
+\begin{equation}\label{share}
+ \liminf_{n,N\to\infty}\frac{\pub(K)}{\timed}
+  \ \ge\ \liminf_{n,N\to\infty}\frac{\sched(K)}{\timed}
+  \ \ge\ \left(\min\{1,(K-1)/D\}\right)^{D/2}.
+\end{equation}
+For $D=2$ both lower limits equal the displayed constant on
+every clock satisfying \eqref{twowindow}. For $D=3$ equality
+holds on some fixed clocks satisfying \eqref{clock}.
+On every clock in \eqref{clock},
+\begin{equation}\label{private}
+                              \mem/\timed\longrightarrow1 .
+\end{equation}
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Sharp worst fraction of full success &2 labels&3 labels&4 labels\\
+\midrule
+Arithmetic clock&$1/2$&1&1\\
+Class \eqref{clock}&$1/(3\sqrt3)$&$(2/3)^{3/2}$&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The table concerns public policies. The worst fraction is a
+lower limit over pairs of horizon and deadline. It need not
+describe a specified pair. In particular when $\timed$ stays
+bounded away from zero the earlier error theorem already gives
+ratio one for the optimum. We are comparing two different
+objectives. The fixed schedule here is designed for success.
+
+\begin{theorem}[Full success]\label{product}
+Let $V(u,L)$ be the largest worst probability of identifying
+$i\in\{0,\dots,L\}$ from one count of law $\Poi(ui/L)$.
+Then
+\begin{equation}\label{full}
+                     \timed\sim\prod_{i=1}^n V(Nw_i,L_i).
+\end{equation}
+The formula includes arbitrarily small right sides.
+\end{theorem}
+
+We begin with a property of the scalar factors. It is needed
+even for the guarantee at a deadline when the rarest relevant
+date has only a bounded expected number of observations.
+
+\section{What fraction of success survives taking fewer trials?}\label{scalar}
+
+Write $G(s)=2\Phi(s/2)-1$, where $\Phi$ is the standard normal
+distribution function. The scalar facts that we use, for
+$L\to\infty$, are
+\begin{align}
+    (L+1)V(u,L)&=A(u)+o(1) &&(u\text{ bounded}),\label{small}\\
+             V(u,L)&\sim G(\sqrt u/L) &&(u\to\infty).
+                                                    \label{large}
+\end{align}
+Here $A(0)=1$ and $A(u)$ is increasing weakly and continuous.
+For $u>0$ set $f_j(x)=e^{-x}x^j/j!$ and take cuts
+\begin{equation}\label{cuts}
+ 0=x_0<x_1<\cdots<x_{J+1}=u,\qquad
+       \int_{x_j}^{x_{j+1}}\frac{dx}{f_j(x)}=B\quad(0\le j\le J).
+\end{equation}
+Then $A(u)=\lim_{J\to\infty} A_J(u)$ with $A_J(u)=u/B$.
+The finite cuts exist uniquely by increasing the common budget
+from zero to infinity. Each endpoint is strictly increasing in
+the budget and smooth for positive budget.
+
+These formulas are the Poisson versions of
+\cite[Sections 3 and 4]{grid}. In \eqref{small} the proof there
+applies verbatim with the Poisson law in place of the converging
+binomial law. It allocates each of the first $J+1$ count values
+over its cut interval with density proportional to $1/f_j$.
+The upper bound uses a prior built by joining multiples of
+$1/f_j$ continuously at each cut and bounding the remaining
+terms by the exponential series. Monotonicity in $u$ follows
+from thinning. For $u\to0$ we will also use
+\begin{equation}\label{tiny}
+        1\le(L+1)V(u,L)\le e^u
+\end{equation}
+by uniform guessing and the uniform prior respectively.
+
+For clarity, to get \eqref{large} add independent uniform noise
+on $[-1/2,1/2]$ to the count and round to the nearest allowed
+mean. At a diverging true mean $\mu$ the normal limit gives the
+bound if the spacing $\Delta=u/L$ in units of $\sqrt\mu$ stays
+away from zero. When that ratio goes to zero, each atom in the
+centered interval is asymptotic to $(2\pi\mu)^{-1/2}$ by
+Stirling, and the total lengths after splitting atoms sum to
+$\Delta$. At bounded means success is at least a constant times
+$\min(1,\Delta)$ by the nearest atom and tends to one if
+$\Delta\to\infty$. These arguments give the lower bound since
+$\mu\le u$ and $\Delta/(\sqrt u/L)=\sqrt u$. For the upper
+bound when $\sqrt u/L$ is bounded, give equal prior to the
+last $h$ levels with $h/L\to0$, $h\to\infty$ and
+$h\sqrt u/L\to\infty$. The average optimal success is
+$(1+\sum\TV)/h$ with the sum over consecutive laws by
+unimodality in the mean at each count. Use the normal limit
+for the largest difference of the two distribution functions at
+positive limiting spacing. For spacing tending to zero use that
+the derivative of the Poisson distribution function at integer
+$k$ with respect to the mean is $-f_k$ and the largest atom
+near the top is asymptotic to $(2\pi u)^{-1/2}$.
+
+\begin{lemma}[Square-root inequality]\label{root}
+$A(u)/\sqrt u$ is nonincreasing on $(0,\infty)$. Consequently,
+if $L\to\infty$, $u>0$ varies arbitrarily and $0<\alpha\le1$
+is fixed, then
+\begin{equation}\label{rootlaw}
+                     V(\alpha u,L)\ge
+                   (\sqrt\alpha-o(1))V(u,L).
+\end{equation}
+The bound holds also for fractions tending to $\alpha$.
+\end{lemma}
+\begin{proof}
+It suffices to prove the assertion for each finite $J$ in
+\eqref{cuts}. Put probability weights $\pi_j$ proportional
+to numbers with successive ratios
+$\pi_{j+1}/\pi_j=x_{j+1}/(j+1)$. Take a random index $Y$
+with these weights. Given $Y=j$ write $l=x_j$, $r=x_{j+1}$
+and let $X$ have density $1/(B f_j(x))$ on $[l,r]$.
+The unconditional density $g$ is continuous at the inner cuts.
+Differentiating \eqref{cuts} in $u$, multiplying by $\pi_j$
+and summing cancels every internal endpoint. This gives
+$B'(u)=B g(u)$, with $g(u)$ the left limit. Integrating the
+derivative of $xg(x)$ on the same intervals gives
+\begin{equation}\label{el}
+   \frac{u A_J'(u)}{A_J(u)}
+           =1-u g(u)=\E(Y-X).
+\end{equation}
+
+Put $q=\pi_J$ and $E=\E[(Y-l)^2/l]$, with the term at zero
+defined as zero. The recurrence for the weights gives
+\[
+ \E r=\E Y+uq,\qquad
+ \E(Y^2/l)=\E Y+1-(J+1)q,\qquad
+ \E(r-l)=1-E+(u-J-1)q .
+\]
+The term $Y^2/l$ also vanishes at zero by convention.
+To allow for nonuniform density inside a cut, integrate
+the derivative of $(x-l)(r-x)g(x)$ on each interval. We obtain
+\begin{equation}\label{room}
+ 2\E(Y-X)=1-E-(u+J+1)q
+           +\E\big[(X-l)(r-X)(Y/X-1)\big].
+\end{equation}
+We show that the last term is at most $E$. Its positive
+part can occur only for $l<X<j$ with $j\ge1$. Whenever
+$l=x_j<j$, we have $r-l\le e$. Indeed, if
+$B>e/f_j(j)$, then for every $i<j$
+\[
+     \int_i^{i+1} \frac{dx}{f_i(x)}
+          \le e/f_i(i)\le e/f_j(j)<B
+\]
+since the peak Poisson masses decrease. Induction from zero
+would give $x_j\ge j$. Thus $B\le e/f_j(j)$ and the length
+is at most $B f_j(j)\le e$. On the positive part,
+\[
+      (X-l)(r-X)(j/X-1)
+           \le \frac{e}{4}\frac{(j-l)^2}{l}.
+\]
+Here we used $(X-l)(j-X)\le(j-l)^2/4$. This proves the claim.
+Equations \eqref{el} and \eqref{room} give the upper elasticity
+$1/2$. Pass to the limit in $J$. For \eqref{rootlaw} use
+\eqref{small}, \eqref{large} and the concavity of $G$, taking
+subsequences if necessary.
+\end{proof}
+
+\section{Splitting the record without losing a small probability}\label{split}
+
+The following comparison is useful when an additive probability
+error would exceed the answer. Take $M$ categorical trials whose
+distinguished outcomes have probabilities $p_i$, with all other
+outcomes grouped together. For counts $y_i$ the ratio of their
+joint law to independent Poisson probabilities with means $Mp_i$
+is exactly
+\begin{equation}\label{conditioning}
+       \frac{\pr\{\Poi(M(1-p))=M-\sum_i y_i\}}
+            {\pr\{\Poi(M)=M\}},\qquad p=\sum_i p_i .
+\end{equation}
+This follows by conditioning independent counts on their sum.
+An impossible total has numerator zero. For $M\to\infty$ and
+$p=o(1)$ the ratio is at most $1+o(1)$ uniformly in all the
+counts by Stirling at a mode. It is $1+o(1)$ in both directions
+if $\sum_i y_i-Mp=o(\sqrt M)$.
+
+\begin{lemma}[Overlapping samples]\label{groups}
+Take a bounded number of dates with probabilities
+$p_i=w_i m_i/L_i$, $w_i\to0$, $L_i\to\infty$. At each of
+$N\to\infty$ trials a prescribed subset of these dates is
+reported individually on success, with other outcomes ignored.
+If each date is included on $M_i\ge cN$ trials for fixed $c>0$,
+there is a decoder attaining worst success at least
+\begin{equation}\label{overlap}
+                    (1-o(1))\prod_i V(M_iw_i,L_i).
+\end{equation}
+One total per date on the retained groups below suffices.
+\end{lemma}
+\begin{proof}
+Group trials by the subset they report, discarding groups
+smaller than $\sqrt N$. This loses $o(N)$ trials, which does
+not change any factor by more than a relative $o(1)$ by
+Lemma~\ref{root} and thinning. Use $M_i$ for the retained
+counts hereafter. The totals in the statement can be taken
+over these retained trials.
+
+First take independent Poisson counts in each group. The
+totals $Y_i$ are independent with means $\mu_i=M_i p_i$.
+For any fixed $\epsilon>0$ the scalar decoders can guarantee
+at least $(1-\epsilon-o(1))V(M_iw_i,L_i)$ on the event
+\begin{equation}\label{typical}
+                  |Y_i-\mu_i|\le H(1+\sqrt{\mu_i})
+\end{equation}
+for a sufficiently large fixed $H$. More precisely the event
+and a correct answer hold together with this probability.
+Pass to a subsequence where every $M_i w_i$ has a finite or
+infinite limit. For bounded limits take finitely many cuts as
+in \eqref{small}, or use guessing when the limit is zero.
+For diverging limits use the rounded count with uniform noise
+as in \eqref{large}. At diverging true means a shrinking
+standardized interval is entirely inside \eqref{typical},
+and at positive limiting standardized width the normal
+interval can be truncated at $H$. At bounded true means the
+nearest atom suffices for bounded spacing, since the target
+then shrinks relative to $\min(1,M_i w_i/L_i)$. With unbounded
+spacing Chebyshev gives the truncated guarantee. These
+subsequence arguments can equivalently be applied to a sequence
+of worst levels for each decoder.
+
+Conditional on totals in \eqref{typical}, the split of $Y_i$
+among its groups is multinomial with probabilities equal to
+their relative sizes. For a group of $M$ trials including $i$,
+the difference between its conditional mean and $Mp_i$ is at
+most $H(M/M_i)(1+\sqrt{\mu_i})=o(\sqrt M)$. Its conditional
+variance is bounded by $Y_i M/M_i=o(M)$. Thus with conditional
+probability $1-o(1)$ every group has its aggregate count within
+$o(\sqrt M)$ of its unconditioned mean. There are only boundedly
+many groups. On that event all the ratios \eqref{conditioning}
+are $1+o(1)$. This comparison holds after conditioning on the
+independent decoder randomness as well as the totals.
+Multiply the scalar guarantees and let $\epsilon$ decrease.
+The same conclusion follows on every subsequence.
+\end{proof}
+
+\paragraph{Which dates can matter together?}
+The floor in \eqref{record} gives
+\begin{equation}\label{growth}
+ w_{i+1}\le d_i\le2w_{i+1},\quad d_i\sim w_{i+1},\quad
+ L_i\to\infty,\quad S_i/S_{i+1}\le4w_i\le1/2 .
+\end{equation}
+For the scale ratio use $w_{i+2}\le w_{i+1}^{3/2}$.
+Define windows of trial numbers
+\begin{equation}\label{window}
+          I_i=\{t\ge1:i^{-3}/w_i\le t\le i^4 S_i\}.
+\end{equation}
+The starts and ends are nondecreasing. For large $t$ at most
+$D$ windows contain $t$, where $D$ is as in Theorem~\ref{main}.
+Indeed $S_i w_{i+3}\le w_i w_{i+1}^{1/4}$, so $I_i$
+ends before $I_{i+3}$ starts for large $i$. For $D=2$ use
+\eqref{twowindow}. In particular $w_{i+2}\le w_{i+1}^2$
+eventually suffices since then $S_i w_{i+2}\le w_i$.
+
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=.53cm,thick]
+ \draw[->,ink!65] (0,-.2)--(12,-.2);
+ \foreach \a/\b/\y/\i in {0/3.3/3/1,1.7/5.2/2/2,3.9/8/1/3,6.4/10.9/3/4,9/11.9/2/5}{
+    \draw[sea,line width=2.4pt] (\a,\y)--(\b,\y);
+    \node[above,sea] at ({(\a+\b)/2},\y) {\small $I_{\i}$};}
+ \draw[dashed,rust] (7.1,-.2)--(7.1,4.2);
+ \node[below,rust] at (7.1,-.2) {\small deadline};
+ \node[below,ink] at (11.2,-.2) {\small trials};
+\end{tikzpicture}
+
+\small Schematic two-window case. A trial at the marked position
+can be used for either date 3 or date 4 with a binary question.
+\end{center}
+
+\paragraph{A single public schedule.}
+At each nonsquare $t$ form the ordered list of indices with
+$t\in I_i$. If it has $k>0$ elements, select $\min(K-1,k)$
+consecutive positions cyclically, starting at position
+$t\bmod k$, numbered from zero. Give each selected date its
+own positive label. All other successes get zero. At $t=l^2$
+select just $1+\nu_2(l)$, where $\nu_2$ is the exponent of
+two. Hence every fixed date is observed infinitely often.
+The schedule does not know $n$ or $N$.
+
+For a given deadline let $j$ be the first index with
+$N\le j^2 S_j$. Thus $j\to\infty$ and $N/j\to\infty$.
+Split the dates through $n$ into
+\begin{align*}
+  &i<j &&\text{earlier dates},\\
+  &i\ge j,\quad Nw_i\ge1/i &&\text{central dates},\\
+  &i\ge j,\quad Nw_i<1/i &&\text{remaining dates}.
+\end{align*}
+Each range is consecutive, possibly empty. We have
+\begin{equation}\label{extremes}
+  \sum_{i<j}\frac{S_i}{N}=o(1),\qquad
+  \sum_{i\text{ remaining}} Nw_i=o(1).
+\end{equation}
+The first sum is at most $2S_{j-1}/N<2/(j-1)^2$ and
+the second is at most $8/(7j)$. Each central date's window
+contains every trial after $\lfloor N/j\rfloor$ through $N$,
+since $N w_i/j\ge1/i^2$ and $N\le i^2 S_i$.
+Thus there are at most $D$ central dates.
+
+Use the first $\lfloor N/j\rfloor$ trials for the earlier dates.
+Their probability of any error by rounding each observed rate
+in units of $d_i$ is $o(1)$. To see this, for all sufficiently
+large $i<j$ we obtain at least
+\[
+          c_0\min\{N/j,i^4 S_i\}
+\]
+observations of that date with an absolute $c_0>0$.
+Its window starts at most $1+i^{-3}S_i$, whereas the right
+end of the truncated window is at least of order $j S_i$
+or $i^4 S_i$, whichever is less. On the window only boundedly
+many starts and ends can occur by the overlap bound and the
+order of both endpoints. Rotation loses a bounded number of
+observations per such piece compared to a fraction $1/D$,
+and squares cost at most the square root of the right endpoint.
+Chebyshev at date $i$ now gives an upper bound
+$C(j S_i/N+i^{-4})$. Sum the first terms and use summability
+of the second, since every fixed date's actual error tends to
+zero by the square trials. These estimates are independent of
+the later observations.
+
+On the remaining dates simply guess uniformly and independently.
+By \eqref{tiny} and \eqref{extremes} this achieves a fraction
+$1-o(1)$ of the product of their $V$ factors. For the earlier
+dates the product is itself $1-o(1)$ by rounding each Poisson
+count and using \eqref{extremes}.
+
+\begin{proof}[Proof of Theorem~\ref{product} and of the guarantee in \eqref{share}]
+On the central dates the full experiment can use all but the
+initial $\lfloor N/j\rfloor$ trials, so Lemma~\ref{groups}
+gives the lower bound in \eqref{full}. The schedule gives
+each central date at least $(\alpha-o(1))N$ trials with
+$\alpha=\min(1,(K-1)/D)$, by the same bounded overlap and
+rotation argument. Apply Lemmas~\ref{groups} and \ref{root}.
+There are at most $D$ factors, so the relative guarantee is
+at least $\alpha^{D/2}-o(1)$.
+
+For the full upper bound set all earlier counts to zero.
+The remaining success probabilities sum to at most
+$8w_j/7=o(1)$. All observed counts together are sufficient.
+Apply the upper bound in \eqref{conditioning} once to the entire
+remaining vector. Under independent Poisson sampling the optimum
+is exactly the product of the scalar optima. Independent
+decisions suffice below and independent least favorable priors
+give the upper bound, since the largest weighted likelihood
+factors at each observation. Scalar minimax follows by finite
+count truncation and then a limit, with finitely many hypotheses.
+This proves the upper bound to relative $1+o(1)$, completing
+both assertions.
+\end{proof}
+
+\section{What a public question can measure}\label{dense}
+
+Here we prove the converse for the guarantee. We give the
+calculation in a more general experiment where the number of
+dates is any fixed $k$. It also prices a menu of questions.
+
+There is a known background success of mass $b\in(0,1)$,
+a fixed constant. The $k$ other dates have masses $p_i$ on
+the grids $0,w_i/L_i,\dots,w_i$. Assume along the sequence
+of experiments
+\begin{equation}\label{densehyp}
+     w_1\to0,\quad w_{i+1}/w_i\to0,\quad
+     u_i=Nw_i\to\infty,\quad
+     t_i=\sqrt{u_i}/L_i\to0\qquad (1\le i\le k),
+\end{equation}
+with the ratio condition where defined. The rest is failure.
+The background date receives a label by the same matrix as
+the unknown dates. A menu permits at most $M$ stochastic
+matrices, with feedback selecting the next one. The menu can
+depend on all the known parameters, but is fixed before observing
+the trials. We can also allow all matrices, denoted by $M=\infty$.
+The number of success labels $K\ge2$ is fixed.
+
+Set $r=\min(K-1,k)$. Define
+\begin{equation}\label{design}
+ H(k,r,M)=
+ \max\left\{\left(\prod_{i=1}^k q_i\right)^{1/2}:
+     q=\sum_{j=1}^m \alpha_j \ind_{T_j},\
+  |T_j|\le r,\ m\le M,\ \alpha_j\ge0,\ \sum_j\alpha_j=1\right\},
+\end{equation}
+where $T_j\subseteq\{1,\ldots,k\}$ and $\ind_{T_j}$ is
+its incidence vector. Only finitely many distinct sets occur.
+
+\begin{theorem}[A menu in a dense grid]\label{designthm}
+Under \eqref{densehyp} the optimal worst success with this menu
+constraint, optimized also over the matrices, is
+\begin{equation}\label{sharp}
+           \big(H(k,r,M)+o(1)\big)
+                        \prod_{i=1}^k \frac{t_i}{\sqrt{2\pi}} .
+\end{equation}
+A predetermined schedule of deterministic labels attains the
+leading constant. All success dates give constant one.
+In particular
+\[
+       H(k,r,\infty)=(r/k)^{k/2}.
+\]
+If $Mr<k$ the relative success tends to zero. For $k=3,r=2$
+two matrices give $1/2$, and three give $(2/3)^{3/2}$.
+\end{theorem}
+
+\begin{proof}[Attainment]
+Use the matrices for the maximizing sets in \eqref{design},
+giving each selected date its own label and assigning all
+other successes to zero. Use proportions $\alpha_j$ of trials.
+If $H>0$ each date has $(q_i+o(1))N$ observations. Apply
+Lemma~\ref{groups} and \eqref{large}. If $H=0$ the lower
+bound is vacuous. The same argument with all $k$ dates on each
+trial attains one for full timing. The arithmetic--geometric
+mean gives the unrestricted upper bound on $H$ and equally
+spaced rotations of a set of $r$ consecutive indices attain
+it. If $k=3,r=2$ two covering pairs necessarily share a date
+and the exposures are $1,\alpha,1-\alpha$ in some order.
+Smaller sets can be enlarged. This proves the examples.
+\end{proof}
+
+The upper bound needs to hold for an adaptive experiment.
+Bounding average information alone could leave a rare and
+very successful sequence of questions. We work at a fixed
+realized transcript first, then bound the contribution of
+exceptional transcripts on the same scale as the success.
+
+\subsection{The directions measured on a trial}
+
+Use local coordinates $x_i$ by writing
+\begin{equation}\label{local}
+                p_i=w_i+x_i\sqrt{w_i/N}.
+\end{equation}
+The grids have spacings $t_i$. In what follows, zero is the
+point of full populations. For fixed public coins, write
+$L_x(y)$ for the likelihood of the full transcript $y$ in
+these coordinates. Along a fixed transcript all choices of
+matrices are given. Thus the likelihood is a product of affine
+functions of $x$, one for each observed symbol. This remains
+true even for choices changing at every step. We may extend
+\eqref{local} slightly beyond the grid at zero, keeping all
+probabilities nonnegative. Any symbol of zero probability at
+zero is then identically impossible.
+
+Let $Z_a$ be the gradient of the log of the $a$th factor
+at zero, for the observed symbol. Under $\Pp_0$ these are
+martingale differences for the public history. Put $U=\min_i u_i$.
+For a label $l$ let $h_l$ be its probability under the
+background date and $a_{il}$ its probability on date $i$.
+The conditional label mass is $P_l=b h_l+\sum_i w_i a_{il}$.
+The score coordinate at this symbol is
+$\sqrt{w_i/N}\,a_{il}/P_l$. At a failure it is
+$-\sqrt{w_i/N}/(1-b-\sum w_i)$. Hence
+\begin{equation}\label{smallscore}
+    \norm{Z_a}\le C/\sqrt U,\qquad
+ N\E_0[Z_{a,i}^2\mid\text{past}]
+        =\sum_{l:P_l>0}\frac{w_i a_{il}^2}{P_l}+O(w_i).
+\end{equation}
+Constants here may depend on $k,K,b$.
+
+\begin{lemma}\label{directions}
+To each matrix one can assign a set $T$ of at most $r$ dates,
+independently of the history, so that the right side of
+\eqref{smallscore} is bounded by $\ind_{i\in T}+o(1)$
+simultaneously for all $i$. The remainder is uniform over
+matrices.
+\end{lemma}
+\begin{proof}
+One column has $h_l\ge1/K$, hence contributes $o(1)$.
+In every other column take the first $i$ with
+$a_{il}\ge\epsilon$, if any, for $\epsilon\downarrow0$
+so slowly that $\max_{i<k}(w_{i+1}/w_i)=o(\epsilon)$.
+The maximum is zero when $k=1$. An earlier or unselected
+small entry contributes at most $a_{il}\le\epsilon$.
+An entry in a later row $j$ contributes at most
+$w_j/(\epsilon w_i)=o(1)$. Use the set of selected indices.
+For any row the entire sum over the labels is at most
+$\sum_l a_{il}=1$.
+\end{proof}
+
+\subsection{A local maximum paid for by an integral}\label{integral}
+
+Write $J=\sum_{a=1}^N Z_a Z_a^{\mathsf T}$. With probability
+at least $1-C\exp(-c\sqrt U)$ under $\Pp_0$ we have
+\begin{equation}\label{diag}
+            J_{ii}\le q_i+o(1)\qquad(1\le i\le k),
+ \qquad q=\frac{1}{N}\sum_{a=1}^N\ind_{T(a)} .
+\end{equation}
+Here $q$ is allowed to be a function of the entire transcript.
+On every transcript it is feasible for \eqref{design}. To
+prove \eqref{diag} subtract the conditional means from
+$Z_{a,i}^2$. The differences are bounded by $C/U$ and the
+sum of conditional variances is bounded by $C/U$ using
+\eqref{smallscore}. Bernstein's martingale inequality at
+$U^{-1/4}$ gives the result. Equivalently apply
+$\E(e^{sX}\mid\text{past})\le
+\exp(C s^2\E(X^2\mid\text{past}))$ to each centered difference
+with $|sX|\le1$, taking $s$ a sufficiently small constant
+times $U^{3/4}$.
+
+Let $D=U^{1/16}$ in the rest of this section. Give equal prior
+to the grid points of $Q=[-D,0]^k$. Their number is asymptotic
+to $D^k/\prod_i t_i$. Enlarge $Q$ on all sides by $\sqrt D$
+to $Q^+$. Uniformly there the likelihood is well defined,
+since the relative changes of all positive factors are
+$O(D/\sqrt U)=o(1)$. Explicitly
+\[
+ L_x/L_0=\prod_{a=1}^N(1+Z_a\cdot x),\qquad
+ -\nabla^2\log L_x
+       =\sum_a\frac{Z_a Z_a^{\mathsf T}}{(1+Z_a\cdot x)^2}
+          \preceq (1+o(1))J.
+\]
+On a transcript satisfying \eqref{diag} take any maximizing
+grid point $x_*$ in $Q$. Integrate on the cube of radius
+$\sqrt D$ about $x_*$. Taylor's inequality for the log,
+followed by averaging over all independent signs of the
+displacement, gives
+\begin{align}
+ \int_{Q^+} L_x\,dx
+ &\ge L_{x_*}
+      \prod_{i=1}^k\int_{-\sqrt D}^{\sqrt D}
+             \exp\big(-(1+o(1))J_{ii}z^2/2\big)\,dz.  \label{max}
+\end{align}
+Indeed the linear term and mixed quadratic terms have zero
+average over the signs. Apply Jensen before integrating the
+absolute coordinates. No independence of the data coordinates
+is presumed. The reciprocal of each integral is at most
+$\sqrt{q_i/(2\pi)}+o(1)$ uniformly, including when $q_i$ tends
+to zero. This follows along every convergent subsequence by
+integrating first on fixed compact intervals. Therefore
+\begin{equation}\label{peak}
+ \max_{x\in Q\text{ on grid}}L_x
+ \le\big((2\pi)^{-k/2}H(k,r,M)+o(1)\big)\int_{Q^+}L_x\,dx .
+\end{equation}
+
+The exceptional transcripts must be controlled multiplicatively.
+Concavity gives
+\[
+          \sup_{x\in Q}L_x/L_0
+                \le\exp\big(D\norm{\textstyle\sum Z_a}_1\big).
+\]
+The second moment of this upper bound under $\Pp_0$ is at most
+$2^k\exp(CD^2)$. Sum over the sign choices of the linear form,
+using \eqref{smallscore} and the same exponential estimate,
+now with coefficients $2D$. Thus by Cauchy--Schwarz the sum
+of the maxima on the exceptional set is $o(1)$, even before
+dividing by the number of grid points.
+
+Sum \eqref{peak} over the good transcripts. The sum of the
+integrals is at most $\operatorname{vol}(Q^+)\sim D^k$ since
+every parameter gives a probability law. Divide by the number
+of points of the prior. This proves the upper bound in
+\eqref{sharp}, even for randomized decoders and after integrating
+over public coins. Taking $K=k+1$ also gives the claimed full
+upper bound. This completes Theorem~\ref{designthm}.
+
+\section{When do the worst fractions occur?}\label{sharpness}
+
+Return to \eqref{clock}. Suppose $j\to\infty$, $n=j+k-1$ and
+\begin{equation}\label{overlapscale}
+          S_{j-1}=o(N),\qquad N=o(S_j),\qquad
+                            N w_{j+k-1}\to\infty .
+\end{equation}
+For the upper bound on public success, grant the earlier
+digits for free and fix the first at its maximum and the
+others before $j$ at zero. This gives the known background
+$b=w_1$. The last $k$ dates satisfy \eqref{densehyp} by
+\eqref{growth} and \eqref{overlapscale}. Their full success
+product is asymptotically $\timed$ by Theorem~\ref{product}
+and the earlier scale bound. Theorem~\ref{designthm} therefore
+bounds the public ratio by
+$(\min(1,(K-1)/k))^{k/2}+o(1)$. This is exact in this regime,
+since a known-deadline schedule can first spend $o(N)$ trials
+recovering earlier dates and then use the rotations on the $k$
+dates. For example spend a total of order
+$\sqrt{N S_{j-1}}$ early trials, allocating them proportionally
+to $\sqrt{S_i}$ for $i<j$, rounding upward. The extra $j$ trials
+are negligible by \eqref{growth}. By Chebyshev the sum of error
+probabilities is $O(\sqrt{S_{j-1}/N})$, using the geometric
+sum of the square roots. The disjoint later trials give the
+product bound of Lemma~\ref{groups}.
+
+For $k=2$ choose $N$ strictly between
+$\max\{S_{j-1},1/w_{j+1}\}$ and $S_j$, with both ratios
+diverging, for instance their geometric mean rounded up.
+This is possible by \eqref{growth} since
+$S_j w_{j+1}\sim w_j/w_{j+1}\to\infty$. On the arithmetic
+tail in \cite[Section 5]{time} we have
+$-\log w_i=C\mu^i+O(i+1)$ with $\mu>4$, so
+\eqref{twowindow} holds. This proves sharpness for $D=2$.
+
+For $k=3$ take a fixed sufficiently small starting weight and
+alternate the powers $3,3/2$ indefinitely. At an index $j$
+starting with the cube put $x=w_j$. Then
+\[
+ w_{j+1}=x^3,\quad w_{j+2}=x^{9/2},\quad
+ S_{j-1}\sim x^{-4/3},\quad S_j\sim x^{-5}.
+\]
+Take $N=\lceil x^{-19/4}\rceil$. This proves
+\eqref{overlapscale} and hence the remaining sharpness
+assertion in \eqref{share}. Four simultaneous dates satisfying
+\eqref{overlapscale} are impossible by $S_j w_{j+3}\to0$.
+
+\section{If a success can speak about an earlier one}\label{memory}
+
+The converse just proved used an affine probability at a prescribed
+public history. A label that depends also on unreported earlier
+dates may have a different conditional distribution of its private
+state for each parameter. The affine likelihood calculation no
+longer applies. We prove \eqref{private} by exploiting that distinction.
+
+Retain the split of Section~\ref{split}, the early public sampling
+on the first $\lfloor N/j\rfloor$ trials, and uniform guessing
+on the remaining dates after the central block. The number of
+central dates is bounded by three. If there are none or just
+one, the full product is attained to relative $1+o(1)$ by
+asking equality on the one central date for the rest of the
+trials, when present.
+
+Pass to any subsequence with at least two central dates, fixing
+their number and taking further subsequences so each
+$u_i=Nw_i$ and $t_i=\sqrt{u_i}/L_i$ in that block has a
+limit in $[0,\infty]$. At least one of the dates satisfies
+\begin{equation}\label{really}
+                     u_i\to\infty,\qquad t_i\to0.
+\end{equation}
+Indeed $t_{j+1}^2\le4j^2w_j\to0$. If $u_{j+1}$ stays bounded,
+$t_j^2=u_{j+1}/(w_{j+1}S_j)\to0$ and
+$u_j\ge w_j/((j+1)w_{j+1})\to\infty$.
+
+Let $T\to\infty$ sufficiently slowly that $T=o(\sqrt{u_i})$
+for each diverging $u_i$ in the block, and $T=o(N)$.
+Write $P_*=\prod_{\rm central}V(u_i,L_i)$.
+There are at most
+\[
+           C_*=\prod_{\rm central}
+           \big(1+\min(L_i,\lfloor T L_i/u_i\rfloor)\big)
+\]
+central records whose total expected success count in $N$
+trials is at most $T$. Moreover $C_* P_*\to0$. For a bounded
+$u_i$ the factor in this product is bounded by \eqref{tiny}.
+For a diverging $u_i$, \eqref{large} bounds it by
+\[
+        (1+T L_i/u_i)\,O(\min(1,\sqrt{u_i}/L_i)).
+\]
+This is bounded and tends to zero for every date in \eqref{really}.
+With probability $\eta=o(1)$ such that $\eta/(C_*P_*)\to\infty$,
+the decoder guesses uniformly from the whole box defining $C_*$.
+This alone covers all records for which the total expected number
+$\mu$ of successes of \emph{all} dates in the $N$ trials is below
+$T$. This extra randomization is independent of the other
+decisions. It requires no knowledge of $\mu$.
+
+For the main decision, reserve the last
+$\lceil T^{-1/3}N\rceil$ trials for transmission. Between the
+early block and that reserve, the encoder counts each actual
+central success date privately. The success bits in this part
+can be zero. In the reserve it sends the counts in known order,
+one bit at each success, regardless of the date of that success.
+For each count $h$ use the binary expansion of $h+1$ preceded
+by one fewer zeros than its length. This can be decoded
+sequentially. Pad with zeros after all words are sent.
+The encoder needs only a bounded number of counters of
+$O(\log(N+1))$ bits each, besides known parameters.
+
+On a record with $\mu\ge T$, the main block gives the full
+central product to a relative $1-o(1)$ if the counts arrive.
+By the truncated form \eqref{typical} in Lemma~\ref{groups},
+for any fixed $\epsilon>0$ all but an $\epsilon+o(1)$ fraction
+of the guaranteed success can be obtained on counts with
+sum $O_\epsilon(\mu)$, choosing the scalar tolerances small
+enough. Here the main block is a single group so the reported
+totals are exactly the stored counts. The word has length
+$O_\epsilon(\log(2+\mu))$. The independent reserve contains
+at least half its expected number of successes with probability
+$1-o(1)$ uniformly for $\mu\ge T$, since its expectation is at
+least $T^{-1/3}\mu$ and
+\[
+       \inf_{\mu\ge T}
+            \frac{T^{-1/3}\mu}{\log(2+\mu)}\longrightarrow\infty.
+\]
+Thus this part of the success is retained multiplicatively.
+Let $\epsilon$ decrease. The other blocks of decisions multiply
+as before. This proves the optimal lower limit on a further
+subsequence of every subsequence. All choices of tolerances
+and decoder are allowed to depend on the known experiment.
+Full timing can simulate the private labeler, giving the
+opposite bound. Theorem~\ref{main} follows.
+
+\section{What the finite tests measure}\label{tests}
+
+\paragraph{Small decision trees.}
+The exact recursion in \texttt{answer\_check.py} uses the
+uniform prior on a finite box. It maximizes \emph{average}
+success, including at every leaf the largest unnormalized
+likelihood. An arbitrary stochastic rule can be sampled as a
+random deterministic map and its draw disclosed before the
+trial, an enlargement of the experiment. Relabel the two
+symbols so that the known background date goes to the second.
+It therefore suffices to enumerate nonempty subsets of the
+unknown dates for the first. At each internal node maximize
+the sum over the three possible children.
+
+With two unknown dates take levels $0,\ldots,3$ in each,
+increments 4 and 2 in units of $1/48$, and background 12 in
+the same units. With three dates take levels $0,\ldots,2$,
+increments 4, 2 and 1 in units of $1/32$, and background 12.
+These diagnostic boxes are outside the clock restrictions.
+Entries are fractions of optimal full average success.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Dates & Trials & Feedback & Equality only, feedback & Fixed subsets\\
+\midrule
+2 &3 &.917114&.917114&.905740\\
+2 &8 &.847711&.847411&.795864\\
+3 &2 &.917864&.913758&.917864\\
+3 &4 &.812968&.808835&.788731\\
+\bottomrule
+\end{tabular}
+\end{center}
+For three dates and two trials, asking twice about the union
+of the first and third dates beats all adaptive equality
+questions. At four trials adaptive equality questions beat every
+fixed list of subsets. The leading constant in the dense limit
+could not have been inferred from these rankings.
+
+\paragraph{Long schedules.}
+The code in \texttt{success\_schedule.py} counts exposures by
+residue classes between window endpoints, treating square trials
+separately. The checks in \texttt{schedule\_check.py} compare 720
+such counts with direct replay and check 4,368 private messages,
+including every incomplete prefix. On deadlines with up to
+20,481 bits the two-date examples give half the exposures to
+each to nine decimal places. On the largest three-date examples
+the fractions per date are $1/3,2/3,1$ with two, three and four
+symbols. These are measurements of the allocation.
+
+\paragraph{What remains.}
+The worst ratios in Theorem~\ref{main} concern success, and the
+earlier public rule in \cite{last} concerns error. One can also
+ask for the optimal ratio at a specified crossover where a
+single coarse digit has spacing comparable to its noise and
+several finer digits still have vanishing success. Here the
+posterior on the coarse lattice can depend on the previous
+answers. The dense converse used an increasingly fine grid in
+every direction. The private construction uses the announced
+deadline to reserve the end of the transmission.
+
+\enlargethispage{2\baselineskip}
+\small
+\begin{thebibliography}{9}
+\bibitem{time} Jason Gray mathematics programme,
+\emph{What should a success say about its time?},
+\href{https://github.com/Jason1649/Math/blob/067bea0f2f8009902da9f0cb5cd392bc093a9c71/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/time-of-a-success.tex}{clock and label model}.
+\bibitem{grid} Jason Gray mathematics programme,
+\emph{Recovering a rare count on a binomial grid},
+\href{https://github.com/Jason1649/Math/blob/5e799d902c583067960dbadec11d4a556ccab541/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/binomial-grids.tex}{scalar decision proofs}.
+\bibitem{last} Jason Gray mathematics programme,
+\emph{The last question},
+\href{https://github.com/Jason1649/Math/blob/a23023a222ddc070ef3aa299b76883722b9f0f35/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/the-last-question.tex}{error at every confidence}.
+\end{thebibliography}
+\end{document}

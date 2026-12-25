@@ -105,3 +105,49 @@ data count, expected probes under last level and tilted law
 5000 183.9825 71.8021
 10000 475.7845 78.4122
 Exit status: 0
+
+December 25 continuation: exact script contents executed with dependencies loaded in memory (Python 3.12, assertions enabled); all three check scripts completed, exit status 0.
+
+answer_check.py: 10 exact finite decision-tree cases, two- and three-date grids; diagnostic average scores agree with the manuscript.
+2 3 ratios 0.917114 0.917114 0.905740
+2 8 ratios 0.847711 0.847411 0.795864
+3 2 ratios 0.917864 0.913758 0.917864
+3 4 ratios 0.812968 0.808835 0.788731
+PASS answer_check
+
+exposure replays 720
+complete, padded and all incomplete private messages 4368
+2 32 2 161 0.5 0.5
+2 32 3 161 1.0 1.0
+2 32 4 161 1.0 1.0
+2 128 2 641 0.5 0.5
+2 128 3 641 1.0 1.0
+2 128 4 641 1.0 1.0
+2 1024 2 5121 0.5 0.5
+2 1024 3 5121 1.0 1.0
+2 1024 4 5121 1.0 1.0
+2 4096 2 20481 0.5 0.5
+2 4096 3 20481 1.0 1.0
+2 4096 4 20481 1.0 1.0
+3 32 2 153 0.333338542 0.333338542 0.333322917
+3 32 3 153 0.666677083 0.666677083 0.666645833
+3 32 4 153 1.0 1.0 0.99996875
+3 128 2 609 0.333333333 0.333333333 0.333333333
+3 128 3 609 0.666666667 0.666666667 0.666666667
+3 128 4 609 1.0 1.0 1.0
+3 1024 2 4865 0.333333333 0.333333333 0.333333333
+3 1024 3 4865 0.666666667 0.666666667 0.666666667
+3 1024 4 4865 1.0 1.0 1.0
+3 4096 2 19457 0.333333333 0.333333333 0.333333333
+3 4096 3 19457 0.666666667 0.666666667 0.666666667
+3 4096 4 19457 1.0 1.0 1.0
+PASS schedule_check
+
+RUN batch_check
+slots, block length, phase sizes, transitions 2 4 [15, 24, 24, 20] 249
+slots, block length, phase sizes, transitions 3 7 [120, 256, 320, 320, 280, 224, 168] 6752
+replay 2 100000 27379 6843 {False: 5475, True: 1368} [(385, 2), (70043, 3)]
+replay 3 140000 38114 5443 {False: 5436, True: 7} [(391, 2), (446, 3), (70048, 4)]
+adversarial delay cases, tight 40 4
+positive outputs, exact equality, empirical violations 5466 25 200
+PASS batch_check

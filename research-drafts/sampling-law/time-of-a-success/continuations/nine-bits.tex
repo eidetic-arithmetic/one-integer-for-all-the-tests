@@ -1,0 +1,716 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\definecolor{sea}{HTML}{075F69}
+\definecolor{ink}{HTML}{1B345C}
+\definecolor{rust}{HTML}{A9421B}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dd}{\,d}
+\newcommand{\ep}{\varepsilon}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}\newcommand{\suc}{\mathsf S}
+\newcommand{\full}{\suc_{\rm time}}
+\newcommand{\bit}{\suc_{\rm bit}}
+\newcommand{\grid}{\R_{\rm last}}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\bb}{\mathsf b}
+\newcommand{\st}{\sigma}
+\title{Nine bits behind a one-bit answer\\[4pt]
+\large Preserving both tails of the probability of a correct record}
+\author{Jason Gray mathematics programme}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On each trial we learn that it failed, or receive one bit about
+successes. How much of the information in all the success dates
+can this carry? For a rapidly thinning sequence of populations,
+one deterministic instrument attains the optimal probability of
+recovering all their counts and also the optimal error, both to
+vanishing relative error. The instrument knows neither the number
+of dates in use nor when sampling stops. Between trials it has
+the public history and nine private bits. Five suffice on the
+arithmetic clock. Without private memory even advance knowledge
+of both integers can cost half the success probability on that
+clock. Two ingredients are useful separately. One restores missing
+marks with a pointwise likelihood guarantee. The other protects
+an exponentially small error against bounded changes to a count.
+\end{abstract}
+
+\section{What has to survive interruption?}\label{problem}
+
+Take $N$ independent trials. There is a known fixed infinite
+sequence of weights with
+\begin{equation}\label{clock}
+ w_1\le 1/8,\qquad 0<w_{i+1}\le\min(w_i/8,w_i^{3/2}).
+\end{equation}
+As in the population encoding of HC80 and its sampling
+experiment \cite{success}, put
+\begin{equation}\label{param}
+ L_i=\left\lfloor\frac{w_i}{w_{i+1}+4w_{i+2}}\right\rfloor,
+ \qquad d_i=w_i/L_i,\qquad S_i=w_i/d_i^2 .
+\end{equation}
+At date $i\le n$ there are $m_i$ marked members of a population
+of size $L_i$, with $0\le m_i\le L_i$ integral. The trial
+succeeds on date $i$ with probability $p_i=m_i d_i$. It fails
+with all remaining probability. A date on which the trial
+fails is never observed. We want every $m_i$ exactly.
+
+Write $\full$ for the largest worst probability of this
+event given all success dates. A binary instrument sees each
+success date and sends one bit then. A failure gives a separate
+failure symbol and no bit. Write $\bit$ for the largest worst
+success of a decoder given the resulting public history
+for the particular instrument below. Both decoders know $n,N$
+and may randomize. All decisions here are about the entire
+vector, including the zeros.
+
+\begin{theorem}\label{main}
+There is one deterministic instrument for each clock, independent
+of $n,N$, with
+\begin{align}
+       \frac{1-\bit}{1-\full}&\longrightarrow1
+                  &&(n\to\infty,\text{ uniformly in }N\ge1),\label{risk}\\
+          \frac{\bit}{\full}&\longrightarrow1
+                  &&(n,N\to\infty\text{ jointly}).\label{correct}
+\end{align}
+In addition to the public history it retains at most 320 private
+states. If
+\begin{equation}\label{two}
+                i^4(i+2)^3 S_i w_{i+2}\longrightarrow0 ,
+\end{equation}
+24 private states suffice. In particular this applies to
+the arithmetic tail of HC79--80 in \cite[Section 5]{success}.
+\end{theorem}
+
+The state bounds mean nine and five bits \emph{between trials}.
+The date currently being read, public counters and computation
+from the known weights are outside this budget. We make no
+optimality claim for the positive state counts. One state
+does suffice for \eqref{risk} by \cite{error}. With one state
+\eqref{correct} is impossible even for stochastic public questions
+knowing $n,N$. By \cite[Theorem 1.1]{success} the sharp worst
+fraction is $1/2$ under \eqref{two} and $1/(3\sqrt 3)$ on the
+class \eqref{clock}. The private construction there knows in
+advance when to reserve transmission time.
+
+The two guarantees differ precisely when one of the probabilities
+is small. Suppose a fixed number of marks are missing. Restoring
+them by any rule is dangerous for a very small error. The rule
+may introduce more mistakes than the whole experiment originally
+made. Conversely, losing a bounded number of marks can be
+dangerous for a very small success. There can be whole records
+that need a precise guess based on one or two hits. We treat
+these two problems separately on the same messages.
+
+\section{The instrument}\label{label}
+
+Let $D=3$ in general, or $D=2$ under \eqref{two}, and take
+batch length $\bb=7$ or $4$ respectively. Form consecutive
+batches of \emph{successes}. The first starts on trial one.
+Each later batch starts on the trial after the preceding batch's
+last success. All intervening failures are visible. They leave
+both the pending word and the counts unchanged.
+
+At the start $t$ of each batch form the list
+\begin{equation}\label{calendar}
+ a(t)=\min\{i:t\le i^4 S_i\},\qquad
+              A(t)=\{a(t),\ldots,a(t)+D-1\}.
+\end{equation}
+This is a list of dates on which the interruption time may
+make counts especially valuable. There is also a public
+stage $\st$, initially one. Use $D+1$ cells throughout
+the batch, as follows.
+\begin{itemize}
+\item If $\st<a(t)$, count the successes on $\st$, those
+strictly later than $\st$, and all others. Leave any spare
+cell empty.
+\item Otherwise count each date in $A(t)$ individually
+and collect all others in the last cell.
+\end{itemize}
+The public stage will always be at most $\max A(t)$. Thus
+the date $\st$ is counted individually in either case.
+In the first case mark a report as positive if there was a
+later success. In the second case mark it positive if there
+was a later success \emph{in the list}.
+
+\begin{center}
+\begin{tikzpicture}[x=.49cm,y=.58cm]
+ \foreach \x/\k/\name in {0/1/{initial zeros},7/2/{report 1},14/3/{report 2}}{
+   \fill[sea!9] (\x,1.6) rectangle (\x+7,2.65);
+   \fill[ink!7] (\x,0) rectangle (\x+7,1.05);
+   \draw[sea] (\x,1.6) rectangle (\x+7,2.65);
+   \draw[ink] (\x,0) rectangle (\x+7,1.05);
+   \node[sea] at (\x+3.5,2.13) {\small count batch \k};
+   \node[ink] at (\x+3.5,.53) {\small \name};}
+ \foreach \x in {7,14}{
+   \draw[->,rust,thick] (\x-.8,1.6)--(\x+.8,1.05);}
+ \draw[->,ink!70] (0,-.6)--(22,-.6);
+ \foreach \x in {0,7,14,21}{\node[below,ink] at (\x,-.6){\small \x};}
+ \node[below,ink] at (10.5,-.6){\small successes};
+\end{tikzpicture}
+\end{center}
+
+Send the batch's histogram during the next batch, in a fixed
+order of weak compositions, one bit per success. Pad the first
+transmission with zeros. On receiving a complete report,
+increase $\st$ by one if the reported stage still equals the
+current stage and the report is positive. Otherwise keep $\st$.
+Then choose the cells for the next batch. In particular the
+second of two delayed reports cannot count the same advance
+twice. Every increase certifies a strictly later date and goes
+at most to the largest date of the list at the reported batch,
+since the first case has $\st<a(t)$. The lists move only to the
+right. This proves the stage invariant.
+
+\paragraph{The private register.}
+There are $\binom{\bb+D}D=120$ or $15$ possible completed
+histograms, fitting the respective words. After $r<\bb$
+successes in a batch the private state consists of the rank
+of its partial histogram and the unsent suffix of the previous
+word. The current phase $r$ is public. Hence the number of
+states needed at that phase is at most
+\begin{equation}\label{register}
+ \binom{r+D}D\min\left(2^{\bb-r},\binom{\bb+D}D\right).
+\end{equation}
+For $D=3$ these numbers are $120,256,320,320,280,224,168$,
+for $D=2$ they are $15,24,24,20$. The same register is reused
+at every phase. The transition table merely removes one bit,
+increments the indicated cell, and upon completion treats the
+new rank as the next word. Public knowledge of the two most
+recent lists and stages suffices to interpret the delayed
+word. One may also keep the whole public transcript.
+
+\section{What is visible by a given trial?}\label{exposure}
+
+The elementary estimates we need from \eqref{clock}--\eqref{param}
+are
+\begin{equation}\label{sizes}
+ w_{i+1}\le d_i\le2w_{i+1},\qquad d_i\sim w_{i+1},\qquad
+ S_i/S_{i+1}\le4w_i\le1/2 .
+\end{equation}
+The first two follow by bounding the loss at the floor by one,
+and the third uses $w_{i+2}^2\le w_{i+1}^3$. Both $1/w_i$
+and $L_i$ grow faster than any power of $i$. For large $i$
+\begin{equation}\label{range}
+          i^{-3}/w_i\le t\le i^4 S_i\quad\Longrightarrow\quad
+                          i\in A(t).
+\end{equation}
+Indeed $a(t)\le i$. The opposite endpoint follows from
+$(i-D)^4 S_{i-D}<i^{-3}/w_i$. For $D=2$ this is \eqref{two}.
+For $D=3$ use $S_h w_{h+3}\le w_h w_{h+1}^{1/4}$.
+
+\begin{lemma}[Delay measured in occurrences]\label{delay}
+Take a date $h$ and a set $F$ of dates at least $h$.
+For each batch starting from calendar trial $u$ onward suppose
+that either $a(t)>h$ or every date of $F$ belongs to $A(t)$,
+where $t$ is the batch start.
+After $\bb(2h-1)$ occurrences from $F$ the public stage is
+at least $h$. For this assertion the lists need only satisfy the
+conditions through the trial of the last such occurrence.
+\end{lemma}
+\begin{proof}
+Discard at most $\bb$ successes to finish any batch started
+before $u$. While the stage stays at $s<h$, a batch meeting
+$F$ records a positive report. If $s<a(t)$ any date in $F$
+is later than $s$. Otherwise $a(t)\le s<h$ and all dates
+of $F$ are counted individually.
+At latest by the end of the next batch the stage increases.
+At most $2\bb$ occurrences from $F$ can therefore be used
+at each of the $h-1$ possible stages before $h$. Equality
+in this count includes the end of the transmitting batch.
+\end{proof}
+
+For any interval of trials the available reports whose
+batches lie entirely in it give counts missing at most
+$3\bb$ successes, provided the corresponding cells were
+isolated. Here we use only reports received by the right
+endpoint. At most one batch crosses the left endpoint and
+the last complete and current incomplete batches may be
+unreported. If the left endpoint starts a batch, the bound
+is $2\bb$. Importantly, the positions retained by this
+convention depend only on success times in the trial sequence,
+regardless of which dates produced the successes.
+
+\begin{lemma}[Earlier dates]\label{early}
+Let $j$ be the first index with $N\le j^2 S_j$, and
+$M=\lfloor N/j\rfloor$. As $N\to\infty$, one can recover
+all $m_i$ for $i<j$ through the active horizon, with probability
+$1-o(1)$ uniformly over records, from the first $M$ trials.
+\end{lemma}
+\begin{proof}
+We have $j\to\infty$ and $M\to\infty$. The total probability
+$p=\sum_{i\le n}p_i$ determines every fixed initial segment
+stably. Indeed a first difference at $i$ costs at least
+\[
+            d_i-\sum_{l>i}w_l\ \ge\ (4-8/7)w_{i+2}
+\]
+by the floor in \eqref{param}. If $M w_{i+2}^2\ge i^4$,
+use the $i$th entry of a closest legal total to the observed
+success fraction in the prefix. Its error is $O(1/i^4)$ by
+Chebyshev and tends to zero for every fixed $i$. These
+errors sum to $o(1)$ by domination.
+
+For all other earlier indices put
+\[
+                  R=\min\{M,\lfloor i^4 S_i\rfloor\}.
+\]
+The smallest such index tends to infinity. Uniformly for them
+$R/S_i\ge c_0\min(j,i^4)$ with an absolute $c_0>0$, by
+$N>(j-1)^2 S_{j-1}$. In particular $i$ belongs to each list
+starting in $[R/4,R]$ by \eqref{range}. On the interval
+$(\lfloor R/2\rfloor,R]$ use the available reports of batches
+entirely inside it. If any such report fails to isolate $i$,
+return zero. Otherwise round the reported count divided by
+the \emph{whole} interval length and by $d_i$ to a legal level.
+This is correct at $m_i=0$.
+
+When $m_i>0$, in the preceding quarter of length at least
+$R/4-1$ the expected number on date $i$ is at least
+$(R/4-1)d_i$, which dominates $i$ since $S_i d_i=L_i$.
+With failure probability $O(1/(R d_i))$ there are at least
+$\bb(2i-1)$ occurrences, by Chebyshev. In this application
+one needs the stage only to reach $a(R)\le i$. Apply
+Lemma~\ref{delay} with $h=a(R)$ and $F=\{i\}$.
+Every subsequent batch starting in the second half then
+isolates $i$. Missing at most $3\bb$ successes cannot change
+the answer if the actual count is within a quarter grid
+spacing of its mean. Chebyshev bounds the probability of a
+larger deviation by $O(S_i/R)$. There is no conditioning
+on the observed batches in this estimate. Summing uses
+\[
+ \sum_{i<j} S_i/M\le2S_{j-1}/M=O(1/j)
+ \quad\text{and the vanishing tail of }\sum_i i^{-4}.
+\]
+This proves the assertion.
+\end{proof}
+
+\section{Recovering the probability of a rare correct answer}\label{success}
+
+\subsection{A pointwise way to restore missing marks}
+
+\begin{lemma}\label{restore}
+Let $P_s$ be the law of the histogram of $s$ independent
+marks on $k$ cells with any common probability vector $p$.
+From $m\le s$ such marks, successively draw $s-m$ more
+with probabilities proportional to the current counts plus
+one in each cell, updating after each draw. The final histogram
+law $\Q_s$ satisfies, for every $z$,
+\begin{equation}\label{domination}
+       \Q_s(z)\ \ge\
+       \frac{\binom{m+k-1}{k-1}}{\binom{s+k-1}{k-1}}\,P_s(z).
+\end{equation}
+The ratio tends to one for fixed $k$ when $s\to\infty$
+and $s-m=o(s)$. The factor is exact for this procedure,
+even just on point mass laws.
+\end{lemma}
+\begin{proof}
+For a single additional draw with $P_s(z)>0$, divide
+its output probability by $P_s(z)$. The ratio equals
+\[
+  \sum_{i:z_i>0}
+      \frac{P_{s-1}(z-e_i)}{P_s(z)}\,\frac{z_i}{s-1+k}
+  =\frac{1}{s(s-1+k)}\sum_{i:z_i>0}\frac{z_i^2}{p_i}
+  \ \ge\ \frac{s}{s-1+k}.
+\]
+Use Cauchy--Schwarz. Positive transitions preserve every
+previous lower bound. Multiply these factors from $m+1$
+through $s$. If all marks have one color, obtaining the
+original histogram requires every additional draw to have
+that color, which gives equality.
+\end{proof}
+
+Thus any randomized decision on the histogram preserves at
+least this fraction of its probability of success on each
+parameter. A bound on total variation would give an additive
+error. Even a small one could exceed the whole success
+probability. We shall use \eqref{domination} conditionally
+on which trials succeeded.
+
+\subsection{Which decisions to retain}
+
+Write $u_i=Nw_i$, $t_i=\sqrt{N/S_i}=\sqrt{u_i}/L_i$ and let
+$V(u,L)$ be the minimax success of reading $m=0,\ldots,L$
+from one Poisson count of mean $um/L$. By
+\cite[Theorem 1.2 and Section 2]{success},
+\begin{align}
+ \full&\sim\prod_{i=1}^n V(u_i,L_i),\label{fullproduct}\\
+ 1\le(L+1)V(u,L)&\le e^u,\qquad
+             V(u,L)\sim 2\Phi(\sqrt u/(2L))-1
+                       \quad(u,L\to\infty),\label{scalar}
+\end{align}
+where $\Phi$ is the standard normal distribution function.
+For bounded $u$ the first two inequalities suffice here.
+We will also use the following direct consequence of
+\cite[Lemmas 2.1 and 3.1]{success}. For boundedly many dates
+whose indices tend to infinity, using a single group of
+$N-o(N)$ trials with their counts individually available,
+one can achieve the product of their $V(u_i,L_i)$ factors to
+relative $1-o(1)$. For any fixed $\epsilon>0$ one can achieve
+a fraction $1-\epsilon-o(1)$ on counts $Y_i$ satisfying
+\begin{equation}\label{local}
+     |Y_i-\mu_i|\le H(1+\sqrt{\mu_i}),\qquad
+                   \mu_i=(N-o(N))p_i ,
+\end{equation}
+with a sufficiently large fixed $H$. The trial count in the
+mean is that of the group. The proof truncates the correct
+decisions inside the indicated intervals under independent
+Poisson sampling, then uses the exact ratio from conditioning
+on the grand total. This is a claim about the joint event of
+correct decisions and the bounds, uniformly in the levels.
+
+Suppose first that $n,N\to\infty$ with $N/S_n\to0$. Then
+$n\ge j$ eventually, with $j,M$ as in Lemma~\ref{early}.
+Among dates $j$ through $n$ call those with $u_i\ge1/i$
+central, and let $C$ denote their set. The rest have
+$\sum u_i\le8/(7j)$ and independent uniform guesses at them
+attain a fraction $1-o(1)$ of their product by \eqref{scalar}.
+The set $C$ is consecutive and contains $j$ since
+\begin{equation}\label{big}
+ u_j>(j-1)^2 S_{j-1}w_j,\qquad
+           S_i w_{i+1}\sim w_i/w_{i+1}.
+\end{equation}
+Thus $u_j$ exceeds every fixed power of $j$ for large $j$.
+For $i\in C$ every list starting after $M$ through $N$
+contains $i$ by \eqref{range}, since $Nw_i/j\ge 1/i^2$.
+Consequently $|C|\le D$.
+
+\paragraph{Very few central successes.}
+Write $P_*=\prod_{i\in C}V(u_i,L_i)$ and
+$\lambda=\sum_{i\in C} N p_i$. Set $T=j^3$. The box
+\begin{equation}\label{box}
+       0\le m_i\le \min(L_i,\lfloor T L_i/u_i\rfloor)
+                       \qquad (i\in C)
+\end{equation}
+has a number $B$ of points satisfying $B P_*\to0$.
+To see this, the individual factors of $B P_*$ are bounded
+by an absolute constant for $u_i\le1$. For $u_i>1$ they are
+at most
+\begin{equation}\label{smallfactor}
+         O\big(\min(1,t_i)+\min(\sqrt{u_i},T/\sqrt{u_i})\big)
+\end{equation}
+by \eqref{scalar}, using bounded ranges separately. In
+particular each is $O(1+\sqrt T)$. If $C=\{j\}$ then
+$t_j\to0$, either by $n=j$ or by
+$u_{j+1}<1/(j+1)$ and $t_j^2=u_{j+1}/(S_jw_{j+1})$.
+Now use \eqref{big}. If there are at least two central dates
+and $u_{j+1}\le j^{30}$, that same identity and \eqref{big}
+make the factor at $j$ smaller than every inverse power of $j$.
+If $u_{j+1}>j^{30}$, then
+$t_{j+1}\le2j\sqrt{w_j}$ by \eqref{sizes}. The factor at
+$j+1$ is $O(j^{-12})$. This proves the box estimate.
+
+With probability $\eta=\min(1,\sqrt{B P_*})=o(1)$ let the
+central decision be a uniform guess from this box.
+It covers every record with $\lambda<T$ since then its success
+contribution $\eta/B$ exceeds $P_*$ eventually. The decoder
+need not know $\lambda$.
+
+\paragraph{All other central records.}
+Use Lemma~\ref{early} on trials through $M$. In the next $M$
+trials the expected number of central successes for $\lambda\ge T$
+is at least $(1-o(1))j^2$. With probability $1-o(1)$ there
+are at least $\bb(2j-1)$, enough to bring the stage at least
+to $a(N)\le j$ by Lemma~\ref{delay} with $F=C$ and $h=a(N)$.
+The good prefix event consists of this advance and all earlier
+digits correct. It has probability $1-o(1)$ uniformly and
+is independent of the actual future trials. On it, every
+batch starting after $2M$ through $N$ uses individual cells
+for all the central dates.
+
+Consider the suffix of $N-2M$ trials. Its number $s$ of
+successes of any date is public. On the good prefix take all
+available reports of batches lying entirely in the suffix,
+keeping the central cells and grouping all others. This gives
+$m\ge s-3\bb$ marks. Given the prefix and the suffix pattern
+of successes and failures, the retained positions are fixed.
+Their marks are independent with the common conditional law
+$p_i/\sum_l p_l$ on central dates and the remaining mass on
+one other cell. The changing lists do not affect this fact,
+since they isolate the same required dates throughout. If
+the stage at $2M$ is below $a(N)$ the decoder may give any
+main answer.
+
+Use Lemma~\ref{restore} with $k=|C|+1$ before applying the
+full central decision for the suffix. For $s\ge T/3$ this
+retains a fraction $1-o(1)$ of its conditional success.
+The event in \eqref{local} for the true suffix counts already
+forces $s\ge T/3$ for large $j$ since their sum is
+$(1-o(1))\lambda+O_H(1+\sqrt\lambda)$. Thus after summing
+over the patterns the central success on the main decision
+is at least $(1-\epsilon-o(1))P_*$ given any good prefix.
+Let $\epsilon$ decrease. Include the independent box choice
+and the uniform guesses. In both ranges of $\lambda$ the
+product comparison \eqref{fullproduct} proves \eqref{correct}
+when $N/S_n\to0$.
+
+\section{Protecting a very small error}\label{protect}
+
+Write $\grid(n,N)$ for the minimax error given $N$ Bernoulli
+draws at mean $m_n d_n$. Restricting to zeros on all earlier
+dates gives
+\begin{equation}\label{lower}
+             \grid(n,N)\le1-\full\le1-\bit .
+\end{equation}
+We use \cite[Theorem 1.1]{grid}. For $c=N/S_n$ tending to a
+fixed positive value this error is $2\Phi(-\sqrt c/2)+o(1)$.
+As $c\to\infty$ it is
+\begin{equation}\label{sharp}
+     \grid(n,N)=\frac{2e^{-N C_n}}{\sqrt{2\pi c}}
+                  \big(\Lambda(c/L_n)+o(1)\big),\qquad
+                         S_n C_n\to1/8 .
+\end{equation}
+Here $C_n$ is the Bernoulli Chernoff information of $w_n$
+versus $w_n-d_n$. The norm $\Lambda(z)$ of the symmetric
+path with off-diagonal weights $e^{-jz/8}$ for $j=0,1,\ldots$
+is continuous, lies in $[1,2]$ and has a limit at infinity.
+We keep $C_n$ exact in \eqref{sharp}.
+
+\subsection{An imperfect count}
+
+\begin{lemma}\label{perturb}
+Let $w\to0$, $L\to\infty$, $d=w/L$ and $S=w/d^2$. For an
+integer $h$ with $h/S$ bounded below by a positive constant,
+suppose $X\sim\Bin(h,md)$ and an integer $W$ is available with
+$|X-W|\le B_0$ surely, for fixed $B_0$. There is a decoder of
+$W$ with worst error at most $1+o(1)$ times the minimax error
+of $X$, uniformly in the way $W$ is obtained. The guarantee
+also holds for $B_0=o(L)$.
+\end{lemma}
+\begin{proof}
+Put $v=h/S$, so the count spacing is $hd=vL$. When $v$ tends
+to a finite positive constant, round $W/(hd)$ and clip to the
+allowed range. Along subsequences with $m/L\to\theta>0$ the
+normal limit gives error at most
+$2\Phi(-\sqrt{v/\theta}/2)+o(1)$, with the displayed $v$
+evaluated along the sequence. For $\theta=0$ Chebyshev gives
+vanishing error. Use the central formula preceding \eqref{sharp}.
+
+Suppose $v\to\infty$. Take integers $R$ with $1+B_0=o(R)$
+and $R=o(L)$. For $W< hw/3$ round as before. Otherwise add
+independent uniform integer noise on $[-R,R]$ to $W$ and
+apply an optimal rule for $X$, defined arbitrarily outside
+$[0,h]$.
+
+For $m\le L/2$ the probability of an incorrect rounded answer
+is at most
+\[
+         2\exp\{-(1/4-o(1))v\}
+\]
+by Bernstein at distance $hd/2-B_0$, using $md\le w/2$.
+For $m>L/2$ the probability of entering the rounding branch
+is at most $2\exp(-c_1 h w)$ for an absolute $c_1>0$.
+The same bound applies to reaching the other branch for
+$m<L/4$, with a possibly smaller constant. All three bounds
+are negligible relative to \eqref{sharp}, since $hw=vL^2$.
+
+For $m\ge L/4$ first exclude $|X-hmd|>hd$. Its probability
+is at most $2\exp\{-(1/2-o(1))v\}$, also negligible.
+On the remaining event, for the perturbed answer to use
+input $z$ it must have $|X-z|\le R+B_0$. Its subprobability
+at $z$ is bounded by
+\[
+    \frac{1}{2R+1}
+    \sum_{\substack{|x-z|\le R+B_0\\ |x-hmd|\le hd}}
+                              \pr\{X=x\}
+                      \ \le\ (1+o(1))\pr\{X=z\}.
+\]
+Indeed in that neighborhood the exact binomial ratio
+$(h-x)md/((x+1)(1-md))$ of consecutive masses is
+$1+O(1/L)$, since $hmd\ge v L^2/4$. All indices considered
+are in the support for large $L$. The number of summands
+is at most $2(R+B_0)+1$. Summing against the error function
+of the optimal rule proves the claim for $v\to\infty$.
+
+The subsequence argument suffices for the optimal achievable
+error. To choose one rule across all $v$ one may minimize
+the worst error allowing every conditional perturbation in
+the stated band. This is a finite decision problem after
+clipping $W$ to $[0,h]$, and both constructions bound its
+value in their respective limits.
+\end{proof}
+
+\subsection{A delay with a small exponential moment}
+
+Let $J$ be the true last nonzero date, taking $J=1$ if the
+record is all zero. The stage can never exceed $J$. Run the
+instrument without a deadline and let $T_0$ be the number
+of trials through the first entrance into stage $J$, zero
+if $J=1$. The next trial starts a batch.
+
+\begin{lemma}\label{moment}
+For $\gamma=w_{n-1}^{-1/4}$ we have uniformly over the records
+\begin{equation}\label{mgf}
+                \E e^{\gamma T_0/S_n}=1+o(1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $J>1$ take $r=J-D$ and $U=\lfloor r^4 S_r\rfloor$ for
+$r>0$, zero otherwise. After $U$ the last date of every
+new list is at least $J$. Thus Lemma~\ref{delay} applies
+with $h=J$, $F=\{J\}$, including when $J$ lies to the
+left of the list. The time to reach $J$ is bounded by $U$
+plus the waiting time after $U$ for $\bb(2J-1)$ occurrences
+at $J$. Those waiting times are independent geometric random
+variables on $\{1,2,\ldots\}$ of parameter $p_J\ge d_J$.
+
+For $0\le s\le p/4$ the log moment generating function of
+one such waiting time is $O(s/p)$ by the geometric series.
+With $s=\gamma/S_n$, the estimates
+\[
+    \gamma U/S_n\le 4\gamma n^4 w_{n-1}=o(1),\qquad
+    \gamma n/(S_n d_J)\le\gamma n/L_n=o(1)
+\]
+follow from \eqref{sizes} and \eqref{clock}, since the steps
+decrease and $L_n\ge 1/(2\sqrt{w_n})$. This proves \eqref{mgf}.
+\end{proof}
+
+\subsection{Reading the last stage}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+It remains to treat $c=N/S_n$ tending to a positive limit or
+to infinity. Let $\delta=\gamma^{-1/2}$. By \eqref{mgf},
+\begin{equation}\label{late}
+     \pr\{T_0>\delta N\}\le 2e^{-c\sqrt\gamma}
+                                    =o(\grid(n,N)).
+\end{equation}
+The decoder takes its final observed stage, puts zeros after
+it and uses the trials after first entering that stage. If
+there are none, decide arbitrarily. On $T_0\le\delta N$ the
+stage is $J$ and there are $h=N-T_0$ trials to use. For fixed
+true parameters $T_0$ is a stopping time. Conditional on its
+value, these trials are fresh. There is no conditioning on a
+future declaration that the stage is final, since a stage of
+$J$ can never be passed.
+
+In these trials every batch isolates $J$. Let $W$ be the count
+at $J$ available in the reports of those batches. The count in
+the actual trials differs by at most $2\bb$. Subtracting $W$
+from the visible number of successes likewise estimates the
+count of all earlier successes to within $2\bb$.
+
+If $J<n$, ordinary rounding at $J$ gives error at most
+$2e^{-c_2 h/S_J}$ for an absolute $c_2>0$ by Bernstein,
+since $h d_J$ tends to infinity. This is $o(\grid(n,N))$
+by \eqref{sizes}. If $J=n$, use Lemma~\ref{perturb} to give
+error at most $(1+o(1))\grid(n,h)$. For $c$ tending to a
+finite positive limit, $\grid(n,h)/\grid(n,N)\to1$
+uniformly in the indicated range. For $c\to\infty$,
+\eqref{sharp} gives
+\begin{equation}\label{shift}
+         \grid(n,h)/\grid(n,N)=(1+o(1))e^{C_n T_0}.
+\end{equation}
+The norm factors are asymptotically equal by continuity and
+the limits at the endpoints. Integrate using \eqref{mgf}
+since $S_n C_n\to1/8$.
+
+When $c\to\infty$, recover the earlier digits by the closest
+legal total through $J-1$, using the subtracted count divided
+by $h$. If $J=1$ this step is empty. Otherwise the gap of totals
+through $J-1$ is at least $w_J$, by the first-difference
+estimate in Lemma~\ref{early} for differences before $J-1$
+and by $d_{J-1}\ge w_J$ at the last place. The true total
+is at most $1/7$. An error requires a deviation of its
+actual count of at least $h w_J/2-2\bb$. Applying Bernstein
+at the smaller common distance $h w_n/2-2\bb$ bounds the
+probability by
+\[
+             2\exp\big(-(7/8-o(1))h w_n^2\big)
+                                    =o(\grid(n,N)).
+\]
+Indeed $S_n w_n^2=w_n^3/d_n^2\ge1-o(1)$ and $h/N\to1$.
+When $c$ has a finite positive limit, $j=n$ eventually
+by \eqref{sizes}. Simply use Lemma~\ref{early} for all
+dates through $n-1$. Its unconditional error is $o(1)$
+and needs only a union bound. As before, comparison of the
+best decoder to these rules works on each limiting subsequence.
+
+Adding \eqref{late} proves the error bound relative to
+$\grid(n,N)$. By \eqref{lower} this gives \eqref{risk} in
+these regimes and also \eqref{correct} since $\full$ is
+bounded below. When $c\to0$ the scalar error tends to one
+by \cite[Theorem 1.1]{grid}, even with bounded $N$, so
+\eqref{risk} follows from \eqref{lower}. Section~\ref{success}
+proved \eqref{correct} in the remaining case. This proves
+both limits, including uniformity in $N$ for \eqref{risk}.
+\end{proof}
+
+\section{Checks and limits of the construction}\label{checks}
+
+\paragraph{State and delay.}
+The implementation \cite{code} uses the integer
+\[
+  2^{\bb-r}\,(\text{partial histogram rank})+
+                           (\text{remaining word as an integer}).
+\]
+It assigns cell zero to the remainder. The checks start with
+every previous word and propagate a separate pair of suffix and
+histogram through every possible next cell. For each encoded
+state the pair must be unique. The checks also recover every
+completed word in lexicographic order. This exercises 249
+transitions with two date slots and 6,752 with three.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Slots&Trials&Successes&Reports available&Last stage\\
+\midrule
+2&100,000&27,379&6,843&3\\
+3&140,000&38,114&5,443&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+These synthetic streams include sudden changes of the latest
+date, earlier successes and gaps. A second reader replays
+only the public symbols. Compare every report to the raw dates
+over its actual trial interval. In 40 further runs the last
+date becomes visible at different offsets in the current
+batch. Four attain the bound $\bb(2J-1)$ after the calendar
+cut in Lemma~\ref{moment}. These runs test the messages and
+the deterministic delay, independently of statistical accuracy.
+
+\paragraph{Missing marks.}
+For two through five cells the checks compare the prediction
+rule in Lemma~\ref{restore} with fresh sampling by rational
+arithmetic. They include point masses, laws on faces and full
+support. All 5,466 positive histogram probabilities satisfy
+\eqref{domination}, with equality in 25 cases. Sampling in
+proportion to counts alone violates the same bound 200 times
+in tests with positive starting sample size.
+
+\paragraph{What memory buys.}
+An affine likelihood at fixed public history was the basis
+of the one-state upper bound in \cite[Section 4]{success}.
+The word suffix here has a parameter-dependent conditional
+distribution at that same history. It allows a later success
+to finish telling us about an earlier one. The guarantee is
+for the minimax probability of recovering the complete vector.
+It does not assert a simulation of all decisions about the
+timed data. The least number of private states for these two
+limits is open. In particular, can two states suffice?
+
+\begin{thebibliography}{9}
+\bibitem{success} Jason Gray mathematics programme,
+\emph{When almost every guess is wrong},
+\href{https://github.com/Jason1649/Math/blob/f715d10212630d9557b5d23ef99300147a06ac51/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/one-answer.tex}{full success, public converse and known deadlines}.
+\bibitem{error} Jason Gray mathematics programme,
+\emph{The last question},
+\href{https://github.com/Jason1649/Math/blob/a23023a222ddc070ef3aa299b76883722b9f0f35/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/the-last-question.tex}{public questions at all error levels}.
+\bibitem{grid} Jason Gray mathematics programme,
+\emph{Recovering a rare count on a binomial grid},
+\href{https://github.com/Jason1649/Math/blob/5e799d902c583067960dbadec11d4a556ccab541/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/binomial-grids.tex}{scalar error including the path multiplier}.
+\bibitem{code}
+\href{https://github.com/Jason1649/Math/blob/01dad968f67551930bdab7339b2f1a795488edbc/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/batches.py}{Labeler and reader} and
+\href{https://github.com/Jason1649/Math/blob/01dad968f67551930bdab7339b2f1a795488edbc/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/batch_check.py}{finite checks}.
+\end{thebibliography}
+\end{document}
