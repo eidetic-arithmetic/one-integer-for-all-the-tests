@@ -151,3 +151,28 @@ replay 3 140000 38114 5443 {False: 5436, True: 7} [(391, 2), (446, 3), (70048, 4
 adversarial delay cases, tight 40 4
 positive outputs, exact equality, empirical violations 5466 25 200
 PASS batch_check
+
+December 25 one-private-bit continuation: exact source Git hashes verified; Python 3 (assertions enabled), source dependencies loaded in memory. Both scripts exited 0.
+
+RUN hit_check.py
+binary transmissions 87380
+uniform tickets 553264
+positive histogram comparisons, tight 1357 163
+width, corrected lower factor, treating occupied blocks as counts
+2 0.61540442 5.56339E-3
+4 0.71382426 2.17773E-3
+8 0.82482251 2.91450E-7
+16 0.90243366 1.66089E-20
+32 0.94839512 5.92500E-68
+64 0.97344426 2.75270E-246
+128 0.98652737 1.62064E-936
+256 0.99321416 3.83663E-3651
+PASS hit_check.py
+RUN bit_check.py
+prefix steps, forced advances 532480 10
+five-step probability bounds 680
+trials, successes, reports, with first types 130000 65416 880 854
+last-stage trials, carries across resets, probe advances 179956 18 21
+PASS bit_check.py
+
+Exit status: 0

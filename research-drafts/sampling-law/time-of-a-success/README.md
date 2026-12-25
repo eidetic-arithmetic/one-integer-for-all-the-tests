@@ -31,4 +31,4 @@ The source PDF, LaTeX and executable artifacts are preserved byte-for-byte at th
 
 ## Further results on all confidence levels
 
-[Six linked mathematical drafts](continuations/README.md) develop the sharp binomial-grid minimax curve, the cost of pauses, a polynomial-bit two-count decoder, and one bit per success attaining the full-success-time relative minimax error; a bounded private register also preserves relative minimax success in its joint asymptotic regime. Their exact sources and current checkers are in the separate continuation folder; this earlier package remains unchanged.
+[Seven linked mathematical drafts](continuations/README.md) develop the sharp binomial-grid minimax curve, the cost of pauses, a polynomial-bit two-count decoder, and one bit per success attaining the full-success-time relative minimax error; the latest sequel proves that exactly one private bit between trials is necessary and sufficient to preserve both probability tails in its specified asymptotic regimes. Their exact sources and current checkers are in the separate continuation folder; this earlier package remains unchanged.

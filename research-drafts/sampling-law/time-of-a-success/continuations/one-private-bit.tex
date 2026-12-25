@@ -1,0 +1,957 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\definecolor{sea}{HTML}{075F69}
+\definecolor{ink}{HTML}{1B345C}
+\definecolor{rust}{HTML}{A9421B}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dd}{\,d}
+\newcommand{\ep}{\varepsilon}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Full}{\mathsf S_{\rm time}}
+\newcommand{\Bit}{\mathsf S_{\rm bit}}
+\newcommand{\Err}{\mathsf R}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\link}[2]{\href{https://github.com/Jason1649/Math/blob/1fe8a25172b505ace7936ae8609d3baaaceff143/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/#1}{#2}}
+\title{One private bit is necessary and sufficient\\[4pt]
+\large Exact recovery of a growing record at both probability tails}
+\author{Jason Gray mathematics programme}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An independent trial fails or succeeds on a date. Each success
+allows one public bit. On a rapidly thinning sequence of population
+grids, exactly two private states suffice to preserve the optimal
+chance of recovering all counts with the dates disclosed. The
+relative loss tends to zero even when that chance tends to zero.
+The same instrument preserves the probability of error to the same
+precision, even for arbitrarily small errors. It knows neither
+the number of dates in use nor the trial budget. The bit serves
+two purposes. It marks the first rare symbol in a block, or it
+holds the discrepancy in a count that has to survive interruption.
+Inverting a binomial occupancy curve and a local form of an urn
+inequality protect decisions whose probabilities are smaller than
+the errors of ordinary distributional approximation.
+\end{abstract}
+
+\section{The experiment}\label{sec:start}
+
+Fix a known infinite sequence of positive weights
+\begin{equation}\label{clock}
+ w_1\le 1/8,\qquad
+ w_{i+1}\le\min\{w_i/8,w_i^{3/2}\}.
+\end{equation}
+Use the population grid of HC80 in the sampling experiment of
+\cite{success}. Write
+\begin{equation}\label{grid}
+ L_i=\left\lfloor\frac{w_i}{w_{i+1}+4w_{i+2}}\right\rfloor,\qquad
+ d_i=w_i/L_i,\qquad S_i=w_i/d_i^2 .
+\end{equation}
+In each of $N$ independent trials a success at date $i\le n$
+has probability $p_i=m_i d_i$, $m_i\in\{0,\ldots,L_i\}$. Give
+all remaining probability to failure. We want to recover every
+$m_i$. The instrument sends a failure symbol on a failure and
+one bit on a success. It sees the present success date, the
+public history and a private state, updated after each trial.
+The decoder knows the horizon $n$ and deadline $N$, sees the
+public transcript and can randomize. No date is observed on
+a failure.
+
+For an instrument let $\Bit$ be the maximum, over its decoders,
+of the minimum probability of getting the entire record right.
+Write $\Full$ for the analogous optimum with all success dates
+disclosed.
+
+\begin{theorem}\label{main}
+For every clock \eqref{clock} there is a single deterministic
+instrument with two private states, independent of $n,N$, for which
+\begin{align}
+ \Bit/\Full &\longrightarrow 1
+       &&(n,N\to\infty\text{ jointly}),\label{goal1}\\
+ (1-\Bit)/(1-\Full)&\longrightarrow 1
+       &&(n\to\infty,\text{ uniformly in }N\ge1).\label{goal2}
+\end{align}
+On every such clock one state is insufficient for \eqref{goal1},
+even allowing public randomization, stochastic questions, feedback
+and advance knowledge of $n,N$.
+\end{theorem}
+
+It is only the information retained \emph{privately between
+trials} that costs a bit. Public counters can be large. A previous
+construction used 320 states, or 24 for certain clocks
+\cite{batch}. It sent a whole histogram during the next block.
+Here the private bit can never hold that histogram.
+
+\paragraph{Why both limits?}
+If disclosing all dates gives a chance of one in a million, a
+rule that never gets the answer right comes close in relative
+error. If the error is one in a million, a rule making a hundred
+times as many mistakes comes close in relative success. There
+was already a public solution of \eqref{goal2} alone \cite{last}.
+A public instrument fails at the first comparison because, on
+a fixed transcript, each symbol probability is affine in the
+populations. The law of an unreported flag on that transcript
+need have no such property.
+
+\paragraph{Three useful estimates.}
+Throughout,
+\begin{equation}\label{est}
+ w_{i+1}\le d_i\le2w_{i+1},\qquad d_i\sim w_{i+1},
+ \qquad S_i/S_{i+1}\le4w_i .
+\end{equation}
+For the first two, bound the loss at the floor by one. For the
+third, use $w_{i+2}^2\le w_{i+1}^3$. In particular $L_i$ and
+$1/w_i$ grow faster than every power of $i$, and $S_i$ at
+least doubles. The total success probability
+$p=\sum_i p_i$ is at most $1/7$.
+
+\section{Restoration near a rare correct decision}\label{sec:local}
+
+\subsection{A deletion identity}
+
+Let $P_s$ be the histogram law of $s$ independent marks on
+$k$ cells with probabilities $\theta_i$. Starting from a
+histogram $y$ of size $l\le s$, add $s-l$ marks by choosing
+each successive cell in proportion to its current count plus one.
+Write $K(y,z)$ for this transition. For $P_s(z)>0$ let $H_z$
+be the law of a uniform subhistogram of size $l$ drawn from $z$
+without replacement.
+
+\begin{lemma}\label{urn}
+For $y\le z$ of size $l$,
+\begin{equation}\label{identity}
+  \frac{P_l(y)K(y,z)}{P_s(z)}
+  = \frac{\binom{l+k-1}{k-1}}{\binom{s+k-1}{k-1}}
+                  \frac{H_z(y)^2}{P_{s-l}(z-y)} .
+\end{equation}
+Thus if a distribution $Q$ satisfies $Q(y)\ge P_l(y)g(y)$
+with $0\le g\le1$, then
+\begin{equation}\label{restricted}
+ \frac{(QK)(z)}{P_s(z)}
+ \ \ge\ \frac{\binom{l+k-1}{k-1}}{\binom{s+k-1}{k-1}}\,
+                  \big(\E_{H_z} g\big)^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+With $v=z-y$, the transition probability is
+\[
+ K(y,z)=\frac{(s-l)!}{\prod v_i!}
+       \frac{(l+k-1)!}{(s+k-1)!}\prod_i\frac{z_i!}{y_i!}.
+\]
+Use $H_z(y)=\prod_i\binom{z_i}{y_i}/\binom{s}{l}$.
+After substitution apply Cauchy--Schwarz, using
+$\sum_{y\le z}g(y)P_{s-l}(z-y)\le1$ with $|y|=l$.
+\end{proof}
+
+The case $g=1$ is the restoration bound of \cite[Lemma 4.1]{batch}.
+The extension allows a loss on an exceptional set that is small
+\emph{after conditioning on the desired histogram}. The unconditional
+mass of that set could exceed the entire probability we wish to save.
+
+\subsection{Send the first rare type}
+
+Group $mb$ independent marks in four cells into $m$ blocks of
+size $b$. Call the first two cells ordinary and the other two
+rare, with combined rare probability $r$. Until the first rare
+mark, send the ordinary type as a bit. At that mark send the
+rare type and set a private flag. While the flag is set, repeat
+the preceding public bit. On a spare slot after the block send
+the flag and reset. Thus an empty block (one with no rare mark)
+gives all its ordinary observations. From an occupied block use
+only its first rare type. We charge the spare slots later.
+
+\begin{center}
+\begin{tikzpicture}[x=.62cm,y=.54cm]
+\foreach \y/\lab in {2/mark,1/public,0/private}{
+ \node[anchor=east,ink] at (-.8,\y){\small\lab};}
+\foreach \x/\a/\v/\w in {0/A/0/0,1/B/1/0,2/Y/1/1,3/A/1/1,4/X/1/1,5/A/1/1}{
+ \node[ink] at (\x,2){$\a$};
+ \node[sea] at (\x,1){$\v$};
+ \node[rust] at (\x,0){$\w$};}
+\draw[ink!40] (5.6,-.45)--(5.6,2.45);
+\node[ink] at (6.5,2){\small tag};
+\node[sea] at (6.5,1){$1$};
+\node[rust] at (6.5,0){$0$};
+\node[anchor=west,align=left,text width=6.25cm] at (7.9,1){
+\small Ordinary $A,B$ and rare $X,Y$. The last data bit
+and the tag certify $Y$. They say nothing about the later $X$.};
+\end{tikzpicture}
+\end{center}
+
+Let $h$ be the number of occupied blocks. Put
+\begin{equation}\label{curve}
+   f(x)=m\left[1-\left(1-\frac{x}{mb}\right)^b\right],
+   \qquad q=1-(1-r)^b .
+\end{equation}
+Draw $U$ uniformly on $[-1/2,1/2]$. Invert $f$ at $h+U$,
+first clipping the argument to $[0,m]$. Round the inverse to
+the nearest integer and clip it to $[h,bh]$, obtaining $K'$.
+Use the urn rule within the rare pair to extend $h$ types to
+$K'$ and within the ordinary pair to extend $b(m-h)$ types to
+$mb-K'$.
+
+\begin{proposition}[Inverting occupancy]\label{invert}
+Suppose $m\to\infty$ and $br\to0$, with arbitrary integer
+$b\ge1$. For every fixed $A<\infty$, at each possible full
+histogram with rare count $k$ satisfying
+\begin{equation}\label{range}
+    |k-\mu|\le A(1+\sqrt\mu),\qquad \mu=mbr ,
+\end{equation}
+the probability after reconstruction is at least $1-o(1)$
+times its full probability, uniformly. There is no condition
+on the split of either pair, or on $m(br)^2$.
+\end{proposition}
+\begin{proof}
+The number $h$ has law $\Bin(m,q)$. Conditional on the pattern
+of occupancies, the ordinary and first rare types are independent
+samples from the two conditional laws. This follows by first
+drawing just the indicators of rarity. Write $P_{n,p}(k)$ for
+a binomial mass and $a_{hk}=\pr(K'=k\mid h)$. By the lemma the
+ratio at the indicated histogram is at least
+\begin{equation}\label{finitefactor}
+ \sum_{h:\ h\le k\le bh}
+  \frac{P_{m,q}(h)a_{hk}}{P_{mb,r}(k)}
+      \frac{h+1}{k+1}\frac{b(m-h)+1}{mb-k+1}.
+\end{equation}
+Empty samples cause no difficulty. If $r=0$ the assertion is
+immediate. If $b=1$ the counts are exact.
+
+First suppose $\mu$ stays bounded. Then $k$ stays bounded.
+Use $h=k$. On bounded arguments $f(x)=x+O(x^2/m)$ and
+the inverse differs from the identity by $O(1/m)$, so
+$a_{kk}=1-o(1)$. Also $mq=\mu(1+O(br))$ and
+$P_{m,q}(k)/P_{mb,r}(k)=1+o(1)$ by the binomial formula,
+including positive $k$ when $\mu\downarrow0$. Both final
+factors tend to one.
+
+Now let $\mu\to\infty$ and $b\ge2$. The interval
+$[f(k-1/2),f(k+1/2)]$ has length $1+o(1)$, since
+$f'(x)=(1-x/(mb))^{b-1}=1+o(1)$ throughout the range from
+$\mu$ to these endpoints. Each centered unit cell at $h$ that
+meets the interval has $h/k\to1$, $h\le k$ up to endpoints of
+zero length, and $bh\ge k$. Clipping can only help. Thus the
+sum of the transition probabilities over these $h$ is at least
+$1-o(1)$. Uniformly there,
+\[
+   h-mq=(k-\mu)+o(\sqrt\mu),\qquad mq\sim\mu,\qquad
+   q=o(1),\qquad r=o(1).
+\]
+Stirling's formula at distances $O(\sqrt\mu)$ from the means
+gives $P_{m,q}(h)/P_{mb,r}(k)=1+o(1)$. Both urn factors again
+tend to one. This proves the uniform assertion by subsequences.
+\end{proof}
+
+\subsection{Reassembling several groups}
+
+\begin{lemma}[Changing partitions]\label{mix}
+Take $s\to\infty$ independent marks with a common law. There
+are a bounded number of target cells with probabilities $\theta_i$.
+Keep fixed positions of total size $l=s-o(s)$, split into a
+bounded number of groups. In each group use a four-cell partition
+refining the target, with its own pair of rare cells. Use
+Proposition~\ref{invert} in each group, assuming its two limits
+there. Pool the reconstructed counts on the target cells and
+use Lemma~\ref{urn} to restore the omitted positions.
+At each possible target histogram $z$ with
+\begin{equation}\label{typ}
+          |z_i-s\theta_i|\le A(1+\sqrt{s\theta_i})
+                      \quad\text{for every }i,
+\end{equation}
+for fixed $A$, the resulting mass is at least $1-o(1)$ times
+the true mass.
+\end{lemma}
+\begin{proof}
+In a genuine sample on the retained positions let $g(y)$ be
+the conditional probability, given the retained target counts
+$y$, that all group rare counts obey \eqref{range} with constant
+$B$. By independence across groups and the proposition, the
+reconstructed law at $y$ is at least $(1-o_B(1))P_l(y)g(y)$.
+Here $o_B(1)$ tends to zero for fixed $B$. Apply
+\eqref{restricted}. The expectation of $g$ in that formula is
+the probability of all these central ranges under a genuine
+sample \emph{given the full target counts $z$}.
+
+Indeed conditional on $z$ one distributes the target types
+uniformly among the positions, then independently refines each
+within its type. Consider one group of $v$ positions. Write
+$\rho_i$ for the chance a mark of target type $i$ is rare in
+this group, zero for a null type. Its conditional rare count
+has mean $(v/s)\sum_i z_i\rho_i$. Its variance is at most
+that mean. For two positions the covariance is nonpositive,
+since the two conditional probabilities are drawn without
+replacement from the same finite list. Its unconditioned mean
+is $\mu=v\sum_i\theta_i\rho_i$. The change in mean is at most
+\[
+       A\frac vs\sum_i\rho_i(1+\sqrt{s\theta_i})
+                 \le C_A(1+\sqrt\mu)
+\]
+by Cauchy--Schwarz. Chebyshev and a union bound now make
+$\E_{H_z}g$ as close to one as desired by increasing $B$.
+The ratio of binomial coefficients in \eqref{restricted} tends
+to one. This proves the lemma.
+\end{proof}
+
+\section{The instrument}\label{sec:instrument}
+
+\paragraph{Public calendar.}
+Trial $t$ is in epoch $a$ for $U_{a-1}<t\le U_a$, where
+\begin{equation}\label{epochs}
+ U_0=0,\qquad U_a=\lfloor a^4 S_a\rfloor,\qquad
+                         A_a=\{a,a+1,a+2\}.
+\end{equation}
+Write $a(t)$ for its epoch. Also keep a public stage $\sigma$,
+initially one. Write $J$ for the true last date having positive
+mass, with $J=1$ if there is none. The instrument does not know
+$J$. It will always have $\sigma\le J$ and $\sigma\le a+1$.
+The following instructions describe successes. Failures have a
+separate public symbol and leave the private bit untouched.
+The trial clock advances on every observation.
+
+\subsection{Once the stage reaches the calendar}\label{active}
+
+When $\sigma\ge a$ use cells $0,1,2,3$ for the remainder and dates $a,a+1,a+2$
+respectively. At entry into this mode spend the first $4a^7$
+successes asking about membership of one cell cyclically in
+this order. Call the two cells receiving most positive answers
+ordinary, with ties going to smaller indices. Use the same
+ranking to number the two types in each pair.
+
+Thereafter use repeated cycles of
+\begin{equation}\label{cycle}
+     b=a^5\text{ data successes},\quad
+       \text{one tag success},\quad\text{one probe success}.
+\end{equation}
+Apply the first-rare-type rule of Section~\ref{sec:local} to
+the data and tag. On a probe report whether the date exceeds
+$a$. A positive answer sets $\sigma=a+1$, with no change of
+mode. At the end of an epoch abandon any incomplete cycle.
+Start the next epoch according to its stage. Only an outstanding
+count in the other mode below has to survive an epoch boundary.
+Calibration, a tag and a probe can all end with the bit reset.
+
+\begin{lemma}\label{pilot}
+Condition on any pattern of successes and failures, with $p>0$.
+At the start of calibration the subsequent success marks are
+independent with probabilities $p_i/p$. When calibration
+finishes, except with probability $o(1)$ as $a\to\infty$,
+the two chosen rare cells have total conditional probability
+at most $2a^{-6}$.
+\end{lemma}
+\begin{proof}
+Let $i$ be the first date of positive mass. We have
+$p\ge d_i\ge w_{i+1}$. If $i<a$, the only possibly large cells
+are the remainder and $a$. In fact the mass from $a+1$ on,
+divided by $p$, is at most $8w_{a+1}/(7w_a)$. If $i=a$ or
+$a+1$, all but the cells of $i,i+1$ have total relative mass
+at most $8w_{i+2}/(7w_{i+1})$. If $i\ge a+2$ only two cells
+are possible. Thus outside some pair the conditional mass
+is smaller than every inverse power of $a$. With probability
+$1-o(1)$ these outside cells receive no positive answers,
+while each cell of mass at least $a^{-6}$ receives one or
+more, since $(1-a^{-6})^{a^7}\le e^{-a}$. The start is
+determined by previous replies, and whether there are enough
+slots to finish is determined by the start and the pattern.
+This proves the bound at any such entry.
+\end{proof}
+
+\subsection{While the stage is behind}\label{behind}
+
+For $\sigma<a$ the only private bit is a carry. Start with an
+opportunity to ask if the date is greater than $\sigma$.
+If yes, send one, advance $\sigma$ by one and reset. If still
+behind, the next success is again an opportunity. Otherwise
+start calibration on the next successes. If the answer was no,
+send zero, store $x=\ind\{\text{date}=\sigma\}$, and start
+testing sums with public target 0.
+
+In a sum test put $z=\text{carry}+x$ with the new indicator
+$x$, counting a later date as zero. The public target is
+0 or 2.
+\begin{center}
+\begin{tabular}{@{}llll@{}}\toprule
+Condition & Bit sent & Public count increment & Next action\\ \midrule
+$z$ is the target & 1 & target & Reset, ask again\\
+Miss at 0 & 0 & 1 & Store $z-1$, test 2\\
+Miss at 2 & 0 & 0 & Store $z$, test 0\\ \bottomrule
+\end{tabular}
+\end{center}
+An opportunity itself has count increment zero. A calendar
+change while behind preserves every outstanding test and carry.
+When entering from the other mode start with an opportunity.
+Only evidence of a later date causes an advance, which proves
+both stage bounds. Every operation uses at most one private bit.
+
+\begin{lemma}\label{carry}
+Throughout a period of sum tests and opportunities at stage
+$J<a$, the true number of hits at $J$ differs from the sum
+of public increments by at most one, even on a subinterval.
+If instead $\sigma=s<a$ is short of the desired stage, the
+probability of an advance within five successes is at least
+$\pr(\text{date}>s\mid\text{success})/16$ for $p>0$.
+\end{lemma}
+\begin{proof}
+Increments plus final carry equal the number of hits plus
+initial carry, including at a reset, where the carry is zero.
+For the advance, take a more likely value of $x$ among 0 and 1.
+Four repetitions reach an opportunity from any sum test. For
+zeros, a miss at target 0 leaves carry zero and the next test
+at 0 must hit. Starting at target 2 costs at most one extra
+step. The calculation for ones reverses the extremes.
+It suffices to follow this constant string until the first
+opportunity. This has probability at least $2^{-4}$ and the
+mark at the opportunity is fresh.
+\end{proof}
+
+When $\sigma=a=J$ the only possible cells are 0 and 1.
+The tie convention guarantees that these are the two ordinary
+cells, without any probability qualification. Thus \emph{every}
+data success in this case is identified exactly, even before
+the tag is sent.
+
+\section{What can be recovered in an interval?}\label{read}
+
+\begin{lemma}[Reaching a stage]\label{stage}
+Consider a trial interval of length $v$ whose epochs lie in
+$\{j-1,j\}$ with $j\to\infty$, and a target stage $h\le j$.
+Suppose a set of dates at least $h$ has total mass $p_*$,
+with $v p_*\ge j^{15}$. By the end of the interval the stage
+is at least $h$ with probability $1-o(1)$, uniformly in the
+starting state.
+\end{lemma}
+\begin{proof}
+Take the longer piece in a single epoch $a$. With probability
+$1-o(1)$ it has at least $vp/3$ successes. Conditional on
+their positions, marks are independent. Spend the first half
+of these successes reaching $\min(a,h)$. While below it
+Lemma~\ref{carry} gives an advance in five successes with
+conditional probability at least $p_* /(16p)$. In $j$
+equal groups of five-step attempts the probability any needed
+advance fails is at most $j\exp(-c vp_*/j)$ for some $c>0$.
+If $a=h-1$ there is one further advance to make. The other
+half allows at most $4a^7$ calibration slots and then at least
+$c' vp/j^5$ probes, including the loss of a partial cycle.
+Each has probability at least $p_*/p$ of a positive answer.
+These estimates also hold starting partway through any mode.
+\end{proof}
+
+\begin{lemma}[Reading a specified interval]\label{interval}
+Let a fixed interval of $v$ trials have epochs in $\{j-1,j\}$,
+$j\to\infty$. Let $C$ be a nonempty set of dates contained in
+every list $A_a$ there. Assume
+\[
+ v\sum_{i\in C}p_i\ge j^{18}.
+\]
+Suppose that, with probability $1-o(1)$, a required event $E$
+of the past holds and the starting stage is at least the
+largest epoch in the interval. For every fixed $A$ there is
+a reconstruction with the following guarantee. Write $Y_i$
+for the true counts in the interval. At every possible $y$ with
+\begin{equation}\label{trialtyp}
+           |y_i-vp_i|\le A(1+\sqrt{vp_i})\quad(i\in C),
+\end{equation}
+we have
+\begin{equation}\label{readlaw}
+ \pr(E,\ \text{starting stage sufficient},\ \widehat Y=y)
+              \ \ge\ (1-o(1))\,\pr(Y=y).
+\end{equation}
+The rule uses neither $p$ nor the event $E$.
+\end{lemma}
+\begin{proof}
+Condition first on the interval's pattern of failures and
+successes. Write $s$ for its number of successes. On the
+stated starting condition all epochs in the interval are in
+the mode of Section~\ref{active}. No probe result changes the
+layout. Keep the data slots of all blocks whose data and tag
+lie in the interval, omitting an epoch's blocks if fewer than
+$j$ such blocks are available. Use the inversion rule separately
+in each retained epoch, pool the target counts and restore to
+$s$ with the urn. The target cells are $C$ plus the remainder.
+If the starting condition fails the decoder can give any answer.
+
+For $s\ge j^{18}/2$ the number of omitted successes is at most
+\[
+       O(j^7+j^6+s/(j-1)^5)=o(s).
+\]
+This includes the calibration positions, tags, probes, partial
+blocks at boundaries and both possible small groups. Condition
+also on the past and the calibration marks in the interval.
+The kept positions are now fixed, and their marks are iid
+with the original conditional law. In particular a partially
+received block straddling the left endpoint is omitted. By
+Lemma~\ref{pilot}, on a set of probability $1-o(1)$ both
+partitions used have $br=o(1)$. For precision, at a fixed
+interval pattern one averages over the past and any new
+calibration marks. Failure of $E$ or readiness still has
+probability $o(1)$ by independence of that pattern. For the
+calibration estimate one can fix the entire success pattern
+through the interval and bound the chance of any completed bad
+calibration in the two epochs, without conditioning on $E$.
+This covers a calibration that began earlier.
+
+Consequently Lemma~\ref{mix} gives \eqref{readlaw} conditionally
+on this pattern, with the right side also conditional, whenever
+$z=(y,s-\sum y_i)$ satisfies \eqref{typ} for the cell
+probabilities $\theta_i=p_i/p$ and $\theta_0=1-\sum_{i\in C}\theta_i$,
+and $s\ge j^{18}/2$. Indeed the target law is the same for all
+good choices of positions and partitions. There are at most
+two groups and $m\ge j$ in each.
+
+It remains to recover these restrictions under the full law
+given $Y=y$. Write $p_C=\sum_{i\in C}p_i$ and $p_0=p-p_C$.
+The other successes have distribution
+\[
+ \Bin\left(v-\sum y_i,\frac{p_0}{1-p_C}\right).
+\]
+Their mean differs from $vp_0$ by $O_A(1+\sqrt{vp_0})$ by
+\eqref{trialtyp}, since $p_C\le1/7$. With conditional probability
+at least $1-\epsilon$ their count is within
+$O_{A,\epsilon}(1+\sqrt{vp_0})$ of $vp_0$. Hence
+$s=vp+O_{A,\epsilon}(1+\sqrt{vp})$ and
+$s\ge j^{18}/2$. For each cell,
+$|(s-vp)\theta_i|=O_{A,\epsilon}(1+\sqrt{vp_i})$.
+Thus \eqref{typ} holds with a larger fixed constant.
+Average over patterns and let $\epsilon$ decrease. This proves
+the lower bound uniformly.
+\end{proof}
+
+\section{When success can be very small}\label{small}
+
+Let $N\to\infty$ and put
+\begin{equation}\label{indices}
+ j=\min\{i:N\le i^2 S_i\},\qquad M=\lfloor N/j\rfloor .
+\end{equation}
+Then $j\to\infty$ and $M\ge c_0 j S_{j-1}$ for some absolute
+$c_0>0$ eventually. By \eqref{est}, $U_{j-2}<M$ for large $j$,
+so trials after $M$ through $N$ are in epochs $j-1$ or $j$.
+
+\begin{lemma}\label{early}
+All dates before $j$ through the active horizon can be
+recovered from trials through $M$ with probability $1-o(1)$,
+uniformly in the record.
+\end{lemma}
+\begin{proof}
+If two totals first differ at index $i$, their distance is at
+least
+\begin{equation}\label{gap}
+ d_i-\sum_{l>i} w_l\ \ge\ (4-8/7)w_{i+2}
+\end{equation}
+by the floor in \eqref{grid}. Use the total success rate and
+the closest legal total for all indices through $j-3$.
+The probability of any mistake there is $O(1/(Mw_{j-1}^2))=o(1)$
+by Chebyshev, since $S_{j-1}w_{j-1}^2\ge1/4$.
+
+It remains to consider at most two indices $i=j-2,j-1$.
+Put $R=\min(M,U_i)$. Then $R/S_i\to\infty$ and the trials
+from $R/4$ through $R$ are in epoch $i$, rounding endpoints
+as necessary. On the second half of $[1,R]$ use the interval
+reconstruction with $C=\{i\}$ and round to the nearest level
+in units of the half-interval length times $d_i$. Require at
+least one actual witness of date $i$ in a retained report.
+If none, or if the starting stage is insufficient, put zero.
+Thus $m_i=0$ is always correct.
+
+If $m_i>0$, then $R p_i\ge R d_i=(R/S_i)L_i$ exceeds every
+fixed power of $i$. In the preceding quarter of trials
+Lemma~\ref{stage} gives stage at least $i$ with probability
+$1-o(1)$. The actual count would round correctly with probability
+$1-O(S_i/R)$. Restrict it to \eqref{trialtyp}, use
+Lemma~\ref{interval} with the past event unrestricted, and let
+$A$ increase. This proves the rounding guarantee for the
+reconstruction. For the witness requirement, with probability
+$1-o(1)$ there are at least $c Rp/i^5$ retained blocks with
+a good pair by concentration of the success count and
+Lemma~\ref{pilot}. Given the layout and calibration, in each
+block the first slot is $i$ and no further slot is rare with
+probability at least $p_i/(2p)$. This suffices for a report
+of $i$ whichever pair contains it. Independence of the retained
+data gives failure probability at most $\exp(-c'R p_i/i^5)$
+on those layouts. This proves the lemma.
+\end{proof}
+
+\subsection{The full-information comparison}
+
+Write $u_i=Nw_i$, $t_i=\sqrt{N/S_i}=\sqrt{u_i}/L_i$,
+and let $V(u,L)$ be the best worst probability of recovering
+$m=0,\ldots,L$ from $\Poi(um/L)$. We use three conclusions of
+\cite[Theorem 1.2, Sections 2 and 3]{success}:
+\begin{align}
+ \Full &\sim \prod_{i=1}^n V(u_i,L_i),\label{prod}\\
+ 1\le (L+1)V(u,L)&\le e^u,\qquad
+ V(u,L)\sim 2\Phi(\sqrt u/(2L))-1\quad(u,L\to\infty).\label{scalar}
+\end{align}
+Here $\Phi$ is the standard normal distribution function.
+The third conclusion is the localized form of the lower
+bound. For a bounded number of dates whose indices diverge,
+their individual counts on $v=N-o(N)$ trials suffice for
+relative $1-o(1)$ of their product. For each $\epsilon>0$,
+with a sufficiently large fixed $A$, the probability of
+\emph{correct decisions together with} \eqref{trialtyp} is at
+least $1-\epsilon-o(1)$ times that product, uniformly. This is
+the central-count argument of \cite[Lemma 3.1]{success} with
+one group, using the square-root inequality there to replace
+$v$ by $N$ in the factors. It is essential that the central
+restriction costs a relative amount.
+
+\subsection{Few observations of all the difficult dates}
+
+Suppose $n,N\to\infty$ with $N/S_n\to0$, so $n\ge j$. Let
+$C$ be the dates $i=j,\ldots,n$ with $u_i\ge1/i$. This
+is a nonempty consecutive interval, since
+\[
+ u_j>(j-1)^2 S_{j-1}w_j,\qquad S_iw_{i+1}\sim w_i/w_{i+1}.
+\]
+In particular $u_j$ exceeds every fixed power of $j$.
+The remaining dates after $C$ have $\sum u_i\le8/(7j)$
+and uniform independent guesses attain relative $1-o(1)$
+of their product by \eqref{scalar}. All dates in $C$ belong
+to every list from $M+1$ to $N$. Indeed for $i\in C$ those
+trials have $t w_i\ge 1/(ij)\ge i^{-2}$ and $t\le U_i$.
+For $h=i-3$ we have
+\[
+ U_h w_{h+3}\le h^4 w_h w_{h+1}^{1/4}<i^{-2}
+\]
+eventually. This proves the assertion and $|C|\le3$.
+
+Put $P_*=\prod_{i\in C}V(u_i,L_i)$ and $T=j^{20}$.
+Write $B$ for the number of points in the box
+\begin{equation}\label{box}
+        0\le m_i\le\min(L_i,\lfloor T L_i/u_i\rfloor),
+                                   \qquad i\in C .
+\end{equation}
+We claim $B P_*\to0$. For $u_i\le1$ its individual factors
+are bounded by $e$. For $u_i>1$ each factor is
+\[
+  O\big(\min(1,t_i)+\min(\sqrt{u_i},T/\sqrt{u_i})\big)
+                =O(1+\sqrt T)
+\]
+by \eqref{scalar}, treating bounded ranges separately.
+If $C=\{j\}$ then $t_j\to0$ since either $n=j$ or
+$u_{j+1}<1/(j+1)$ and $t_j^2=u_{j+1}/(S_jw_{j+1})$.
+Use the growth of $u_j$. If $|C|\ge2$ and $u_{j+1}\le j^{200}$,
+the last identity makes the $j$th factor smaller than any
+inverse power of $j$. Otherwise $t_{j+1}\le2j\sqrt{w_j}$ and
+the factor at $j+1$ is $O(j^{-80})$. This proves the claim.
+
+With probability $\eta=\min(1,\sqrt{B P_*})=o(1)$, independently
+of the data, guess uniformly in \eqref{box} on $C$. On records
+with $\lambda=N\sum_{i\in C}p_i<T$ the contribution $\eta/B$
+already exceeds $P_*$ eventually. The box rule is a decision
+at the decoder. The instrument need not know about it.
+
+\subsection{The other records}
+
+Use Lemma~\ref{early} on the first $M$ trials. If
+$\lambda\ge T$, the next $M$ have expected count from $C$
+at least $(1-o(1))j^{19}$. By Lemma~\ref{stage} the stage is
+at least $a(N)\le j$ by trial $2M$ with probability $1-o(1)$.
+Use Lemma~\ref{interval} on the remaining $v=N-2M$ trials
+with $E$ the event that all earlier decisions were correct.
+Apply the full-information central decision to its output
+on the main branch of probability $1-\eta$.
+By \eqref{readlaw} and the localized guarantee, the probability
+of joint correctness through $C$ is at least
+$(1-\epsilon-o(1))P_*$ on these records, including the branch
+probability. Let $\epsilon$ decrease. On records with $\lambda<T$
+use the contribution from the box together with the independent
+early correctness estimate. Adjoin the guesses after $C$.
+By \eqref{prod} this proves \eqref{goal1} for $N/S_n\to0$.
+
+\section{When error can be very small}\label{tinyerror}
+
+Write $\Err(n,h)$ for the minimax error on $h$ Bernoulli
+trials at mean $m_n d_n$. Taking all earlier digits zero gives
+\begin{equation}\label{sandwich}
+        \Err(n,N)\le 1-\Full\le1-\Bit .
+\end{equation}
+As $n\to\infty$, for $c=N/S_n$ tending to zero the scalar error
+tends to one. For $c$ tending to a finite positive value it is
+$2\Phi(-\sqrt c/2)+o(1)$, and for $c\to\infty$,
+\begin{equation}\label{exact}
+ \Err(n,N)=\frac{2 e^{-N C_n}}{\sqrt{2\pi c}}
+                  \big(\Lambda(c/L_n)+o(1)\big),
+             \qquad S_n C_n\to1/8 .
+\end{equation}
+Here $C_n$ is the Bernoulli Chernoff information of $w_n$ versus
+$w_n-d_n$, and $\Lambda$ is continuous on the extended positive
+half-line with values in $[1,2]$ by \cite[Theorem 1.1]{gridpaper}.
+We keep the exponent exact. The count perturbation lemma
+\cite[Lemma 5.1]{batch} gives a decoder with error at most
+$(1+o(1))\Err(n,h)$ for any integer within one of the actual
+count when $h/S_n$ is bounded below. The perturbation may
+depend arbitrarily on the observations.
+
+\subsection{Charging the time spent learning to count}
+
+Henceforth consider sequences with $c$ tending to a finite
+positive limit or infinity. Define
+\begin{equation}\label{stop}
+        u=U_{n-1},\qquad v=U_n,\qquad D=\lceil S_n/\sqrt n\rceil .
+\end{equation}
+Then $u=o(D)$, $D=o(S_n)$ and $D d_n\ge L_n/\sqrt n$
+exceeds every fixed power of $n$. Start looking after trial
+$u$. In an infinite continuation let $\tau$ be the first
+number of trials completed, at least $u$, by which the stage
+has reached $J$. This is a stopping time for fixed true
+parameters. Beyond $u$ the calendar is at least $n$.
+Until reaching $J$ the instrument must therefore be behind
+and using the carry rule.
+
+\begin{lemma}\label{charge}
+For absolute positive constants $c_1,c_2$,
+\begin{equation}\label{late}
+       \pr(\tau>u+t)\le\exp(c_1 n-c_2 t d_n)\qquad(t\ge0).
+\end{equation}
+After trial $\tau$ call a trial kept if it is a data trial
+in \eqref{cycle} or any trial while behind. This choice is
+made before the trial. Except with probability at most
+$\exp(-c_3 D d_n)$, at most $D$ trials after $\tau$ are
+skipped in total, for some $c_3>0$ and large $n$.
+\end{lemma}
+\begin{proof}
+For $J=1$ there is no waiting. Otherwise
+$p_J\ge d_J\ge d_n$. Among the next $t$ trials after $u$,
+except with probability $\exp(-\Omega(tp))$, at least
+$tp/2$ are successes for integral $t$. Given their positions,
+each group of five successes has conditional probability
+at least $p_J/(16p)$ of a needed advance by
+Lemma~\ref{carry}. Count a group as successful automatically
+after reaching $J$. If $Z$ is the sum of the group indicators,
+successive conditioning bounds $\E e^{-Z}$ by
+$(1-(1-e^{-1})p_J/(16p))^{\lfloor tp/10\rfloor}$ using this
+many groups. Fewer than $n$ advances are required. Markov's
+inequality proves \eqref{late}, adjusting constants for
+rounding and small $t$.
+
+There are no skipped trials if $J<n$ or if $\tau\ge v$.
+Otherwise all skips are in epoch $n$ and $p\ge d_n$.
+The number of successes through $v$ exceeds $2vp$
+with probability at most $\exp(-\Omega(vp))$. On the
+complement the number of \emph{skipped successes} is at most
+\[
+           4n^7 + 2 + 4vp/n^5 = o(Dp).
+\]
+The first $D$ skipped trials, if necessary completed by
+fresh trials after $v$, have the iid law, because the
+selection is predictable. The chance of so few successes on
+them is at most $\exp(-\Omega(Dp))$. This proves the claim.
+\end{proof}
+
+\subsection{A fixed number of kept observations}
+
+Use the stage $s$ after $N$ trials as the last date, with
+zeros after it. In the following instructions use the first
+time $s$ was reached, increased to $u$ if earlier. On
+$\tau\le N$ these are precisely $J$ and $\tau$ by the stage
+invariant.
+
+Try to reach this stage by $u+D$ and use the first
+\[
+                  h=N-u-2D
+\]
+kept trials strictly after $u+D$. On the true-stage event
+these are available by $N$ provided at most $D$ trials were
+skipped in that interval. Use a fallback below if either
+test fails. In the analysis let $F$ be the bad event that
+$\tau>u+D$ or more than $D$ trials after $\tau$ are skipped.
+It is measurable through trial $v$ since there are no skips
+after $v$, and
+\begin{equation}\label{bad}
+                 \pr(F)\le e^{-\Omega(Dd_n)} .
+\end{equation}
+One can equivalently use the event with skips counted only
+after $u+D$ when $\tau\le u+D$.
+
+On $\tau\le u+D$, condition on the past through $u+D$.
+Extend the experiment indefinitely to take exactly $h$
+kept trials. These have the original iid law, without
+conditioning on successful completion by $N$. For an upper
+bound on errors made on completing by $N$ it suffices to
+bound errors on that extended sample. In particular we do
+not condition its count on the number of available positions.
+Every data trial in epoch $J$ after reaching stage $J$ is
+read exactly. All subsequent carry trials together have
+discrepancy at most one, by Lemma~\ref{carry}. Thus we know
+both the count at $J$ and, by subtraction from the visible
+kept successes, the count before $J$, each to within one.
+
+At $J=n$ use the count perturbation result. We have
+$\Err(n,h)\sim\Err(n,N)$ since $N-h=o(S_n)$, using
+\eqref{exact} and continuity of $\Lambda$ for diverging $c$.
+At $J<n$ round in units of $h d_J$. Bernstein's inequality
+gives error at most $2e^{-c_4 h/S_J}$ for some absolute
+$c_4>0$, negligible by \eqref{est}. In this comparison
+$h d_J\to\infty$ uniformly.
+
+For $c$ tending to a finite positive limit we have $j=n$
+eventually by \eqref{indices} and \eqref{est}. Use
+Lemma~\ref{early} for all the counts before the last,
+with unconditional error $o(1)$. For $c\to\infty$ read
+the earlier counts by the closest legal total through $J-1$
+using the subtracted count. There is nothing to do if
+$J=1$. Distinct such totals differ by at least $w_J$ by
+\eqref{gap} and $d_{J-1}\ge w_J$. The actual earlier mass is
+at most $1/7$. A mistake requires a deviation of its true
+count by at least $hw_n/2-1$. Bernstein bounds its probability
+by
+\begin{equation}\label{earlier}
+        2e^{-(7/8-o(1))h w_n^2}=o(\Err(n,N)),
+\end{equation}
+since $S_n w_n^2=w_n^3/d_n^2\ge1-o(1)$. The same earlier-count
+bound applies with any sample length at least $N/2$ in this
+regime.
+
+\subsection{Arbitrarily late deadlines}
+
+If $N\le2v$, \eqref{bad} is already $o(\Err(n,N))$ even
+when $c$ diverges, since $c\le2n^4$. Give any fallback
+answer. For $N>2v$ a fixed exceptional probability, however
+small, cannot be discarded. On failing the main tests use all
+trials after the larger of $v$ and the observed entry time.
+If there are fewer than $N/2$ trials left one may answer
+arbitrarily.
+
+In proving the bound we can charge \emph{all} paths with
+$\tau>N/2$ by \eqref{late}. This is $o(\Err(n,N))$ since
+$N d_n=c L_n$. Otherwise the observed stage is correct.
+For $\tau\le v$ the decision to use the fallback is measurable
+through $v$ on that event. Indeed all later trials are kept,
+so availability by $N$ is then decided. Its probability is
+at most \eqref{bad}. On $v<\tau\le N/2$ use the stopping
+time $\tau$. In either case trials after $W=\max(v,\tau)$
+are fresh and the count has discrepancy at most one.
+For $J<n$ and for earlier totals the preceding exponential
+bounds with $h=N-W\ge N/2$ suffice. For $J=n$, the relative
+cost of the shorter sample is at most
+\[
+       \frac{(1+o(1))\Err(n,N-W)}{\Err(n,N)}
+                             \le C e^{C_n W}
+\]
+by \eqref{exact}. At $W=v$ the contribution is bounded by
+$C e^{O(n^4)}\pr(F)=o(1)$. For $W>v$ it suffices to bound
+$\E[e^{C_n\tau}\ind\{\tau>v\}]$. Sum \eqref{late} over
+integer times with the exponential weight, using
+$C_n=o(d_n)$ and $u=o(v)$. The bound is
+\[
+          O(d_n^{-1})\exp\{c_1 n-\Omega(v d_n)\}=o(1).
+\]
+Here $\log(1/d_n)=O(\log L_n)$ since
+$L_n\ge1/(2\sqrt{w_n})$. Thus even the contribution of
+the fallback to the error ratio tends to zero.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+By \eqref{sandwich} this proves \eqref{goal2} for $c$ with
+a positive finite or infinite limit. It proves \eqref{goal1}
+there as well, since the achieved success is bounded away from
+zero. If $c\to0$ then \eqref{goal2} follows from the scalar
+lower bound tending to one, even for bounded $N$. Section
+\ref{small} proves \eqref{goal1} in the remaining case.
+Taking subsequences proves the two stated limits. All lower
+bounds on attainable success are for the same encoder. It
+suffices to use the optimal finite decoder at each $n,N$.
+
+For necessity take $n=j+1$ and round up
+\[
+        N=\sqrt{S_j\max(S_{j-1},1/w_{j+1})}.
+\]
+Then $S_{j-1}=o(N)$, $N=o(S_j)$ and $Nw_{j+1}\to\infty$
+by \eqref{est}. The two-date converse of
+\cite[Theorem 4.1 and Section 5]{success} gives an upper
+bound $1/2+o(1)$ on the ratio in \eqref{goal1} with one state.
+Indeed one may give the decoder all earlier levels and hold
+the first at its maximum with the rest of these earlier
+levels zero. Both remaining counts have many expected hits
+at their top levels but grid spacings tending to zero in
+noise units. Each public binary question can resolve at
+most one such direction at full strength. This proves the
+lower bound on memory.
+\end{proof}
+
+\section{Reproduction and scope}
+
+The two routines \link{one_bit.py\#L58-L81}{\texttt{transmit}}
+and \link{one_bit.py\#L84-L176}{\texttt{Reader}} implement
+the private and public transitions. The sender can run the
+same public reader. The
+\link{first_hit.py\#L29-L71}{integer inversion} uses a
+uniform ticket among $(2mb)^b$ possible values. Indeed for
+$h\le k<bh$ its conditional distribution function is
+$f(k+1/2)-h+1/2$ clipped to $[0,1]$. All these probabilities
+have that common denominator. The decoder can use fresh
+randomness.
+
+\paragraph{Why invert?}
+Take $m=b^5$ and $r=b^{-2}$. At each of five counts
+$k=b^4+t(1+b^2)$, $t=-2,-1,0,1,2$, compare the binomial
+mass for occupancy against the true rare count mass. The
+left numerical column gives the least ratio. The right gives
+the least lower bound \eqref{finitefactor} at the same
+five counts, with rounding.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Data slots & Treat occupied blocks as hits & Invert and restore\\ \midrule
+4 & $2.18\cdot10^{-3}$ & 0.71382\\
+16 & $1.66\cdot10^{-20}$ & 0.90243\\
+64 & $2.75\cdot10^{-246}$ & 0.97344\\
+256 & $3.84\cdot10^{-3651}$ & 0.99321\\ \bottomrule
+\end{tabular}
+\end{center}
+The width times the rare probability tends to zero. But the
+expected number of lost hits is of order $b^3$, greater than
+the standard deviation of order $b^2$.
+
+\paragraph{Finite checks.}
+The \link{hit_check.py}{first checks} replay 87,380 words,
+553,264 tickets for the inverse and 1,357 positive histogram
+probabilities by exact arithmetic. The large entries above use
+decimal logarithms. The \link{bit_check.py}{second checks}
+include 532,480 carry prefixes and 680 probability comparisons
+for the five-success bound. On 130,000 synthetic trials the
+reader received 880 complete reports, 854 occupied. Accelerated
+calendar changes in separate tests caught the carry in
+progress at 18 boundaries. These are checks of transmission
+and reconstruction. They do not calculate the full minimax
+probability numerically.
+
+\paragraph{Scope.}
+We used the clock twice. It makes all but two cells conditionally
+rare after grouping, and it bounds the number of dates of
+simultaneous interest by three. The occupancy and carry
+arguments have no special clock in them. Extending the
+two-state bound to a larger number of simultaneous dates
+would require sending more than two possible first rare
+types or a different way of preserving their counts.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{success} Jason Gray mathematics programme,
+\emph{When almost every guess is wrong},
+\link{one-answer.tex\#L147-L159}{product formula},
+\link{one-answer.tex\#L299-L353}{localized decisions},
+\link{one-answer.tex\#L670-L704}{public converse}.
+\bibitem{batch} Jason Gray mathematics programme,
+\emph{Nine bits behind a one-bit answer},
+\link{nine-bits.tex\#L116-L192}{the histogram instrument},
+\link{nine-bits.tex\#L302-L338}{restoration},
+\link{nine-bits.tex\#L479-L541}{perturbing a count}.
+\bibitem{gridpaper} Jason Gray mathematics programme,
+\emph{Recovering a rare count on a binomial grid},
+\link{binomial-grids.tex\#L52-L100}{the scalar error}.
+\bibitem{last} Jason Gray mathematics programme,
+\emph{The last question},
+\link{the-last-question.tex\#L45-L109}{uniform error without private memory}.
+\end{thebibliography}
+\end{document}
