@@ -1,0 +1,32 @@
+New continuation source pin c5ff2f5f14d18d5dccd0e5e3a0cf00a767e988c6
+Exact retrieved Python Git blob identities cross-checked with source SHA-256 before replay; Python 3, assertions enabled, direct dependency completion loaded in-memory (same source as published), no writes required. Fresh star.py and completion_check.py exit status 0.
+
+prior comparisons, separated, equivalent 462 418 44
+ordered suffix checks 728
+d t largest suffix tested 3 1 28 1 196
+d t largest suffix tested 4 1 28 1 1729
+d t largest suffix tested 5 1 28 2 11011
+d t largest suffix tested 6 1 22 2 14817
+d t largest suffix tested 7 1 18 3 11088
+d t largest suffix tested 3 2 32 2 256
+d t largest suffix tested 4 2 28 3 1729
+d t largest suffix tested 5 2 19 4 2160
+d t largest suffix tested 6 2 13 5 791
+d t largest suffix tested 3 3 30 4 225
+d t largest suffix tested 4 3 21 6 715
+d t largest suffix tested 5 3 16 8 1036
+d t largest suffix tested 3 4 29 6 210
+d t largest suffix tested 4 4 15 9 252
+finite total 46215
+random draws 26300
+direct checks 14
+sharp cases 20
+n, actual, count, gap 2 9/16 9/16 0
+n, actual, count, gap 3 29/54 5/9 1/54
+n, actual, count, gap 4 547/1024 565/1024 9/512
+n, actual, count, gap 5 1653/3125 1717/3125 64/3125
+n, actual, count, gap 6 49187/93312 3787/6912 3875/186624
+n, actual, count, gap 7 432475/823543 450295/823543 17820/823543
+n, actual, count, gap 8 8789089/16777216 36637773/67108864 1481417/67108864
+
+Exit status: 0

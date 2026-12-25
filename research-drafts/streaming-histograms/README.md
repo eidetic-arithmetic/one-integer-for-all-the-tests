@@ -1,6 +1,6 @@
-# Before the question is known
+# Statistical streaming and future decisions
 
-**Research draft, December 25, 2026.** [Paper (PDF)](before-the-question.pdf) · [TeX](before-the-question.tex). Exact source copy with finite executable checks, not a full independent proof reconstruction, formal verification, or peer review.
+**Research drafts, December 25, 2026.** [Paper (PDF)](before-the-question.pdf) · [TeX](before-the-question.tex). Exact source copy with finite executable checks, not a full independent proof reconstruction, formal verification, or peer review.
 
 ## The statistical problem
 
@@ -54,3 +54,28 @@ python3 -B first_check.py
 Both checkers were freshly replayed from exact Git blobs. The first passed 72 independently split short games, 1,716 compiled transitions and 247,464 prefixes (including three 30,000-step streams). Four-state stabilization was verified at identical families of 46 templates, not merely equal counts. The extension passed 298 direct games, 15,625 six-mark words with three ordinary and two rare types, and all 48,828 within-cell pairs and 2,805 mandatory separations among the specified polynomial-word cases (819 words). See [CHECKS.txt](CHECKS.txt) and [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv). These are finite tests, not independent verification of the entire asymptotic proof.
 
 The manuscript reproduces the finite separation and deletion arguments needed in its proof; original citation URLs are preserved. The related [one-private-bit thinning model](../sampling-law/time-of-a-success/continuations/one-private-bit.pdf) concerns a different experiment with a changing population horizon, only the correct-record probability and its complement. No operational or private experimental records are part of this mathematical release.
+
+## Three continuations on population count, action count, and one future question
+
+These are exact written research-draft manuscripts, not full independent proof reconstructions or formal verification. Their claims concern different regimes; in particular an exact binary decision forcing a sufficient record at a fixed date should not be confused with a uniform positive asymptotic binary gap for laws approaching zero.
+
+| Manuscript | Main statement and boundary |
+|---|---|
+| [How many populations reveal a lost decision? (PDF)](how-many-populations.pdf) · [TeX](how-many-populations.tex) | For arbitrary changing sets of iid laws on $d$ marks, including zero probabilities, the proposed criterion is that testing bounded decisions on at most $d$ populations with tailored encoders suffices for a common deterministic encoder and stochastic decoder preserving all later nonnegative rewards pointwise to vanishing relative loss. The population count is sharp. The first failure has a bounded local block length depending only on the alphabet and budgets $K,S$; for four marks, two labels and four states the sharp bound is five. It does **not** assume the set of local limits of an arbitrary varying family is decidable. |
+| [How many actions reveal a lost decision? (PDF)](how-many-actions.pdf) · [TeX](how-many-actions.tex) | Sharp square test: at most $d$ populations with uniform priors and at most $d$ actions suffice to detect failure of asymptotic preservation; each bound is separately sharp. In models uniformly away from zero, two actions suffice. The sparse identity-guessing example gives the exact finite optimum for $K<d\le1+K(K-1)$, no private memory, and the stated common rare-hit law; outside that range the simple counting upper bound can fail to be attained. |
+| [One future question (PDF)](one-future-question.pdf) · [TeX](one-future-question.tex) | For strictly positive iid laws and a fixed prefix length $t$, one prior on at most $d$ laws and the single ordinary question at total length $dt$ (“was it population zero?”) force retention of the complete likelihood-ratio sufficient statistic at $t$ if answers are exactly optimal after **every** history. The common suffix may depend on the two histories compared; prior and final date do not. The finite waiting-time bounds and exact search are separate from the asymptotic theorem; extra actions in the latter arise only from active bounded-rate classes with zeros in their limiting rates. No uniform margin is claimed for arbitrary positive laws or a general binary asymptotic gap when rates approach zero. |
+
+The population paper uses the earlier finite game and checker sources already included here. In the varying-law setting, its local-limit criterion distinguishes ordinary additive information from first rare types with reserved memory. The actions paper reduces all decision tests to a fixed small reward menu through an early collision and later observation near a decision tie. The future-question paper instead uses the reciprocal inequality: completing either history to a common count vector gives likelihood ratios $u$ or $1/u$ for the other history. Their weighted arithmetic mean is strictly above one whenever they differ. One prior makes the same test work across the finite box.
+
+### New reproducibility checks
+
+Run, in addition to the existing checks:
+
+```sh
+python3 -B star.py
+python3 -B completion_check.py
+```
+
+Fresh exact-source replay with assertions enabled passed 14 direct feedback calculations and 20 sharp finite cases, including the independent first failure of the counting bound at three trials for $d=4,K=2,r=1/n$. The completion checker compared 462 pairs (418 strictly separated, 44 proportional), 728 ordered-suffix cases, 46,215 finite integer-score lists and 26,300 seeded random draws. See [CONTINUATION-CHECKS.txt](CONTINUATION-CHECKS.txt). These tests establish the stated finite cases, not the asymptotic proofs or all waiting-time bounds. Earlier [CHECKS.txt](CHECKS.txt) records the prior independent finite-game replay.
+
+Exact source files and provenance are listed in [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv); original in-manuscript source citations are preserved, some of those point to the private Math archive while essential manuscript and checker dependencies for this release reside here. No raw reader/operational experiments are included. No new Lean or peer-review claim.

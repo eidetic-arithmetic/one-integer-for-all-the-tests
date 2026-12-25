@@ -1,0 +1,773 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\definecolor{sea}{HTML}{075F69}
+\definecolor{ink}{HTML}{1B345C}
+\definecolor{rust}{HTML}{A9421B}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\model}{\mathcal P}
+\newcommand{\act}{\mathcal A}
+\newcommand{\T}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pa}{\partial}
+\newcommand{\ball}{\mathcal B}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\N}{\mathcal N}
+\newcommand{\G}{\mathcal G}
+\newcommand{\fp}[2]{\href{https://github.com/Jason1649/Math/blob/b13a2f22266dd12cbe51a77e575c0c1e3f3b466e/research/streaming-histograms/#1}{#2}}
+\setlength{\emergencystretch}{1.5em}
+\title{How many actions reveal a lost decision?\\[5pt]
+\large A square test for the value of a stream}
+\author{Jason Gray mathematics programme}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose iid data on $d$ marks are reported one public label
+at a time with bounded private memory. A test using at most
+$d$ populations and $d$ actions suffices to decide asymptotic
+preservation of all later nonnegative rewards. Both bounds
+are best possible. The sets of possible laws may change with
+sample size and can include zeros. Given a failing local
+model, each distinguishable rare type with bounded expected
+count costs at most one extra action. In particular, in the
+interior, a single yes or no question always detects failure,
+though its prior may have to involve all $d$ populations.
+We prove this by combining an early collision with an
+independent later observation. The first part of the sample
+measures the direction in which the record is deficient.
+The rest puts the decision near a tie.
+\end{abstract}
+
+\section{When even the question is chosen first}\label{intro}
+
+Which is harder to preserve, the answer to one question
+or the evidence for questions still to come? Let the
+observations be iid marks in a fixed finite set $\X$ of
+size $d\ge2$. At length $n$ their common law $p$ belongs
+to an arbitrary known nonempty set $\model_n$. After each
+observation the sender publishes one of $K\ge2$ labels
+and keeps one of $S\ge1$ private states. The sender knows
+the public history, the time and the current mark, with
+no other private memory. Public coins and fresh private
+randomness are allowed. The reader sees the public record
+but never the state. The length may be announced.
+
+A decision is a prior on a finite list of possible laws
+and a reward table with rows the laws and columns the
+available actions. Its value is the best expected reward
+obtainable by choosing an action from the evidence.
+The gap is the full-data value minus the best reported
+value, optimizing even the sender for this very decision.
+
+\begin{theorem}[A square test]\label{square}
+The following statements are equivalent.
+\begin{enumerate}
+\item There is a deterministic sender and a stochastic
+decoder, one pair at each length independent of the question,
+such that for every $p\in\model_n$ and every word $z$ the
+probability of producing $z$ is at least $(1-o(1))p^n(z)$
+uniformly.
+\item For all uniform priors on at most $d$ populations
+and all reward tables in $[0,1]$ with at most $d$ actions,
+the gap tends uniformly to zero.
+\end{enumerate}
+On failure a single fixed table and a subsequence of lists
+of populations suffice for a gap bounded below by a positive
+constant. When all probabilities are bounded away from
+zero, two actions suffice. The bounds of $d$ rows and $d$
+columns in the general statement are separately sharp for
+each $d\ge3$.
+\end{theorem}
+
+The first condition lets the reader apply any subsequent
+rule for the simulated word. Thus every nonnegative payoff
+depending on the law and action is preserved, at each law,
+up to the same relative loss. It implies the second
+condition immediately. The point is the converse. A test
+of $d$ rows with \emph{no} bound on the number of columns
+was proved in \cite{pop}. The proof used one menu of
+actions for each pair and their Cartesian product. Here
+the menu has at most $d$ entries altogether.
+
+\section{Why the action bound is sharp}\label{sharp}
+
+Index the populations and marks by $0,1,\ldots,d-1$. Under
+population zero all marks are zero. Under population $i>0$
+the mark is $i$ with probability $r$, otherwise zero.
+Take $S=1$. Use the same $r$ for all $i>0$.
+
+\paragraph{Every decision with at most $K$ actions.}
+Choose an optimal action $a_0$ for an all-zero word and
+an optimal action $a_i$ when mark $i>0$ is seen, for the
+given prior and payoffs. On input $i$ send label $a_i$.
+Use the first action other than $a_0$ if one occurs,
+otherwise $a_0$. This attains the full value for every
+$n$. Seeing a nonzero mark resolves the law, and all
+nonzero marks on one run agree.
+
+\paragraph{Ask instead for the identity of the population.}
+Give the $d$ rows equal weight and use the identity matrix
+as payoff. The exact value with all the observations is
+\[
+                    1-\frac{d-1}{d}(1-r)^n .
+\]
+On seeing only zeros, guessing zero is optimal.
+
+\begin{proposition}[When the counting bound is exact]\label{star}
+Let $J$ be binomial with parameters $n,r$.
+With $K<d$ labels and no private memory the reported
+value is at most $\E\min(d,K^J)/d$. If
+$d\le1+K(K-1)$ this bound is attained. The gap is then
+\begin{equation}\label{single}
+                  \frac{d-K}{d}nr(1-r)^{n-1}.
+\end{equation}
+If $d>1+K(K-1)$ and $nr\to\lambda\in(0,\infty)$,
+the counting bound exceeds the optimum by an amount
+bounded away from zero.
+\end{proposition}
+\begin{proof}
+Independently choose a common schedule of hit positions
+by $n$ Bernoulli trials, even for population zero.
+At a hit report the actual population mark to the sender,
+and at all other times give it zero. Reveal all coins.
+For a fixed schedule with $j$ hits, the possible public
+histories branch only at those hits. Thus at most $K^j$
+transcripts are possible. Under uniform prior, even a
+reader told the schedule can correctly identify at most
+one row per transcript, in the sense of summed success
+probabilities.
+
+When $d-1\le K(K-1)$, put the positive identities in
+$K-1$ nonempty groups of size at most $K$ each.
+Send the group at the first hit, using the $K-1$
+nondefault labels. In that group designate a default
+member and give each remaining member a distinct nondefault
+label. At every subsequent hit send the member label.
+Always send the default on zero. Without a first signal
+guess zero. With a group but no member signal guess its
+default member. With a member signal use that member.
+The reader needs no schedule. This identifies one row
+on zero hits, $K$ on one hit and all rows on two or more.
+
+For the last claim label the output on input zero as
+default at every prefix, by a public relabeling. On the
+all-zero path there are at most $M=K^{d-1}$ different
+questions about the positive identities. For a uniform
+pair of distinct hit times the probability of repeating
+one question is at least $(n/M-1)/(n-1)$ by
+Cauchy--Schwarz. On such a pair any population sending
+default at the first time sends default again at the
+second. All others together have at most $(K-1)K$
+transcripts. The two-hit term in the counting bound
+therefore loses at least
+\[
+ \frac{\pr(J=2)}d\,\frac{n/M-1}{n-1}
+   \big(\min(d,K^2)-1-K(K-1)\big).
+\]
+The bound holds conditionally on the coins and hence
+after averaging.
+\end{proof}
+
+Taking $K=d-1$ and $r=1/n$ in \eqref{single} gives
+limiting gap $1/(ed)$ even though every $(d-1)$-action
+problem has zero gap. For the separate row bound use
+the staircase in \cite[Section 6.1]{pop}. With the same
+$K,S$, row $i=1,\ldots,d$ has weights
+$\exp(\ind_{\{j\ge i\}}/\sqrt n)$ on $j=0,\ldots,d-1$.
+Every proper subfamily admits exact simulation by merging
+two proportional columns. The whole family fails even
+though its probabilities stay bounded away from zero.
+The proof below shows that one binary decision on these
+$d$ rows suffices.
+
+\paragraph{A finite check.}
+The \fp{star.py}{exact feedback calculation} keeps the
+remaining row weights. At a signal only its group remains.
+On a default, multiply by $1-r$ the weights of rows that
+would have signaled on a hit. The terminal value before
+normalization is the largest remaining weight. This
+recursion agreed with direct two-trial enumeration in
+14 checks and attained the counting bound in 20 tests
+of the sharp regime. For $d=4,K=2,r=1/n$ it gave
+\[
+\begin{array}{c|ccc}
+ n&2&3&4\\\hline
+ \text{optimum}&9/16&29/54&547/1024\\
+ \text{counting bound}&9/16&5/9&565/1024.
+\end{array}
+\]
+
+\section{What a failed block looks like}\label{local}
+
+We recall the exact part of the block criterion of
+\cite[Proposition 4.2 and Section 5]{pop} that we will
+use. Suppose the first condition of Theorem~\ref{square}
+fails. Along a subsequence there are $m\le d$ distinct
+laws $p_{j,n}$, $0\le j<m$, and a fixed $t$ such that
+the following hold. Suppress $n$ where possible. We use
+$j$ for a population and $i$ for a mark.
+\[
+ u_i=\lim\sqrt{p_{0,i}},\quad x_i=\sqrt{np_{0,i}},\qquad
+ v_{ji}=\lim\left(\sqrt{np_{j,i}}-x_i\right)\in\R .
+\]
+Separate the coordinates into $B$ where $x_i$ stays
+bounded and $I$ where $x_i\to\infty$. All needed limits
+of bounded coordinates and of ratios between diverging
+coordinates exist, allowing zero and infinity for the
+ratios. Each $v_j$ is orthogonal to $u$, and $v_0=0$.
+Ordinary marks $O$ have $u_i>0$, hence belong to $I$.
+On $B$ put
+\[
+      \lambda_{ji}=\lim n p_{j,i},\qquad
+      \Lambda_j=\sum_{i\in B}\lambda_{ji}.
+\]
+Call a bounded coordinate active if its column
+$\lambda_{\cdot i}$ is nonconstant. Group the active
+columns up to positive proportionality and let $h$ be the
+number of resulting classes. These are exactly the classes
+of bounded root profiles in \cite{pop}, since all roots
+are nonnegative.
+
+For a $t$-block consider any deterministic code returning
+its public labels and its terminal state from a known
+initial state. The block criterion forces at least one
+of the following collisions, meaning two words with the
+same output.
+\begin{enumerate}
+ \item[(B)] A word with one active $B$ mark and all other
+ marks ordinary meets an ordinary word, or two such
+ single-mark words of different bounded classes meet.
+ \item[(I)] Two ordinary words meet with different sums
+ of the vectors $v_{\cdot i}/u_i$. Or an ordinary word
+ meets a word with just one active mark of $I\setminus O$
+ and all others ordinary. Or two such single-mark words
+ meet with different active classes in $I\setminus O$.
+ \item[(M)] A word with one active mark of $B$ meets
+ one with one active mark of $I\setminus O$, with all
+ remaining marks ordinary.
+\end{enumerate}
+In $I\setminus O$ an active mark has $v_{\cdot i}\ne0$.
+Two such marks agree in class exactly when
+$x_i/x_k\to a\in(0,\infty)$ and
+$v_{\cdot i}=a v_{\cdot k}$. In particular all pairs
+of active marks at different scales require separation.
+
+For clarity about this input, the losing game of
+\cite{pop} keeps the sums of ordinary words and requires
+one free label and state pair for each possible first
+active class. If a code avoided all three collisions,
+each public prefix reachable by ordinary words would
+distinguish these sums and all single active classes in
+its states. Otherwise append a common ordinary suffix.
+This gives a winning cover on all $t$ rounds, contrary
+to the choice of $t$. The bound $m\le d$ comes from
+retaining the center and a basis of root displacements
+in $u^\perp$. We make this choice, so that
+$v_1,\ldots,v_{m-1}$ are independent. A bounded class and a diverging rare
+class are distinct in this test. Collision (M) must
+therefore be included.
+
+\begin{theorem}[Size of the menu]\label{menu}
+Let $w_j=(v_{ji})_{i\in I}$. For a failure as above there
+is one fixed uniform-prior decision with a positive limiting
+lower gap and at most
+\begin{equation}\label{size}
+                h+1+\ind_{\{\text{some }w_j\ne0\}}
+\end{equation}
+actions. In particular this number is at most $d$.
+\end{theorem}
+
+Indeed if a $w_j$ is nonzero, $I$ contains at least two
+marks by $w_j\perp u_I$, and always $h\le |B|$.
+When all probabilities stay away from zero $B$ is empty.
+The proof occupies the next three sections.
+
+\section{Preparing one reward table}\label{payoff}
+
+\subsection{The later observation}
+
+Let $q_j$ be $p_j$ conditioned on $I$, well-defined and
+positive on $I$ for large $n$. Use $q_0$ as reference.
+For $i\in I$ define
+\[
+       l_j(i)=q_{j,i}/q_{0,i}-1 .
+\]
+The normalization changes each root coordinate scaled by
+$\sqrt n$ by $O(n^{-1/2})$. Consequently
+\begin{equation}\label{score}
+    \max_{i,j}|l_j(i)|=o(1),\qquad
+    x_i l_j(i)\longrightarrow 2v_{ji},\qquad
+    n\E_0 l_j l_k\longrightarrow 4 w_j\cdot w_k .
+\end{equation}
+Here and below the subscript zero in expectations denotes
+sampling from $q_0$. The middle limit follows by expanding
+the difference of two squares and using $x_i\to\infty$.
+Each $l_j$ has mean zero.
+
+Write $L_j^{(a)}$ for the likelihood ratio
+$q_j^a/q_0^a$ of $a$ independent marks. If $a/n\to s>0$,
+then under $q_0$
+\begin{equation}\label{limit}
+     (L_j^{(a)})_j\ \Longrightarrow\
+       \left(e^{2\sqrt s\,w_j\cdot Z-2s\|w_j\|^2}\right)_j,
+       \qquad Z\sim\N(0,\mathrm{Id}_{|I|}).
+\end{equation}
+Indeed sums of the centered $l_j$ have joint Gaussian
+limits by the bounded infinitesimal summand condition
+in \eqref{score}. Sums of their squares converge to the
+corresponding limiting variances in mean square, since
+$n\E_0 l_j^4=o(1)$. Expand $\log(1+l_j)$ to second order.
+Also $\E_0 (L_j^{(a)})^2=(1+\E_0 l_j^2)^a$ is bounded
+uniformly for $a\le n$.
+
+Define
+\[
+          s_j=\exp(-\Lambda_j-2\|w_j\|^2)>0.
+\]
+This is the limiting row weight for no bounded marks
+and a central value $Z=0$ of the continuous observation
+on the full sample, apart from the common prior factor.
+
+\subsection{Separating bounded profiles}
+
+For a nonnegative nonzero vector $z$ denote by $\nu(z)$
+the vector normalized to have sum one. Use the $h+1$
+distinct probability vectors
+\[
+      r_0=\nu(s),\qquad
+      r_i=\nu\big((s_j\lambda_{ji})_j\big)
+                       \quad\text{for one $i$ per active class}.
+\]
+Here $s$ in $\nu(s)$ denotes the vector of the $s_j$.
+The actions with reward columns
+$A(r)=2r-\|r\|^2\mathbf 1$ select $r$ uniquely at
+posterior $r$. The margin over $A(r')$ is $\|r-r'\|^2$.
+Keep the actions for the active classes.
+
+If every $w_j=0$ also keep the action for $r_0$. Otherwise
+we split it into two nearly identical actions. Choose a
+vector $b\in\R^m$ satisfying $\sum_j b_j=0$ and
+$\sum_j b_j w_j\ne0$. There is one further finite list
+of exclusions on $b$.
+
+For a mark write $f(i)=\sum_j b_j l_j(i)$, and for a
+$t$-word $z$ in $I$ put $U(z)=\sum_{i\text{ in }z}f(i)$,
+with multiplicities. We require for every conflicting
+pair of kind (I) that
+\begin{equation}\label{pair}
+     n\,\frac{q_0^t(z)q_0^t(z')}{q_0^t(z)+q_0^t(z')}
+             (U(z)-U(z'))^2
+                   \quad\text{have positive lower limit}.
+\end{equation}
+To see existence use \eqref{score}.
+For ordinary pairs, multiply the score difference by
+$\sqrt n$. Its limit is twice $b$ applied to the difference
+of the ordinary sums. For one diverging rare mark against
+an ordinary word, multiply by $x_i$ for that rare mark.
+The limit is twice $b\cdot v_{\cdot i}$. For two such
+rare words scale by the smaller root scale if their
+ratio degenerates. Only that mark contributes in the limit.
+At comparable scales scale by $x_i$ and obtain twice
+$b$ applied to $v_{\cdot i}-a v_{\cdot k}$ where
+$x_i/x_k\to a$. These vectors are nonzero and have
+coordinate zero at the reference population. None is
+a multiple of $\mathbf1$. Avoid their finitely many
+orthogonality hyperplanes in $\mathbf1^\perp$, and the
+proper subspace on which $\sum_j b_j w_j=0$.
+The smaller word probability times $n$ has order the
+square of the chosen scaling factor, proving \eqref{pair}.
+
+Use for the two baseline actions the columns
+\begin{equation}\label{split}
+              A(r_0)\ \pm\ \kappa (b_j/s_j)_j .
+\end{equation}
+At $r_0$ they tie. Take $\kappa>0$ small enough to keep
+all class margins strictly positive and both baseline
+actions ahead of all class actions near $r_0$. If there
+are no class actions this imposes no restriction.
+Translate and scale the whole finite table into $[0,1]$.
+We may work before this last operation as it changes
+every gap by the same fixed positive factor.
+
+\section{Charging collisions with a bounded count}\label{bounded}
+
+It suffices to treat deterministic senders. Disclose their
+independent seeds to the reader and condition on them.
+All bounds will be uniform in the resulting rules. Fix a
+small constant $\alpha>0$ to be chosen below and divide
+the first $a=t\lfloor\alpha n/t\rfloor$ positions into
+$t$-blocks. Strengthen the reader by giving the state
+at the end of each such block and all the raw marks
+after position $a$. The remaining messages are then
+determined. At each enlarged prefix a particular $t$-code
+is selected. Mark its block if it has any collision of
+kind (B) or (M), choosing one such pair deterministically.
+The choice uses only the prefix.
+
+Suppose, toward a contradiction, that along a further
+subsequence the gap for the fixed table tends to zero.
+We claim that under $q_0$ the expected number of marked
+blocks is at most half the number of blocks for all sufficiently
+small fixed $\alpha$ and large $n$.
+
+\paragraph{Regret on two words.}
+For a full data word $z$ and action $b'$ call
+\[
+     \max_c\sum_j p_j^n(z) A_{jc}
+                 -\sum_j p_j^n(z) A_{jb'}
+\]
+its regret, using the columns just constructed. Its sum
+over words divided by $m$ is the gap of the given decision
+rule. Use a best rule for the enlarged record. On a
+marked block insert either offending word $z$ or $z'$
+between a common prefix $P$ and suffix $D$ made of
+$I$ marks. The two enlarged records coincide, since the
+state and labels coincide at the end of the block.
+They therefore receive the same action.
+
+Put $A_*=q_0^{|P|}(P)q_0^{|D|}(D)$. For a block word
+with one active bounded mark $i$, divide the vector of
+whole word probabilities by $A_*/n$. When the outside
+likelihood vector $(L_j^{(n-t)}(P,D))_j$ is close to
+$(e^{-2\|w_j\|^2})_j$, the resulting vector is close to
+\[
+                 c_z\,(s_j\lambda_{ji})_j ,
+\]
+where $c_z>0$ is the product of limiting ordinary
+probabilities in the inserted word. Indeed the probability
+of the outside marks includes
+$p_j(I)^{n-t}\to e^{-\Lambda_j}$. For an ordinary
+insert divide instead by $A_*$ and obtain $c_z(s_j)_j$.
+For a single active mark $i\in I\setminus O$ divide by
+$A_*p_{0,i}$ and obtain the same baseline form, by
+\eqref{score}. All constants here are uniform over the
+finite list of block pairs. Closeness of the outside
+likelihoods to the stated vector is needed only within
+one small fixed tolerance. Choose it using the strict
+margins at the $r_i$ and between the baseline and class
+actions at $r_0$.
+
+Thus for every common action at least one of these two
+words has regret at least a fixed positive multiple of
+its stated divisor. For a bounded insert charge all
+its regret. For an ordinary insert charge $1/n$ of it.
+For a diverging rare insert of type $i$ charge
+$1/(n p_{0,i})$ of it. The two charges sum to at least
+$c A_*/n$.
+
+\paragraph{Avoiding repeated charges.}
+A whole word with one bounded mark can occur in these
+comparisons in only its own block. There is only one
+chosen pair per prefix. An all-$I$ word can pay the
+ordinary charge at most $n$ times. For each diverging
+rare type $i$ require at most $2n p_{0,i}$ occurrences
+in the outside word. Under $q_0$ this extra restriction
+fails with probability $o(1)$, uniformly in the block,
+by the variance bound for a binomial count with mean
+asymptotic to $n p_{0,i}\to\infty$. A whole word charged
+for this type has at most $2n p_{0,i}+t$ occurrences.
+Only a block containing the type can charge it this way,
+so total charges to any word are at most a fixed multiple
+of its regret.
+
+\paragraph{Enough outside words.}
+Fix the tolerance just chosen. For prefixes of length at
+most $\alpha n$, the probability under $q_0$ that some
+$L_j^{(|P|)}$ differs from one by more than a sufficiently
+small fixed tolerance is $O(\alpha)$, by the second moment
+bound following \eqref{limit}. Call the remaining prefixes
+good. Independently, the suffix likelihoods are within
+the required tolerance of $(e^{-2\|w_j\|^2})_j$ with
+probability bounded below. Indeed the suffix lengths
+divided by $n$ have all limit points in $[1-\alpha,1]$,
+and \eqref{limit} near $Z=0$ gives this assertion for
+small $\alpha$. On good prefixes choose these tolerances
+so the products meet the outside condition.
+
+For each marked block sum the two charges over good
+prefixes and the permitted suffixes. Since $A_*$ is
+their product probability under $q_0$, the regret divided
+by the prior normalization bounds below a fixed positive
+multiple of
+\[
+ \frac1n\sum_{k=1}^{a/t}
+ \big(c_1\,\pr_0(\text{block $k$ marked and prefix good})
+       -o(1)\big) .
+\]
+The subtracted term accounts for the outside count
+restriction and is uniform in $k$. The multiplicity
+bound justifies the sum. A vanishing gap thus implies
+that the expected number of marked blocks is at most
+$C\alpha(a/t)+o(n)$, with $C$ independent of small
+$\alpha$. This proves the claim. If every $w_j$ vanishes
+then all blocks are marked, already a contradiction.
+
+\section{Turning lost variation into a binary decision}\label{continuous}
+
+Assume now that some $w_j\ne0$. Work with the conditional
+experiment on $I$ for the first $a$ positions, under $q_0$.
+Write $Y$ for the augmented record of those blocks.
+Let $L=(L_j^{(a)})_j$ and let $\widehat L$ be an independent
+copy conditionally on $Y$.
+
+\subsection{The first part of the data}
+
+We claim that for sufficiently small fixed $\alpha$ and
+large $n$ on the subsequence,
+\begin{align}
+  \E_0 (b\cdot(L-\widehat L))^2 &\ge c_2\alpha,
+             \label{directional}\\
+  \E_0\|L-\mathbf1\|^2 &\le C\alpha,\qquad
+  \E_0\|L-\mathbf1\|^4\le C\alpha^2+o(1).
+             \label{tails}
+\end{align}
+The constants are independent of small $\alpha$.
+
+Indeed, conditionally on $Y$, the $t$-blocks are
+independent. On each realized transcript the map used
+on each block is fixed by its starting prefix. The fiber
+of the whole transcript is the product of the block
+fibers because the boundary states are included. For an
+unmarked block the conditional mean squared error of its
+score $U$ from its block output, averaged over the fresh
+block given its prefix, is at least $c/n$. Restrict to
+the colliding pair in \eqref{pair} and minimize the
+error on just these two words. Every unmarked block has
+a collision of kind (I), and the list of pairs is finite.
+Thus
+\[
+   \E_0\Var\left(\sum_{k=1}^{a/t} U_k\mid Y\right)
+        \ge c\,a/(2tn)
+\]
+by Section~\ref{bounded}. Here $U_k$ denotes $U$ on block
+$k$.
+
+Expanding the product for $L_j$, the distinct subsets of
+centered factors are orthogonal. With $D_j=\E_0 l_j^2$,
+\[
+   \E_0\left(L_j-1-\sum_{r=1}^a l_j(X_r)\right)^2
+          =(1+D_j)^a-1-aD_j\le C\alpha^2 .
+\]
+Taking the residual after conditional expectation is an
+$L^2$ contraction. The score sum therefore approximates
+$b\cdot(L-\mathbf1)$ to $O(\alpha)$ in $L^2$, while the
+score residual has norm at least a constant times
+$\sqrt\alpha$. The conditional independent copy identity
+now gives \eqref{directional}.
+
+For \eqref{tails} use $\E_0 L_j^k=(\E_0(1+l_j)^k)^a$
+for integers $k=1,\ldots,4$. For each such $k$ this is
+$1+\binom{k}{2}aD_j+O(\alpha^2)+o(1)$ by
+\eqref{score}. The first two terms cancel in the centered
+fourth moment. This proves the bounds.
+
+\subsection{The remaining data}
+
+Compare the full word with $Y$ followed by the entire raw
+suffix. To lower bound their value difference, disclose to
+the latter experiment whether \emph{all} marks lie in $I$,
+and give the full word on the complementary event.
+It remains to price the loss on the all-$I$ event.
+For a row vector $x$ of first-part likelihood ratios put
+\[
+   F_n(x)=\E_0\max_c\sum_j A_{jc}\, x_j\,
+                      p_j(I)^n L_j^{(n-a)} .
+\]
+The expectation uses the independent suffix. The loss on
+this event, including its probability, is
+\begin{equation}\label{value}
+  \frac1m\left(\E_0 F_n(L)-\E_0 F_n(\E_0[L\mid Y])\right)
+    \ \ge\ \frac1m\,\E_0 D_{F_n}(L,\widehat L),
+\end{equation}
+where $D_F(x,y)=(F(x)+F(y))/2-F((x+y)/2)$. This follows
+from conditional Jensen. The exact row factor $p_j(I)^n$
+in $F_n$ is important when rates of bounded marks differ.
+
+For fixed $\alpha$, \eqref{limit} and the second moment
+bound give uniform convergence on compact sets to
+\begin{align*}
+   F_\alpha(x)&=\E\max_c\sum_j A_{jc}\,x_j\,g_j(Z),\\
+   g_j(z)&=\exp\big(-\Lambda_j+
+       2\sqrt{1-\alpha}\,w_j\cdot z-2(1-\alpha)\|w_j\|^2\big).
+\end{align*}
+For uniformity, the functions have a common Lipschitz
+bound since likelihood ratios have mean one. The maxima
+are finite and the bounded second moments give uniform
+integrability.
+
+\begin{lemma}[A tie with a nonzero derivative]\label{tie}
+For every $\eta>0$, there are $\rho,c_3>0$ such that for
+all small enough $\alpha\ge0$ and
+$\|x-\mathbf1\|,\|y-\mathbf1\|\le\rho$,
+\[
+   |b\cdot(x-y)|\ge\eta\|x-y\|
+       \quad\Longrightarrow\quad
+    D_{F_\alpha}(x,y)\ge c_3 |b\cdot(x-y)|^2 .
+\]
+\end{lemma}
+\begin{proof}
+Near $z=0$, $x=\mathbf1$, $\alpha=0$, the only possible
+maximizers are the two baseline actions. Their maximum
+is a linear function of $x$ plus
+$\kappa|H(x,z)|$ with
+\[
+                H(x,z)=\sum_j b_j x_j g_j(z)/s_j .
+\]
+At the given point $H=0$ and its $z$-gradient is
+$2\sum_j b_j w_j\ne0$. Choose a small fixed cylinder
+around zero with axis this gradient. In the axial
+coordinate the derivative stays between two positive
+constants and the function takes opposite signs on the
+two ends, uniformly for $x$ near $\mathbf1$ and small
+$\alpha$. To arrange the signs first choose the axial
+interval, then the cross section and parameter neighborhoods.
+By shrinking these sets also ensure
+\[
+       |H(x,z)-H(y,z)-b\cdot(x-y)|
+                        \le (\eta/2)\|x-y\|.
+\]
+For each transverse coordinate the two roots are thus
+separated by at least a constant times $|b\cdot(x-y)|$.
+On the middle half of the interval between them the
+values have opposite signs and both absolute values are
+at least a constant times $|b\cdot(x-y)|$. The midpoint
+gap for absolute value is their smaller magnitude.
+Integrate over this part of the cylinder, where the
+Gaussian density is bounded below. Elsewhere convexity
+gives nonnegative contributions.
+\end{proof}
+
+\paragraph{Finishing the argument.}
+Choose $\eta$ small. By \eqref{tails}, pairs violating
+the directional condition in Lemma~\ref{tie} contribute
+at most $C\eta^2\alpha$ to \eqref{directional}. Then
+fix $\rho$ from the lemma. Pairs outside either ball
+contribute at most $C_\rho\alpha^2+o(1)$, by the fourth
+moment bound applied to
+$\|L-\mathbf1\|+\|\widehat L-\mathbf1\|$. Choose
+$\alpha$ small enough for all preceding bounds, then
+take large $n$. At least $c_2\alpha/2$ remains in
+\eqref{directional} on the compact set in the lemma.
+Use the uniform convergence in \eqref{value} there and
+nonnegativity elsewhere. This gives a strictly positive
+lower bound on the loss, contradicting the vanishing
+gap. The contradiction applies to any further subsequence
+and to decision-specific encoders. This proves
+Theorems~\ref{menu} and~\ref{square}.
+
+\section{Just ask whether it was population zero}\label{plain}
+
+\begin{corollary}\label{binary}
+If the losing limit has no active bounded coordinates,
+one may ask whether the population was the reference
+population. Use uniform prior on the rows and reward one
+for a correct yes or no, zero otherwise.
+The rows can be chosen as the reference and a
+basis as above. In particular on models uniformly away
+from zero this one kind of decision tests the entire
+conclusion of Theorem~\ref{square}.
+\end{corollary}
+\begin{proof}
+All bounded coordinates then have constant limits of their
+root profiles. Hence $\Lambda_j$ is independent of $j$
+and the retained $w_j$ with $j\ne0$ are linearly
+independent. In choosing the generic $b$ in
+Section~\ref{payoff}, impose
+\[
+            b_0=1,\qquad b_j<0\quad(j\ne0).
+\]
+This is possible since the sign condition defines a
+nonempty relatively open cone before normalization. Pick
+$z_*$ satisfying
+\[
+            2w_j\cdot z_*=\log(-b_j)+2\|w_j\|^2,
+                     \qquad j\ne0.
+\]
+Linear independence gives a solution. The difference of
+the two correct-classification rewards after integration
+against the remaining likelihoods is now represented
+pointwise, up to a common positive constant, by
+\[
+       x_0-\sum_{j\ne0}x_j
+          \exp\big(2\sqrt{1-\alpha}\,w_j\cdot z
+                            -2(1-\alpha)\|w_j\|^2\big).
+\]
+At $(x,z,\alpha)=(\mathbf1,z_*,0)$ this is zero, has
+$x$-gradient $b$ and has nonzero $z$-gradient
+$2\sum b_jw_j$. All blocks are of kind (I).
+Use Lemma~\ref{tie} with the cylinder centered at $z_*$
+and the coefficient $1/2$ for the absolute value of
+the difference. The rest of Section~\ref{continuous}
+is unchanged.
+\end{proof}
+
+There is also a two-row version for any \emph{specified}
+pair giving a losing limit with no active bounded marks
+and different limiting displacements. The proof needs
+only that the one nonreference displacement be nonzero.
+For a fixed positive analytic iid family on a connected
+open parameter domain, the obstruction in
+\cite[Lemma 3.1]{original} picks a point $\theta_*$ and
+a direction $v$ distinguishing every forced collision on
+a fixed block. The two populations $\theta_*$ and
+$\theta_*+v/\sqrt n$ have exactly this property. Thus
+guessing which of those two laws produced the sample,
+with equal priors, already incurs a gap bounded away
+from zero. On the staircase example one must keep all
+$d$ rows even to witness a loss on a binary decision.
+
+\paragraph{What distinguishes the two bounds.}
+The number of rows pays for independent ways the population
+can change. The number of actions pays for how many
+incompatible decisions one can force on the same public
+record. With continuously varying likelihoods, later data
+can bring one fixed decision near a tie after many different
+earlier losses. In the silent example no later observation
+need do this. Each possible hit can resolve the population
+permanently, so an encoder told a short list of possible
+actions can simply send the right one.
+
+\paragraph{Why the prior and reward matter.}
+Even with just two rows, having positive probabilities at
+each length is insufficient for the equal-prior guessing
+test. Take three marks, $K=2$, $S=1$. Give the last two
+marks probabilities $(1,1)/(10n)$ in the first row and
+$(2,3)/(10n)$ in the second. On the all-zero word the
+likelihood ratio of the second row to the first tends to
+$e^{-3/10}<1$. On any word with at least one hit the
+ratio is at least twice that on the all-zero word.
+For large $n$ therefore a bit indicating a hit gives
+exactly the optimal guess. Yet the two bounded profiles
+$(1,2)$ and $(1,3)$ up to scale are nonconstant and
+nonproportional. The block test already loses at length
+one. Different costs of the two kinds of error can matter.
+
+\begin{thebibliography}{9}
+\bibitem{pop} Jason Gray mathematics programme,
+\fp{how-many-populations.pdf}{\emph{How many populations
+reveal a lost decision?}}, 25 December 2026.
+See the \fp{how-many-populations.tex\#L548-L780}{local
+limits and block criterion} and the
+\fp{how-many-populations.tex\#L784-L804}{choice of rows}.
+\bibitem{original} Jason Gray mathematics programme,
+\fp{before-the-question.pdf}{\emph{Before the question is known}},
+25 December 2026. See the
+\fp{before-the-question.tex\#L251-L279}{common direction}.
+\bibitem{code} \fp{star.py}{Rational feedback calculation
+and direct checks}.
+\end{thebibliography}
+\end{document}

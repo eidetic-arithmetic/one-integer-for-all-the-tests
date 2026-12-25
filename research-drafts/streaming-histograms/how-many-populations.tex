@@ -1,0 +1,1246 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\definecolor{sea}{HTML}{075F69}
+\definecolor{ink}{HTML}{1B345C}
+\definecolor{rust}{HTML}{A9421B}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dd}{\,d}
+\newcommand{\ep}{\varepsilon}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Hist}{\mathcal H}
+\newcommand{\Data}{\mathcal X}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Rset}{\mathbb R}
+\newcommand{\aff}{\mathop{\rm aff}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tup}{\mathcal T}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\bino}{\operatorname{Bin}}
+\newcommand{\draws}{\mathsf P}
+\newcommand{\reps}{\mathsf Q}
+\newcommand{\kernel}{\mathsf D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\file}[2]{\href{https://github.com/Jason1649/Math/blob/d4ddda0465c6942a74c43394315012252837a820/#1}{#2}}
+\newcommand{\sampling}[2]{\file{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/#1}{#2}}
+\newcommand{\model}{\mathcal P}
+\newcommand{\X}{\mathcal X}
+\newcommand{\Ball}{\mathcal B}
+\newcommand{\T}{\mathcal T}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\branch}{\mathsf B}
+\newcommand{\ie}{\mathrm i}
+\newcommand{\up}{\uparrow}
+\newcommand{\fp}[2]{\file{research/streaming-histograms/#1}{#2}}
+\newcommand{\outcome}{\mathsf Y}
+\newcommand{\vg}{\boldsymbol v}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\hz}{\mathfrak t}
+\newcommand{\HHH}{\mathcal V}
+\newcommand{\Kset}{\mathcal K}
+\newcommand{\pol}{\mathsf T}
+\newcommand{\DD}{\mathsf D}
+\newcommand{\rs}{\mathsf R}
+\newcommand{\loc}{\mathsf L}
+\newcommand{\cl}{\mathcal C}
+\newcommand{\sumin}{\textstyle\sum}
+\newcommand{\great}{\mathop{\rm gap}}
+\newcommand{\row}[1]{\langle #1\rangle}
+\title{How many populations reveal a lost decision?\\[5pt]
+\large A bounded test for arbitrary changing families of iid laws}
+\author{Jason Gray mathematics programme}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+After each observation an encoder can send one of $K$ labels
+and retain one of $S$ private states. The past labels are public.
+For arbitrary sets of laws on $d$ marks, possibly different at
+each sample size, we characterize when one record can preserve
+the value of every later nonnegative statistical decision to
+vanishing relative loss. It suffices that for each problem on at
+most $d$ populations a tailored record preserve bounded rewards
+to vanishing uniform additive loss. The number $d$ is sharp.
+
+There is a second bound, on time. One computable block length
+depending only on $d,K,S$ suffices for a local affinity test.
+Its limiting form has a simple rule. Keep a sum for the ordinary
+marks. Reserve a separate place for each distinguishable kind of
+first rare mark. It then becomes safe to forget the sum and ignore
+the rest of the block. The test includes zero probabilities and
+does not require smoothness, a fixed support or a parametrization.
+A local estimate for multinomial laws upgrades approximation in
+variation to one simulation that pays for every word, even in
+the tails.
+\end{abstract}
+
+\section{Three choices that cannot be checked in pairs}\label{first}
+
+Let $a=\exp(1/\sqrt n)$. Three populations produce independent
+marks from $\{0,1,2\}$. Each row below gives weights, to be
+normalized within that row.
+\[
+\begin{array}{c|ccc}
+    &0&1&2\\ \hline
+ 1  &1&a&a\\
+ 2  &1&1&a\\
+ 3  &1&1&1
+\end{array}
+\]
+Suppose that we can report just one bit per mark and have
+no private memory. Choose any two rows. Two columns have a
+constant ratio on those rows, so they can be reported together.
+A reader splits the report in that known ratio. This recovers
+exactly the statistical experiment for the chosen pair.
+
+What if all three populations are possible? Each bit can still
+depend on the entire public history. It can even be chosen with
+the eventual decision problem in mind. We will see that some
+fixed bounded decision on the three rows loses a positive
+amount as $n$ grows. This persists despite the fact that the
+three populations converge to the same law.
+
+The example asks a question about evidence. How small a set
+of possible worlds suffices to demonstrate that a description
+has forgotten something useful? In the
+\file{ops/repo-map-2026-12/reusable-mathematics/Reading-an-Unfinished-Proof.md\#4-a-finite-theory-of-several-passages}{reading problem},
+three tasks require the pairs $AB,AC,AD$ respectively.
+Any two fit a three-page allowance. Together they need four.
+Here a decision is statistical, evidence arrives successively,
+and we allow a vanishing error. There is still a sharp answer.
+
+\subsection{Experiment and guarantees}\label{setup}
+
+Let $\X$ be a fixed alphabet of size $d\ge2$. At sample
+size $n$ the law $p$ of each mark is in a known nonempty set
+$\model_n$ of probability vectors on $\X$. There is no
+restriction on this sequence of sets. Write $p^n$ for the
+product law on $\X^n$. At each step the encoder sees the
+current mark, the public history and one of $S\ge1$ private
+states. It emits a label in an alphabet of size $K\ge2$ and
+updates its state. Only that state can carry private information
+to the next step. Time, the family and normally $n$ are
+available. There is no computational bound. Independent public
+coins and fresh private randomness are permitted. The reader
+gets the public record, including public coins, with law $Q_p$.
+The last private state is hidden.
+
+A decision pays $u(p,a)$ for choosing action $a$ when the
+law is $p$. For a finite prior on $\model_n$ and finitely many
+actions, the value is the maximum expected reward given the
+observation, with the prior and table known. The reward is
+about the law, not a hidden fact about the particular word.
+
+The strongest guarantee below uses one encoder and one
+stochastic kernel $\DD$ from the public record to words,
+independent of the decision and the parameter, with
+\begin{equation}\label{mult}
+        (Q_p\DD)(z)\ \ge\ (1-o(1))\,p^n(z)
+              \qquad (p\in\model_n,\ z\in\X^n).
+\end{equation}
+The error is uniform. Compose this kernel with any rule for
+the original data. For nonnegative rewards it preserves the
+same fraction of its expectation separately at each $p$.
+This includes arbitrarily small chances of success.
+See \cite[Section 1.1]{before} for the finite comparison with
+nonnegative payoffs.
+
+\subsection{A test using a block of fixed length}\label{test}
+
+Use the root distance and affinity
+\[
+ H(p,q)=\|\sqrt p-\sqrt q\|_2,\qquad
+ \aff(p,q)=\sum_i\sqrt{p_iq_i}=1-H(p,q)^2/2 .
+\]
+Write $\Ball_n(p,R)=\{q\in\model_n:\sqrt n H(p,q)\le R\}$.
+For $t$ marks, let $\T_t$ be the finite list of deterministic
+encoders of the stated size, starting in a known state and
+returning both their labels \emph{and} the final state. Denote
+the resulting distribution on a $q$-block by $Tq^t$. Set
+\begin{align}
+ e_t(T;q,r)&=\aff(Tq^t,Tr^t)-\aff(q,r)^t,\label{expense}\\
+ L_{n,t}(R)&=n\sup_{p\in\model_n}\ \min_{T\in\T_t}\
+            \sup_{q,r\in\Ball_n(p,R)} e_t(T;q,r).\label{local}
+\end{align}
+The increase in affinity is nonnegative by Cauchy--Schwarz.
+The minimizing code is allowed to know the ball. It must
+handle \emph{all} pairs in it.
+
+\begin{theorem}[Two finite bounds]\label{main}
+For each $d,K,S$ there is an effectively computable integer
+$\hz\ge1$ for which the following are equivalent.
+\begin{enumerate}
+ \item A single deterministic encoder at each length and a
+ common simulation satisfy \eqref{mult}.
+ \item For every prior on at most $d$ populations and every
+ finite reward table in $[0,1]$, even allowing the encoder to
+ be tailored to the decision, the best value falls short of
+ the full value by $o(1)$ uniformly over these problems.
+ \item For every fixed $R>0$, $L_{n,\hz}(R)\to0$.
+ \item For every fixed $R>0$ and $t\ge1$, $L_{n,t}(R)\to0$.
+\end{enumerate}
+If these fail, on a subsequence one fixed finite payoff table
+with uniform prior on $m\le d$ distinct rows has a gap bounded
+away from zero for every encoder. Only the populations attached
+to the rows need vary. For $d\ge3$, $d$ cannot be decreased
+in general. If the sets of laws decrease with $n$, the positive
+conclusion holds for a single encoder that does not know when
+the stream will end.
+\end{theorem}
+
+The effective bound concerns the block length and the finite
+list of maps. No algorithm for limits or for optimization on
+unspecified sets of reals is assumed. Sections~\ref{limits}
+and~\ref{game} give an equivalent test in terms of ordinary
+and rare marks. For example a binary report and four states
+require blocks no longer than five on any four-letter alphabet.
+Five is necessary for the test \eqref{local} in that case.
+
+\paragraph{Proof plan.}
+An obstruction on a fixed block still costs something each
+time it recurs, even though an encoder can choose where the
+loss lies. Conversely the block test gives a local reconstruction
+in variation. A uniform analytic estimate on the \emph{sampling
+law}, valid even for arbitrary sets of parameters, turns this
+into a relative bound. A pilot chooses which local code to use.
+It remains to see why one length suffices, and why at most
+$d$ populations can witness a failure. Both facts come from
+the geometry of small displacements of the square roots.
+
+\section{A loss on a block}\label{lossblock}
+
+\begin{lemma}\label{blockbad}
+Suppose for fixed $t,R,\eta>0$ and arbitrarily large $n$
+there are $m$ distinct laws in one $\Ball_n(p,R)$ such that
+every $T\in\T_t$ has $e_t(T;q,r)\ge\eta/n$ for some pair
+of these laws. One fixed reward table with equal prior on
+the $m$ laws has a gap bounded below by a positive constant
+along these $n$, including for randomized decision-specific
+encoders.
+\end{lemma}
+\begin{proof}
+Enlarge the public record by all random seeds, the state
+after every full block of $t$ marks, and the actual marks in
+the unfinished last block. The seeds can be drawn independently
+before the first mark. Every next block at a fixed enlarged
+prefix is now a deterministic $T$ with a known starting state,
+the same under every population. Only the private state can
+carry hidden data across the boundary.
+
+Fix a pair $q,r$, put $a=\aff(q,r)$ and write $Q_j,R_j,P_j$
+for the enlarged prefix laws through $j$ full blocks under
+$q,r,p$ respectively. Write $T_z$ for the next code at prefix
+$z$. The excess of the enlarged final affinity over $a^n$ is
+\begin{equation}\label{chain}
+ \sum_{j=0}^{\lfloor n/t\rfloor-1} a^{n-(j+1)t}
+       \int e_t(T_z;q,r)\sqrt{dQ_j(z)\,dR_j(z)} .
+\end{equation}
+Indeed the next affinity is $a^t$ times the current one plus
+the displayed integral without its leading factor. Integrals
+of geometric means use any common dominating measure.
+
+Let $M=\binom m2$. For $jt\le\alpha n$, taking square roots
+of densities gives
+\[
+ \int\left|\sqrt{dQ_j\,dR_j}-dP_j\right|
+ \le H(Q_j,P_j)+H(R_j,P_j)\le 2R\sqrt\alpha .
+\]
+The last inequality uses data processing and
+$1-x^l\le l(1-x)$ on $[0,1]$. At each prefix choose one
+offending pair. Sum the integrals in \eqref{chain} over the
+$M$ pairs, counting only their assigned prefixes. The result
+before the leading factors is at least
+$\eta(1-2MR\sqrt\alpha)/n$ at each of these steps. Fix
+$\alpha>0$ small enough that the parenthesis is at least
+$1/2$, with $\alpha<1$. Each $a^n\ge(1-2R^2/n)^n$ is
+bounded below for large $n$. There are order $n$ such steps.
+The sum of the affinity gaps therefore exceeds some $g>0$.
+Forgetting the extra information only increases affinity.
+
+To realize this sum with a finite menu, use
+$\sqrt{xy}=\inf_{u>0}(ux+y/u)/2$. Choose finitely many
+$u$ whose minimum approximates $\sqrt{xy}$ from above
+within $\epsilon$ on $x+y=1$. Such a list exists by
+compactness and continuity, including at the endpoints.
+Let $B$ bound $u$ and $1/u$ on the list. For each pair
+choose an action $u$ independently, paying $1-u/B$ in
+its first row and $1-1/(uB)$ in the second. In each row
+average its $m-1$ payments. Under the uniform prior the
+optimum is the average of the $M$ separate optima. For
+any pair of observation laws $U,V$ the pair optimum lies
+between $1-(\aff(U,V)+2\epsilon)/B$ and
+$1-\aff(U,V)/B$ by homogeneity. Take $2M\epsilon<g/2$.
+This gives a fixed finite menu and a gap at least
+$g/(2MB)$.
+\end{proof}
+
+A failure of \eqref{local} to tend to zero already supplies
+such a witness with at most $2|\T_t|$ populations. Pick a
+bad ball and one bad pair per code, decreasing the lower
+bound slightly for any unattained suprema. Pass to a
+subsequence of constant cardinality. We will reduce this
+bound to $d$ in Section~\ref{few}.
+
+\section{From local affinity to every word}\label{repair}
+
+\subsection{One reconstruction for all pairs}
+
+\begin{lemma}\label{decode}
+Let $\mathcal F$ be a nonempty family of laws on $D$
+points and $T$ a deterministic map on them. If all pairwise
+affinity increases are at most $\epsilon$, there is one
+kernel $J$ back from the output with
+\[
+                  H(P,(TP)J)^2\le 4D\epsilon
+                         \qquad (P\in\mathcal F).
+\]
+\end{lemma}
+\begin{proof}
+For each nonempty fiber $y$ with positive supremal mass
+pick $P^{(y)}\in\mathcal F$ giving it at least half that
+supremum. Take $J(y)$ to be this law conditioned on the
+fiber. For $P(y)>0$ the contribution to squared root
+distance is
+\[
+ P(y) H\big(P(\cdot\mid y),P^{(y)}(\cdot\mid y)\big)^2 .
+\]
+Half the squared distance times
+$\sqrt{P(y)P^{(y)}(y)}$ is the fiber contribution to the
+affinity increase for this pair, hence at most $\epsilon$.
+Here $P(y)$ abbreviates the mass of the fiber. Sum the
+bounds over at most $D$ fibers. Null fibers permit arbitrary
+choices.
+\end{proof}
+
+The kernel in the lemma may choose a different reference
+at each output. A single reference with no support on some
+possible outputs would not define all the needed conditionals.
+
+\subsection{Paying for the worst deficit at every word}
+
+Small total variation for each population does not in general
+give a common pointwise bound. Even the locations of the
+largest deficits can vary with the population. The following
+estimate depends on the iid sampling law and a fixed alphabet.
+
+\begin{lemma}[Local repair]\label{cover}
+Let $\mathcal F_l$ be any set of laws on $d$ letters whose
+vectors $x=\sqrt{lp}$ lie in a ball of fixed radius $R$
+about a real center, possibly depending on $l$. Let $A_l$
+be any stochastic kernel from words of length $l$ to the
+same space. If
+\[
+        \delta=\sup_{p\in\mathcal F_l}
+                 \|p^l-p^l A_l\|_1 ,
+\]
+then, for $0<\delta\le1$,
+\begin{equation}\label{deficit}
+     \sum_{z\in\X^l}\sup_{p\in\mathcal F_l}
+            |p^l(z)-(p^l A_l)(z)|
+              \ \le\ C_{d,R}\,\delta^{1/(d+1)} .
+\end{equation}
+Consequently a decoder giving these approximate laws can be
+modified to dominate $p^l$ at every word by a factor at least
+$(1+C_{d,R}\delta^{1/(d+1)})^{-1}$. The conclusion for
+$\delta=0$ is immediate.
+\end{lemma}
+\begin{proof}
+For a complex vector $w$ define an entire row indexed by
+words $z$,
+\[
+       F_z(w)=
+          \exp\left(l-\sum_i w_i^2\right)
+          \prod_{j=1}^l \frac{w_{z_j}^2}{l}.
+\]
+At $x=\sqrt{lp}$ this is precisely $p^l$. For complex $w$,
+\begin{equation}\label{complex}
+       \sum_z|F_z(w)|
+       =\exp\left(l-\Re\sum_i w_i^2\right)
+           \left(\frac{\sum_i |w_i|^2}{l}\right)^l
+          \le \exp(2\|\Im w\|^2).
+\end{equation}
+The exponential prefactor cancels the growth in the real
+directions. Put $G=F-FA_l$. Its absolute sum is bounded
+by twice the right side of \eqref{complex}.
+
+Use the Cauchy integral formula for each first derivative on
+the same product of circles of radius $R+1$ about the real
+center. The denominators have modulus at least one throughout
+the real ball. Take the supremum there before summing the
+bounds over words, keeping the absolute numerator inside
+the integral. Thus
+\[
+        \sum_z\sup_{\rm ball}\|\nabla G_z\|
+          \le 2d(R+1)^d e^{2d(R+1)^2}.
+\]
+Use a $\rho$-net of the given root vectors with at most
+$C_{d,R}\rho^{-d}$ centers in the set for $0<\rho\le1$.
+For each word bound the supremum by the sum of its absolute
+values at these centers plus $\rho$ times its worst derivative.
+The sum over words is at most
+$C_{d,R}(\rho^{-d}\delta+\rho)$. Take
+$\rho=\delta^{1/(d+1)}$.
+
+Finally add to \emph{each} row of the decoder the same
+nonnegative vector of worst positive deficits and divide by
+one plus its mass. This works after any observation channel
+through which $A_l$ was implemented. It changes neither the
+messages nor the private memory.
+\end{proof}
+
+\begin{proposition}[A nearly linear bound]\label{sharpcover}
+With $L=\log(e/\delta)$ and $0<\delta\le1$, the right side
+of \eqref{deficit} may be replaced by
+\[
+           C_d\,\delta\,(L+R\sqrt L)^{d-1}.
+\]
+\end{proposition}
+\begin{proof}
+Cover the given portion of the sphere by at most
+$C_d(1+R/\sqrt L)^{d-1}$ sets of diameter $\sqrt L$.
+Indeed separate the points by a largest coordinate and
+project away that coordinate. On each such patch the inverse
+is Lipschitz with constant depending only on $d$, by
+subtracting the squared norm equations and dividing by
+the sum of the two largest coordinates. Use cubes of side
+$c_d\sqrt L$ in the projection.
+
+At a point of each nonempty piece expand $G$ in a Taylor
+polynomial $P$ of total degree $k=\lceil C'_d L\rceil$.
+On a polydisc of radius $2\sqrt L$ about this point its
+absolute sum is at most $2e^{8dL}$ by \eqref{complex}.
+Cauchy's formula bounds the sum over words of the absolute
+coefficients of each multi-index of order $j$ by
+$2e^{8dL}(2\sqrt L)^{-j}$. Thus on this piece
+\[
+  \sum_z\sup |G_z-P_z|
+       \le 2e^{8dL}\sum_{j>k}\binom{j+d-1}{d-1}2^{-j}
+       \le\delta
+\]
+for sufficiently large $C'_d$. On the sphere the restrictions
+of these polynomials span a space of dimension
+$r\le C_d(k+1)^{d-1}$, since one squared coordinate can be
+eliminated. Use the actual dimension of the polynomial
+space on the given piece. Choose $r$ evaluation points of
+the piece at which the absolute determinant in a basis is
+at least half its supremum. The determinant is bounded and
+its supremum positive by linear independence. At any other
+point each interpolation coefficient has modulus at most
+two by row replacement. In particular
+\[
+     \sum_z\sup |P_z|
+        \le 2\sum_{i=1}^r\sum_z |P_z(x_i)|
+        \le 4r\delta .
+\]
+Add the Taylor error and sum over the pieces. No thickness
+or lower mass bound on the parameter set entered the proof.
+\end{proof}
+
+\subsection{Pilot, blocks and the hidden state}\label{usepilot}
+
+We prove that condition 4 of Theorem~\ref{main} implies
+condition 1. Fix $0<\beta<1$, a block length $t$ and
+a radius $R>0$. Use $b=\lfloor\beta n/d\rfloor$ observations
+per letter to estimate its probability by its frequency,
+reporting the yes or no of each trial. These $d$ groups
+are disjoint. If $\hat x$ is the vector of square roots of
+the estimates, then
+\[
+          \E_p\|\hat x-\sqrt p\|^2\le d/b .
+\]
+For $p_i>0$ divide the variance of its estimate by $p_i$.
+Zero probabilities cost nothing. Choose a center
+$p_0\in\model_n$ with
+$\|\sqrt{p_0}-\hat x\|\le R/(2\sqrt n)$ whenever available.
+On the event $\|\sqrt p-\hat x\|\le R/(2\sqrt n)$, of
+probability at least $1-4nd/(bR^2)$, this is possible and
+$p\in\Ball_n(p_0,R)$. Choices can be fixed separately for
+each of finitely many pilot results. Use an arbitrary fallback
+otherwise.
+
+On the remaining marks use the minimizing block code for
+this ball. After each $t$ data marks spend
+$c=\lceil\log_K S\rceil$ marks transmitting the terminal
+state in base $K$. Ignore the marks in these slots and
+restart. The state can be held fixed during transmission.
+Use $M=\lfloor(n-db)/(t+c)\rfloor$ completed blocks,
+so $l=Mt$ data marks. The data are independent of the pilot.
+
+By Lemma~\ref{decode} each block can be simulated to squared
+root error at most $4d^t L_{n,t}(R)/n$. For the product the
+squared error is at most $M$ times this, which tends to zero.
+The $\ell^1$ error is at most twice the root distance. Apply
+Lemma~\ref{cover} with $l$ since the root radius has only
+decreased. This gives domination with factor $1-o(1)$
+uniformly for every valid center and actual law.
+
+Restore the missing marks one at a time by sampling a
+letter proportionally to its count plus one, then uniformly
+permute the entire result. From $l$ true iid data the factor
+for $n$ marks is
+\begin{equation}\label{restore}
+       \binom{l+d-1}{d-1}\bigg/\binom{n+d-1}{d-1}.
+\end{equation}
+Indeed on adding the $j$th mark the ratio at a possible
+histogram $z$ of size $j$ is
+$\sum_{i:z_i>0} z_i^2/p_i$ divided by $j(j-1+d)$, at
+least $j/(j-1+d)$ by Cauchy--Schwarz. This includes
+boundary laws. See \cite[Section 2]{before}.
+Domination propagates through stochastic kernels.
+Averaging over valid pilots therefore gives limiting lower
+factor at least
+\[
+       \left(1-\frac{4d^2}{\beta R^2}\right)
+       \left(\frac{(1-\beta)t}{t+c}\right)^{d-1}
+\]
+for sufficiently large $R$. Take $\beta$ small, $t$ large,
+then $R$ large. Using successive fixed choices once their
+bounds hold proves \eqref{mult}. It is immediate that
+condition 1 implies condition 2.
+
+\paragraph{When the deadline is unknown.}
+Suppose $\model_n$ decreases by inclusion. Let
+$\epsilon_l\to0$ bound the loss for announced length $l$.
+In epoch $[2^j,2^{j+1})$ run $b_j$ separate codes of
+length $l_j=\lfloor 2^j/b_j\rfloor$, with $b_j\to\infty$
+slowly enough that $b_j\le 2^{j/2}$ and
+$e_j=b_j\epsilon_{l_j}\to0$. For instance use fixed
+successive integers once the two bounds, the latter with
+$e_j\le1/b_j$, hold at all larger indices. Ignore leftover
+slots. At interruption in epoch $j$ retain completed codes
+from epochs $j-k_j$ through $j$, where $k_j\to\infty$,
+$k_j\le j/2$ and $(k_j+1)\sup_{i\ge j/2}e_i\to0$.
+Every retained code is valid for the current law. Their
+independent simulations have product factor $1-o(1)$.
+The earlier epochs, leftover slots and one unfinished code
+omit $o(n)$ marks. Apply \eqref{restore}.
+
+The guarantee is at every deterministic length, uniformly in
+the indicated model. It does not condition the data on a
+stopping event chosen from their values.
+
+\section{The local geometry, including zeros}\label{limits}
+
+We now identify exactly what a fixed block must remember.
+The argument uses subsequences so that no regularity of the
+models is needed.
+
+\subsection{What to extract from a sequence of balls}\label{extract}
+
+Choose any fixed $R$, any subsequence of sample sizes tending
+to infinity and centers $p_n\in\model_n$. Put
+\[
+    x_n=\sqrt{np_n},\qquad
+    V_n=\left\{\sqrt{nq}-x_n:q\in\Ball_n(p_n,R)\right\}.
+\]
+Pass to a further subsequence on which
+\begin{enumerate}
+ \item $\sqrt{p_n}\to u$ and each $x_{n,i}$ converges in
+ $[0,\infty]$,
+ \item the closures of $V_n$ converge in Hausdorff distance
+ to a compact set $V$ containing zero,
+ \item among coordinates tending to infinity, all ratios
+ $x_{n,i}/x_{n,j}$ converge in $[0,\infty]$.
+\end{enumerate}
+This is possible by compactness, using the compactness of
+nonempty closed subsets of a fixed compact ball in Hausdorff
+distance. In particular every $v\in V$ is approximated by
+actual displacements. Since $2\langle x_n,v_n\rangle+
+\|v_n\|^2=0$ for $v_n\in V_n$, we have
+\begin{equation}\label{normal}
+                   V\subset u^\perp,\qquad\|u\|=1 .
+\end{equation}
+Call the resulting data a local limit.
+
+Here are the rules for one such limit.
+\begin{itemize}
+\item Each \emph{ordinary} mark $i$, meaning $u_i>0$,
+has increment
+\begin{equation}\label{increment}
+                 a_i:V\longrightarrow\Rset,\qquad
+                 a_i(v)=v_i/u_i .
+\end{equation}
+Keep the distinct functions in a set $A$.
+
+\item Marks with $u_i=0$ are \emph{rare}. Set aside those
+with $v_i=0$ throughout $V$, calling them inactive. Classify
+the remaining, active rare marks as follows.
+
+\item For bounded $x_{n,i}\to \xi_i$, group two active
+marks together exactly when the nonnegative profiles
+\begin{equation}\label{finitep}
+                      v\longmapsto \xi_i+v_i
+\end{equation}
+are positive scalar multiples of one another.
+
+\item For $x_{n,i}\to\infty$, group two active marks
+together exactly when
+\begin{equation}\label{infp}
+       x_{n,i}/x_{n,j}\to\lambda\in(0,\infty)
+             \quad\text{and}\quad
+       v_i=\lambda v_j\quad (v\in V).
+\end{equation}
+Never combine the two regimes. Write $h$ for the total
+number of active classes.
+\end{itemize}
+For example a probability tending to zero with diverging
+expected count uses \eqref{infp}. Equal absolute changes in
+the two root coordinates do not suffice at unequal scales.
+A probability identically zero at the center can still give
+a nonzero profile in \eqref{finitep}.
+
+\subsection{The rule with reserved places}\label{game}
+
+Start with $F=\{0\}$. At each round, with $F$ a nonempty
+set of at most $S$ possible sums of ordinary increments,
+require
+\begin{equation}\label{reserve}
+                      |F+A|+h\le KS .
+\end{equation}
+Cover $F+A$ by at most $K$ sets of size at most $S$.
+Any nonempty part can be the next $F$. The objective is
+to continue on every branch. Write \emph{wins $t$} for success
+for $t$ rounds.
+
+\begin{lemma}[What the spare places do]\label{firsthit}
+Winning $t$ is equivalent to being able to return the following
+answer using labels and the final state.
+\begin{itemize}
+ \item On words of ordinary letters alone return their sum.
+ \item On a word with an active rare letter return the class
+ of the first such letter.
+\end{itemize}
+In the second requirement it suffices to demand correctness
+on words with just one rare letter and all other letters
+ordinary. The first rule places no requirements on inactive
+letters.
+\end{lemma}
+\begin{proof}
+Consider any public prefix reachable with ordinary letters.
+If two different ordinary sums have the same private state,
+an identical ordinary suffix defeats the rule. Thus the
+possible sums fit the state space. At the next step the
+$|F+A|$ sums and $h$ possible new first types must occupy
+distinct label and state pairs, again by appending the same
+ordinary suffix. This proves \eqref{reserve} and gives the
+cover by next public labels. It uses only the weaker demand.
+
+Conversely, reduce the cover to a partition. Name each sum
+in each part by a state. Allocate the $h$ classes injectively
+to the unused label and state pairs. Once a rare class has
+been stored, send it to its assigned place at the next
+step regardless of the input. These are the very places
+that would store a newly encountered class. The previous
+assignment is public, so the current state distinguishes
+ordinary positions and rare types. On a prefix with no
+ordinary possibility just keep the stored type, using the
+public prefix to identify the relevant assignment. Fix the
+rule on inactive marks by replacing them by one chosen
+ordinary letter. This gives the stronger demand.
+\end{proof}
+
+\subsection{Why exactly these distinctions matter}\label{directions}
+
+\begin{proposition}[Fixed blocks]\label{equiv}
+Along the subsequence defining a local limit, for every fixed
+$t$ the following dichotomy holds.
+\begin{enumerate}
+ \item If \eqref{reserve} and the covering rule win $t$, then
+ a single $T\in\T_t$ satisfies
+ $\sup_{q,r\in\Ball_n(p_n,R)} n e_t(T;q,r)\to0$.
+ \item Otherwise for some $\eta>0$, every $T\in\T_t$ has
+ $n e_t(T;q,r)\ge\eta$ on some pair in that ball for all
+ sufficiently large indices of the subsequence.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Use displacements $v_n,w_n\in V_n$ tending to $v,w$.
+For a set of input words $C$ let $b_n(v_n)$ be the vector
+of their square-root probabilities multiplied by $\sqrt n$,
+so that
+\[
+      b_{n,z}(v_n)
+       =\sqrt n\prod_{j=1}^t
+             \left(\sqrt{p_{n,z_j}}+\frac{v_{n,z_j}}{\sqrt n}\right)
+                     \qquad(z\in C).
+\]
+Write $b,b'$ for these vectors at the two displacements.
+Merging $C$ contributes to $2n$ times the affinity increase
+exactly
+\begin{equation}\label{norm}
+             \|b-b'\|^2-(\|b\|-\|b'\|)^2 .
+\end{equation}
+Merging any larger set costs at least as much by
+Cauchy--Schwarz. If $b,b'$ have finite limits, the limiting
+cost is zero exactly when they point along a common ray,
+allowing a zero vector. If $\|b\|\to\infty$ with limiting
+unit direction $e$ and $b-b'\to D$, the cost tends to
+$\|D\|^2-\langle e,D\rangle^2$. This follows by dividing
+$\langle b+b',b-b'\rangle$ by $\|b\|+\|b'\|$.
+
+Put $c_z$ equal to the product of $u_i$ over the ordinary
+positions of a word $z$, counting repetitions. The product
+formula gives the following list.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Word & Size or leading term of $b_{n,z}(v_n)$
+     & Limit of $b_{n,z}(v_n)-b_{n,z}(w_n)$\\ \midrule
+Ordinary & $\sim c_z\sqrt n$
+    & $c_z\sum_j a_{z_j}(v-w)$\\
+One rare $i$ & $(x_{n,i}+v_{n,i})(c_z+o(1))$
+    & $c_z(v_i-w_i)$\\
+At least two rare & $o(\sqrt n)$
+    & $0$\\ \bottomrule
+\end{tabular}
+\end{center}
+In this display use the same linear formula for $a_i$ on
+differences as on $V$. For the third row telescope the
+product difference. Each term still has at least one
+vanishing factor after the change in one position. The
+same argument gives the second row since $x_{n,i}=o(\sqrt n)$.
+
+\paragraph{Forced distinctions.}
+Two ordinary words can merge at zero limiting cost for all
+$v,w$ only if their increment sums agree. Indeed take $w=0$
+in \eqref{norm}. An ordinary word and a word with exactly
+one active rare letter cannot merge, since the latter has
+zero component in the leading unit direction and a nonzero
+change for some $v$. For two words each having just one
+active rare letter, consider their two coordinates.
+\begin{itemize}
+ \item If both scales are bounded, the two-coordinate vectors
+ must lie on a common ray over all $v$. As neither coordinate
+ function is identically zero, this is exactly \eqref{finitep}.
+ \item If one scale dominates the other and diverges, the
+ smaller coordinate has zero leading component but changes
+ for some $v$.
+ \item At comparable diverging scales the limiting direction
+ is proportional to $(c_z\lambda,c_{z'})$. The difference
+ vector must be parallel to it for all $v,w$. This gives
+ \eqref{infp}.
+\end{itemize}
+A wrong merger therefore costs a strictly positive amount in
+\eqref{norm} for a suitable pair of limiting displacements.
+Approximate these by actual displacements. If the game loses,
+Lemma~\ref{firsthit} forces such a merger for each of the
+finitely many codes. Take the smallest of their positive
+bounds after decreasing each slightly.
+
+\paragraph{Why later rare marks need no further slots.}
+Use the stronger code in Lemma~\ref{firsthit}, treating
+inactive marks as a fixed ordinary mark. Group its outputs
+further to just the required answer, which only increases
+the loss. For an ordinary answer all purely ordinary words
+in the group have the same sum, and there is at least one
+such word. All other words in this group have zero limiting
+change and negligible amplitude compared with $\sqrt n$.
+Thus the limiting change is parallel to the leading direction.
+
+For the answer naming an active class, each word has a first
+active mark $i$ of that class. If there is any other rare
+mark, the amplitude is $o(1+x_{n,i})$ and its change tends
+to zero. For a bounded class only the single-rare words
+remain in the limit. Their profiles are proportional, hence
+give zero cost. In a diverging class use $x_{n,i_0}$ for
+one member as common scale. There are single-rare words,
+and their limiting amplitudes on this scale are
+$c_z\lim x_{n,i}/x_{n,i_0}$. By \eqref{infp} the change
+vector is parallel to this direction. Formula \eqref{norm}
+again gives zero. These conclusions hold for every converging
+pair of displacement sequences. Compactness makes the
+conclusion uniform on the balls.
+\end{proof}
+
+One cannot justify the last step just by dropping all words
+containing two rare letters. If a rare probability is
+$n^{-1/4}$ their expected number among disjoint pairs can
+grow without bound. The comparison to the amplitude of
+the \emph{first} type is essential.
+
+\section{Bounding both witnesses}\label{both}
+
+\subsection{At most \texorpdfstring{$d$}{d} populations}\label{few}
+
+By \eqref{normal}, choose $k\le d-1$ elements of $V$
+spanning it linearly, meaning their span contains $V$.
+Keep just those elements and zero. This preserves every
+equality between two ordinary sums, every test for an
+inactive coordinate and every equivalence in \eqref{infp}.
+It also preserves proportionality in \eqref{finitep},
+since these functions are affine and zero is among the
+test points. In particular the resulting game is identical.
+
+Suppose condition 4 fails. Choose a sequence of bad balls
+with losses bounded below in \eqref{local}, then a local
+limit. The game loses at $t$ by Proposition~\ref{equiv}.
+Approximate the $k$ chosen vectors by displacements of
+actual laws, keeping the original center. These $k+1$ laws
+are distinct for large $n$ on this subsequence. Apply the
+losing half of Proposition~\ref{equiv} to these restricted
+lists, whose limit is exactly the chosen finite set of
+displacements. Lemma~\ref{blockbad} gives the stated fixed
+table for $m=k+1\le d$ laws. Thus condition 2 implies 4.
+
+\subsection{One length for all local limits}\label{uniform}
+
+The ordinary increments generate a finitely generated
+torsion-free abelian group. After a common translation they
+can be represented by integer vectors, with equality of
+equal-length sums unchanged. For any such finite list $A$
+and any $h$, winning forever is decidable. Here are the
+details relevant to the extra constraint \eqref{reserve}.
+
+Use $S$ positions $y_i$ for the set $F$, allowing repeated
+positions. If $W_l$ is the set of tuples winning $l$ rounds,
+then $W_0$ is unrestricted. To describe $W_{l+1}$ require
+\eqref{reserve} and choose $K$ tuples in $W_l$ whose entries
+cover all $y_i+a$, $a\in A$. This is valid by downward
+closure of winning and by duplicating a nonempty branch to
+fill unused ones. The cardinality requirement says that
+the expanded entries can be grouped in at most $KS-h$
+classes of equal entries. This is a finite disjunction of
+systems of difference equations. The coverage requirement
+also uses only difference equations. Eliminating auxiliary
+positions by following paths leaves the same form of
+description. Inconsistent cycles are discarded.
+
+Thus every $W_l$ is a finite union of sets given by equations
+$y_i-y_j=b$. The decreasing sequence stabilizes. Inside
+one such set a further equation is automatic, inconsistent
+or reduces the number of freely translated components.
+After the first proper decrease restrict to its finitely
+many components and induct on this number. Equality of the
+unions is decidable, since finitely many proper restrictions
+cannot cover a nonempty component over an infinite free
+abelian group. Choose the translations successively avoiding
+finitely many differences. The zero group is immediate.
+This is the proof of \cite[Lemma 4.1]{before} with the one
+extra size test. Check the singleton start at each step.
+If it survives stabilization it wins forever by finite
+branching. See the
+\fp{systems.py\#L114-L147}{predecessor calculation} and
+\fp{systems.py\#L258-L300}{encoder}.
+
+We need a bound independent of the actual vectors. Fix a
+number $m$ of distinct increments and $0\le h\le d-m$.
+Begin with $0,e_1,\ldots,e_{m-1}$ in the free lattice.
+All possibilities are images under additive maps, up to
+translation. In any system encountered do the following.
+\begin{enumerate}
+ \item If it wins forever, every image wins. Indeed the
+ same encoding of the input marks keeps a sum from which
+ the image sum is determined. Use Lemma~\ref{firsthit}.
+ \item Otherwise let $t$ be the first losing length.
+ Any image with no further coincidences among sums of
+ length $t$ still loses then. A code giving the image
+ answer could otherwise return the original answer by
+ inverting the image on those sums.
+ \item For every nonzero difference of two such sums try
+ the additional relation setting that difference to zero.
+ Quotient its rational span out of the coordinates and
+ clear denominators. This covers every possible repair,
+ since the target group is torsion free. Repeat in this
+ strictly smaller dimension.
+\end{enumerate}
+The tree is finite. One may discard branches collapsing
+two increments if all smaller $m$ are tried separately.
+For $m=1$ one checks $1+h\le KS$ directly. Take $\hz$ to
+be the maximum of one and all first losses seen as $m,h$
+vary. The \fp{horizon.py\#L46-L95}{implementation} also
+identifies isomorphic systems by rational row reduction and
+permutations. There is no claim of low computational cost.
+
+If condition 3 holds, every local limit wins $\hz$ by
+Proposition~\ref{equiv}, hence wins every finite length.
+A failure of condition 4 would give a contrary local limit
+by choosing bad balls and extracting a subsequence. This
+completes the equivalences in Theorem~\ref{main}.
+
+\begin{corollary}\label{geometric}
+The conditions of Theorem~\ref{main} hold exactly when the
+game with reserved places wins forever for every local
+limit in Section~\ref{extract}.
+\end{corollary}
+
+\section{Sharp examples and applications}\label{apps}
+
+\subsection{Why the number of populations cannot fall}\label{sharp}
+
+For $d\ge3$ take $K=d-1$, $S=1$. Use $d$ laws indexed
+by $i=1,\ldots,d$ on marks $j=0,\ldots,d-1$, with weights
+\begin{equation}\label{stair}
+                   \exp\big(\ind_{\{j\ge i\}}/\sqrt n\big).
+\end{equation}
+Dropping row $i<d$ makes columns $i-1,i$ identical.
+Dropping row $d$ makes the last column a constant multiple
+of the first. Normalizing rows does not affect these facts.
+Thus on every proper subfamily a fixed merger and an
+independent split in the known ratio simulate the experiment
+exactly for every $n$.
+
+Use row $d$ as center and take $R$ large and fixed. All
+marks are ordinary. At the displacement from row $i$, the
+limiting increment of letter $j$ is
+\[
+            \tfrac12\big(\ind_{\{j\ge i\}}-(d-i)/d\big)
+\]
+by Taylor expansion of the normalized square roots. All
+$d$ increments are distinct, so the first expansion fails.
+Proposition~\ref{equiv} and Lemma~\ref{blockbad} give a
+uniform gap on this whole sequence. This proves sharpness
+and the assertion about the three populations on page one.
+It also explains why an encoder optimized separately for
+each pair is insufficient evidence for a universal record.
+
+\subsection{A known or unknown set of frequent marks}\label{faces}
+
+Write $E_m=\{e_1,\ldots,e_m\}$ for unrestricted histograms.
+Use $(m,h)$ here for the game on $E_m$ with $h$ reserved
+places. For $1\le a\le d$ and $\epsilon_n\to0$ nonnegative,
+require at least $1-\epsilon_n$ of the mass on $a$ marks.
+One can either specify these marks in advance or take the
+union over all choices.
+
+\begin{theorem}[Narrowing to a face]\label{face}
+For the indicated families Theorem~\ref{main} requires
+exactly the following games to win.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Regime & Specified $a$ marks & Unknown $a$ marks\\ \midrule
+$\limsup n\epsilon_n>0$ & $(a,d-a)$ & $(a,d-a)$\\
+$n\epsilon_n\to0$ & $(a,0)$ & $(a,0)$ and, if $a\ge2$,
+ $(a-1,d-a+1)$\\ \bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+A win for $(m,h)$ implies a win for $(l,h+m-l)$ for
+$1\le l\le m$. Restrict to ordinary histories on the
+first $l$ marks. At any such public prefix the new sums
+in the other $m-l$ directions include at least $m-l$
+distinct points outside the first $l$ coordinates.
+Use their places for additional rare types. Formally
+restrict the reachable sets and covers, using
+\eqref{reserve}. Any relations among the remaining
+increments only help by taking an image. Fewer active
+classes also suffice.
+
+There are at most $a$ ordinary marks in any limit.
+With $l$ of them there are at most $d-l$ active classes.
+This proves sufficiency in the first row. For specified
+marks when $n\epsilon_n\to0$, outside root coordinates
+vanish uniformly even after scaling by $\sqrt n$. Thus
+at most $a-l$ classes remain. For unknown marks, if
+$l=a$ all nearby populations must use those same $a$
+marks to carry the mass, so there are no active types.
+For $l<a$ use the second game in the lower right cell.
+
+For necessity take the uniform law on $a$ marks as
+center. Include ordinary perturbations of order $1/\sqrt n$
+spanning the simplex tangent space. They give unrestricted
+histograms since two equal-length counts with difference
+orthogonal to this space are identical. If
+$n\epsilon_n$ is bounded below by $b>0$ on a subsequence,
+also allow each outside mark in turn to receive mass $b/n$,
+multiplying the old masses by $1-b/n$. These are in one
+fixed root ball for large $R$. Each outside mark has a
+nonzero profile on its own alternative and zero on the
+others. This gives $(a,d-a)$. Finally, in the unknown case
+with $a\ge2$, use a uniform center on $a-1$ marks and
+one extra mark at a time with mass $1/n$. These alternatives
+satisfy even the exact support restriction and force
+$(a-1,d-a+1)$. One may restrict to the listed alternatives
+throughout, since simulation on a family serves its subsets.
+\end{proof}
+
+In particular with at most two positive probabilities on
+four marks and one public bit, a specified pair needs just
+one state. With the pair unknown, $(1,3)$ needs two states
+and they suffice for both games. The issue persists at
+exactly zero mass outside the two marks.
+
+\subsection{Counting the places}\label{prices}
+
+For $m\le K$, game $(m,h)$ requires exactly
+$\lceil(m+h)/K\rceil$ states. The first expansion forces
+this, and keeping one ordinary sum per label works. For
+$m=K+u$, $u>0$, and $K\ge2u+1$, the exact answer is
+\begin{equation}\label{cost}
+                 2u+1+\lceil h/K\rceil .
+\end{equation}
+Indeed a largest winning set has size $s\ge2u+1$ since
+$Ks\ge ms-\binom{s}{2}$ by pairwise intersections of
+simplex translates. Expand any $2u+1$ of its points.
+The same estimate gives at least $K(2u+1)$ new points,
+and $h$ more places are needed. The regular tournament
+construction of \cite[Theorem 5.1]{before} works at
+$2u+1$ states without reserves. Its ordinary expansions
+therefore use at most $K(2u+1)$ places. Add the indicated
+states.
+
+For the first exception $m=3$, $K=2$, the exact answer is
+\begin{equation}\label{three}
+                      4+\lceil h/2\rceil .
+\end{equation}
+The two four-point shapes of \cite[Section 5.2]{before}
+give sufficiency. Without reserves a largest winning set
+already has size at least four. To see the cost of the
+extra classes, any four points in one histogram layer expand
+to at least eight. Drop the third coordinate and add
+$\{(0,0),(1,0),(0,1)\}$. If the four points occupy $r$
+horizontal rows, the expanded rows have at least $4+r$
+points plus the size of the old top row in a new row.
+This is at least eight except possibly at two rows of
+sizes three then one. In that case the three points also
+force at least three in the row immediately above them.
+The total is again at least eight. It suffices to use
+reachable sets, which are all in single layers.
+
+Thus three ordinary marks with one independent rare type
+need five states. With four states the first failure is
+exactly at length five. After one round a pair is possible,
+then a triple since a pair expands to at least five.
+If a four-point set occurs by round three it cannot expand
+again with a reserved place. Otherwise a triple in round
+two must expand to at least six. If it expands to six
+it is a translate of $E_3$ by the equality argument of
+\cite[Theorem 5.1]{before}. Its six points cannot partition
+into two such triples, since the three doubled vertices
+must be separated. Hence some triple in round three needs
+at least seven points, forcing four in round four or
+failure already. Round five is impossible.
+
+For survival through four rounds, split $E_3$ into a pair
+and a singleton. Expanding any such pair gives five points
+which can be split into a translate of $E_3$ and a pair
+of neighbors. By translation and passage to subsets it
+suffices after round two to treat a translate of $E_3$.
+Partition its expansion as
+\[
+ \{2e_1,e_1+e_2,2e_2\},\qquad
+ \{e_1+e_3,e_2+e_3,2e_3\}.
+\]
+The next expansions have seven and six points respectively.
+Each fits the fourth round including the one reserve.
+This gives the lower bound on the required depth in the
+four-letter test. In the next argument we prove the matching
+upper bound without using the enumeration.
+
+\subsection{Why five observations always suffice here}\label{byhand}
+
+We use a small addition-table fact. In a torsion-free
+finitely generated group choose an injective additive map
+into the reals by sending a basis to rationally independent
+numbers. Work with ordered real sets, with progressions
+understood in these coordinates. All equalities of sums are
+preserved.
+
+\begin{lemma}\label{small}
+If $|F|=4$, $|A|=m\in\{3,4\}$ and $|A+F|\le m+4$,
+then $A$ lies in a progression of length $m+1$.
+\end{lemma}
+\begin{proof}
+Start both sets at zero and list their positive consecutive
+gaps as $a_1,\ldots,a_{m-1}$ and $b_1,b_2,b_3$. Any
+increasing lattice path through the addition table from
+bottom left to top right gives $m+3$ distinct sums. On
+crossing a unit square diagonally in two steps, reversing
+their order produces an additional sum if $a_i\ne b_j$.
+There cannot be two mismatches with $i<i'$ and $j<j'$.
+A path through both squares would give two extra values
+in disjoint open intervals.
+
+If $a_1\ne b_1$, the remaining gaps on both sides must
+all equal some $c$. Write $x=a_1,y=b_1$. The sumset
+contains zero, $x,y$, and the $m+1$ points starting at
+$x+y$ with step $c$. This uses the whole allowance. Of
+$x+c,y+c$, the larger must be in the last progression,
+forcing $\min(x,y)=c$. The smaller must now equal
+$\max(x,y)$, forcing $\max(x,y)=2c$. This gives the claim.
+Reverse both sets if the last gaps disagree. It remains
+to treat matching end gaps.
+
+For $m=3$ write the gaps as $(a,b)$ and $(a,y,b)$.
+If $a=b$ we are done. By reversal suppose $a<b$.
+The sumset consists of two five-point sets,
+$A+\{0,a\}$ and $a+y+A+\{0,b\}$. They must overlap
+in at least three points. Since the latter starts above
+$a$, the shared points must be the last three of the
+first and first three of the second. Their first two
+give $2a=a+y$ and $a+b=a+y+a$, hence $b=2a$.
+
+For $m=4$ write the gaps as $(a,x,b)$ and $(a,y,b)$.
+The forbidden pairs of mismatches give
+\[
+              (a=y\ \text{or}\ x=b),\qquad
+              (x=a\ \text{or}\ y=b).
+\]
+If $a\ne b$ the sets are identical and, after reversal,
+have gaps $(a,a,b)$. Their sumset consists of
+$0,a,2a,3a,4a$, the three points
+$2a+b,3a+b,4a+b$, and $4a+2b$. Some equality is needed,
+so $b=2a$. If $a=b$, one set has all gaps $a$ and
+the other has gaps $(a,y',a)$. The sumset is a union
+of two length-five progressions of step $a$, separated
+in their starting points by $a+y'$. To overlap in at
+least two points requires $y'=a$ or $2a$.
+\end{proof}
+
+Consider all four-letter local limits with $K=2,S=4$.
+Write $m=|A|$, so $m+h\le4$.
+For $m\le2$ the game wins with singletons. For $m=3$
+and no reserves use the unrestricted three-mark code.
+With $m=4$, necessarily $h=0$. If $A$ fits a five-term
+progression, use intervals of four positions. Otherwise
+some branch reaches two positions in one step and at
+least three in two. Three expand to at least seven, since
+equality in $|F+A|\ge|F|+|A|-1$ forces common progression
+gaps by the path argument. Thus a four-point set is
+unavoidable by round three unless failure is earlier.
+It cannot expand by Lemma~\ref{small}.
+
+Finally take $m=3,h=1$. If $A$ fits a four-term
+progression use intervals of three positions. Otherwise
+four points cannot expand by Lemma~\ref{small}.
+The argument for $E_3$ in Section~\ref{prices} still
+applies. To check the only structural step, write the two
+gaps of $A$ as $a,b$. The three distances $a,b,a+b$
+are distinct and none is twice another, by the exclusion
+of a four-term progression. A triple expanding to six
+must have all pair distances in this list, by the
+pairwise intersection count. It therefore has all three
+distances and is a translate of $A$ or $-A$. The latter
+expands to seven. Two different doubled vertices cannot
+lie in a translate of $A$, again by the distance list.
+This proves failure by the fifth round and finishes the
+upper bound.
+
+\subsection{Inside the positive simplex}\label{interior}
+
+If all populations are uniformly separated from zero, only
+ordinary increments occur. Locally one needs the equalities
+between sums of the linear forms $v_i/u_i$ on the span of
+the root displacements. An embedded compact continuously
+differentiable submanifold of the open simplex without
+boundary gives a particularly
+simple example. For the fixed family consisting of this
+manifold it suffices, and is necessary, to win on the
+tangent space of its square-root image at every point.
+Indeed limiting secants of length $O(1/\sqrt n)$ about
+moving centers lie in that tangent space by a local graph
+chart with continuous derivative. With a fixed center every
+tangent direction is attained after suitable shortening by
+a curve in the chart. This also covers a zero-dimensional
+compact manifold. At a self-intersection one must use all
+the approaching directions together.
+
+A different phenomenon occurs for the positive analytic
+families in \cite{before}. A single point can test any
+finite list of nonidentities of analytic log likelihood
+ratios on a connected open domain. A generic direction
+there tests them simultaneously. Thus one local pair can
+already obstruct the full family, whereas \eqref{stair}
+requires all $d$ populations. The shrinking or irregular
+family cannot be replaced indiscriminately by its union,
+its closure over time or a list of separate pairwise tests.
+
+\section{Checks and limits of the result}\label{checks}
+
+The \fp{horizon.py}{dimension search} and
+\fp{first_check.py\#L11-L46}{direct recursion} have
+different states. The latter keeps all previously acquired
+rare tokens, explicitly branches on every possible new
+mark and splits those sets. In 298 finite games it agreed
+with the rule that only counts the spare places.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Marks & Labels & States & Systems inspected & Depth bound\\ \midrule
+3 & 2 & 2 & 7 & 2\\
+3 & 2 & 3 & 9 & 4\\
+3 & 2 & 4 & 6 & 1\\
+4 & 2 & 2 & 16 & 2\\
+4 & 2 & 3 & 21 & 4\\
+4 & 2 & 4 & 42 & 5\\ \bottomrule
+\end{tabular}
+\end{center}
+The mixed five-state code returned the required answer
+on all $5^6$ six-mark words with three ordinary marks and
+two rare classes.
+
+A \fp{first_check.py\#L65-L137}{separate test} uses three
+laws indexed by $v=0,1,2$. With $b=n^{-1/6}$ take roots
+proportional to
+\[
+ 1,\quad 1+v b^3,\quad b+v b^3,\quad 2b+2v b^3,
+ \quad b^2+v b^3,\quad v b^3,\quad 2v b^3,
+ \quad b^2+v b^4,\quad (1+v)b^3 .
+\]
+The two entries of order $b$ combine. The first entry of
+order $b^2$ needs its own class despite having the same
+added term as the first of order $b$. The second entry of
+order $b^2$ is inactive. The two proportional root functions
+vanishing at $v=0$ combine. The final root needs another
+class. The encoder therefore uses two ordinary increments
+and four rare classes, two labels and three states.
+
+For two words take their two-dimensional root vectors
+$y,z$ at two laws, dropping row normalizations which
+have nonzero constant terms. The affinity increase is
+proportional to
+\[
+            \frac{\det(y,z)^2}{\|y\|\|z\|+\langle y,z\rangle},
+\]
+taken to be zero when either vector vanishes. Exact
+polynomial orders above six give $o(1/n)$. For all words
+of lengths one to three, all 48,828 pairs sharing a cell
+passed. Among the words with only ordinary marks except
+possibly one active rare mark, 2,805 pairs had to be
+separated. The program checked both directions on this
+last list.
+
+\paragraph{Scope.}
+The proof is for fixed alphabet, label and state counts.
+The public transcript has no length cap beyond the stated
+messages. The proof prices the existence of a common
+simulation. It does not bound the arithmetic work of the
+reader or give a universal rate of convergence for
+arbitrarily changing sets of laws. In particular the
+elementary net estimate in Lemma~\ref{cover} has a poor
+constant when the radius grows. Proposition~\ref{sharpcover}
+reduces this to polynomial dependence. The proof of
+Theorem~\ref{main} needs only fixed radii while taking
+the sample limit.
+
+\begin{thebibliography}{9}
+\bibitem{before} Jason Gray mathematics programme,
+\fp{before-the-question.pdf}{\emph{Before the question is known}},
+25 December 2026. See especially the
+\fp{before-the-question.tex\#L345-L441}{finite test} and
+the \fp{before-the-question.tex\#L471-L562}{state counts}.
+\bibitem{guide} \fp{README.md}{Executable examples, results and checks}.
+\end{thebibliography}
+\end{document}
