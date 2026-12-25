@@ -48,6 +48,16 @@ python3 -B six_bounds.py
 
 The order-five PDF and TeX above are preserved byte-for-byte; the new pair is the exact updated source from the private Math repository, published under the descriptive filename here. The earlier `five.cpp` and `fifth_examples.py` remain available for its order-five sections. See the verification receipt for provenance and scope. No complete formal verification, peer review or independent proof audit is claimed.
 
+## Continuation — Beyond order six: constrained spectra and arbitrary pair motions
+
+[Expanded manuscript PDF](first-zeros-beyond-order-six.pdf) · [Exact LaTeX source](first-zeros-beyond-order-six.tex) · [Verification notes](FURTHER-VERIFICATION.md) · [Odd splits](odd_splits.py) · [Ninth split](ninth_split.py)
+
+- **Balanced endpoint spectrum:** with one endpoint-balanced list of even length, the written first-zero theorem now covers arbitrary opposing knots through order twenty; odd endpoint splits three, five, seven and nine are excluded through the one-outlier threshold, and even endpoint splits do not vanish. The two new exact SymPy sign checks have passed.
+- **Clustered or almost-grid spectra:** one normalized list with $n-r$ entries of RMS deviation $h$ and $r+nh=o(\sqrt n/\log n)$ has asymptotic first-aperture lower scale $n$ against an arbitrary opposite list; near this scale the opposite empirical law must approach balanced endpoint mass. A consecutive grid run spanning the interval with $o(\sqrt n/\log n)$ exceptional knots gives lower scale $\pi n$; sufficiently small fixed fractional grid jitter also preserves the lower scale against arbitrary opposite knots, under the stated aperture bound. These are analytic, geometry-restricted results.
+- **Local obstructions and pair motions:** even order six has a strict competing local minimum above the global threshold; local necessary conditions do not establish the single-outlier principle. A pair-motion differential identity gives potential tests at arbitrary displacements where the diagonal determinant remains nonzero. Curved contours and signed interpolation estimates do not yet exclude two unrestricted spread spectra.
+
+No unrestricted order-seven closure or general all-orders extremizer classification is claimed. The analytic results are written draft proofs, not finite numerical verification. The exact order-five/six editions and their prior replay evidence remain unchanged.
+
 ## Original universal-threshold proof sources and checks
 
 The original manuscript refers to earlier internal paths. The **exact cited proof notes at commit c9ab10c50** are included locally: [The singular spectrum of an irregular Fourier rectangle](fourier.md) and [Fourier singular values at growing aperture](growing.md). The first develops the normalized determinant and volume-to-spectrum mechanism; the second details the adjacent-order comparison and growing-aperture estimates. These public copies replace the private-path citations for readers without access. The original PDF and TeX are intentionally unchanged.
