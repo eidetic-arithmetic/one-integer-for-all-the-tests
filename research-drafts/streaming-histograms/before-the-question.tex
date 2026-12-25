@@ -1,0 +1,652 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\definecolor{sea}{HTML}{075F69}
+\definecolor{ink}{HTML}{1B345C}
+\definecolor{rust}{HTML}{A9421B}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dd}{\,d}
+\newcommand{\ep}{\varepsilon}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Hist}{\mathcal H}
+\newcommand{\Data}{\mathcal X}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Rset}{\mathbb R}
+\newcommand{\aff}{\mathop{\rm aff}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\tup}{\mathcal T}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\bino}{\operatorname{Bin}}
+\newcommand{\draws}{\mathsf P}
+\newcommand{\reps}{\mathsf Q}
+\newcommand{\kernel}{\mathsf D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\file}[2]{\href{https://github.com/Jason1649/Math/blob/1a85387d22d9608a26c20e05151d2a8ba528ca5a/#1}{#2}}
+\newcommand{\sampling}[2]{\file{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/sampling/#1}{#2}}
+\newcommand{\code}[2]{\href{https://github.com/Jason1649/Math/blob/ec6cd7758d42caae4983dc4dd205050f31790cbd/research/streaming-histograms/#1}{#2}}
+\title{Before the question is known\\[5pt]
+\large An exact test for keeping the statistical uses of a stream}
+\author{Jason Gray mathematics programme}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An observer sees one mark at a time. After each mark the observer
+can publish one of $K$ labels and retain one of $S$ private states.
+When does a later reader of the labels have asymptotically the full
+value of the data for every nonnegative decision problem? For
+positive analytic iid models on a finite alphabet, a finite test
+decides this from the additive relations among log likelihoods.
+Either a single encoder, ignorant of the deadline, simulates the
+data with a pointwise factor tending to one, or even a specified
+local discrimination problem with a fixed finite menu loses a
+positive amount. The test uses only difference equations between
+possible sums. With one public bit, three unrestricted symbols
+require four private states. With probabilities proportional to
+$1,x,x^2$ they require two. We give a sharp general bound when
+the number of public labels is close to the alphabet size, and a
+smooth model for which the analytic criterion fails.
+\end{abstract}
+
+\section{Two observations with the same sum}\label{intro}
+
+Suppose three marks $0,1,2$ arrive independently, with unknown
+positive probabilities. Add each mark to a private bit. Publish
+the quotient by two and keep the remainder. Even a reader who
+learns the final remainder cannot in general use this as a full
+record. The pairs $02$ and $11$ have the same sum. Their
+probability ratio $p_0p_2/p_1^2$ could be important later.
+
+Now suppose the probabilities are proportional to $1,x,x^2$
+for an unknown $x>0$. The same calculation becomes an exact
+sufficient statistic. All words of the same length and sum
+have the same probability. A reader can even draw the word
+again, conditionally on the sum, without knowing $x$.
+
+Two questions remain. The reader sees only the public bits.
+What does the last remainder cost? And how do we rule out a
+more ingenious use of one private bit in the first experiment?
+The second question is more delicate. Two different records
+may coincide, yet on long streams the loss from one collision
+may be negligible. The issue is whether a collision is
+\emph{forced to recur}.
+
+\subsection{What counts as preserving future use?}\label{uses}
+
+Let $\Data$ be a finite alphabet of size $d$. Take iid marks
+of law $p_\theta$ for a parameter $\theta\in\Theta$. Write
+$\draws_{\theta,n}$ for the law of the first $n$ marks.
+At each step the encoder sees the current mark, the whole
+public past and one of $S$ private states. It emits a label
+from $K\ge2$ possibilities and updates its state. It may
+consult the clock and the known family of laws. The public
+history is free. No other private information persists between
+steps. Randomized channels may use public coins and fresh
+private randomness. Write $\reps_{\theta,n}$ for the public
+law, including any public coins. The terminal private state
+is hidden from the reader.
+
+Say an encoder preserves a fraction $\gamma$ if a stochastic
+kernel $\kernel_n$ from the public record to words satisfies
+\begin{equation}\label{sim}
+       \reps_{\theta,n}\kernel_n(z)
+                     \ \ge\ \gamma\,\draws_{\theta,n}(z)
+                    \qquad(\theta\in\Theta,\ z\in\Data^n).
+\end{equation}
+The same kernel works for every parameter. The reader can
+apply \emph{any} randomized decision to this simulated word.
+For any nonnegative reward depending on the parameter and
+action, its expected reward at each parameter is at least
+$\gamma$ times the original one. In particular this is a
+relative guarantee for arbitrarily small probabilities of
+success. The reward cannot depend on an unreported feature
+of the actual realized word. For example this criterion does
+not ask for a photograph of the original sequence.
+
+The finite comparison in \cite[Theorem 1A]{mortal} gives
+exactly this test by giving the full experiment a survival
+probability $\gamma$ independent of the parameter. For clarity,
+with two finite observation spaces, testing optimal expected
+nonnegative rewards for all finite priors and finite action
+sets is equivalent to \eqref{sim}. Restrict first to finitely
+many parameters. The matrices $\reps\kernel$ form a compact
+convex set. Subtract the nonnegative orthant. If $\gamma\draws$
+is outside, a strict separator must have nonnegative entries.
+Use them as rewards with a uniform prior and the full words
+as actions. Repeating the full observation beats every
+simulation by more than the allowed factor. Conversely
+\eqref{sim} suffices by composition. Intersect the closed
+conditions for finite parameter lists on the compact space of
+kernels. This last step permits an infinite $\Theta$.
+Our lower bounds will use deterministic encoders. The negative
+result allows arbitrary randomization directly.
+
+\subsection{The additive test}\label{additive}
+
+For the main theorem let $\Theta$ be a connected open subset
+of a Euclidean space, and every $p_\theta(x)>0$ real analytic
+in $\theta$. Choose $\theta_0\in\Theta$ and a reference letter
+$x_0$. Associate to $x$ the function
+\begin{equation}\label{fn}
+       a_x(\theta)=\log\frac{p_\theta(x)}{p_{\theta_0}(x)}
+                  -\log\frac{p_\theta(x_0)}{p_{\theta_0}(x_0)} .
+\end{equation}
+Use equality of functions on $\Theta$. The additive group these
+finitely many functions generate is torsion free, hence isomorphic
+to $\Z^q$ for some $q$. Write $A=\{a_x:x\in\Data\}$ in those
+coordinates. Repeated increments can be combined. For two words
+of a fixed length the ratio of their probabilities is constant
+in $\theta$ exactly when their sums of increments agree. Thus
+the sum is sufficient, and a conditional draw of the word can
+use the known law $p_{\theta_0}$.
+
+For a nonempty finite set of possible sums $F$ put
+$F+A=\{f+a:f\in F,\ a\in A\}$. Start with $F=\{0\}$.
+In each round cover $F+A$ by at most $K$ sets of size at most
+$S$ each. Any nonempty one may be chosen as the next $F$.
+Covers may be reduced to partitions by deleting overlaps.
+Winning means being able to continue indefinitely on every
+branch.
+
+\begin{theorem}[Keeping an experiment]\label{main}
+For the analytic family above the following are equivalent.
+\begin{enumerate}
+ \item The additive test wins.
+ \item There is a deterministic encoder independent of the
+ deadline satisfying \eqref{sim} with $\gamma_n\ge1-O(n^{-1/2})$.
+ With the deadline announced the loss is $O(1/n)$.
+ \item Encoders, even chosen anew for each length, can preserve
+ asymptotically the optimal values of all finite nonnegative
+ decision problems to vanishing additive error uniformly for
+ rewards in $[0,1]$.
+\end{enumerate}
+If the test loses, there are a parameter $\theta_*$, a fixed
+vector $v$, and a fixed finite two-row payoff table in $[0,1]$
+for which the best expected reward at equal prior on
+$\theta_*,\theta_*+v/\sqrt n$ falls short of the full value by
+a positive constant for all large $n$. This holds for every
+encoder, even if designed for that payoff and prior.
+
+Given the integer increments, $K$ and $S$, the test terminates.
+It supplies either the first losing length or a finite list of
+templates and translations that implements a winning code.
+\end{theorem}
+
+The input is the additive presentation. No test for identities
+of arbitrary analytic expressions is assumed. For example on
+the full positive simplex the counts of the first $d-1$ letters
+give such a presentation, as the log odds vary freely. For a
+constant family one zero increment suffices.
+
+\section{From exact sums to public observations}\label{positive}
+
+\paragraph{An auxiliary observer.}
+Temporarily disclose the final private state. For a fixed
+length $t$, winning $t$ rounds is equivalent to a deterministic
+encoder from which this observer can always recover the sum.
+Indeed the current public history names a set of sums. Index
+them by the private states. After a mark, publish the index of
+a covering set containing the new sum and keep its position
+in that set. Conversely two different partial sums can never
+have the same public prefix and private state. Appending identical
+marks would give a final collision. Thus each prefix has at
+most $S$ sums, and the $K$ next prefixes supply the required
+cover. This argument allows several states for the same sum.
+There are finitely many choices at any node. By finite
+branching, winning at every finite length gives an infinite
+strategy.
+
+\paragraph{The cost of hiding the last state.}
+For $l$ iid observations on $d$ letters and $s\ge l$, append
+marks by choosing a letter in proportion to its current count
+plus one, updating after each. Then permute the resulting word
+uniformly. Its law dominates the $s$-sample law by the factor
+\begin{equation}\label{urn}
+             \frac{\binom{l+d-1}{d-1}}{\binom{s+d-1}{d-1}} .
+\end{equation}
+Indeed on adding the $j$th mark, at any possible histogram
+$z$ of size $j$ the ratio from genuine $j-1$ samples is
+\[
+ \frac{1}{j(j-1+d)}\sum_{i:z_i>0}\frac{z_i^2}{p_i}
+                  \ge\frac{j}{j-1+d}
+\]
+by Cauchy--Schwarz. Multiply the factors as in \cite{flag}.
+
+Let $c=\lceil\log_K S\rceil$. At a known deadline $n\ge c$
+keep the exact sum through $n-c$ and spend the final $c$
+labels sending the private state, ignoring the new marks.
+One can retain the state and send its successive digits
+using the public phase. Given the sum, generate a conditional
+word of length $n-c$. It has the true unconditional iid law.
+Use \eqref{urn} with $s=n$.
+
+For an unknown deadline, run successive blocks of $j$ data
+marks followed by $c$ marks for disclosure, $j=1,2,\ldots$.
+Restart after each block. At interruption use only completed
+blocks. At most $O(\sqrt n)$ positions are omitted, independently
+of all marks. Reconstruct the completed words and use
+\eqref{urn}. These arguments prove the two rates. The implication
+from pointwise simulation to the decision guarantee follows
+from Section~\ref{uses}.
+
+\section{A collision that must recur}\label{negative}
+
+Suppose the test loses at length $t$. In any deterministic
+$t$-step encoder with a fixed starting state there are two
+words with different sums and the same $t$ public labels
+and terminal state. We first make \emph{every} possible such
+collision costly at the same parameter.
+
+\begin{lemma}\label{direction}
+There is a point $\theta_*$ and a direction $v$ for which
+the directional scores
+\[
+      Z(z)=\partial_v\log\draws_{\theta_*,t}(z)
+\]
+differ for every pair of length $t$ words with different sums.
+\end{lemma}
+\begin{proof}
+For each such pair the log likelihood ratio is nonconstant
+analytic on the connected domain. The set where its gradient
+is nonzero is open dense. Intersect these finitely many sets,
+then avoid the finitely many hyperplanes of directions
+orthogonal to the chosen gradients.
+\end{proof}
+
+For two probability laws $P,Q$ write
+$\aff(P,Q)=\sum_z\sqrt{P(z)Q(z)}$ for their Hellinger affinity,
+using the analogous integral if needed. Denote the single-mark
+affinity at $\theta_*,\theta_*+\delta v$ by $a(\delta)$.
+For any deterministic map $T$ of a block to its public labels
+and terminal state, its output score is $\E[Z\mid T]$ at
+$\theta_*$. Taylor expansion gives
+\begin{equation}\label{gap}
+     \aff(TP,TQ)-a(\delta)^t
+       =\frac{\delta^2}{8}\E\operatorname{Var}(Z\mid T)
+                         +O(|\delta|^3)
+       \ \ge\ c_0\delta^2
+\end{equation}
+for the corresponding $t$-sample laws and all sufficiently
+small $|\delta|$. Indeed $1-\aff$ is half the sum of squares
+of the differences of square roots. Differentiate each square
+root on the nonempty fibers. Every possible map here has a
+collision of positive conditional variance by Lemma~\ref{direction}.
+There are only finitely many maps between these finite sets.
+This makes $c_0>0$ and the neighborhood uniform.
+
+\paragraph{Why adaptation cannot evade this loss.}
+Put $\delta=n^{-1/2}$. We may reveal the randomness implementing
+all channel choices, independently sampled before the experiment,
+and also the complete private state after every $t$ steps.
+Conditionally on this randomness each block is a deterministic
+encoder starting with the same known state under the two
+hypotheses at a fixed enlarged prefix. No other private
+memory crosses a boundary. The next block has fresh iid
+inputs. For a shorter leftover block just reveal the inputs.
+For laws of successive observations, affinity is the sum
+over current prefixes of the square roots of their two
+probabilities multiplied by the conditional affinity of the
+next observation. Iterating \eqref{gap}, then forgetting any
+extra information, gives
+\begin{equation}\label{product}
+   \aff(\reps_{\theta_*,n},\reps_{\theta_*+\delta v,n})
+     \ \ge\  (a(\delta)^t+c_0/n)^{\lfloor n/t\rfloor}
+                   a(\delta)^{n\bmod t}.
+\end{equation}
+Forgetting increases affinity by Cauchy--Schwarz. The full
+affinity $a(\delta)^n$ tends to a positive constant, since
+$a(\delta)=1-O(\delta^2)$ with a second order expansion.
+The ratio of the displayed lower bound to it tends to
+$e^{c_0/t}>1$. Thus there is a fixed strictly positive gap
+for all sufficiently large $n$, uniform in the encoder.
+
+\paragraph{One decision table in advance.}
+Here is a way to name the task without choosing a different
+loss for each channel. On the probability simplex $x+y=1$,
+\[
+             \sqrt{xy}=\inf_{u>0}(u x+y/u)/2 .
+\]
+For any $\eta>0$ choose a finite list $U$ of positive numbers
+whose minimum of these linear forms approximates the left
+side from above to within $\eta$ uniformly. This follows by
+compactness and continuity, including at the endpoints.
+Let $M=\max_{u\in U}\max(u,1/u)$. The action named $u$ gives
+rewards $1-u/M$ and $1-1/(uM)$ respectively. With equal
+prior the optimal value is between
+\[
+              1-\frac{\aff(P,Q)+2\eta}{M}
+          \qquad\text{and}\qquad
+              1-\frac{\aff(P,Q)}M .
+\]
+Use homogeneity and $\sum(P+Q)=2$. Choose $2\eta$ smaller
+than half the affinity gap in \eqref{product}. This proves
+the decision obstruction in Theorem~\ref{main}, even when
+one starts by announcing the task.
+
+\section{Why the test stops}\label{finite}
+
+The possible sums need not lie in a bounded box as time
+increases. Instead encode relations between them. Use $S$
+positions $x_1,\ldots,x_S$ in the additive group, allowing
+repetitions. Write $W_l$ for the set of such tuples whose
+support wins $l$ rounds. Start with all tuples $W_0$.
+A tuple lies in $W_{l+1}$ exactly when there are $K$ tuples
+$y^b\in W_l$ satisfying
+\begin{equation}\label{recursion}
+     \forall i,\ a\in A\quad\exists b,j\qquad
+                         x_i+a=y^b_j .
+\end{equation}
+Unused positions may duplicate used positions. If a label
+is unused, one can duplicate any nonempty branch. A subset
+of a winning set wins for the same length.
+
+\begin{lemma}\label{dcc}
+Each $W_l$ is a finite union of solution sets of systems of
+equations $x_i-x_j=u$. The decreasing sequence stabilizes
+after finitely many steps.
+\end{lemma}
+\begin{proof}
+Expand the finite choices in \eqref{recursion} and in the
+descriptions of each $W_l$. Project a conjunction of difference
+equations by following paths in its graph. Inconsistent sums
+around cycles give the empty set. In a consistent component
+the remaining variables have specified differences, with one
+free translation. Components without remaining variables
+place no restriction. This proves the first assertion and
+also gives exact intersection and projection operations.
+
+Call a nonempty solution set of one system a flat. On a flat
+with $r$ independently translated parts, adding one difference
+equation gives the same flat, the empty set, or a flat with
+one fewer part. Thus any descending chain of finite unions of
+flats inside a given flat stabilizes, by induction on $r$.
+Indeed unless all terms are the whole flat, take the first
+proper term and intersect its finitely many defining flats
+with the given one. Each nonempty intersection has fewer
+parts. Apply induction on each of them to the remaining chain.
+Start with the unrestricted flat on $S$ positions.
+\end{proof}
+
+A flat in $\Z^q$, $q>0$, cannot be covered by finitely many
+proper subflats. Choose the translations successively, avoiding
+the finitely many forbidden differences to translations already
+fixed. Thus inclusion in a finite union is tested by inclusion
+in a single member for each source flat. For the trivial group
+the test wins immediately. Once $W_{l+1}=W_l$ the recursion
+keeps the same set forever. If $W_l$ is nonempty it contains
+the all-zero tuple by deletion and translation. This proves
+termination and decides the singleton start.
+
+\subsection{Keeping the actual code}
+
+Forget the order and repeated entries of a flat. The resulting
+template is a list of finite parts, movable independently.
+One template covers a second if translates of its parts cover
+the second, each part going into the coordinate frame of only
+one part of the second. Omission and overlaps are harmless.
+This is precisely the test that every placement of the second
+can occur as a subset of a placement of the first. For
+necessity, place the target parts farther apart than any
+diameter of a source part. This also explains why one may
+reduce a family by dropping every covered template.
+Two templates covering one another are identical up to
+translation and reordering. First their total sizes agree,
+then the numbers of parts agree, forcing a matching of parts
+without any lost points.
+
+The \code{systems.py\#L114-L145}{implementation} starts a
+predecessor calculation with $S$ independent singletons.
+Add $A$ to each part and try to cover the expansions by the
+combined parts of $K$ next templates. If this works, keep
+the current template. Otherwise a successful specialization
+must put two different expanded parts into contact with
+one part of a next template. Try all differences between
+two points of that next part and the two possible points
+of contact. Each choice fixes a translation between two
+current parts and joins them. If the total expanded size
+already exceeds the available number of positions, some two
+points must coincide, so difference zero suffices. Recurse
+after each join. The number of parts strictly decreases at
+every such step. This enumerates a covering family for the
+whole predecessor. Its maximal templates are canonical by
+the preceding finite-union test.
+
+In a stable family the public data are a template number
+and its current translations. The private state names one
+of its points. For each possible new point fix one covering
+part and position. Send the label of its next template and
+retain the position. Translate the next parts according to
+the chosen cover, using the old public translations. Thus
+the updates work even if the actual translated parts happen
+to overlap. This is the \code{systems.py\#L187-L245}{compiler}.
+It finishes the proof of Theorem~\ref{main}.
+
+\section{How many states?}\label{examples}
+
+\subsection{A line and a simplex}
+
+For $A=\{0,\dots,d-1\}$ on a line the minimum is
+\begin{equation}\label{line}
+                         \left\lceil\frac{d-1}{K-1}\right\rceil
+\end{equation}
+for $d\ge2$. In fact take a largest winning set, of size $s$
+under a given state cap. Its expansion has at least $s+d-1$
+points and must fit $K$ sets of size at most $s$. Conversely
+an interval of the displayed size works, by splitting its
+expansion into consecutive intervals. The same argument gives
+the lower bound in any torsion-free group on $d$ distinct
+increments, by ordering a free abelian presentation
+lexicographically and taking the increasing path along two
+edges of the addition table.
+
+For unrestricted probabilities we may use $E=\{e_1,\ldots,e_d\}$
+in $\Z^d$ as increments, restoring the redundant last count.
+Let $s(d,K)$ be the least state cap for winning. This number
+is finite. For large enough $l$, the number
+$\binom{l+d-1}{d-1}$ of possible block histograms is at most
+$K^l$. Send one such histogram during the following block and
+retain its unsent part and the new partial histogram. Public
+history and private state always determine the full count.
+This is the earlier histogram idea of \cite{flag}.
+
+\begin{theorem}[A narrow public alphabet deficit]\label{narrow}
+Let $u=d-K>0$. Then
+\[
+           s(d,K)\ge 2u+1,\qquad
+           s(d,K)=2u+1\quad\Longleftrightarrow\quad K\ge2u+1 .
+\]
+In particular losing just one label costs exactly three states
+when $d\ge4$. For $d=3$, $K=2$ the answer is four.
+\end{theorem}
+\begin{proof}
+For a largest winning set $F$ of size $s$, distinct translates of
+$E$ intersect in at most one point. Consequently
+\begin{equation}\label{simplex}
+                 Ks\ge |F+E|\ge ds-\binom{s}{2}.
+\end{equation}
+This gives $s\ge2u+1$. If the cap is $2u+1$, then every
+inequality is equality. Every pair of translates meets
+and no three have a common point. This forces $F$ to be
+a translate of a subset of $E$. To see it, fix $f\in F$.
+Every other point is $f+e_i-e_j$ with $i\ne j$. Any two
+of the ordered pairs must agree in the first or the second
+index since their difference is a root $e_h-e_l$. Agreement
+in the first index would put $f+e_i$ in three translates.
+Thus all second indices agree.
+
+Translate $F$ back to $\{e_1,\ldots,e_s\}$. Now $F+E$
+must be partitioned into $K$ winning sets of size $s$.
+By the same argument each is a translate of a subset of
+$E$. No such set contains two distinct points $2e_i,2e_j$.
+There are $s$ of these points, so $K\ge s$.
+
+Conversely suppose $K\ge s=2u+1$. Use all translates of
+$s$-subsets of $E$ and their subsets. Expand the first
+$s$ vertices. Think of $e_i+e_j$ as an unordered edge
+including loops. On the first $s$ vertices use the regular
+tournament directing $i$ to the next $u$ vertices cyclically.
+At each $i$ group together its loop, the $u$ outgoing
+edges and its edges to $s+1,\ldots,s+u$. These $s$ groups
+are stars of size $1+2u=s$. Every remaining vertex outside
+these $s+u$ contributes the star of all its $s$ edges to the
+first vertices. This gives $s+d-s-u=K$ groups. Each is a
+translate of an $s$-subset of $E$. This supplies the entire
+strategy in the equality case. We verify the remaining
+three-mark assertion immediately below.
+\end{proof}
+
+\subsection{The first exception}
+
+For three marks and two labels \eqref{simplex} rules out
+fewer than three states and the loop argument rules out three.
+In fact already by the fourth observation three states fail.
+After the first observation some branch has a pair. The
+next expansion has at least five points, hence some branch
+has three. To be extended with two labels and three states
+that triple must be a translate of $E$, by equality in
+\eqref{simplex}. Its expansion of size six would have to
+split into two such triples to survive one more step.
+There are three loops.
+
+Here is a certificate for four states. Suppress commas in
+three-digit vectors and take
+\[
+         B=\{002,011,101,110\},\qquad
+         C=\{002,011,020,101\}.
+\]
+Use translations, coordinate permutations and subsets of
+these two shapes. Writing $(ij)$ for the coordinate swap,
+\begin{align*}
+ B+E &= (C+e_3)\ \dot\cup\ ((23)B+e_1),\\
+ C+E &= ((23)B+e_2)\ \dot\cup\ ((12)C+e_3).
+\end{align*}
+Each identity is a split into four points of each color.
+Here the first two coordinates give the plotted position.
+\begin{center}
+\begin{tikzpicture}[x=.89cm,y=.89cm]
+ \foreach \s/\name in {0/B,6/C}{
+ \begin{scope}[xshift=\s cm]
+   \foreach \i in {0,1,2}{
+      \draw[ink!22] (\i,0)--(\i,3-\i);
+      \draw[ink!22] (0,\i)--(3-\i,\i);
+      \draw[ink!22] (0,\i+1)--(\i+1,0);}
+   \foreach \i in {0,1,2,3}{
+      \node[font=\scriptsize,text=ink] at (\i,-.27){$\i$};
+      \node[font=\scriptsize,text=ink] at (-.27,\i){$\i$};}
+   \node[ink] at (1.55,-.71){$\name+E$};
+ \end{scope}}
+ \foreach \x/\y in {0/0,0/1,0/2,1/0}
+    \fill[sea] (\x,\y) circle(4pt);
+ \foreach \x/\y in {2/0,2/1,1/1,1/2}
+    \fill[rust] (\x-.115,\y-.115) rectangle (\x+.115,\y+.115);
+ \begin{scope}[xshift=6cm]
+ \foreach \x/\y in {0/3,0/2,1/1,1/2}
+    \fill[sea] (\x,\y) circle(4pt);
+ \foreach \x/\y in {0/0,1/0,2/0,0/1}
+    \fill[rust] (\x-.115,\y-.115) rectangle (\x+.115,\y+.115);
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\paragraph{The computation that suggested the exception.}
+The exact search on the first two counts gave the following
+numbers of maximal templates at successive depths.
+\begin{center}
+\begin{tabular}{@{}rrl@{}}
+\toprule
+States & First loss & Maximal templates, starting at depth one\\ \midrule
+1&1&0\\
+2&2&1, 0\\
+3&4&2, 1, 1, 0\\
+4&none&12, 46, 46\\ \bottomrule
+\end{tabular}
+\end{center}
+The last two families at four states are identical. A separate
+direct enumeration using sets of actual sums agreed on all
+72 short games tested. The \code{system_check.py}{checks}
+also verify the two identities above, 1,716 transition tests
+and 247,464 prefixes including three streams of length 30,000.
+
+\section{What breaks if the family is only smooth?}\label{smooth}
+
+With four marks, three labels and one state, the unrestricted
+test fails on the first mark. Consider on $-2<\theta<2$ the
+family with probabilities proportional to
+\[
+            \exp(f(-1-\theta)),\quad e^\theta,\quad
+                \exp(f(\theta-1)),\quad 1 ,
+ \qquad
+ f(t)=\begin{cases}\exp(-1/t^2)& t>0,\\ 0&t\le0.\end{cases}
+\]
+It is positive and smooth. All four log likelihood functions
+are distinct modulo constants. In particular the global
+additive test fails immediately. But a single public encoder
+with one state preserves \eqref{sim} with $\gamma_n\to1$.
+
+First suppose $n$ is announced. Use $\lceil\sqrt n\rceil$
+pilot observations to compare the frequencies of marks 2
+and 4, distinguishing them and grouping the other two. When
+the observed difference is nonnegative merge marks 1 and 4
+from then on. Otherwise merge 3 and 4. For $|\theta|\le1$
+either pair has equal probabilities. For $|\theta|>1$
+the difference of probabilities in the pilot has the right
+sign and is bounded away from zero uniformly in absolute
+value. Thus the selected pair is equiprobable except with
+probability $O(\exp(-c\sqrt n))$. Conditional on a valid
+choice, splitting the merged observations by independent
+fair coins gives exactly the original iid law on the
+remaining positions. Fill the pilot using \eqref{urn}.
+
+Without a deadline, use blocks of $j^2$ observations, the
+first $j$ for the pilot in that block. If block $h$ is in
+progress, keep only the data of completed blocks from
+$\lceil\sqrt h\rceil$ on. The fraction omitted goes to zero
+and the probability of any invalid choice in these blocks
+is $O(\sum_{j\ge\sqrt h} e^{-cj})=o(1)$. The decision rules
+in different blocks use disjoint pilot data, independent of
+all kept marks. This gives the same conclusion. The gradient
+argument of Lemma~\ref{direction} fails because no point
+distinguishes both possible merges.
+
+\paragraph{Scope.}
+The test prices preserving the statistical uses of the
+experiment for one fixed family. A sequence of shrinking
+families can have smaller costs. In the rapidly thinning
+population problem of \cite{flag} the dates of simultaneous
+interest recede and most of the cells are rare. The question
+there was the probability of one particular correct answer
+and its complement. Here every terminal payoff has to be
+available. The result does not assert that a record of proof
+attempts is iid or that its additive presentation is known.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{mortal} Jason Gray mathematics programme,
+\emph{Measure $\leftrightarrow$ Act with One Life},
+\file{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/meaning-from-possible-action/one-life-hensel-stabilization/One-Life-Hensel-Stabilization.tex\#L150-L222}{Theorem 1A, comparison for nonnegative payoffs}.
+\bibitem{flag} Jason Gray mathematics programme,
+\emph{One private bit is necessary and sufficient},
+\sampling{one-private-bit.tex\#L121-L162}{deletion identity and its use}.
+See also \sampling{nine-bits.tex\#L116-L192}{the histogram construction}.
+\bibitem{code} \code{README.md}{Experiments, executable decision procedure and compiler}.
+\end{thebibliography}
+\end{document}
