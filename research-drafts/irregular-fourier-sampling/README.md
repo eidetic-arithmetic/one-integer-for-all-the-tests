@@ -1,4 +1,4 @@
-# Research drafts — The first and fifth singular samples
+# Research drafts — The first, fifth and sixth singular samples
 
 **Status:** written, computer-assisted mathematical research draft dated December 24, 2026. Not a formally verified or peer-reviewed release.
 
@@ -16,7 +16,7 @@ For two finite lists of distinct real times and frequencies, let $Q=\operatornam
 
 The new order-specific problem fixes both lists to length five. The written result is the exact sharp **infimum $Q_5=4\pi$**, unattained by distinct lists. Every square order-five matrix of the specified type is nonsingular through the inclusive threshold, and there are distinct-list singular matrices at all sufficiently close apertures above it. The only zero of the centered two-Vandermonde-normalized determinant in the closed shape space at this endpoint, up to exchange, reflection, and permutation, has $(0,0,0,0,1)$ opposite $(0,0,1/2,1,1)$. The normalized modulus is comparable to the aperture shortfall plus the distance to this configuration. The prescribed distinct perturbation has its real zero at $4\pi+10\pi h+O(h^2)$. This does not change the universal threshold $Q_*$ for all orders at least three (order four is still the first failure).
 
-The proof uses a separate real linear functional on each of 275 interpolation boxes, rather than bounding the real part everywhere. The analytic interpolation error vanishes at the exceptional corner; integer arithmetic certifies the remaining coefficients. The manuscript also solves the one-outlier (rank-one after scalar shift), reflection-symmetric opposite-list first-zero problem **in every order** and proves local optimality of those configurations against arbitrary nearby perturbations for orders at least four. Their distinct-list upper bounds satisfy $\limsup Q_n/n\le1$; global order-specific sharpness beyond five remains open, beginning with $9<Q_6\le 11.526918\ldots$.
+The proof uses a separate real linear functional on each of 275 interpolation boxes, rather than bounding the real part everywhere. The analytic interpolation error vanishes at the exceptional corner; integer arithmetic certifies the remaining coefficients. The manuscript also solves the one-outlier (rank-one after scalar shift), reflection-symmetric opposite-list first-zero problem **in every order** and proves local optimality of those configurations against arbitrary nearby perturbations for orders at least four. Their distinct-list upper bounds satisfy $\limsup Q_n/n\le1$; global order-specific sharpness beyond six remains open.
 
 For arbitrary rectangles with both lengths at least five, the minimum exact consecutive-power-sum budget for the fifth exterior Hilbert–Schmidt norm or product of the top five singular values is eight for fixed $0<Q<4\pi$ and ten at $Q=4\pi$. Nine likewise do not suffice for the individual fifth singular value at the endpoint. **Sufficiency of ten for that individual value remains open.** This is not a claim of full rank at $4\pi$ in every order above five or of finite-precision recovery.
 
@@ -31,6 +31,22 @@ python3 -B fifth_examples.py
 ```
 
 The finite test's target output is `low 102970794273171 bad 0 zeros 1`. The Python check independently evaluates numerical limiting integrals, roots for five distinct-list perturbations and the even/odd family root comparisons; it is not the integer certificate or a proof of the universal inequalities. No full Lean verification or peer review is claimed.
+
+## Continuation — The fifth and sixth singular samples
+
+[Updated manuscript PDF](the-fifth-and-sixth-singular-samples.pdf) · [LaTeX source](the-fifth-and-sixth-singular-samples.tex) · [Order-six GMP certificate](six.cpp) · [Exact rational bounds](six_bounds.py) · [Fresh verification receipt](SIXTH-VERIFICATION.md)
+
+The written result is the exact sharp **infimum $Q_6=2j_{5/2,1}=11.526918393789\\ldots$**, where $j_{5/2,1}$ is the first positive zero of the Bessel function $J_{5/2}$. It is not attained by distinct lists, which therefore remain nonsingular through the inclusive endpoint. The unique first normalized zero, up to reflection, exchange and permutation, is $(0,0,0,0,0,1)$ opposite $(0,0,0,1,1,1)$. The real part and modulus are comparable to endpoint shortfall plus orbit distance. The absolute threshold is lower than the order-five $4\\pi$, and order seven is the next unrestricted problem. The manuscript also establishes a necessary reduction opposite a single outlier using Hessian inertia and Rolle's theorem: with $k$ distinct interior knot locations at the least zero, $(2k-1)\\pi\\le q_0\\le P_n$. For seven, any strict improvement in this *restricted* class must have one or two interior locations. This does not settle whether a single outlier is globally extremal.
+
+Fresh full integer replay passed all 42 summaries, 12,275,284 final labels, one exceptional zero corner and minimum scaled margin 3199275697. Fresh exact rational checks also passed. Compile and execute with assertions enabled:
+
+```sh
+g++ -O3 -std=c++17 -fopenmp six.cpp -lgmpxx -lgmp -o /tmp/six
+OMP_NUM_THREADS=4 /tmp/six
+python3 -B six_bounds.py
+```
+
+The order-five PDF and TeX above are preserved byte-for-byte; the new pair is the exact updated source from the private Math repository, published under the descriptive filename here. The earlier `five.cpp` and `fifth_examples.py` remain available for its order-five sections. See the verification receipt for provenance and scope. No complete formal verification, peer review or independent proof audit is claimed.
 
 ## Original universal-threshold proof sources and checks
 
@@ -54,4 +70,4 @@ python3 -B same_moments.py
 sha256sum -c SHA256SUMS
 ```
 
-The first four scripts are finite integer certificates used in the written proof; moment_check checks algebraic identities on examples. The last four include high-precision numerical diagnostics and exact moment-collision examples, not by themselves universal statements. See [verification notes](VERIFICATION.md) for the fresh replay receipt. The continuation settles order five specifically. Global thresholds from order six onward and higher-aperture conditioning remain open.
+The first four scripts are finite integer certificates used in the written proof; moment_check checks algebraic identities on examples. The last four include high-precision numerical diagnostics and exact moment-collision examples, not by themselves universal statements. See [verification notes](VERIFICATION.md) for the fresh replay receipt. The continuations settle orders five and six specifically. Global thresholds from order seven onward and higher-aperture conditioning remain open.
