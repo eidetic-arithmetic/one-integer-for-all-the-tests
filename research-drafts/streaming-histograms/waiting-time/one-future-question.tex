@@ -1,0 +1,767 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\definecolor{sea}{HTML}{075F69}
+\definecolor{ink}{HTML}{1B345C}
+\definecolor{rust}{HTML}{A9421B}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\X}{\mathcal X}
+\newcommand{\model}{\mathcal P}
+\newcommand{\act}{\mathcal A}
+\newcommand{\T}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\pa}{\partial}
+\newcommand{\ball}{\mathcal B}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\law}{\mathcal L}
+\newcommand{\N}{\mathcal N}
+\newcommand{\G}{\mathcal G}
+\newcommand{\fp}[2]{\href{https://github.com/Jason1649/Math/blob/f1ecb7f29dcca47e20c67abdcd9e038968c44495/research/streaming-histograms/#1}{#2}}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\past}[2]{\href{https://github.com/Jason1649/Math/blob/f1ecb7f29dcca47e20c67abdcd9e038968c44495/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/#1}{#2}}
+\newcommand{\ratio}{\mathcal R}
+\DeclareMathOperator{\suppo}{supp}
+\newcommand{\cw}{\mathbin{\odot}}
+\title{One future question\\[4pt]
+\large When a binary decision forces a sufficient record}
+\author{Jason Gray mathematics programme}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an arbitrary family of strictly positive iid laws on $d$
+marks, fix a time $t$. There is one prior on at most $d$
+populations and one question about the population at time
+$dt$ such that an exact answer forces the entire sufficient
+statistic to be recoverable at time $t$. The question asks
+whether one particular population is the true one.
+It is the same for every pair of histories to be distinguished.
+This gives a finite binary test for exact streaming memory.
+We give bounds on how long one must wait, an exact search,
+and an asymptotic version allowing the laws to change.
+In the latter, a bounded expected count costs an extra
+action only if its limiting rate is positive in some
+populations and zero in others.
+\end{abstract}
+
+\section{Complete either record}\label{complete}
+
+It is easy to choose a question that tells two different
+posteriors apart. Can we choose the question before we
+know which pair will be confused? We may continue taking
+observations. They must be drawn from the very same experiment.
+
+Take $m+1$ possible rows, numbered $0,\ldots,m$, $m\ge1$.
+Let $p_{ji}>0$ be the probability of mark $i$ in row $j$,
+with $1\le i\le d$. For a vector $x$ of nonnegative integer
+counts write
+\[
+ P_j(x)=\prod_i p_{ji}^{x_i},\quad
+ r_j(x)=P_j(x)/P_0(x),\qquad |x|=\sum_i x_i .
+\]
+Thus $P_j(x)$ is the probability of any particular word
+with those counts. Two equal-length histories have
+proportional likelihoods if all their $r_j$ agree.
+All comparisons below are at equal prefix lengths.
+
+\begin{theorem}[One question for a box]\label{box}
+Fix a vector $c$ of nonnegative integer counts. There is
+one strictly positive prior such that the following holds
+for the ordinary correct-guess question
+\emph{was the row zero?} at total length $|c|$.
+For every $x,y\le c$ with $|x|=|y|$, the two prefixes have
+nonproportional likelihoods if and only if there is a
+common suffix giving strictly opposite optimal answers.
+One can always take its histogram to be $c-x$ or $c-y$.
+\end{theorem}
+\begin{proof}
+Take any $\beta_j>0$, $1\le j\le m$, of sum one. Choose
+prior weights proportional to
+\[
+             \frac{1+\eta}{P_0(c)},\qquad
+             \frac{\beta_j}{P_j(c)}\quad(j\ge1).
+\]
+Answer yes precisely when
+\[
+            \sum_{j\ge1}\beta_j\,r_j(z)/r_j(c)<1+\eta
+\]
+on the full word $z$, leaving ties arbitrary. The answer
+at $c$ is strictly yes for $\eta>0$.
+
+Complete $y$ to $c$. On $x$ followed by that same suffix
+the left side is $\sum\beta_j u_j$, where
+$u_j=r_j(x)/r_j(y)$. Completing $x$ instead gives
+$\sum\beta_j/u_j$ on the other history. Now
+\begin{equation}\label{recip}
+ \frac12\left(\sum\beta_j u_j+\sum\beta_j/u_j\right)
+    =1+\frac12\sum\beta_j\frac{(u_j-1)^2}{u_j}.
+\end{equation}
+If even one coordinate differs, at least one sum exceeds
+one. Choose $\eta$ below every positive excess on the
+right in this finite box. Conversely proportional
+likelihoods stay proportional after every common suffix.
+\end{proof}
+
+\paragraph{An explicit rational choice.}
+For rational probabilities let $H_j$ be the product over
+$i$ of the larger of the reduced numerator and denominator
+of $p_{ji}/p_{0i}$, each raised to $c_i$. Put $H=\max H_j$.
+Both numerator and denominator of $u_j$ are at most $H$
+since each exponent difference lies in $[-c_i,c_i]$.
+If $u_j=a/b\ne1$, then $(u_j-1)^2/u_j=(a-b)^2/(ab)\ge
+H^{-2}$. With equal $\beta_j$ take $\eta=1/(4mH^2)$.
+The \fp{completion.py\#L65-L95}{calculation} uses no search
+over histories. This is an exact test. Its margin can
+be very small.
+
+\paragraph{An arbitrary set of rows.}
+Choose any reference law $p_0$. In the quotient of
+$\R^d$ by the constant vectors choose a basis of the span
+of $\log p-\log p_0$ from actual laws, taking logarithms
+coordinatewise. Testing their scalar products with $x-y$
+tests all laws, as $|x|=|y|$. Including $p_0$ takes at
+most $d$ rows. When the span is zero, all histories of
+any one length have proportional likelihoods. Otherwise
+use Theorem~\ref{box}. Another way to make the same test
+is to take the uniform prior on the selected rows and
+rescale the two reward columns row by row by the chosen
+prior probabilities.
+
+\section{The price in memory}\label{memory}
+
+After each mark allow a sender to emit one of $K\ge2$
+public labels and keep one of $S\ge1$ private states.
+The entire public past and time are available. There is
+no other private memory. The reader sees only the public
+labels, unless a state is explicitly disclosed. All
+observations are iid from one of a known set of strictly
+positive laws. No regularity of that set is assumed.
+
+\begin{theorem}[Exact service]\label{exact}
+The following conditions are equivalent.
+\begin{enumerate}
+\item There is one deterministic sender, independent of
+the length, from whose public record and current state
+one can recover the likelihoods up to a common factor
+at every length.
+\item At every announced length, every binary decision
+on finitely many populations can attain its full-data
+value with the final state hidden. Its sender may know
+the prior and reward table in advance.
+\item For each $t\ge1$ the one guessing test of
+Theorem~\ref{box} with $c=(t,\ldots,t)$ on the selected
+rows can attain its full-data value at length $dt$.
+\end{enumerate}
+A trivial one-row test is understood in the zero-span
+case. Randomization in the last two conditions does not
+alter the equivalence.
+\end{theorem}
+
+\begin{proof}
+Use the first sender up to the last step. At that step
+the sender knows which label and state it would now
+produce. It can therefore compute the full-data optimal
+action and simply report it as the last label. This
+proves the second condition, which implies the third.
+
+For the converse, fix independent random seeds implementing
+all randomness. Because full information is an upper
+bound for each resulting rule, some deterministic rule
+attains it whenever the randomized one does. Two histories
+with identical public record and state at time $t$ will
+remain identical in both respects under any common suffix.
+Theorem~\ref{box} forbids nonproportional likelihoods on
+such a pair. Otherwise one of two positive-probability
+words must incur strictly positive regret.
+
+Thus the truncated sender has the required property at
+$t$. It also has it at each earlier step, since multiplying
+by the same positive likelihood vector cannot remove a
+disagreement in the ratios. The finite sender tables form
+a finitely branching tree with good truncations of
+unbounded depth. Take an infinite branch.
+\end{proof}
+
+Given the equal-length additive relations of the log
+likelihoods, the \fp{before-the-question.tex\#L345-L441}{finite sum game}
+of \cite{first} decides the first condition. If its first
+loss is at $t$, one may use the single test at $dt$ to
+refute exact binary service. The same holds if only
+that finite game is known to lose. On a fixed positive
+analytic family on a connected open set, the asymptotic
+criterion in \cite{first} agrees with this exact criterion.
+The present proof need not produce a gap uniform in a
+growing horizon.
+
+\paragraph{What is different about the test.}
+The \past{path-space-transfer-and-uniform-memory/Path-Space-Transfer-and-Uniform-Memory.tex\#L145-L165}{residual criterion}
+in \cite{memory} counts distinct normalized continuation
+rows. The \past{flagships/economics-and-finance/clearing-seams/The-Price-of-a-Clearing-Seam.tex\#L409-L426}{menu test}
+of \cite{seam} uses a bilinear span to tell whether
+future \emph{values} agree. Distinct values can still
+give the same maximizing action. The construction here
+retains just the identity of the maximizing action of
+a single binary question. Its residual rows at the
+earlier cut distinguish exactly the sufficient classes.
+
+\section{How long must we wait?}\label{length}
+
+Let $A$ be a set of $d$ different real numbers. Use $tA$
+for the set of sums of $t$ members with repetitions, and
+$0A=\{0\}$. Write $s(A,t)$ for the least $s\ge0$ such
+that a single real cut $T$ has the following property.
+For every $x<y$ in $tA$ there exists $b\in sA$ with
+\begin{equation}\label{cover}
+                         x+b\le T<y+b .
+\end{equation}
+One can move the cut a little to make both inequalities
+strict. It suffices to check consecutive $x,y$.
+The property persists on increasing $s$, by adding a
+fixed mark to all suffixes and to $T$.
+
+\begin{lemma}[Reduction to a line]\label{line}
+For two rows, the least suffix length for a guessing test
+with freely chosen prior separating every unequal pair
+at time $t$ is $s(A,t)$ for the distinct single-mark
+log likelihood ratios. Every real $A$ occurs up to
+translation. The worst case over \emph{any} number of
+positive rows is no larger than the worst two-row case
+on at most as many marks.
+\end{lemma}
+\begin{proof}
+Two-row guessing is a threshold comparison of the sum.
+To realize arbitrary scores use a uniform first row
+and a second row proportional to their exponentials.
+
+For several rows sort vectors of log likelihood ratios
+lexicographically. On sums up to length $dt$ this order
+with ties is realized by a linear functional with
+successively small positive coefficients. Indeed there
+are only finitely many comparisons. Use the resulting
+scalar scores in \eqref{cover}. We can take the threshold
+at an attained full sum $C$ and include ties in the lower
+side. The box bound gives a horizon no greater than $dt$.
+
+To realize the lexicographic cut by one binary decision
+let $c$ be a histogram giving $C$. Use the prior in
+Theorem~\ref{box} with $\beta_j$ proportional to
+$\epsilon^j$. For sufficiently small $\epsilon>0$ the sign
+of $\sum\beta_j(r_j(z)/r_j(c)-1)$ on every unequal vector
+is the sign of its first differing log coordinate relative
+to $c$. There are finitely many vectors. Choose $\eta$
+small enough to give the desired strict decision on all
+of them, ties with $C$ included. This proves the reduction.
+\end{proof}
+
+\begin{theorem}[Waiting bounds]\label{waiting}
+Let $S_d(t)=\sup_{|A|=d}s(A,t)$ for $d\ge2$. Then
+\begin{align}
+ S_d(1)&=\lfloor(d-1)/2\rfloor,
+                                                    \label{one}\\
+ (d-1)(t-1)&\le S_d(t)\le
+       \min\{(d-1)t-1,\,d(t-1)\},\quad t\ge2 .\label{many}
+\end{align}
+In particular $S_2(t)=t-1$. The gap in \eqref{many} is at most
+$\min(d-2,t-1)$.
+\end{theorem}
+\begin{proof}
+For one early observation choose two successive letters
+$a_k<a_{k+1}$ of minimum spacing in the list
+$a_0<\cdots<a_{d-1}$. Put $u$ strictly between them.
+Cover all other edges of the path by a set $J$ of
+vertices, taking alternate vertices on each remaining
+path. This uses
+$\lceil k/2\rceil+\lceil(d-2-k)/2\rceil\le\lfloor d/2\rfloor$
+vertices. Take
+\[
+                     T=u+\sum_{j\in J}a_j .
+\]
+Subtracting the whole sum leaves $u$. Replace the $a_j$
+in that sum by $a_k$ or $a_{k+1}$ to land strictly in
+either neighboring gap at $a_j$, whenever present. This
+uses at most $\lfloor(d-1)/2\rfloor$ suffix letters
+except when $d=2r$ is even and $k$ odd.
+
+\paragraph{Solve four letters together.}
+In this last case write $a<b<c<e$ for the letters at
+indices $k-1,k,k+1,k+2$. Reflect the alphabet if needed
+so that $g=c-b\le b-a\le e-c$. Reflection preserves the
+problem because we can require strict inequalities.
+Use the cut $2b+\epsilon$ with $0<\epsilon<g$.
+Subtracting $c,b,a$ in this order lands strictly in
+the three successive gaps, since
+\[
+    a<b-g+\epsilon<b<b+\epsilon<c
+                   <b+(b-a)+\epsilon<e .
+\]
+Each remaining path, up to $a$ and from $e$ inclusive,
+has an even number of edges. Take alternating vertices
+to cover them, $r-2$ in all. Add their sum to the cut.
+For the three middle gaps subtract them all as well as
+the one indicated letter. For an edge at a chosen vertex
+$v$, subtract all the chosen vertices except $v$, then
+subtract $b+b$ or $b+c$. This leaves $v+\epsilon$ or
+$v-g+\epsilon$, reaching either adjacent gap. Each
+suffix uses $r-1$ letters. This proves the upper bound
+in \eqref{one}.
+
+For $t\ge2$ first take a total with $t$ copies of every
+letter except the largest, of which we use $t-1$.
+Every $t$-sum except the largest can be completed to that
+total. This gives the first upper bound in \eqref{many}.
+
+Here is a second construction. For each letter other
+than the largest let $Q_i$ be a histogram for the next
+$t$-sum strictly above $ta_i$, and let
+$\delta_i=A\cdot Q_i-ta_i$ with $A$ now the ordered row.
+No $Q_i$ can be pure, since between two different pure
+sums there is a mixed sum. Thus every $Q_i$ is bounded
+coordinatewise by $H=(t-1,\ldots,t-1)$. Choose $k$
+minimizing $\delta_k$. Set
+\[
+            T=A\cdot H+ta_k,\qquad s=|H|=d(t-1).
+\]
+Every mixed histogram can be completed to this total.
+For a pure lower endpoint $ta_i$ take suffix $H-Q_i+Q_k$.
+The value of $T$ less this suffix sum is
+$ta_i+\delta_i-\delta_k$, in the required half-open
+gap. This proves the upper bounds.
+
+\paragraph{A family requiring long suffixes.}
+Take $A=\{0,1,B,B^2,\ldots,B^{d-2}\}$ for an integer
+$B>2dt+2$. We need only consider $s\le(d-1)t$.
+Since all scores are integers take $T$ integer by
+rounding down. The pair $0,1$ forces $T\in sA$.
+For every positive letter $a$, the pair
+$(t-1)a,(t-1)a+1$ forces $T-(t-1)a\in sA$. In base $B$
+there are no carries on adding these $t-1$ copies.
+Consequently every one of the $d-1$ digit positions
+of $T$ has digit at least $t-1$ and their sum is at most
+$s$. This gives the lower bound for $t\ge2$.
+
+When $t=1$ each of the $d-2$ gaps $[B^i,B^{i+1})$
+must contain $T-b$ with $b\in sA$. At the highest
+differing digit, say $j$, the digit of $T$ is larger.
+We have $B^j/2<T-b<B^{j+1}$ because the sum of all
+digits of either number is at most $s$. Hence $j=i$
+or $j=i+1$. Each nonzero digit of $T$ serves at most
+two gaps. There are at most $s$ such positions.
+This gives \eqref{one}. For two marks the first mark
+alone can be distinguished with no suffix.
+\end{proof}
+
+\paragraph{An experiment that preceded the bounds.}
+For integer scores and given $s$, a feasible $T$ can be
+taken at a lower endpoint $x+b$. For each proposed $T$
+and each gap take the largest suffix sum at most $T-x$,
+if any. Test whether it exceeds $T-y$. The
+\fp{completion.py\#L106-L147}{exact search} agreed in
+728 cases with a \fp{completion_check.py\#L46-L68}{direct
+comparison of binary rows} on ordered suffixes. In a
+different check on five positive models the two
+completions in Theorem~\ref{box} gave strict value losses
+on 418 pairs and proportional likelihoods on the other
+44. All calculations used rational arithmetic.
+
+We tried to disprove equality with the lower bounds in
+Theorem~\ref{waiting}. For each cell below we used all
+sets with minimum zero, maximum at most the indicated
+limit and first spacing no larger than the last. Reflection
+preserves the minimum suffix length. Entries give the
+maximum letter allowed, not a bound on the test length.
+\[
+\begin{array}{c|rrrrr}
+  &d=3&4&5&6&7\\\hline
+ t=1&28&28&28&22&18\\
+ t=2&32&28&19&13&-\\
+ t=3&30&21&16&-&-\\
+ t=4&29&15&-&-&-
+\end{array}
+\]
+All 46,215 lists and 26,300 further seeded random draws
+admitted a cut at the lower-bound length. The
+\fp{completion_check.py\#L70-L113}{replay} also verifies
+instances requiring that length. The four-letter argument
+above was found after the experiment. For $t\ge2$ and
+$d\ge3$ it remains open here whether the lower bound
+always suffices.
+
+\section{When a lost distinction has a price in the limit}\label{local}
+
+For this section allow arbitrary sets of iid laws changing
+with the sample length $n$, including zeros. Keep $d,K,S$
+fixed. A loss means failure of the following requirement.
+There should be a single sender and simulator at each
+length, independent of the question, reproducing every
+word at every law with probability at least $1-o(1)$
+times its true probability, uniformly. The
+\fp{how-many-populations.tex\#L168-L227}{local criterion}
+of \cite{pop} and the \fp{how-many-actions.tex\#L214-L282}{collision list}
+of \cite{actions} give this precise input on a subsequence
+of any failure.
+
+There are $m+1\le d$ populations, with reference row zero,
+a fixed block length $t$, and limits
+\[
+ u_i=\lim\sqrt{p_{0i}},\qquad x_i=\sqrt{np_{0i}},\qquad
+ v_{ji}=\lim(\sqrt{np_{ji}}-x_i).
+\]
+Here the laws still depend on $n$. Write $B$ for coordinates
+where $x_i$ is bounded and $I$ for the rest, where
+$x_i\to\infty$. On $B$ put $\lambda_{ji}=\lim np_{ji}$
+and $\Lambda_j=\sum_{i\in B}\lambda_{ji}$. On $I$ put
+$w_j=(v_{ji})_{i\in I}$. Marks with $u_i>0$ are ordinary.
+
+A nonconstant column $\lambda_{\cdot i}$ on $B$ is active.
+Identify positive multiples. Separate its classes into
+$h_+$ with all entries strictly positive and $h_0$ with
+at least one zero. An active mark in $I$ outside the
+ordinary ones has $v_{\cdot i}\ne0$. Two such marks agree
+in class if $x_i/x_k$ has a positive finite limit $a$ and
+$v_{\cdot i}=a v_{\cdot k}$. All these ratios have limits
+in the extended half-line.
+
+Every deterministic block code starting in a known state,
+even disclosing its last state, has at least one of the
+following collisions.
+\begin{itemize}
+\item One active $B$ mark against none, or against a
+different active bounded class. In the first case the
+other word may also contain a single active rare mark
+from $I$.
+\item Within $I$, two ordinary words with different sums
+of $v_{\cdot i}/u_i$, an ordinary word against one active
+rare mark, or two different active rare classes.
+\end{itemize}
+All unmentioned marks of either word are ordinary.
+We use no other conclusion about the source of the failure.
+
+\begin{theorem}[Only the zeros need their own actions]\label{zero}
+Under this input there is a fixed reward table in $[0,1]$
+with uniform prior on the indicated rows and at most
+\begin{equation}\label{size}
+              h_0+1+\ind_{\{h_+>0\ \text{or some }w_j\ne0\}}
+\end{equation}
+actions for which the optimal reported value stays below
+the full-data value by a fixed positive amount along the
+subsequence. Even the sender may know this table.
+
+If $h_0=0$, ordinary yes or no guessing of row zero
+suffices under a suitable fixed positive prior. In
+particular this holds whenever the alternatives are
+mutually contiguous along the subsequence.
+\end{theorem}
+
+Mutual contiguity here means that an event of probability
+tending to zero under any one row also has probability
+tending to zero under every other. A bounded column with
+a zero and a positive entry contradicts it on the event
+of at least one occurrence. The bound \eqref{size} never
+exceeds the action bound of \cite{actions}. The example
+with one silent row and one distinct possible hit per
+other row in \cite[Section 2]{actions} requires $h_0+1$
+actions when $K=d-1$, $S=1$ and the hit rate is $1/n$.
+
+\subsection{A question for observations that can arrive later}
+
+When $h_+=0$, the bound is already
+\fp{how-many-actions.tex\#L284-L296}{Theorem 3.1} of
+\cite{actions}, with its Corollary 7.1 for the last
+assertion using the basis rows there. For clarity, if
+$h_0=h_+=0$ and a longer list of rows is kept, the
+generic choice below still gives the result without
+independence of the $w_j$. We give the proof whenever
+$h_+>0$ or some $w_j\ne0$.
+
+Use one representative per positive active class.
+Let $c$ put one copy on each of these representatives
+and zero elsewhere on $B$. For a bounded-count vector
+$k$ write $\lambda_j^k=\prod_{i\in B}\lambda_{ji}^{k_i}$
+with $0^0=1$. Set
+\begin{equation}\label{central}
+ s_j=e^{-\Lambda_j-2\|w_j\|^2}\lambda_j^c>0.
+\end{equation}
+These are the central likelihoods for a word with
+bounded counts $c$, ignoring factors common to all rows.
+
+Choose $b_0=-1$, $b_j>0$ for $j\ge1$ and $\sum_j b_j=0$.
+If some $w_j\ne0$, impose also
+\begin{equation}\label{generic}
+   \sum b_jw_j\ne0,\qquad b\cdot v\ne0
+          \quad\text{for the following finite list of }v .
+\end{equation}
+Use every nonzero difference of ordinary sums in the
+block, every active rare $I$ column $v_{\cdot i}$, and
+all nonzero $v_{\cdot i}-a v_{\cdot k}$ at comparable
+rare $I$ scales as defined above. Each excluded vector
+has zero reference component. These are proper exclusions
+on a relatively open part of the hyperplane of vectors of
+sum zero, before fixing the scale.
+
+The two basic actions have columns
+\[
+      \pm D,\qquad
+      D_j=(b_j-\eta\ind_{\{j=0\}})/s_j .
+\]
+Choose $\eta>0$ sufficiently small. With bounded counts
+$c$ and central continuous data the negative action wins.
+
+Consider the finite list of vectors $\mathbf1$ and the
+positive columns, up to positive multiples. For two
+different members $u,v$ we want to charge a collision
+between them. Allow only a common future supplying the
+counts $c-e_i$ if we complete the representative $i$,
+or $c$ if completing $\mathbf1$. For the completed side
+the sign of the expected difference is negative.
+For the other side it is the sign of
+\[
+       \sum_{j\ge1}b_j\frac{u_j/v_j}{u_0/v_0}-1-\eta
+\]
+or the expression with ratios inverted. By
+\eqref{recip} choose one of the two futures giving
+strictly positive sign. All choices are uniform over
+the finite list. A mark proportional to a representative
+uses the very same future. The vector $\mathbf1$ works
+for both an ordinary insert and a diverging rare insert
+from $I$ since the latter has asymptotic likelihood ratio
+one on its own.
+
+\paragraph{Giving the zero columns separate answers.}
+Write $\nu$ for normalization to sum one. For each
+active bounded class with zeros set
+$r=\nu(s\cw\lambda_{\cdot i})$, with $\cw$ denoting
+coordinatewise product. Use the additional column
+\begin{equation}\label{faces}
+        2r+(1-\|r\|^2)\mathbf1
+                    -M\ind_{\{j:r_j=0\}} .
+\end{equation}
+Its advantage at posterior $r$ over the column for a
+different $r'$ is at least $\|r-r'\|^2$. Scale both
+basic columns by the same small positive constant
+so the correct new column wins at every such $r$.
+Take $M$ large enough to make all new columns strictly
+inferior at each of the finitely many positive posteriors
+used above, and at $\nu(s)$ and
+$\nu(s\cw\lambda_{\cdot i})$ for every positive class.
+This is possible since the penalty has strictly positive
+expectation there. For any collision involving a class
+with zeros simply use the common future counts $c$.
+The two sides then have disjoint sets of optimal answers
+with positive margins over their respective wrong sets.
+
+We may translate and scale the final table into $[0,1]$.
+When there are only the two basic columns their difference
+has one negative and all other components positive.
+This is exactly the comparison in a correct-guess test
+with prior proportional to $|D_j|$, up to a fixed positive
+factor in regret.
+
+\subsection{What a common future costs}\label{price}
+
+We detail the changes to the proof in \cite[Sections 5
+and 6]{actions}. Under $q_j=p_j(\,\cdot\mid I)$ write
+$L_j^{(\ell)}=q_j^\ell/q_0^\ell$. With $Z$ a standard
+normal vector in $\R^{|I|}$ we have, under $q_0$,
+\begin{equation}\label{normal}
+ (L_j^{(\ell)})_j\ \Longrightarrow\
+       (e^{2\sqrt b\,w_j\cdot Z-2b\|w_j\|^2})_j
+                 \quad\text{when }\ell/n\to b>0 .
+\end{equation}
+Second moments are bounded uniformly for $\ell\le n$.
+See \fp{how-many-actions.tex\#L301-L337}{the expansion}
+in \cite{actions}. Here $b$ in the exponential denotes
+the length fraction only.
+
+Reveal the coins and fix them. On the first
+$a=t\lfloor\alpha n/t\rfloor$ marks, with $\alpha>0$
+small and fixed, disclose states after each block.
+Disclose all raw observations after $a$. At each prefix
+select one bounded collision if there is one, marking the
+block in that case. The selection and the corresponding
+future counts $k$ above use only that prefix. The
+prefix and all other early marks are restricted to $I$.
+Place the $|k|$ specified bounded marks \emph{after} $a$,
+in all possible ways, and require the remaining marks
+outside the chosen block to belong to $I$.
+
+Fix the word of outside $I$ marks, of $q_0$ probability
+$A_*$. The vector of whole word probabilities for a
+particular placement, divided by
+\[
+                  A_* n^{-|k|}
+\]
+and by the insert factor below, is close to a positive
+constant times the relevant central vector. For ordinary
+inserts the factor is one. For a bounded mark $i$ it is
+$1/n$. For a diverging rare mark $i$ it is $p_{0i}$.
+Indeed the outside bounded marks supply
+$n^{-|k|}(\lambda_j^k+o(1))$, the restriction to $I$
+supplies $e^{-\Lambda_j}+o(1)$, and we use the outside
+$I$ likelihoods near the central values
+$e^{-2\|w_j\|^2}$. An inserted bounded mark supplies its
+own $\lambda_{ji}$ after the indicated division.
+The remaining ordinary factors converge to the same
+positive constants across all rows. On the two words
+the enhanced reader must make the same decision.
+
+Consequently, charging the whole regret for a bounded
+insert, $1/n$ of it for an ordinary insert and
+$1/(np_{0i})$ of it for a diverging rare insert, we
+obtain a sum of charges at least
+$c_* A_* n^{-1-|k|}$ for a fixed $c_*>0$. Summing over
+the $(n-a)_{|k|}/\prod k_i!$ placements removes the
+extra power of $n$. Here $(N)_l$ denotes a falling
+factorial. No multiplicity is incurred by these placements
+since they are readable on the full word. An early bounded
+mark fixes its charged block. An ordinary charge can
+occur at most $n$ times. As in
+\fp{how-many-actions.tex\#L468-L517}{the multiplicity argument},
+restrict the number of occurrences of each diverging rare
+type outside the block to at most $2np_{0i}$. The failure
+probability is $o(1)$ by the binomial variance bound.
+Charges for that type can now come from at most
+$2np_{0i}+t$ blocks. Total charges are bounded by a
+constant times total regret.
+
+The outside condition on likelihoods retains a fixed
+positive probability on suffixes when the prefix
+likelihoods are sufficiently close to one. This follows
+from \eqref{normal} near $Z=0$, as deleting any of the
+finitely many fixed counts changes the length fraction
+by $o(1)$. The probability of a bad prefix under $q_0$
+is $O(\alpha)$ by the second moment bound
+$\E_0(L_j^{(\ell)}-1)^2\le C\ell/n$ for $\ell\le a$.
+The $o(1)$ error for the count restriction is unconditional
+for each possible block and is subtracted before summing.
+If the value gap tends to zero along a further subsequence,
+the expected fraction of marked blocks under $q_0$ must
+therefore be at most $C\alpha+o(1)$ for fixed small
+$\alpha$. With every $w_j=0$ all blocks would be marked,
+a contradiction.
+
+\subsection{A tie after the prescribed counts}\label{tie}
+
+Suppose some $w_j\ne0$. In this part use only the event
+with no bounded marks before or at $a$, and exactly counts
+$c$ of bounded marks after $a$. We may give the reader
+the event and give the full word outside it. This can
+only decrease the gap. Conditional on the counts, their
+positions are uniform and independent of all $I$ marks.
+The event has probability in row $j$ tending to
+\[
+          \frac{(1-\alpha)^{|c|}}{\prod c_i!}\,
+                         e^{-\Lambda_j}\lambda_j^c .
+\]
+The remaining suffix has $n-a-|c|$ marks from $q_j$.
+Writing $x$ for the vector of first-part likelihoods,
+the limiting value function for the rest, up to a common
+positive scalar, is thus
+\begin{align*}
+ F_\alpha(x)&=\E\max_l\sum_j A_{jl} x_j\, g_j(Z),\\
+ g_j(z)&=\lambda_j^c\exp\big(-\Lambda_j+
+          2\sqrt{1-\alpha}\,w_j\cdot z
+                      -2(1-\alpha)\|w_j\|^2\big).
+\end{align*}
+Here $A$ is the reward table constructed above. Use
+\eqref{normal} and the bounded second moments for
+convergence, uniform on compact sets by the common
+Lipschitz bound.
+
+At $\alpha=0$, $x=\mathbf1$, $z=0$, with $\eta=0$,
+the two basic columns tie and have a strict margin over
+the others. Ignoring the fixed scale, half their
+difference is $\sum_j D_j x_j g_j(z)$. Its $x$-gradient
+is $b$ and its $z$-gradient is $2\sum b_jw_j\ne0$.
+For sufficiently small fixed positive $\eta$ there is
+still a tie at $x=\mathbf1$, $\alpha=0$ and some $z_*$
+near zero, by varying $z$ along the gradient. The other
+columns still lose strictly. The $x$-gradient $b'$ at
+this tie is close enough to $b$ to satisfy all the
+finite exclusions \eqref{generic}. It has sum zero.
+Choose the size of $\eta$ to satisfy both this and the
+earlier strict signs in the completion comparisons.
+For the zero columns one can take the penalty and the
+basic scale uniform for all small $\eta$.
+
+For precision, the following two facts from \cite{actions}
+now apply without change.
+\begin{enumerate}
+\item For the early likelihood vector $L=(L_j^{(a)})_j$
+under $q_0$ let $\widehat L$ be a conditionally independent
+copy given the early record with boundary states. If at
+least half the blocks in expectation are unmarked,
+\[
+  \E_0(b'\cdot(L-\widehat L))^2\ge c_1\alpha,\quad
+  \E_0\|L-\mathbf1\|^2\le C\alpha,\quad
+  \E_0\|L-\mathbf1\|^4\le C\alpha^2+o(1).
+\]
+Indeed \eqref{generic} supplies the
+\fp{how-many-actions.tex\#L360-L392}{scalar score on every
+unmarked collision}. The
+\fp{how-many-actions.tex\#L519-L576}{variance argument}
+uses only the conditional experiment on $I$.
+\item For any $\gamma>0$ the midpoint convexity gap of
+$F_\alpha$ on $x,y$ near $\mathbf1$ is at least
+$c_2|b'\cdot(x-y)|^2$ whenever
+$|b'\cdot(x-y)|\ge\gamma\|x-y\|$, uniformly for small
+$\alpha$. The \fp{how-many-actions.tex\#L612-L653}{proof
+by integration across a tie} uses the nonzero gradient
+in $z$ and a lower bound for the Gaussian density in a
+small cylinder, here centered at $z_*$.
+\end{enumerate}
+By the second moment bound the rejected directions cost
+at most $C\gamma^2\alpha$ in the first inequality. Fix
+$\gamma$ small, then a neighborhood from the second fact.
+The fourth moment bound charges its complement at most
+$C'\alpha^2+o(1)$. Take $\alpha$ small and then $n$ large.
+Thus a positive amount remains, and uniform convergence
+on that neighborhood transfers the midpoint gap to the
+finite experiment. Conditional Jensen bounds the expected
+midpoint gap by the actual loss, as in
+\fp{how-many-actions.tex\#L578-L610}{the suffix comparison}.
+This contradicts a further subsequence with vanishing gap
+and proves Theorem~\ref{zero}.
+
+\paragraph{Two different uses of positivity.}
+In the exact finite experiment a mark of arbitrarily
+small positive probability can complete the record.
+For asymptotic value the prescribed future has to arrive
+with probability bounded away from zero. A rate tending
+to zero in just one row can invalidate division in
+\eqref{recip}. Merely smoothing the silent example by
+a common mixture of weight $o(1/n)$ with a uniform law
+makes all probabilities positive while changing the
+value of any bounded decision by $o(1)$, by coupling.
+Thus finite positivity alone cannot imply the asymptotic
+two-action conclusion.
+
+\begin{thebibliography}{9}
+\bibitem{memory} Jason Anthony Gray,
+\past{path-space-transfer-and-uniform-memory/Path-Space-Transfer-and-Uniform-Memory.tex}{\emph{Path-Space Transfer and Uniform Memory}},
+December 2026, section on minimum exact interface memory.
+\bibitem{seam} Jason Gray,
+\past{flagships/economics-and-finance/clearing-seams/The-Price-of-a-Clearing-Seam.tex}{\emph{The Price of a Clearing Seam}},
+December 2026, finite test for exact menu equivalence.
+\bibitem{first} Jason Gray mathematics programme,
+\fp{before-the-question.pdf}{\emph{Before the question is known}},
+25 December 2026.
+\bibitem{pop} Jason Gray mathematics programme,
+\fp{how-many-populations.pdf}{\emph{How many populations
+reveal a lost decision?}}, 25 December 2026.
+\bibitem{actions} Jason Gray mathematics programme,
+\fp{how-many-actions.pdf}{\emph{How many actions
+reveal a lost decision?}}, 25 December 2026.
+\end{thebibliography}
+\end{document}

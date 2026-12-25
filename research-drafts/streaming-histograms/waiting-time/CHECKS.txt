@@ -1,0 +1,25 @@
+Pinned Math revision 631e56fa89c5265a223d717f97750db7429e7960; first waiting bound introduced b76d3b1db2. Exact source Git blobs verified before in-memory replay, Python 3 with assertions enabled.
+completion.py 5d92fac65fc977b369cbb25d4e0c922dd37be1ac
+completion_check.py 4bf60bb6de89b0a4956c2293f620554f6b9087bc
+
+prior comparisons, separated, equivalent 462 418 44
+ordered suffix checks 728
+d t largest suffix tested 3 1 28 1 196
+d t largest suffix tested 4 1 28 1 1729
+d t largest suffix tested 5 1 28 2 11011
+d t largest suffix tested 6 1 22 2 14817
+d t largest suffix tested 7 1 18 3 11088
+d t largest suffix tested 3 2 32 2 256
+d t largest suffix tested 4 2 28 3 1729
+d t largest suffix tested 5 2 19 4 2160
+d t largest suffix tested 6 2 13 5 791
+d t largest suffix tested 3 3 30 4 225
+d t largest suffix tested 4 3 21 6 715
+d t largest suffix tested 5 3 16 8 1036
+d t largest suffix tested 3 4 29 6 210
+d t largest suffix tested 4 4 15 9 252
+finite total 46215
+random draws 26300
+strict first cuts 14898
+
+Exit status: 0
