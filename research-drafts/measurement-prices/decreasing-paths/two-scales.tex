@@ -1,0 +1,713 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\definecolor{sea}{HTML}{075F69}
+\definecolor{ink}{HTML}{1B345C}
+\definecolor{rust}{HTML}{A9421B}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathcal R}
+\newcommand{\dd}{\,d}
+\newcommand{\ep}{\varepsilon}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\half}{\tfrac12}
+\newcommand{\pp}{\partial}
+\newcommand{\nn}{\infty}
+\title{What survives a change of scale?\\[4pt]
+\large One height certifies a continuum of spectral comparisons}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single horizontal slice can witness the entire increase of
+the norm of a decreasing weighted path. The statement survives
+taking logarithms. Taking reciprocals costs a sharp factor
+$\sqrt2$. In fact a single height works simultaneously for
+both estimates and for every intermediate inverse power with
+its own best constant. The proof changes the boundary condition
+at a critical spectral value. For another class of scales we
+give a sufficient condition in terms of the reciprocal derivative.
+We also show how the failed step of one comparison and the
+terminal condition force the normalization needed to repair it.
+\end{abstract}
+
+\section{Two answers to the same question}\label{answers}
+
+For an edge sequence $1=a_0\ge a_1\ge\cdots\ge0$, let $s(a)$
+be half the operator norm of the symmetric half-line path
+with zero diagonal and those off-diagonal entries.
+A finite path is padded by zeros. Put
+\[
+ n_a(h)=\#\{j:a_j\ge h\},\quad 0<h\le1,\qquad
+ m(x)=\cos\frac{\pi}{x+2},\quad m(\infty)=1.
+\]
+The half norm lies in $[1/2,1]$. For a string of $k$ unit edges
+and then zeros it is $m(k)$. For an increasing function $F$ let
+\[
+ \cD_F(a,b)=\sup_{0<h\le1}
+  \big[F(m(n_b(h)))-F(m(n_a(h)))\big]_+ .
+\]
+The one-cut theorem \cite[Theorem 1.1]{cut} gives
+$F(s(b))-F(s(a))\le\cD_F(a,b)$ for the identity $F$.
+Applying an increasing function to the individual entries of
+two differences need not preserve their order. Which changes
+of scale preserve this particular comparison?
+
+\begin{theorem}\label{scales}
+Put $A=s(a)$ and $B=s(b)$. For $p\ne0$ let
+$F_p(t)=(t^p-1)/p$ and let $F_0(t)=\log t$.
+For $-1\le p\le1$ the best universal constant in
+\begin{equation}\label{display}
+       F_p(B)-F_p(A)\le C_p\,\cD_{F_p}(a,b)
+\end{equation}
+is
+\[
+       C_p=\begin{cases}2^{-p/2},&-1\le p\le0,\\
+                            1,&0\le p\le1.
+             \end{cases}
+\]
+If $B>A$ and the paths are finite, one height $h$ suffices
+in place of the supremum simultaneously for every $-1\le p\le0$.
+For infinite paths one may take a common limit of pairs of cut
+lengths. Constant one is impossible for every $p<0$ and every
+$p>4$.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=2.25cm,y=2.12cm]
+\draw[->,ink] (-1.3,0)--(1.35,0) node[right] {$p$};
+\draw[ink!25] (-1,1)--(1,1);
+\draw[ink!60] (0,0)--(0,1.55);
+\draw[very thick,sea,domain=-1:0,samples=51] plot (\x,{2^(-\x/2)});
+\draw[very thick,sea] (0,1)--(1,1);
+\draw[dashed,ink!45] (-1,0)--(-1,1.414) (1,0)--(1,1);
+\foreach \x in {-1,0,1}\node[below] at (\x,0) {$\x$};
+\foreach \x/\y in {-1/1.414,0/1,1/1}\fill[sea] (\x,\y) circle(2pt);
+\node[above,sea] at (-1,1.414) {$\sqrt2$};
+\node[above,sea] at (.5,1) {$1$};
+\node[align=left,anchor=west] at (1.65,.73) {\small $p=-1$\quad reciprocal\\[3pt]\small $p=0$\qquad logarithm\\[3pt]\small $p=1$\qquad linear};
+\end{tikzpicture}
+
+\small The sharp constant on $[-1,1]$.
+\end{center}
+
+\begin{theorem}[Other scales]\label{more}
+Let $F$ be twice continuously differentiable on $[1/2,1]$
+with $F'>0$. Suppose $v=1/F'$ is nondecreasing, concave, and
+$v(t)/t$ is nonincreasing. Then
+\begin{equation}\label{other}
+                  F(B)-F(A)\le\cD_F(a,b).
+\end{equation}
+\end{theorem}
+
+This includes $F_p$ for $0\le p\le1$, with $v(t)=t^{1-p}$,
+and $\log(t+c)$ for $c\ge0$. In this range one can therefore
+use exactly the same fixed-site recovery rule as in
+\cite[Corollary 1.2]{cut}, with distances measured in the new
+coordinate and the error divided by two for estimating $F(s)$.
+For example the exact worst absolute error for estimating the log
+of the norm is half the largest $\log(m(j)/m(i+1))$ over
+successive observed sites $i,j$. The end conventions are as
+in the one-cut theorem. For negative powers the lower-bound
+examples below can themselves be put in a single unread interval.
+
+\section{A comparison variable forced by two tests}\label{forced}
+
+We recall the differential form of the argument in
+\cite[Sections 2--4]{cut}, writing $\sigma$ for the half norm
+of the current finite path. Interpolate the length coordinate
+$x$ between $1$ and the number $N$ of positive edges.
+The current edge is $u=a_{\lfloor x\rfloor}$ for $x<N$.
+A boundary response $p$ satisfies
+\begin{align}
+ p(0)&=\sigma,\quad p(N)=-\sigma,\quad
+ p(j+1)=\sigma-a_j^2/(\sigma+p(j)),\notag\\
+ \frac{dp}{dx}&=-b(\sigma,u)(p^2+u^2-\sigma^2),
+ \qquad b(\sigma,u)=\int_0^\infty\frac{dt}{\sigma+u\cosh t}.
+                                                        \label{flow}
+\end{align}
+Here and in the proof the response $p$ is unrelated to the
+power subscript in Theorem~\ref{scales}. It decreases strictly,
+and $p^2+u^2-\sigma^2>0$. At each position, replace the prefix
+by a constant path of the same length with this same response.
+Its weight $c$ satisfies
+\begin{align}
+ &\sigma<c\le1,\quad c\ge u,\quad c(1)=1,\qquad
+ W=mc\le\sigma,\quad m=m(x),\label{state}\\
+ &p=c\sin\theta\cot(L\theta),\qquad L=x+1,\qquad
+ \theta=\arccos(\sigma/c),\quad \beta=\arccos m .
+\end{align}
+Equality $W=\sigma$ occurs only at $N$. The functions are
+continuous and piecewise smooth. Put
+\begin{align}
+ Z&=\sin^2(L\theta)/\sin^2\theta,\quad
+ R=b(\sigma,u)/b(\sigma,c),\quad m'=dm/dx,\notag\\
+ P&=\frac{m}{m'}\,\frac{\theta\sin^2(L\theta)}
+   {L\sin\theta\cos\theta-\sin(L\theta)\cos(L\theta)},
+ \qquad J=P(1-1/Z).\label{P}
+\end{align}
+The slope is
+\begin{equation}\label{K}
+              K=\frac{dW}{dm}
+         =c(1-P)+P\,u^2 R/c-c(R-1)J .
+\end{equation}
+For a new pair of positions it will be useful that $P\ge1$
+and $J\ge0$ are nondecreasing if $x$ increases and
+$\theta/\beta$ does not increase. This is the shape calculation
+in \cite[Section 4]{cut}.
+
+\paragraph{Discovering the scale.}
+Suppose we try the additive comparison by keeping track of
+$D=g(m)(1-c)$ for some positive smooth weight $g$.
+What would force us to try $g(m)=m$? Consider a proof pairing
+all $1/2<m<y<1$, shifting $\sigma$ by $y-m$, with the following
+two requirements on the comparison field.
+\begin{enumerate}
+\item At equal $D$ on the two flat prefixes ($c=1$), the
+second slope $dD/dm$ must be at least the first for a common
+small incoming edge $u>0$. Test the limit as the two margins
+decrease to zero, then let $u$ decrease to zero.
+\item At the second terminal the value of $D$ must not exceed
+the value at a first terminal with the same shift. Test all
+sufficiently small common deficits $d=m-\sigma>0$.
+\end{enumerate}
+In the first test $\theta\to\beta$ at each point, hence
+$P\to1$, $J\to0$ and $K\to u^2 b(m,u)/b(m,1)$ at the first
+point. This tends to zero, since $b(m,u)=O(1+|\log u|)$.
+The states are legitimate local tests of the field, as
+$p^2+u^2-\sigma^2$ tends to $u^2$ at each fixed $u$.
+The limiting slope of $D$ is $g(m)/m$.
+The second test compares $g(y)d/y$ with $g(m)d/m$.
+Together these give
+\[
+                   g(y)/y\ge g(m)/m\ge g(y)/y.
+\]
+Thus the only choices in this class are positive multiples of
+$m$. This is a necessity for the two specified proof obligations.
+It does not require every local test state to occur at an
+integer endpoint of an actual path.
+
+For a new scale take
+\begin{equation}\label{margin}
+        D=F(m)-F(W),\qquad
+ \frac{dD}{dF(m)}=1-\frac{v(m)}{v(W)}K,\qquad v=1/F' .
+\end{equation}
+It exactly matches terminal deficits in the new variables.
+For the logarithm it is just $-\log c$. Thus the comparison of
+the unscaled representative weights, which failed for additive
+distances, works after changing the pairing of positions.
+
+\section{The representative norm increases}\label{positive}
+
+To use \eqref{margin} we need to know the sign of $K$ and the
+range of $W$. The constant weight $c$ decreases weakly as $x$
+increases, so the sign does not follow merely from $m'>0$.
+
+\begin{lemma}\label{T}
+For $L\ge2$ and $0<\theta\le\pi/(L+1)$ we have $P/Z\le1$.
+Consequently $K>0$ on the open pieces of every finite positive
+path, and $1/2\le W\le\sigma$.
+\end{lemma}
+\begin{proof}
+Put
+\[
+    S_L(\theta)=\frac{L\sin(2\theta)-\sin(2L\theta)}
+                          {2\theta\sin^2\theta}.
+\]
+Then $P/Z=(m/m')/S_L(\theta)$ and at
+$\theta=\pi/(L+1)$ this ratio is one. We prove that $S_L$
+decreases weakly in $\theta$. For $L\ge2$ subtract
+\[
+  S_L-S_{L-1}
+      =2\frac{\sin(L\theta)}{\theta}
+           \frac{\sin((L-1)\theta)}{\sin\theta}.
+\]
+Both positive factors are nonincreasing by the decrease of
+$t\cot t$ on $(0,\pi)$. Repetition leaves $1\le L\le2$ and
+$\theta\le\pi/3$.
+
+Write $H(t)=(\sin t-t\cos t)/t^3$. This is positive through
+$4\pi/3$, since the numerator increases to $\pi$ and decreases
+thereafter to a positive value at $4\pi/3$. Its logarithmic
+derivative $tH'(t)/H(t)=\sinc t/H(t)-3$ decreases there,
+where $\sinc t=\sin t/t$. On $(0,\pi)$ this follows from
+$H(t)=\int_0^1 w^2\sinc(wt)\,dw$ and monotonicity of
+$\sinc(wt)/\sinc t$ in $t$ for $w\le1$. From $\pi$ to
+$4\pi/3$ the numerator $\sinc t$ is nonpositive and decreasing
+and $H$ is positive and decreasing. Thus $H(2w\theta)/H(2\theta)$
+decreases weakly for $1\le w\le2$. Use
+\[
+ S_L=4L\left(\frac{\theta}{\sin\theta}\right)^2
+                   \int_1^L w H(2w\theta)\,dw .
+\]
+The remaining factor
+\[
+ \left(\frac{\theta}{\sin\theta}\right)^2 H(2\theta)
+       =\frac14\left(2+
+             \frac{1}{\theta}\frac{d}{d\theta}(\theta\cot\theta)\right)
+\]
+is nonincreasing, since $\theta\cot\theta=
+1-2\sum_{k\ge1}\zeta(2k)(\theta/\pi)^{2k}$ by the sine
+product. This proves the assertion for real lengths.
+
+Finally \eqref{K} becomes
+\[
+ K=c(1-P/Z)+(P/c)(p^2+u^2-\sigma^2)R>0 .
+\]
+As $W$ starts at $1/2$ the asserted range follows.
+\end{proof}
+
+\section{Comparing equal increments on another scale}\label{change}
+
+\begin{proof}[Proof of Theorem~\ref{more}]
+We first compare two states at which $F(m),F(\sigma),F(W)$
+have all increased by the same positive amount, so $D$ in
+\eqref{margin} agrees. At the second state allow the current
+edge to be any positive weight at most the first. We show that
+$v(m)K/v(W)$ cannot increase. We need this comparison only from
+an actual first state to a second point satisfying the strict
+parameter conditions of \eqref{state}, or at a limit thereof.
+
+During the increase denote differentiation in the common increment
+by a dot and put $w(t)=v(t)/t$, $z=\sigma/c\ge m$. Then
+\[
+ \dot m=v(m),\quad \dot\sigma=v(\sigma),\quad \dot W=v(W),
+ \qquad \dot c/c=w(W)-w(m)\ge0.
+\]
+Moreover
+\begin{align}
+ \frac{dz}{dm}
+ &=\frac{z}{m}\left(1-\frac{w(W)-w(\sigma)}{w(m)}\right)
+ \ \ge\ \frac{z}{m}\left(1-\frac{1-m/z}{c}\right)
+  =1-(z-m)\frac{1-c}{mc} .                    \label{z}
+\end{align}
+Here $w(\sigma)\ge w(W)W/\sigma$ and $w(W)/w(m)\le1/c$
+by monotonicity of $v$. On $z=1$, the lower bound is positive
+because $c>1/2$ and $m\ge1/2$. Thus if both endpoints have
+$z<1$ we cannot cross $1$ and return. Also $W\le\sigma$ and
+$W\le m$ are preserved. The shape argument of
+\cite[Section 4.1]{cut} applies. More explicitly for
+$g(z)=\arccos z\sqrt{1-z^2}$ it proves
+\[
+ g(m)\big(1-(z-m)(2z-1)/m\big)\ge g(z),
+                   \qquad 1/2\le m\le z\le1.
+\]
+As $(1-c)/c\le2z-1$, \eqref{z} shows that
+$d\log(\theta/\beta)/dm=1/g(m)-(dz/dm)/g(z)\le0$.
+Consequently $P,J$ do not decrease.
+
+For clarity, apply the sign checks for \eqref{K} in order.
+First change $\sigma$ with $P,J,c,u$ fixed. The coefficient of
+$R$ is $(P/c)(p^2+u^2-\sigma^2)>0$ at the old state, and
+$R=b(\sigma,u)/b(\sigma,c)$ is nonincreasing in $\sigma$
+for $u\le c$ by \cite[Lemma 3.1]{cut}. Next increase $c$
+with $\sigma,P,J,u$ fixed. Then $R\ge1$ increases weakly
+and $R/c$ decreases, so all three terms in \eqref{K}
+decrease weakly. Now increase $P,J$. Their coefficients are
+nonpositive by $u^2 b(\sigma,u)\le c^2 b(\sigma,c)$.
+Lastly reduce $u$ if necessary, which only decreases $K$ by
+the field in \eqref{flow} or \cite[Equation (8)]{cut}.
+This proves the comparison of $K$. By concavity
+\[
+     \frac{d}{d\delta}\log\frac{v(m)}{v(W)}
+                   =v'(m)-v'(W)\le0
+\]
+in the common increment $\delta$. Lemma~\ref{T} gives $K>0$
+at the initial state. These facts give the required comparison
+of the product, even if the new $K$ is negative.
+
+Suppose now that $F(B)-F(A)=\delta>\cD_F(a,b)$ on two
+finite paths. Pair $F(m_b)=F(m_a)+\delta$ until the second
+terminal. This starts at $m_a=1/2$ and ends strictly before
+the first terminal by taking a sufficiently low cut.
+The second current edge cannot exceed the first, as a height
+between the two would violate the cut bound. At the start
+$D_b\ge0=D_a$. The slope comparison gives $D_b\ge D_a$
+throughout. Here are details of this last use of comparison.
+Near contact evaluate the second slope field at the first value
+of $D$, with $\sigma,m$ shifted. The new parameters are in
+range since the actual second $c>B$ strictly. If a domain
+endpoint is reached, use the same smooth formulas locally.
+The slope inequality just proved and local Lipschitz continuity
+in $D$ bound the derivative of $(D_a-D_b)_+$ by a constant
+times itself. Integrate on each piece. At the second terminal
+$D_b=F(m_a)-F(A)<D_a$ since the first path has not ended.
+This is a contradiction. Truncation gives \eqref{other} on
+infinite paths, because capping both cut lengths cannot increase
+the positive displacement. Applying this to $F_p$ for
+$0\le p\le1$ and using unit paths proves that part of
+Theorem~\ref{scales}.
+\end{proof}
+
+\section{A second boundary condition}\label{reflect}
+
+The logarithmic comparison alone gives
+\[
+    1/A-1/B\le2\cD_{F_{-1}}(a,b).
+\]
+Indeed take a cut with $q/p\ge B/A$ for $q=m(n_b)$ and
+$p=m(n_a)$ on finite paths with $B>A$. Then
+$1/A-1/B\le (q/B)(1/p-1/q)$ and $q/B\le2$.
+For $B\ge1/\sqrt2$ this already gives $\sqrt2$. Below that
+value the first edge gives a different starting condition
+for the differential comparison.
+
+Put $g(x)=\cos(\pi/(2x))$ for $x\ge2$.
+\begin{lemma}[Starting with zero response]\label{neumann}
+Suppose $A<B<1/\sqrt2$, the paths are finite with at least
+two positive edges and $a_1=b_1$. Then for some height with
+$2\le k=n_a(h)<n_b(h)=l$ we have
+\begin{equation}\label{neu}
+                      B/A\le g(l)/g(k).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For either path $\sigma<1/\sqrt2$ implies
+$p(1)=\sigma-1/(2\sigma)<0$. Instead of a reference starting
+at $p(0)=\sigma$, use a constant path starting at zero
+response at $x=1$. For $x\ge2$ its matching weight $c$
+solves
+\begin{equation}\label{changebc}
+ p=-c\sin\theta\tan(L\theta),\qquad L=x-1,\qquad
+ \theta=\arccos(\sigma/c),\qquad
+ 0<\theta\le\beta=\pi/(2x).
+\end{equation}
+This is the solution to \eqref{flow} from that initial value.
+As $c$ increases from $\sigma$ to $\sigma/g(x)$ the right
+side decreases strictly from $0$ to $-\sigma$. The actual
+response is in this range and reaches $-\sigma$ only at
+the end. As before, $c$ dominates the current edge by comparison
+with that edge held fixed since $x=1$. In particular the
+actual initial response at $1$ was smaller than the reference
+initial value. No upper bound of one on $c$ is needed now.
+
+Set $m=g(x)$ temporarily. Differentiating gives the same
+formulas \eqref{K} and $J=P(1-1/Z)$ with
+\begin{equation}\label{newP}
+ Z=\frac{\cos^2(L\theta)}{\sin^2\theta},\qquad
+ P=\frac{m}{m'}\frac{\theta\cos^2(L\theta)}
+                    {L\sin\theta\cos\theta+\sin(L\theta)\cos(L\theta)} .
+\end{equation}
+Indeed $p^2+c^2-\sigma^2=c^2/Z$ and the derivative of
+\eqref{changebc} in $c$ is $c(p Z-L\sigma)/((c^2-\sigma^2)Z)<0$.
+Thus $c$ decreases weakly along the path by \eqref{flow}.
+At $x=2$ one has
+\begin{equation}\label{start}
+  p(2)=\sigma-\frac{c(2)^2}{\sigma},\qquad
+  c(2)^2=\frac{a_1^2}{2-1/(2\sigma^2)}
+\end{equation}
+on the first path, and similarly with $b_1$ on the second.
+In particular $c_b(2)\le c_a(2)$.
+
+We verify that $P\ge1,J\ge0$ increase weakly as $x$ increases
+and $\gamma=\theta/\beta$ decreases. At $\gamma=1$ we have
+$P=Z=1$. For $Z$ use $\cos(L\theta)/\sin\theta$ at fixed
+$L$, and the expression
+$\cos(\pi\gamma/2)\cot\theta+\sin(\pi\gamma/2)$ at fixed
+$\gamma$. For $P$, put $r=1/L$, $t=L\theta$, $T=L\beta$.
+Directly
+\[
+   P=\frac{G(r,T)}{G(r,\gamma T)},\qquad
+   G(r,t)=\frac{\sinc(2rt)+\sinc(2t)}{\cos^2 t},
+     \quad 0<r\le1,\quad 0<t<\pi/2.
+\]
+For fixed $r$ this has a power series in $t$ with nonnegative
+coefficients. Indeed write
+\begin{equation}\label{series}
+ G(r,t)=\frac{2\tan t}{t}
+    +2\int_0^1
+    \frac{\sin((1+r)tw)\sin((1-r)tw)}{\cos^2 t}\,dw.
+\end{equation}
+Remove the nonnegative factor $(1-r^2)t^2w^2$ in the integrand.
+In the log of the remaining quotient of two sinc factors by
+$\cos^2 t$, the coefficient of $t^{2j}$ is
+\[
+ \frac{\zeta(2j)}{j\pi^{2j}}
+ \big(2(2^{2j}-1)-w^{2j}((1+r)^{2j}+(1-r)^{2j})\big)\ge0 .
+\]
+Use the sine product and $\cos t=\sinc(2t)/\sinc t$.
+The sum of the two powers is at most $2^{2j}$ by convexity.
+Exponentiation proves the assertion. As in
+\cite[Section 4.2]{cut}, the variance of the powers shows
+that $G(r,T)/G(r,\gamma T)$ increases weakly with $T$ and
+also increases when $\gamma$ decreases.
+For the dependence on $r$ use
+\[
+       -r\pp_r\log G(r,t)
+        =\frac{1-2rt\cot(2rt)}{1+\sinc(2t)/\sinc(2rt)}.
+\]
+The numerator increases and the denominator decreases weakly
+with $t$ by the decrease of $z\cot z$ on $(0,\pi)$.
+Thus the ratio of the two $G$ values increases weakly as
+$r$ decreases. This proves the shape properties.
+
+Finally, suppose $B/A=\rho>1$ exceeds every ratio in
+\eqref{neu}. Write $N_a,N_b$ for the two positive lengths.
+We have $g(N_b)<\rho g(N_a)$ by a sufficiently low cut,
+or immediately if $N_b\le N_a$. We will pair $m_b=\rho m_a$
+starting at $x_a=2$, so we must check $g(N_b)\ge\rho g(2)$.
+Indeed by \eqref{start}
+\[
+    B/g(N_b)=c_b(N_b)\le c_b(2)\le c_a(2)\le A/g(2),
+\]
+giving the required inequality. Thus the paired interval
+exists and ends strictly before the first terminal.
+
+At the start $c_b\le c_a$ by \eqref{start} and monotonicity.
+The current second edge is at most the first by the cut ratios.
+At equal $c$ both $\sigma/c$ and $m$ increase by the factor
+$\rho$. Thus $\theta/\beta$ decreases weakly, since
+$z/(\arccos z\sqrt{1-z^2})$ is increasing and
+$\sigma/c\ge m$. The same sign comparison in \eqref{K}
+at fixed $c$ gives $K_b\le K_a$. Now $dc/d\log m=K-c$.
+Scalar comparison as in Section~\ref{change} gives $c_b\le c_a$
+up to the second end. There $c_b=A/m_a>c_a$, a contradiction.
+\end{proof}
+
+\section{One height for the two comparisons}\label{joint}
+
+\begin{proposition}\label{shared}
+For finite paths with $A<B$ there is a height with
+$k=n_a(h)<l=n_b(h)$ such that
+\begin{equation}\label{both}
+ \frac{B}{A}\le\frac{m(l)}{m(k)},\qquad
+    \frac1A-\frac1B\le\sqrt2\left(\frac1{m(k)}-\frac1{m(l)}\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+All cuts below refer to a height having a positive increase.
+We can replace $b$ by the coordinatewise maximum of $a$ and
+$b$. This only increases $B$, and every cut with a positive
+increase for the new path has exactly the original lengths.
+Assume therefore that $b\ge a$.
+
+If $B\ge1/\sqrt2$, the logarithmic comparison gives the
+conclusion as noted at the start of Section~\ref{reflect}.
+If any cut moves from length one to at least two, its ratio
+is at least $\sqrt2$, at least as large as any ratio starting
+at length two or greater. Take the largest ratio from length
+one. The log comparison applies, and
+\[
+     \frac1A-\frac1B
+        \le\frac{m(1)}{A}\left(\frac1{m(1)}-\frac1{m(l)}\right)
+\]
+is sufficient. It remains to consider $B<1/\sqrt2$ and equal
+second edges $a_1=b_1=r>0$.
+
+\paragraph{A crude bound from the first two edges.}
+We have
+\begin{equation}\label{crude}
+     A\ge\frac{\sqrt{1+r^2}}2,\qquad
+     r^2\ge1-\frac{1}{4B^2}.
+\end{equation}
+The first follows by truncation. The second is automatic for
+$r\ge1/\sqrt2$. Below that threshold the path with all remaining
+edges equal to $r$ has half norm $1/(2\sqrt{1-r^2})$.
+Indeed its positive eigenvector has successive ratio
+$r/\sqrt{1-r^2}$ from vertex one onward and the equation at
+zero fixes the first entry. This eigenvector gives the upper
+bound as well, by applying
+$2x_i x_j\le x_i^2 u_j/u_i+x_j^2 u_i/u_j$ on each edge for
+the positive solution $u$ and finite test vectors $x$.
+Use monotonicity in the edges. In particular, writing $z=1/(2B)$,
+\[
+       \frac BA\le\frac{1}{z\sqrt{2-z^2}},\qquad
+       \frac1A-\frac1B\le\frac{2}{\sqrt{2-z^2}}-2z .
+\]
+Both bounds decrease weakly with $z$ on $[1/\sqrt2,1]$.
+Consequently
+\begin{align}
+   B\le 1/\sqrt2:\quad&
+       B/A\le2/\sqrt3,\qquad 1/A-1/B\le\sqrt{8/3}-\sqrt2,
+                                                        \label{crude1}\\
+   B\le3/5:\quad&
+       B/A\le36/(5\sqrt{47}),\qquad
+                   1/A-1/B\le12/\sqrt{47}-5/3.            \label{crude2}
+\end{align}
+
+\paragraph{A cut starting at two.}
+Take the largest $l$ for this starting length, if any.
+The second inequality of \eqref{both} follows already from
+\eqref{crude1}, since $1/m(2)-1/m(3)>.17$.
+For $l\ge4$ the first follows as well. Suppose then that
+$l=3$. We have $b_3\le a_2$ by the maximal choice of $l$.
+
+Put $\eta=m(3)/m(2)$. If $B/A>\eta$, then
+\[
+        r>.69,\qquad A<1/(\eta\sqrt2)<.6185,\qquad r<.73 .
+\]
+Indeed for $r\le.69$ the constant-tail and truncation bounds
+give $B/A\le1/\sqrt{1-r^4}<\eta$. The other inequalities
+follow from $B<1/\sqrt2$ and \eqref{crude}.
+At $y=2\cdot .6185$ we have
+\[
+              (y^2-1)(y^2-.40^2)-y^2\cdot .69^2<0 .
+\]
+This is the determinant of $yI$ minus the three-edge path
+$(1,.69,.40)$. Thus $a_2<.40$ by the bound on $A$.
+So $b$ is bounded by $(1,.73,.73,.40,.40,\ldots)$.
+Its half norm is at most $.68$. Indeed the pivots starting at
+$1.36$ and replacing $p$ by $1.36-u^2/p$ on successive edges
+$u=1,.73,.73,.40$ are positive, with the last above $.40$.
+All subsequent pivots stay above $.40$.
+But $B>\eta\sqrt{1+.69^2}/2>.68$, a contradiction.
+
+\paragraph{A cut starting at three or later.}
+We may now suppose every positive displacement starts at $k\ge3$.
+Take the cut given by Lemma~\ref{neumann}. Then
+\[
+             B/A\le g(l)/g(k)\le m(l)/m(k).
+\]
+The second inequality holds from 3 to 4 by direct substitution.
+For $x\ge4$, using the monotonicity of $\tan t/t$,
+\[
+   \frac{(\log g)'(x)}{(\log m)'(x)}
+   =\frac{(x+2)^2}{2x^2}
+        \frac{\tan(\pi/(2x))}{\tan(\pi/(x+2))}
+   \le\frac14(1+2/x)^3<1.
+\]
+For the reciprocal estimate put $D_j=1/m(j)-1/m(j+1)$.
+We have
+\begin{equation}\label{angles}
+      g(j+1)-g(j)\le
+       \begin{cases}
+          .73D_j,&j=3,\\
+          .65D_j,&j\ge4 .
+       \end{cases}
+\end{equation}
+For $j=3,4,5$ the ratios are respectively below $.72,.61,.55$.
+For $x\ge6$ put $u=\pi/(2x)$, $w=\pi/(x+2)$ and use
+\[
+    \frac{g'(x)}{(-1/m)'(x)}
+       =\frac14(1+2/x)^3\,
+          \sinc(u)\frac{\cos^2 w}{\sinc w}
+        \le\frac14(1+2/6)^3<.65 .
+\]
+When $k\ge4$, $.65<\sqrt2 B g(k)$ even for $B=1/2$.
+When $k=3$ and $B\ge3/5$, $.73<\sqrt2 B g(3)$.
+In either case sum \eqref{angles} and use
+\[
+     \frac1A-\frac1B\le\frac{g(l)-g(k)}{B g(k)} .
+\]
+Finally when $k=3$ and $B\le3/5$, use \eqref{crude2}
+and $D_3>.08$. This completes the comparison.
+All short numerical inequalities here follow, for example,
+by the alternating cosine series through degrees 18 and 20
+with $3.1415926<\pi<3.1415927$. The accompanying rational
+check uses Machin's identity.
+\end{proof}
+
+\begin{proof}[Conclusion for all the inverse powers]
+Fix the cut in Proposition~\ref{shared}. Put
+\[
+  X=1/(\sqrt2 A),\quad Y=1/(\sqrt2 B),\quad
+  U=1/m(k),\quad V=1/m(l).
+\]
+Then $X/Y\le U/V$ and $X-Y\le U-V$.
+For $0<t\le1$ it follows that $X^t-Y^t\le U^t-V^t$.
+Indeed if $Y\ge V$ use the decreasing increments of a concave
+power. If $Y<V$ write the left side as
+$Y^t((X/Y)^t-1)$. Thus the same cut gives \eqref{display}
+with $p=-t$ and constant $2^{t/2}$. For infinite paths
+truncate both at length $n$. Use a convergent subsequence of
+the selected pairs of \emph{original} cut values in
+$[1/2,1]^2$. The original positive differences and ratios
+dominate the truncated ones, proving the limit statement.
+\end{proof}
+
+\section{Examples that set the constants}\label{examples}
+
+\paragraph{A long tail.}
+Take one unit edge followed by $N-1$ edges of weight
+$r\in(1/\sqrt2,1)$. For $j=1,\ldots,N$ set
+$u_j=\sin((N+1-j)\theta)$ and
+$u_0=u_1/(2r\cos\theta)$. The equation at vertex one is
+\begin{equation}\label{sine}
+ \cot(N\theta)=
+        \frac{1/(2r^2\cos\theta)-\cos\theta}{\sin\theta}.
+\end{equation}
+All others hold at eigenvalue $2r\cos\theta$.
+For large $N$ there is a solution
+$\theta_N=\pi/N+O_r(N^{-2})$ in $(0,\pi/N)$.
+Indeed solve
+\[
+    N\theta+\arctan\frac{\sin\theta}
+                         {\cos\theta-1/(2r^2\cos\theta)}=\pi
+\]
+by continuity, the denominator being positive near zero.
+The vector is positive, so the half norm is
+$r(1-\pi^2/(2N^2)+O_r(N^{-3}))$.
+
+Compare this path with the one of length $2N$ at the same
+$r$. Only one cut length changes, from $N$ to $2N$.
+For every continuously differentiable increasing $F$ with
+$F'(1)>0$, the ratio of the increase in $F$ of the half norm
+to the increase for this cut tends to
+\begin{equation}\label{ob}
+                            r F'(r)/F'(1).
+\end{equation}
+Thus for $F_p$ the ratio tends to $r^p$. Letting $r$ decrease
+to $1/\sqrt2$ after this limit gives the asserted sharp
+constants for $-1\le p<0$, and excludes constant one for
+all negative powers. This also rules out a constant-one
+fixed-list bound for these scales. Observe every site through
+$N-1$ and the terminal $2N$. Only the indicated gap matters.
+
+\paragraph{A small additional edge.}
+Another necessary condition for constant one is that
+\begin{equation}\label{test}
+                \frac{F'(m(j))(1-m(j)^2)}{m(j)(j+2)}
+                      \quad\text{is nonincreasing in }j\ge1 .
+\end{equation}
+Compare a string of $k$ units and a string of $l>k$ units,
+both continued by edges of weight $\epsilon$ to the same
+fixed length greater than $l$. Only the upper cut moves.
+The half norm for the string of $j$ units becomes
+\[
+           m(j)+\frac{\epsilon^2(1-m(j)^2)}
+                             {2m(j)(j+2)}+O(\epsilon^4).
+\]
+To see the coefficient, eliminate the added tail in the
+eigenvalue equation at $\lambda$ near $2m(j)$. This adds
+$\epsilon^2/\lambda+O(\epsilon^4)$ to the last diagonal
+entry of the unit path by the geometric series for the tail
+resolvent. The simple eigenvalue responds to first order by
+the squared last entry of the unit sine vector,
+$2(1-m(j)^2)/(j+2)$. Divide by two for the half norm.
+The extra change cannot be greater for $l$ than for $k$,
+which proves \eqref{test}. At $k=1,l=2$ the ratio in
+\eqref{test} for $F_p$ is $2^{(p-4)/2}$. Thus the paths
+$(1,\epsilon,\epsilon)$ and $(1,1,\epsilon)$ refute
+constant one for every $p>4$.
+
+\paragraph{Where the present proof stops.}
+We have not decided the whole interval $1<p\le4$.
+A comparison field can fail at states that no two discrete
+paths realize together. In \texttt{scale\_check.py}, for
+20,000 positions on constant tails we shifted $F_p(m)$,
+$F_p(\sigma)$ and $F_p(W)$ by the same amount and tested
+the required slope order. At $p=2$ there were 1,571 excesses
+above $2\cdot10^{-9}$. At $p=1.3$ there were none. The
+script also found a common height as in \eqref{both} for
+3,441 strict increases among 7,000 path pairs. Only the
+short-case inequalities checked with rational arithmetic
+serve as exact numerical bounds. The other tests are exploratory.
+
+\begin{thebibliography}{9}
+\bibitem{cut} Jason Gray mathematics programme,
+\emph{One cut is the worst case},
+\href{https://github.com/Jason1649/Math/blob/fa77cc5da844a6cd9ce67d70b400871859d40b7a/research/reading-a-path/one-cut.tex}{proof, including the original shape inequalities}.
+\end{thebibliography}
+\end{document}

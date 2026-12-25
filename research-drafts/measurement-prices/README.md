@@ -51,4 +51,4 @@ See [raw fresh checker output](VERIFICATION.txt), [source provenance](SOURCE-BLO
 
 ## Decreasing weighted paths
 
-[Two further research drafts](decreasing-paths/README.md) give the exact fixed-list norm uncertainty and optimal arbitrary nondecreasing index-price placement, together with sharp fixed, deterministic adaptive, and randomized two-batch orders. This is a different exact-query model, with its own source and numerical checks.
+[Three further research drafts](decreasing-paths/README.md) give the exact fixed-list norm uncertainty and optimal arbitrary nondecreasing index-price placement, sharp fixed, deterministic adaptive, and randomized two-batch orders, and the sharp transformed-scale common-cut constants from reciprocal to linear. This is a different exact-query model, with its own source and numerical checks.

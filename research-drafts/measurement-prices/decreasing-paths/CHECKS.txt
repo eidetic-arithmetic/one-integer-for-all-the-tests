@@ -79,3 +79,26 @@ eps, scaled costs for exponents 0, 1, 2, 3 1e-10 3.035599 6.345648 1.865621 28.1
 eps, scaled costs for exponents 0, 1, 2, 3 1e-12 3.0368 6.385476 1.829156 28.433104
 eps, scaled costs for exponents 0, 1, 2, 3 1e-14 3.037063 6.40341 1.802894 28.542867
 Exit status: 0
+
+December 24 sequel: exact pinned source executed with dependencies loaded in memory (Python 3.12, NumPy 2.3.5, SciPy 1.17.0, assertions enabled). All checks passed, exit status 0. Only the short-case and comparison constants/tail pivot tests use exact arithmetic. Slope and eigenvalue comparisons are numerical diagnostics.
+
+$ python3 -B scale_check.py
+short cuts, comparison constants and tail pivots OK
+strict increases with a common witnessing level 3441
+tail 14 15 0.9 ratio 1.0018562
+tail 100 200 0.8 ratio 1.1795313
+tail 500 1000 0.75 ratio 1.2909267
+tail 2000 4000 0.73 ratio 1.3474536
+tail 10000 20000 0.716 ratio 1.3841794
+three edges 0.1 excess / t^2 -0.1271873 -0.0014179 0.031465
+three edges 0.05 excess / t^2 -0.1255469 -0.0003523 0.0321388
+three edges 0.01 excess / t^2 -0.1250219 -1.41e-05 0.0323516
+power, slope tests and positive excesses -1 20000 2564
+power, slope tests and positive excesses 0 20000 0
+power, slope tests and positive excesses 0.5 20000 0
+power, slope tests and positive excesses 1 20000 0
+power, slope tests and positive excesses 1.3 20000 0
+power, slope tests and positive excesses 1.5 20000 884
+power, slope tests and positive excesses 2 20000 1571
+power, slope tests and positive excesses 4 20000 9067
+PASS scale_check
