@@ -1,0 +1,11 @@
+# The first critical window for a histogram
+
+**Research draft — Jason Gray mathematics programme.** Original manuscript attribution preserved. Public archival release: **26 December 2026 UTC**. Mathematical source checkpoint: [ffa1781e86](https://github.com/Jason1649/Math/commit/ffa1781e865004d91024dcc397dc39c1cf7a7d49), 2026-12-26 02:55:14 UTC. Exact file snapshot: [1c17c31dc8](https://github.com/Jason1649/Math/tree/1c17c31dc86d8bd8aa60877ddbe7d28ecd139631).
+
+[PDF](first-window.pdf) · [TeX](first-window.tex) · [finite checker](first_window.py)
+
+For fixed delay $r\ge0$, put $q=Ke^{-R}$, $\rho=(2\sin(\pi/(4d+2)))^{-1}$ and $\Delta=(\rho-q)_+$. Uniformly for $q/d$ in a fixed compact subinterval of $(\alpha_2,1)$, the written theorem gives $s_r(d,K;R)=\Theta(d^{r+1}(1+\Delta))$; it treats deterministic, randomized and quantum senders and an independent message of rate $R$. In particular around the first threshold $2/\pi$, zero delay and zero message rate cost linear memory at the rounded threshold, and a growing deficit costs order $d\Delta$. The proof uses a damped sine price and grouped-star packings. Later critical windows and optimal multiplicative constants remain open.
+
+Updated [linear](linear-memory.pdf) and [polynomial](polynomial-memory.pdf) memory manuscripts (and exact [linear TeX](linear-memory.tex), [polynomial TeX](polynomial-memory.tex)) point to the newly closed first window. Prior editions remain in the [online and delayed records collection](../online-and-delayed-2026-12-26/README.md). Direct cited dependencies have exact original blob identity with [Before the question is known](../before-the-question.tex), [Labels in advance](../online-and-delayed-2026-12-26/labels-in-advance.tex) and [Many marks](../online-and-delayed-2026-12-26/many-marks.tex) already in this repository.
+
+Fresh finite checker passed. Run `python3 -B first_window.py`. Its tests cover finite packings, star expansions, weights, finite games and message schedules, not the whole infinite proof; no fresh full mathematical audit, typesetting or Lean replay. The separate waiting-time supplement is not included or revised. See [verification](VERIFICATION.md), [source blobs](SOURCE-BLOBS.tsv), and [checksums](SHA256SUMS).

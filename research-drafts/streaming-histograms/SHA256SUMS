@@ -22,7 +22,7 @@ cd15a739702eebe00e90917268fe278bf5479f86d19c70694c7ce9b6c8269148  ./waiting-time
 d9ce9e5d5a087416865e8a0e9505537f029f5a002dd799a980bc28eb03192611  ./waiting-time/one-future-question.pdf
 fe0e7435e71c7c56f302580f0c5dc972a5bbfdf9ed86537caa34e773eb5f5a13  ./waiting-time/one-future-question.tex
 6f4a6b648b94562a363301669e8eb4901c21de6d7c5036e23316a8194fb41ff4  ./waiting-time/README.md
-4e0295b3c1586c95a1582abb54cf5c0d61be0d0f688fe1976a548b177d54c130  README.md
+643a967d1af7deeee39f1a88d2c02883299c2b7f8ba5102b51da7427ddd97531  README.md
 1bed3de898e517dd454c724f03a2afc859c9427e0b5f07be0ebe728314cb3c70  online-and-delayed-2026-12-26/long-delays.tex
 c120e6bfe7000bf648092c72d9e54db8b49dd3710c951a8c58e1978122c3a10e  online-and-delayed-2026-12-26/linear_memory.py
 10a51f4302fe50d3db17e5ee28fb41bf7082e4d29b1a25850f6cf3cc83d0c851  online-and-delayed-2026-12-26/linear-memory.tex
@@ -48,3 +48,14 @@ f884c1323351827d86f175adf482bd463d2a5bc1cdb99bdacc1683fdd7c6c59e  online-and-del
 0f550bc7c7ea3344624fe86f57bfc5e913e7fd6ba67ccf5123c2955ca9796c14  online-and-delayed-2026-12-26/SOURCE-BLOBS.tsv
 f8d66966600ebea194f58b490528e968d2f883e685b89e517c38682b56d0b7eb  online-and-delayed-2026-12-26/VERIFICATION.md
 c3d55eb55bd4cbc969ed407aa5f70c90ed1b55bab24d406424f74167c4baf2f7  online-and-delayed-2026-12-26/SHA256SUMS
+285d5fb7a6193594e008d424fe2f9289e5c76cc8bbb6a6b22e650d40bcbde37c  first-critical-window-2026-12-26/first-window.pdf
+0bdce619de9dadfe408cfa96ff8d9374c2c09c0a8141d3269b6c25a90ef97592  first-critical-window-2026-12-26/first-window.tex
+8826f0499954f3302d54c7bbe6ce707b41a451fc321251f0c043145c9d0a9d41  first-critical-window-2026-12-26/first_window.py
+421ffe7a344c43843540a33a3ec2fb793b87d010c1e3f51c361af8a50c51a161  first-critical-window-2026-12-26/linear-memory.pdf
+e1b947cce7c11f1bbb01e95988cf78586f1c34844296f62ef3044e60ee61ddb1  first-critical-window-2026-12-26/linear-memory.tex
+1e0892defd87f1cf66d8e9f0a58fec9771cfa92f4b44b4bcfd2246ec07217cbd  first-critical-window-2026-12-26/polynomial-memory.pdf
+8f6b800510cab9de0744a7783087929fca1e5b878928f8c86b46c3341c441c69  first-critical-window-2026-12-26/polynomial-memory.tex
+b959e9d76fd9d1dbb739c2c076d1f82fa264dd06178e340a4458590becfe79b2  first-critical-window-2026-12-26/README.md
+17ff68710d727536895c0aa6596796dbee06d74c026ffc4cc0c7d36bba3c68b6  first-critical-window-2026-12-26/VERIFICATION.md
+6d75678900f001de2e1446300e480019b77de6790dc0f8eff3a2db9362a4c2b6  first-critical-window-2026-12-26/SOURCE-BLOBS.tsv
+bb734b4d053fb1fe0d4769d0186ae59f7c11b8a3d0965b1bfa6f56ab940641cc  first-critical-window-2026-12-26/SHA256SUMS

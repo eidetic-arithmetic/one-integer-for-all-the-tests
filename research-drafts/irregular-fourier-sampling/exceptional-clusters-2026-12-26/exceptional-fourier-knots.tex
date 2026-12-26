@@ -1,0 +1,2847 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,d}
+\newcommand{\Ai}{\operatorname{Ai}}
+\setlength{\emergencystretch}{2em}
+\title{A sharp aperture for exceptional Fourier knots\\[3pt]
+\large The turning point and a half-plane theorem for Airy derivatives}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the first singularity of a confluent Fourier matrix
+when most times lie in a short interval. With two arbitrary exceptions
+and any reflection-symmetric frequency list we find the exact
+threshold in every order from four on. Against an arbitrary opposite
+spectrum and for all sufficiently large $n$ we prove the
+sharp threshold and classify equality even for a cluster
+of distinct knots. After normalization to $[0,1]$, one
+may delete $n^{1/1000}\log n$ arbitrary entries and require
+only that the others fit in an interval of sufficiently small
+fixed length. Two inverse maps absorb the contribution of
+the cluster to a saddle point calculation. A multiscale
+limit leads to a determinant of Airy derivatives. We prove
+its nonvanishing in the product of closed half-planes
+to the right of the largest Airy zero, using a comparison
+of real parts of polynomial roots under heat flow.
+A signed sum of nearby polynomial roots keeps the true first
+root even for configurations that approach the extremizer arbitrarily fast.
+\end{abstract}
+
+\section{From prescribed zeros to distinct knots}\label{sec:distinct}
+For two lists of $n$ real numbers $t_i,u_j$, the Fourier matrix
+has entries $e^{\ii t_i u_j}$ and aperture
+$\operatorname{diam}(t)\operatorname{diam}(u)$. At a repeated
+knot of multiplicity $d$ take the derivatives of orders zero
+through $d-1$ in the corresponding variable, using mixed
+derivatives when both knots repeat. This is the determinant
+test obtained by dividing out both Vandermondes before passage
+to the limit. We can translate each list and make reciprocal
+changes of scale. Use $-1\le u_j\le1$ with both extrema attained,
+so the aperture is twice the length of the time interval.
+
+Equivalently a nonzero member of
+\[
+ \mathcal V(u)=\ker\prod_{j=1}^n(\partial_t-\ii u_j)
+\]
+vanishes at all prescribed times, counting their multiplicities.
+A frequency $\omega$ of multiplicity $d$ contributes
+$t^k e^{\ii\omega t}$ for $0\le k<d$. The two spectra can be
+exchanged. This dependence of the two null equations on the
+same pair of lists is central to the unrestricted problem. Write $C_n$ for the first positive singular aperture
+allowing confluence, and $Q_n$ for the infimum on distinct lists.
+The normalized determinant extends analytically over all ties
+by divided differences in both lists. The meaning of a first
+zero is important because a simple real zero can disappear
+under a complex perturbation.
+
+\begin{proposition}\label{prop:split}
+A singular configuration is in the closure of distinct
+singular configurations under either of the following hypotheses.
+\begin{enumerate}
+\item The normalized determinant has real differential of rank two
+in the unrestricted real knots.
+\item A nonzero null function on either side is real after
+multiplication by a phase and an exponential $e^{\ii c t}$,
+$c\in\mathbb R$. In particular it suffices for one full list
+to be symmetric about a point.
+\end{enumerate}
+Consequently $Q_n=C_n$ if some first zero satisfies either hypothesis.
+\end{proposition}
+\begin{proof}
+At a tie the individual derivatives in each block coincide
+by permutation symmetry. Thus the first hypothesis gives
+two independent derivatives with respect to group centers.
+Prescribe distinct, arbitrarily small offsets in every tied
+group, then adjust the two centers by the implicit function
+theorem. Different groups remain disjoint.
+
+In the second case modulate to make the function $g$ real.
+Uniqueness of the exponential polynomial representation shows
+that its used frequencies and their used multiplicities are
+symmetric about zero. Work in just that translation-invariant
+space. At a zero $a$ of order $l$, the real function
+$g+\epsilon g'$ has $l-1$ zeros at $a$ and a simple zero
+at $a-l\epsilon+O(\epsilon^2)$, by dividing out the common
+power. Perform this operation finitely many times, making each
+new parameter small enough to keep the clusters disjoint.
+This produces at least the prescribed number of simple real
+zeros arbitrarily close to the original list.
+
+Now split each frequency block into nearby distinct points,
+respecting reflection in the used list. The real functions
+in the limiting span are locally $C^1$ limits of real functions
+in the new spans. Indeed ordinary divided differences in
+frequency approximate the jets, and taking real parts stays
+in the span. The simple real zeros persist. Restore the
+modulation and add distinct unused slots near their original
+locations with zero coefficients. For a symmetric full list,
+modulation makes the span invariant under conjugation, so one
+of the two real projections gives a nonzero null function.
+\end{proof}
+
+
+\subsection{What the endpoint Wronskians decide}
+Suppose the frequencies are symmetric, and translate their
+center to zero. Let $f$ be the real fundamental solution with
+a zero of order $n-1$ at zero and $f^{(n-1)}(0)=1$. Put
+\[
+ W_k(s)=\det(f^{(i+j)}(s))_{0\le i,j<k},\qquad 1\le k\le n.
+\]
+This is the endpoint test for $n-k$ zeros at zero and $k$
+at $s$. The $k$ functions $f,\ldots,f^{(k-1)}$ span the
+solutions left by the first conditions, by their orders at
+zero. The full $W_n$ never vanishes by uniqueness, and the
+tests for $k,n-k$ have the same positive zeros by reflection.
+
+\begin{lemma}\label{lem:wronskians}
+For a fixed symmetric frequency list, the first length allowing
+$n$ zeros is the least positive root of any $W_k$, $1\le k<n$.
+If only $W_1$ and $W_{n-1}$ vanish there and $f$ has a simple
+zero there, then for $n\ge4$ the only minimizing time lists
+have $n-1$ copies at one end.
+\end{lemma}
+\begin{proof}
+Recall the elementary real Wronskian argument. If all the
+initial Wronskians of a list of $d$ functions are nonzero
+on an interval, every nonzero combination has fewer than
+$d$ zeros there. Divide by the first function and differentiate.
+The new Wronskians of sizes $j$ are the old ones of sizes
+$j+1$ divided by the $(j+1)$st power of the first function,
+by the product rule. Induct using Rolle's theorem, counting
+multiplicity. The argument applies to real solutions, and
+real projection suffices for the prescribed zeros. If all
+the tests are nonzero on $(0,L]$, translate any shorter
+interval inside it and take $d=n$. This proves the first
+assertion. Finiteness follows by using the two extreme waves.
+
+Let $L$ be the first length in the second assertion. Translate
+the first time to zero and let its multiplicity be $a$.
+If $2\le a\le n-2$, put $d=n-a$ and let $s>0$ be the next
+time. Use $f,\ldots,f^{(d-1)}$ on $[s,L]$, replacing the
+first function by $f-\epsilon f'$ for small $\epsilon>0$.
+It is strictly positive there since $f>0$ on $(0,L)$ and
+$f'(L)<0$. Higher initial Wronskians are unchanged and
+nonzero. This excludes $d$ further zeros. By reflection only
+the case of two simple endpoints still needs consideration.
+Here take $d=n-1$ with the same replacement. The last
+Wronskian can vanish at $L$, but after the first Rolle step
+the required $d-1$ zeros can all be taken strictly before $L$,
+since we may count the rightmost zero just once. The shorter
+list has no vanishing initial Wronskian there, a contradiction.
+\end{proof}
+
+\section{Any two exceptions against a symmetric spectrum}\label{ball:sec}
+Write
+\[
+ H_m(t)=\sum_{k\ge0}\frac{(-t^2/4)^k}{k!(m+1/2)_k},\qquad
+ J_m^*(t)=2m\int_0^1 r^{2m-1}H_m(rt)\dd r,\qquad
+ a_m=j_{m-1/2,1},
+\]
+where $j_{\nu,1}$ is the first positive zero of the Bessel
+function $J_\nu$. Let $b_m$ be the first positive zero of
+$J_m^*$. Write $K=H_m$, $A=a_m$ in order $2m$, and $K=J_m^*$,
+$A=b_m$ in order $2m+1$. Thus $A$ is the first positive zero
+of $K$. In these formulas $(x)_k$ is the rising factorial.
+For $m\ge2$ both first zeros are simple and
+$a_{m+1}<b_m<a_m+\pi$ by \cite[Theorem 4.1]{fifth}.
+The reference frequencies consist of $m$ copies each of $-1,1$
+and in odd order one extra zero. The reference times are
+$(0^{n-1},A)$, where superscripts indicate multiplicity.
+
+\begin{theorem}\label{ball:two}
+Let $n=2m$ or $2m+1$, $m\ge2$. Suppose the frequencies are
+symmetric and at least $n-2$ times coincide. The least singular
+aperture is $2A$, with equality only at the reference pair up
+to translations, rescalings, permutations and reflections.
+\end{theorem}
+
+\begin{proof}
+Write the frequencies as $\pm c_j$, $1\le j\le m$, with an
+additional zero in odd order and $0\le c_m\le c_j\le1$.
+We first prove two logarithmic derivative estimates for $f$.
+The function $K$ is log-concave and nonincreasing on $[0,A)$.
+Indeed $H_1(t)=\sin t/t$ and $J_1^*(t)=(\sin(t/2)/(t/2))^2$
+are locally uniform limits of real even polynomials with only
+real zeros by the sine product. Each series at $m+1$ is a
+negative constant times the corresponding derivative at $m$
+divided by $t$. This preserves the approximation property by
+Rolle's theorem and convergence of derivatives, including at
+the removable origin. Thus $K'^2-KK''\ge0$ by passage to the
+limit. Use evenness at zero.
+
+By the simplex mixture of \cite[Section 4]{fifth},
+\[
+ f(t)=\frac{t^{n-1}}{(n-1)!}\,
+       \mathbb E K\left(t\sqrt{\sum_j V_j c_j^2}\right),
+\]
+where $V$ is uniform on the probability simplex. Take a uniform
+vector in the unit ball of $\mathbb C^{m-1}$. Its squared
+coordinate moduli have the law of $V_1,\ldots,V_{m-1}$, by
+polar coordinates in each complex plane. Scaling that ball by
+$t$ gives, with a positive constant $C$,
+\[
+ f(t)=C t^\gamma
+   \int_{\|z\|\le t}
+     K\left(\sqrt{c_m^2 t^2+
+          \sum_{j<m}(c_j^2-c_m^2)|z_j|^2}\right)\dd z,
+ \qquad \gamma=n-1-2(m-1)\in\{1,2\}.
+\]
+The square root is a seminorm in $(t,z)$ precisely because
+we removed a smallest coordinate. It is at most $t$ on this
+cone. The integrand extended by zero outside the convex set
+$\{\|z\|\le t,\ 0<t<A\}$ is log-concave, by composition of
+a concave nonincreasing logarithm with a convex function.
+Pr\'ekopa's marginal theorem now gives
+\[
+                  (\log f)''(t)\le-\gamma/t^2,\qquad 0<t<A .
+\]
+At $t=A$ this inequality extends by continuity when $f(A)>0$.
+The mixture gives $f(A)=0$ only if all $c_j=1$, in which case
+$f'(A)\ne0$. Moreover with $f_*(t)=t^{n-1}K(t)/(n-1)!$,
+\begin{equation}\label{ball:lower}
+       f'(t)/f(t)\ \ge\ f_*'(t)/f_*(t),\qquad 0<t<A .
+\end{equation}
+In fact $K(rt)/K(t)$ is nondecreasing for $0\le r\le1$ by
+the two properties of $\log K$. Average over $r$ in the mixture.
+
+Make the common time zero. A single exception needs $f$ to
+vanish, giving exactly the stated alternative. The remaining
+case has two nonzero times. For two positive times the test
+is equality of their logarithmic derivatives, or vanishing
+of the derivative of $f'/f$ at a tie. Both are excluded by
+the strict inequality just proved, with the simple zero at
+$A$ handled directly using the rows $(f,f')$. Reflection
+handles two negative times.
+
+For times $-s,t$ with $s,t>0$ and $s+t\le A$, parity of $f$
+makes the test $f'(s)/f(s)+f'(t)/f(t)=0$. By
+\eqref{ball:lower} and log-concavity of $f_*$ it suffices
+to show that the corresponding sum for $f_*$ at $s+t=A$
+is strictly positive.
+
+In even order $f_*$ is proportional to $t^{m-1}v(t)$ with
+$v=\sqrt t\,J_{m-1/2}(t)$. The equation
+\[
+               v''+(1-m(m-1)/t^2)v=0
+\]
+shows that $v$ increases up to the turning point
+$\sqrt{m(m-1)}$ and is strictly concave from there to its
+first zero. Thus $v'(t)/v(t)>-1/(A-t)$ throughout $(0,A)$.
+The sum exceeds $(m-2)(1/s+1/t)\ge0$.
+
+In odd order $f_*$ is proportional to $\int_0^t g(x)\dd x$
+with $g(x)=x^{2m-1}H_m(x)$. The function $g$ is positive
+on $(0,a)$ for $a=a_m$ and negative on $(a,A]$. Indeed
+$A<a+\pi$ and the next zero of $v$ is beyond $a+\pi$
+by Sturm comparison. Since $2a>A$, we need only consider
+$t>a$ and $s=A-t<\pi$. On $(a,A]$ the ratio
+$-v(x)/\sin(x-a)$ is increasing. The numerator in the
+derivative of this ratio starts at zero and has positive
+derivative by the equation for $v$. The ratio for $-g$
+is increasing as well. The chord bound for the sine gives
+\[
+ \frac{-g(t+h)}{-g(t)}
+   \ge \frac{\sin(t+h-a)}{\sin(t-a)}
+   \ge 1-h/s,\qquad 0\le h\le s .
+\]
+Integration yields $f_*'(t)/f_*(t)\ge-2/s$.
+At the small argument,
+\[
+ \frac{f_*'(s)}{f_*(s)}
+       \ge \frac{2m}{s}H_m(s)>\frac2s .
+\]
+For $m\ge3$, $H_m(s)\ge H_3(\pi)=45/\pi^4>1/3$.
+Indeed the identity $H_{j+1}=-(2j+1)H_j'/t$ and the
+equation $H_j''+2jH_j'/t+H_j=0$ give
+$H_{j+1}(t)=(2j+1)\int_0^1 r^{2j}H_j(rt)\dd r$,
+and $H_3$ is decreasing there. For $m=2$, $A=2\pi$ and
+$a_2>17/4$ by evaluating $\sin x-x\cos x$ at $17/4$
+and using its decrease on $[\pi,3\pi/2]$.
+Hence $s<2.04$ and $H_2(s)\ge1-s^2/10>1/2$
+by the cosine bound in its beta integral. This completes
+the proof.
+\end{proof}
+
+\begin{corollary}
+For a symmetric frequency list a singularity at or before
+$2A$ outside the indicated orbit requires an endpoint
+Wronskian $W_k$ to vanish at some positive length at most $A$
+with $3\le k\le\lfloor n/2\rfloor$.
+\end{corollary}
+\begin{proof}
+If $W_1$ first vanishes at $A$, the reference list is forced
+and the zero is simple. Apply Lemma~\ref{lem:wronskians}
+and exclude $W_2$ by Theorem~\ref{ball:two}.
+\end{proof}
+
+
+\section{Two arbitrary exceptions without symmetry}
+The threshold from the symmetric comparison persists for
+unrestricted opposite knots once the order is sufficiently
+large. We first prove the assertion for two exceptions, then
+separate every fixed number of exceptional times into scales.
+Section~\ref{airy:dysonsec} then rules out the resulting Airy
+obstruction at every size. Section~\ref{airy:threesec} gives an
+independent argument at size three by a sign property of the
+Airy logarithmic derivative.
+
+\label{airy:sec}
+Write $p=n/2$ and
+\[
+ A=A_n=
+ \begin{cases}
+ a_m,& n=2m,\\
+ b_m,& n=2m+1 .
+ \end{cases}
+\]
+Normalize the frequencies $u_j$ to $[-1,1]$ with both endpoints
+present, and absorb the scale in the times. Thus the product of
+diameters is twice the time diameter. The reference frequency list
+has paired endpoints in even order, with one extra zero in odd order.
+
+\begin{theorem}\label{airy:two}
+For all sufficiently large $n$, among the configurations with
+at least $n-2$ equal entries in one list and with the other
+list arbitrary, the least positive singular aperture is $2A$.
+Equality requires the reference frequencies and, up to translation
+and reflection, the times $(0^{n-1},A)$.
+\end{theorem}
+
+The two exceptions may have either sign, may approach the common
+point arbitrarily fast, and may coincide. In fact, when both
+exceptions remain within $O(n^{1/3})$ of the far end, the
+obstruction is a divided difference of the logarithmic derivative
+of the Airy function. When only one lies there we compare
+the entry itself with the exact reference zero. A uniform
+asymptotic for the entry alone would lose the comparison for an
+exception very close to the common point.
+
+\subsection{The transition at the endpoint law}
+Let
+\[
+ Y(z)=\prod_{j=1}^n(z-\ii u_j),\qquad
+ f(t)=\frac1{2\pi\ii}\int_{c-\ii\infty}^{c+\ii\infty}
+                       \frac{e^{tz}}{Y(z)}\dd z
+ \qquad(t>0,\ c>0).
+\]
+Equivalently $f$ is the fundamental solution with leading term
+$t^{n-1}/(n-1)!$, by closing to the left. We use its entire
+continuation for other $t$. In particular
+$f(-t)=(-1)^{n-1}\overline{f(t)}$ on the real line. Put
+\begin{equation}\label{airy:vars}
+ C=\sum_j\frac{1-u_j^2}{1+u_j^2},\qquad
+ D=\sum_j\frac{2u_j}{1+u_j^2},\qquad
+ \rho=(p/2)^{1/3},\qquad E=p-t+\tfrac12(C+\ii D).
+\end{equation}
+Denote by $-\alpha$ the largest real zero of $\operatorname{Ai}$.
+Then
+\begin{equation}\label{airy:scale}
+                    A=p+\alpha\rho+o(\rho)
+\end{equation}
+by the first Bessel zero expansion \cite{quwong} and the odd comparison in
+\cite[Section 4]{fifth}. In what follows we consider sequences with
+empirical frequency law tending to the balanced endpoint law,
+$0<t\le A$ and $t/p\to1$. Below, $j$ is any fixed nonnegative
+integer.
+
+\begin{lemma}\label{airy:transition}
+If $E/\rho$ stays bounded, then
+\begin{equation}\label{airy:approx}
+ \rho^{j+1}e^{-t}Y(1)(\partial_t-1)^j f(t)
+ =(-1)^j\operatorname{Ai}^{(j)}(E/\rho)+o(1).
+\end{equation}
+If $|E|/\rho\to\infty$, put $w=(2E/p)^{1/2}$ with positive
+real part. Then $f(t)\ne0$ eventually and
+\begin{equation}\label{airy:out}
+ \frac{f'(t)}{f(t)}=1+w+o(|w|),\qquad
+ \left(\frac{f'}f\right)'(t)=-\frac{1+o(1)}{pw}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\Phi(z)=tz-\log Y(z)$ near $1$. There
+\[
+ \Phi'(1)=-E,\qquad
+ \Phi''(1)=O(C+|D|),\qquad
+ \Phi'''(1)=p+O(C+|D|),\qquad
+ \Phi^{(4)}(1)=-3p+O(C+|D|).
+\]
+Indeed rounding each $u_j$ to a nearest endpoint costs total
+distance at most $2C$ and the signed imbalance after rounding
+is at most $C+|D|$. For equal counts the nonlinear terms
+come from $-p\log(1+z^2)$. All fixed higher derivatives are
+$O(p)$ on a common small disk. Also
+$C+|D|=O(\rho+|E|)$ by \eqref{airy:scale}.
+
+First suppose $E=O(\rho)$. Use $z=1+v/\rho$ with
+$\Re v=1$. On bounded sets the normalized exponent tends
+uniformly to $v^3/3-(E/\rho)v$, in the sense that the difference
+tends to zero. We give the tail bounds since they are needed
+also for very small perturbations. With $z_0=1+1/\rho$ and
+$|s|\le\delta$,
+\[
+ \Re(\Phi(z_0+\ii s)-\Phi(z_0))
+            \le O(\rho |s|)-c_1p(s^2/\rho+s^4)
+\]
+for fixed $c_1,\delta>0$. This follows by the displayed
+derivatives, since $\Re\Phi''(z_0)\sim p/\rho$,
+$\Im\Phi'''(z_0)=O(p/\rho)$ and the fourth derivative has
+strictly negative real part of order $p$. Thus a Gaussian
+majorant in $\Im v$, times a fixed constant, suffices.
+On a fixed annulus $\delta\le |s|\le R$ the real part divided
+by $p$ of the exponent difference converges uniformly to
+\[
+                   -\tfrac12\log(1+s^4/4),
+\]
+using convergence of the empirical laws. For $|s|\ge R$
+the ratio in modulus is bounded by $(K/|s|)^n$, for a fixed
+$K$ and sufficiently large $R$. These bounds allow any fixed
+polynomial factor in $v$. Integrating $v^j$ against the
+limiting exponential now gives \eqref{airy:approx} by the
+vertical contour formula for the Airy function.
+
+Now suppose $|E|/\rho\to\infty$. Then $w=o(1)$,
+$\Re w\ge |w|/2$ eventually and $p|w|^3\to\infty$.
+At $z=1+wu$ the derivative $\Phi'(z)/E$ converges on
+compact sets to $u^2-1$. Thus there is a saddle
+$z_*=1+w(1+o(1))$ with $\Phi''(z_*)=pw(1+o(1))$.
+Use its vertical line. The same Taylor estimate gives
+\[
+ \Re(\Phi(z_*+\ii s)-\Phi(z_*))
+                  \le -c_2 p(|w|s^2+s^4)
+                   \qquad (|s|\le\delta),
+\]
+because $\Im\Phi'''(z_*)=O(p|w|)$. The previous annular
+and far tail bounds still hold. On writing
+$s=v/\sqrt{p|w|}$ the exponent difference is
+$-\Phi''(z_*)v^2/(2p|w|)+o(1)$ on bounded sets by
+$p|w|^3\to\infty$. The complex Gaussian integral is bounded
+away from zero since its normalized coefficient has real part
+bounded below and modulus tending to one. Consequently the
+unscaled integral is nonzero. Its normalized first and second
+moments of $z-z_*$ are $o((p|w|)^{-1/2})$ and
+$-(1+o(1))/\Phi''(z_*)$. Taking the first moment and the
+centered second moment of $z$ proves \eqref{airy:out}.
+\end{proof}
+
+\subsection{Retaining the scale of a perturbation}
+Write $C_0=0$ in even order and $C_0=1$ in odd order,
+the respective reference values of $C$. In both cases
+$D=0$ at the reference. Define
+\[
+                    H=|C-C_0|+|D|.
+\]
+The reference list $u^0$ can be permuted so that
+\begin{equation}\label{airy:distance}
+ \sum_j|u_j-u^0_j|\ll H,\qquad C-C_0\ge-|D|.
+\end{equation}
+For even order this follows by rounding to the nearest signs
+and correcting their imbalance. For odd order the second
+inequality follows from $C+|D|\ge1$ by the same rounding,
+since for each summand $C_j^2+D_j^2=1$ and
+$1-|D_j|\le C_j$. The first follows as well with $H+1$ on
+the right, so it suffices to handle odd sequences with $H\to0$.
+There
+\[
+ 1-o(1)\le\sum_j(1-|D_j|)\le\sum_j C_j^2
+                           \le\sum_j C_j=1+o(1).
+\]
+Thus the greatest $C_j$ tends to one, at a knot $v=o(1)$,
+and the sum $\delta$ of the other $C_j$ tends to zero.
+Their nearest signs balance by integrality since their sum
+is $D-D_v+O(\delta^2)=o(1)$. Consequently
+\[
+ C-1=\delta+O(v^2),\qquad D=2v+O(|v|^3+\delta^2).
+\]
+These imply $\delta+|v|\ll H$, proving \eqref{airy:distance}.
+
+\begin{lemma}\label{airy:reference}
+Suppose $L=A-t+H=o(\rho)$. Then eventually $f'(t)-f(t)\ne0$
+and
+\begin{equation}\label{airy:ref}
+ \frac{f(t)}{f'(t)-f(t)}
+         =-(A-t)-\tfrac12(C-C_0+\ii D)+o(L),
+\end{equation}
+with the error zero at $L=0$. For $L>0$ the explicit main
+term has modulus $\gg L$ and stays a fixed angle away from
+the positive real axis.
+\end{lemma}
+
+\begin{proof}
+Let $B(t,u)=\rho e^{-t}Y(1)f(t)$ and put
+$z=1+v/\rho$ on the first contour of Lemma~\ref{airy:transition}.
+By \eqref{airy:scale}, $E/\rho\to-\alpha$. Its normalized
+first moment gives
+\[
+ \rho\,\partial_t B=-\operatorname{Ai}'(-\alpha)+o(1).
+\]
+Differentiating the integrand defining $B$ in $u_j$
+inserts the factor
+\[
+ \ii\left(\frac1{z-\ii u_j}-\frac1{1-\ii u_j}\right)
+      =-\frac{\ii}{(1-\ii u_j)^2}\frac v\rho
+                                +O(|v|^2/\rho^2).
+\]
+The integral bounds are uniform in the index, so
+\[
+ \rho\,\partial_{u_j}B=\operatorname{Ai}'(-\alpha)
+                           \frac{\ii}{(1-\ii u_j)^2}+o(1).
+\]
+On the straight segment from $(A,u^0)$ to $(t,u)$ these
+estimates hold uniformly by \eqref{airy:distance}. Integrate
+them, using $B(A,u^0)=0$ and
+$\sum_j(1-\ii u_j)^{-1}=p+(C+\ii D)/2$. Division by
+$\rho\,\partial_t B$, which is bounded away from zero
+by simplicity of the Airy zero, gives \eqref{airy:ref}.
+For the last assertion normalize $(A-t,C-C_0,D)$ by $L$.
+The possible triples lie in a compact set by
+\eqref{airy:distance}. If the main term divided by $L$
+were nonnegative real, the last coordinate would be zero,
+the other two nonnegative and their weighted sum nonpositive,
+impossible with unit sum of absolute values.
+\end{proof}
+
+\subsection{The two exceptional rows}
+The Airy function has the following property for $x_1,x_2\ge-\alpha$
+and $\eta\in\mathbb R$. Put $z_j=x_j+\ii\eta$. Then
+\begin{equation}\label{airy:divided}
+ \frac{\operatorname{Ai}(z_1)\operatorname{Ai}'(z_2)-
+       \operatorname{Ai}(z_2)\operatorname{Ai}'(z_1)}
+      {z_2-z_1}\ne0,
+\end{equation}
+where at equality of the arguments one takes the limit.
+Indeed, if neither factor $\operatorname{Ai}(z_j)$ is zero,
+divide further by their product and use the Hadamard product.
+The result is
+\[
+             -\sum_{k\ge1}\frac1{(z_1+\alpha_k)(z_2+\alpha_k)},
+\]
+where $-\alpha_k$ are the zeros in decreasing order. This is
+negative for $\eta=0$, and for $\eta\ne0$ its imaginary part
+has the strict sign of $\eta$ since $\alpha_k>\alpha$ for
+$k>1$. The omitted cases follow by simplicity. For completeness,
+the Airy function has order at most $3/2$ by taking the real
+part of its vertical integration line to be $\sqrt{1+|z|}$.
+If $\operatorname{Ai}(z)=0$, the function
+$\operatorname{Ai}(s+z)$ is a decaying Dirichlet eigenfunction
+of $-\partial_s^2+s$ on $s\ge0$ with eigenvalue $-z$, hence
+$z<0$. Decay with the derivative follows by the same contour
+with real part $\sqrt{s}$ for large $s$. Simplicity follows
+from the equation, and oscillation at negative infinity gives
+infinitely many zeros.
+
+\begin{proof}[Proof of Theorem~\ref{airy:two}]
+The case of at least $n-1$ equal entries is the single-outlier
+theorem of \cite[Section 19]{fifth}. Suppose there are counterexamples
+for a sequence of orders tending to infinity with time lists
+$(0^{n-2},s,T)$, where $0<|s|\le T$ and $T-\min(s,0)\le A$.
+The saddle and rigidity theorem of \cite[Section 10]{fifth}
+and \eqref{airy:scale} imply $T/p\to1$ and convergence of the
+empirical frequency laws to the balanced endpoint law. Passing
+to subsequences, take all limits below in the extended sense
+where appropriate. The two functions $f,f'$ span the solutions
+left by the conditions at zero. The rows $(f(t),f'(t))$ at $s,T$
+are therefore dependent, with one row replaced by its derivative
+in case of coincidence.
+
+We recall also the interior estimate as used here. When
+$t/p\to\tau$ with $0\le\tau<1$ and $t>0$, then $f(t)\ne0$
+eventually and
+\begin{equation}\label{airy:bulk}
+                 \frac{t f'(t)}{p f(t)}\to1+\sqrt{1-\tau^2}.
+\end{equation}
+Indeed the two contour integrals after $v=tz/n$ have the same
+weight and amplitudes $1,v$, with an extra $n/t$ for $f'$.
+In \cite[Section 10]{fifth} the saddle for the balanced law
+in these centered variables solves $v/(v^2+\tau^2/4)=1$.
+The selected root is $(1+\sqrt{1-\tau^2})/2$, including
+at zero by continuation. The uniform Gaussian estimate there
+gives the ratio in \eqref{airy:bulk}. Reflection gives the
+corresponding estimate for $t<0$ with $|t|/p\to0$.
+
+\paragraph{Both outside the transition.}
+Suppose $|E(T)|/\rho\to\infty$, writing $E(t)$ for
+\eqref{airy:vars} at time $t$. If $s/p$ tends to a value
+below one, \eqref{airy:bulk} and \eqref{airy:out} give
+different logarithmic derivatives, since negative $s$ must
+satisfy $|s|=o(p)$. Otherwise $s/p\to1$. Uniformly on
+$[s,T]$ one has $|E(t)|/\rho\to\infty$, because
+$\Re E(T)\ge-O(\rho)$ and moving left only increases that
+real part. Thus \eqref{airy:out} makes the real part of
+$f'/f$ strictly decreasing with strictly negative derivative
+throughout the interval. This rules out dependence, including
+a collision.
+
+\paragraph{Both in the transition.}
+If both $E(T)/\rho$ and $E(s)/\rho$ stay bounded, take limits
+$z_1,z_2$. They have the same imaginary part and real parts
+at least $-\alpha$, by \eqref{airy:scale} and $C\ge0$.
+Replace the columns by $f,\rho(f'-f)$ and scale each row
+by $\rho e^{-t}Y(1)$. With $x=(p-t+C/2)/\rho$, divide the
+determinant by the difference of the two $x$ coordinates.
+This also handles exact ties with a nonzero rescaling of the
+derivative row. By \eqref{airy:approx} the result tends,
+up to sign, to \eqref{airy:divided}. Indeed the entries and
+their first derivatives in $x$ converge uniformly on the
+intervening interval by the same estimate with $j\le2$.
+This is again impossible.
+
+\paragraph{Only the last row in the transition.}
+Let $E(T)/\rho$ stay bounded with limit $z_1$, and
+$|E(s)|/\rho\to\infty$. Define
+$R(t)=f(t)/(f'(t)-f(t))$ whenever the denominator is nonzero.
+The estimates \eqref{airy:bulk} and \eqref{airy:out} show
+that $R(s)$ exists and $R(s)=o(\rho)$. More precisely, if
+$s>0$, $R(s)\ne0$ and its argument tends to zero. In the
+case $s/p\to1$ this uses $C+|D|=O(\rho)$ from the last row,
+so $p-s\gg\rho$ with ratio tending to infinity and
+$\arg E(s)\to0$. If $s<0$, then
+$|R(s)|=O(|s|/p)=O((A-T)/p)$.
+
+Dependence requires $f(T)=R(s)(f'(T)-f(T))$. Thus
+\eqref{airy:approx} gives $\operatorname{Ai}(z_1)=0$, so
+$z_1=-\alpha$. By \eqref{airy:scale}, both $A-T$ and $H$
+are $o(\rho)$. Lemma~\ref{airy:reference} applies, and
+$R(T)=R(s)$. If $s>0$, this contradicts the angle assertion
+or, at $L=0$, the nonvanishing of $R(s)$. If $s<0$, then
+$L\ge A-T\ge |s|>0$, so $|R(T)|\gg L$ whereas
+$|R(s)|=O(L/p)$. This exhausts the cases and proves the
+theorem.
+\end{proof}
+
+\section{Reduction to a finite Airy determinant}
+\label{airy:fixedsec}
+The same transition isolates the only possible obstruction for
+an arbitrary fixed number of exceptions. We state the reduction
+separately because it identifies which scales could matter even
+before the half-plane theorem. For $k\ge1$, define
+\begin{equation}\label{airy:ak}
+ \mathcal A_k(x,\eta)
+   =\frac{\det\big(\operatorname{Ai}^{(j)}(x_i+\ii\eta)\big)_{
+                  1\le i\le k,\ 0\le j<k}}{\Delta(x)}
+\end{equation}
+with the continuous values at ties, where
+$\Delta(x)=\prod_{i<j}(x_j-x_i)$.
+
+\begin{theorem}\label{airy:fixed}
+Fix $r\ge2$. Suppose there are singular configurations of
+aperture at most $2A$ in a sequence of orders tending to
+infinity with at least $n-r$ equal times, other than the
+classified equality case of Theorem~\ref{airy:two}.
+After translation, reflection and passage to a subsequence,
+the common time is zero, the largest exceptional time $T$
+is positive and has largest absolute value, and for some
+$3\le k\le r$ exactly $k$ exceptions satisfy
+$A-t_i=O(\rho)$. Moreover
+\[
+ C=O(\rho),\qquad D/(2\rho)\to\eta\ne0 .
+\]
+The limits $x_i=\lim(p-t_i+C/2)/\rho$ exist for those
+exceptions, are at least $-\alpha$ and satisfy
+$\mathcal A_k(x,\eta)=0$.
+
+In particular for every fixed $r$ there is $\epsilon_r>0$
+such that the same sharp aperture and equality classification
+as in Theorem~\ref{airy:two} hold for all sufficiently large $n$
+with at least $n-r$ equal times and $|D|\le\epsilon_r\rho$.
+This includes every symmetric frequency list. Also the
+restriction on $D$ can be omitted if
+$\mathcal A_k(x,\eta)\ne0$ for all $3\le k\le r$,
+$x_i\ge-\alpha$ and real nonzero $\eta$.
+\end{theorem}
+
+\subsection{Real shifts}
+For $k\ge2$ one has
+\begin{equation}\label{airy:real}
+                 \mathcal A_k(x,0)\ne0\qquad(x_i\ge-\alpha).
+\end{equation}
+Indeed put $b=\lfloor k/2\rfloor$, $a=k-b$,
+$X(z)=\prod_i(z-x_i)$, and first take $x_i>-\alpha$.
+The Airy equation replaces the columns, by triangular changes
+and a permutation, by
+$z^j\operatorname{Ai}(z)$ for $0\le j<a$ and
+$z^j\operatorname{Ai}'(z)$ for $0\le j<b$.
+The leading coefficients are one, by differentiating
+$\operatorname{Ai}''=z\operatorname{Ai}$ repeatedly.
+Divide the rows by $\operatorname{Ai}(x_i)$ and pass to
+coefficients of remainders modulo $X$, removing $\Delta(x)$.
+The monomials of degree below $a$ drop out. The last $b$
+coefficients of each remaining column can equivalently be
+tested by taking the top coefficient after multiplication by
+$1,z,\ldots,z^{b-1}$. The transformation is triangular with
+ones after reversal. Thus, up to a fixed sign,
+\[
+ \mathcal A_k(x,0)=
+ \prod_i\operatorname{Ai}(x_i)
+ \det\left(\sum_{\ell\ge1}
+       \frac{\alpha_\ell^{j+h}}
+            {\prod_i(\alpha_\ell+x_i)}\right)_{0\le j,h<b}.
+\]
+This follows from the partial fractions of
+$\operatorname{Ai}'/\operatorname{Ai}$ used in
+\eqref{airy:divided}, since the top coefficient of
+$[z^{j+h}/(z+\alpha_\ell)]_X$ is
+$-(-\alpha_\ell)^{j+h}/X(-\alpha_\ell)$ and
+$j+h\le k-2$. The sums converge absolutely. All steps extend
+to coincident arguments by continuity. Cauchy--Binet for the
+Gram determinant gives positive summands indexed by $b$-element
+subsets of the poles. Keeping just the first $b$ proves a
+strict lower bound in modulus that survives any $x_i\downarrow
+-\alpha$, since $\operatorname{Ai}(x_i)/(x_i+\alpha)$ has
+a nonzero limit there. This proves \eqref{airy:real}.
+
+\subsection{Separating several scales without separating the knots}
+\begin{proof}[Proof of Theorem~\ref{airy:fixed}]
+By taking a subsequence and reducing $r$ if necessary we may
+assume exactly $r$ exceptional times, all nonzero. As before
+$T/p\to1$, negative times are $o(p)$, and the empirical law
+tends to the balanced endpoint law. Write $\mathcal D=\partial_t-1$.
+The rows to be tested for dependence are
+\[
+             \big(\mathcal D^{r-1-l}f(t)\big)_{0\le l<r},
+\]
+using jets at ties. These functions span the solution space
+left by the $n-r$ conditions at zero by their respective
+orders there. We describe a rescaling of each row by a
+nonvanishing analytic factor and assign it a positive scale
+$h$. Subsequence choices below are simultaneous for the
+finitely many rows.
+
+The transition rows have $E(t)/\rho$ bounded. Give them
+scale $h=\rho$ and multiply the rows by
+$\rho^r e^{-t}Y(1)$. Upon dividing their entries by $h^l$
+we get, in variable $x=(p-t+C/2)/\rho$, the limiting entries
+\begin{equation}\label{airy:transcols}
+ (-1)^{r-1-l}\operatorname{Ai}^{(r-1-l)}(x+\ii\eta),
+                     \qquad \eta=\lim D/(2\rho).
+\end{equation}
+The convergence holds locally with all fixed real derivatives
+by \eqref{airy:approx}, whose local proof only requires $E=O(\rho)$.
+
+For every other row divide by its entry at $l=0$, which is
+nonzero as the estimates below show. For these rows the scale
+is $h=o(\rho)$. We group rows of comparable scales, meaning
+that their scale ratios tend to finite positive limits.
+Use a single representative scale in each group. After
+dividing entries by $h^l$ within such a group the limits are
+$U(x)^l$ in a real affine coordinate $x$ on the group.
+Here $U$ is nonzero and injective at the limiting arguments,
+with nonzero derivative. Convergence holds in neighborhoods
+of the arguments with all fixed derivatives. The choices
+and their justifications follow.
+
+\begin{itemize}
+\item If $t/p$ tends to a point of $(0,1)$, use $h=1$,
+$x=t/p$ and
+\[
+               U(x)=\frac{x}{1+\sqrt{1-x^2}-x}.
+\]
+If $t/p\to0$, start with $h=|t|/p$ before grouping and
+use $x=t/(ph)$ with the common group scale, and $U(x)=x/2$.
+Indeed, in the contour of \eqref{airy:bulk} put $v=tz/n$.
+For $\mathcal D^j f$ the extra factor is
+$(n/t)^j(v-t/n)^j$. Thus the row ratios are $(t/n)^l$
+times quantities tending to
+$((1+\sqrt{1-\tau^2}-\tau)/2)^{-l}$ at $t/p\to\tau$.
+The convergence after removing $(t/n)^l$ holds on compact
+complex neighborhoods by the uniform estimate of
+\cite[Section 10]{fifth}, which includes zero and negative
+arguments. Both asserted limits and their derivatives follow.
+
+\item If $t/p\to1$ and $|E(t)|/\rho\to\infty$, start with
+$h=\sqrt{p/(2|E(t)|)}$. Then $h\to\infty$, $h=o(\rho)$.
+With the common group scale use
+\[
+ x=\frac{2h^2}p(p-t+C/2),\qquad
+ \eta_*=\lim\frac{h^2D}p,\qquad U(x)=(x+\ii\eta_*)^{-1/2}
+\]
+with square root of positive real part. The limiting arguments
+satisfy $x\ge0$, $x+\ii\eta_*\ne0$. The Gaussian estimate
+in \eqref{airy:out} has
+$z_*-1\sim h^{-1}/U(x)$ and the Gaussian width is
+$o(h^{-1})$. Thus the normalized moments of $(z-1)^j$
+are $(z_*-1)^j(1+o(1))$, giving the stated row ratios.
+
+For derivatives the last estimate holds also on small complex
+neighborhoods of the limiting $x$. Indeed
+$\Re\sqrt{x+\ii h^2 D/p}$ stays bounded below, and in the
+saddle proof use the line $z=z_*+\ii sp/t$ with $s$ real.
+This is the inverse transform line after the variable change
+$tz$, lying to the right of all poles in that variable since
+$\Re(tz_*)\sim p$ and $|\Im t|=O(p/h^2)$. The line closes
+to the left by polynomial decay. In the Taylor bounds the
+derivative of order $j$ acquires the factor $(p/t)^j=1+O(h^{-2})$,
+so the same Gaussian majorant and annular and tail estimates
+apply. The normalized moments therefore converge locally
+uniformly, which suffices by Cauchy's formula.
+\end{itemize}
+
+Order the groups by increasing scale, with successive ratios
+tending to infinity. Within each apply successive Newton
+divided differences in its own coordinate $x$, after the
+row normalizations but before any column divisions. This
+preserves singularity, including at exact ties. The stated
+limits after column divisions hold for the corresponding
+divided differences, because within a cluster tending to
+one argument they follow from derivative convergence and
+between such clusters from the divided difference recurrence.
+Thus, in column $l$, entries in a group of scale $h$ are
+$h^l$ times convergent quantities.
+
+Expand the determinant by groups of rows. Divide by the
+monomial in the scales that assigns the first consecutive
+columns to the first group, the next consecutive columns
+to the second, and so on. Every other assignment tends
+to zero after this division, by exchanging inverted pairs.
+Each group outside the transition contributes a nonzero
+limiting determinant for its consecutive columns. Indeed
+these are the divided differences of consecutive powers of
+$U$, giving a Vandermonde ratio times nonzero powers of the
+values of $U$, with nonzero derivatives at collisions.
+Thus there must be at least one transition row. If there
+are $k$ such rows, their columns are $l=r-k,\ldots,r-1$.
+By \eqref{airy:transcols} their limiting determinant is,
+up to sign, $\mathcal A_k(x,\eta)$, which must vanish.
+For $k\ge2$ the claim now follows from \eqref{airy:divided}
+and \eqref{airy:real}.
+
+It remains to exclude $k=1$. Then the transition row is
+at $T$ and its limiting Airy argument is $-\alpha$. As in
+the proof of Theorem~\ref{airy:two},
+$L=A-T+H=o(\rho)$. Let $h$ be the largest scale among
+the other rows. Expanding by the transition row and dividing
+by the minor in columns $0,\ldots,r-2$ of all the other
+rows gives
+\[
+          f(T)-B\mathcal D f(T)
+                  +\sum_{j=2}^{r-1} B_j\mathcal D^j f(T)=0,
+ \qquad B_j=O(h^j),
+\]
+\[
+          B=h\left(\sum_{i\text{ in the last outer group}}
+                            U(x_i)+o(1)\right).
+\]
+Here $x_i$ in the sum denotes its limiting coordinate.
+Indeed the denominator minor has nonzero limit after its
+monomial division. For the minor omitting column $r-1-j$
+the ordered assignment increases the exponents by one at
+the final $j$ positions, costing at most $h^j$ in the ratio.
+At $j=1$ the last power in the final group alone increases
+by one. The Vandermonde ratio is then the sum of that
+group's $U$ values by the monic polynomial with those roots,
+also at ties.
+
+By \eqref{airy:approx} the ratios
+$\mathcal D^j f(T)/\mathcal D f(T)$ are $O(\rho^{1-j})$,
+so $R(T)=B+o(h)$ in the notation of
+Theorem~\ref{airy:two}. If the last outer group contains a
+negative time $s$, then $h\ll |s|/p\le L/p$, contradicting
+Lemma~\ref{airy:reference}. Otherwise its $U$ values are
+positive real. In the Gaussian case this uses
+$D=O(\rho)$ and $h=o(\rho)$, hence $\eta_*=0$.
+Thus $R(T)$ is nonzero with argument tending to zero,
+again impossible by Lemma~\ref{airy:reference}. This proves
+the reduction. The uniform $\epsilon_r$ assertion follows
+by contradiction using a sequence with $|D|/\rho\to0$.
+\end{proof}
+
+\section{A half-plane theorem for Airy derivatives}
+\label{airy:dysonsec}
+\begin{theorem}\label{airy:universal}
+For every fixed positive integer $r$ there is $n_0(r)$ such
+that for $n\ge n_0(r)$ the following holds. Suppose at least
+$n-r$ entries of one list coincide. The other list is arbitrary.
+At aperture at most $2A_n$, singularity occurs exactly at $2A_n$
+and only for the pair
+\[
+      (0^{n-1},A_n),\qquad
+      \begin{cases}
+      ((-1)^m,1^m),& n=2m,\\
+      ((-1)^m,0,1^m),& n=2m+1 ,
+      \end{cases}
+\]
+up to the symmetries of the problem. Superscripts here
+indicate repetition.
+\end{theorem}
+Indeed for $r\ge2$ this follows from Theorem~\ref{airy:fixed}
+and the next theorem, and $r=1$ follows by inclusion.
+In particular, in any sequence of counterexamples with $n\to\infty$,
+both $n$ minus the largest time multiplicity and $n$ minus
+the largest frequency multiplicity tend to infinity. In Sections~\ref{cl:sec}--\ref{grow:sec}
+we prove a power lower bound on both deficits and treat
+clusters with distinct entries as well.
+
+\begin{theorem}\label{airy:dyson}
+Let $k\ge2$ and $P$ be a nonzero complex polynomial of degree
+less than $k$. Then $P(\partial_z)\Ai(z)$ has fewer than $k$
+zeros, counted with multiplicity, in the closed half-plane
+$\Re z\ge-\alpha$. Equivalently
+\[
+ \frac{\det(\Ai^{(j)}(z_i))_{1\le i\le k,\ 0\le j<k}}
+      {\Delta(z)}\ne0
+     \qquad (\Re z_i\ge-\alpha),
+\]
+with the usual divided differences at ties.
+\end{theorem}
+Even the imaginary parts of the arguments are independent. We first compare zeros under polynomial heat
+flow. The limiting comparison gives the open half-plane.
+To include its boundary we retain the losses in that comparison.
+
+\subsection{Deleting the rightmost roots}
+Write $x\preceq y$ for two decreasing real lists of the
+same length if each initial sum of $x$ is at most the
+corresponding sum of $y$. For increasing convex $f$ one then
+has $\sum f(x_j)\le\sum f(y_j)$. Indeed apply the tangent
+inequality at $x_j$ and sum by parts with the decreasing
+nonnegative weights $f'(x_j)$. With equality of the total
+sums the monotonicity hypothesis on $f$ is unnecessary.
+Only smooth functions are needed here.
+
+Let $\mathrm{He}_d=e^{-\partial_z^2/2}z^d$ be the monic
+probabilists' Hermite polynomial, with decreasing simple
+real zeros $h_{d,1},\ldots,h_{d,d}$. These familiar properties
+also follow from the Rodrigues formula and Gaussian
+orthogonality.
+\begin{lemma}\label{airy:flow}
+Let $p_0$ be a complex polynomial of degree $N$ with at least
+$d$ zeros in $\Re z\le0$, $1\le d\le N$. At time $t\ge0$
+order the real parts of the zeros of $p_t=e^{-t\partial_z^2/2}p_0$
+decreasingly, delete the first $N-d$ and call the remaining
+list $x(t)$. Then
+\[
+             x(t)\preceq \sqrt t\,(h_{d,j})_{j=1}^d .
+\]
+\end{lemma}
+\begin{proof}
+Except at finitely many times the zeros are simple. Indeed
+the discriminant is polynomial in $t$ and after scaling
+$z=\sqrt t\,w$ and dividing by the leading coefficient times
+$t^{N/2}$ one obtains $\mathrm{He}_N(w)$ in the limit at
+infinity. At simple zeros the heat equation gives
+\[
+              \dot z_i=\sum_{j\ne i}\frac1{z_i-z_j}.
+\]
+For $S_r(x)=\sum_{j\le r}x_j$ it follows that
+\begin{equation}\label{airy:cross}
+       \frac{\dd}{\dd t} S_r(x)
+             \le F_r(x):=\sum_{i\le r<j\le d}\frac1{x_i-x_j}
+\end{equation}
+whenever $x_r>x_{r+1}$, or $r=d$.
+Here and below the inequality holds almost everywhere on
+intervals of simple roots. Internal forces cancel and the
+deleted roots contribute nonpositively. Each remaining
+cross term is bounded by the reciprocal of the real gap.
+Sorting is locally Lipschitz at simple roots, so ties in real
+parts cause no problem.
+
+Compare with $y_j(t)=\sqrt{t+\epsilon}\,h_{d,j}
++\epsilon(1+t)$ for $\epsilon>0$. Its sum derivative is
+$F_r(y)+r\epsilon$, by the same equation applied to
+$e^{-t\partial_z^2/2}z^d$. Initially every sum inequality
+is strict, since all initial sums of the decreasing,
+centered Hermite list are nonnegative.
+At a first contact for sum $r$ one has $x\preceq y$,
+$S_r(x)=S_r(y)$, and, if $r<d$,
+$x_r\ge y_r>y_{r+1}\ge x_{r+1}$. Moreover
+$F_r(x)\le F_r(y)$. Indeed the first $r$ terms are majorized
+with equal sum and the remaining terms are weakly majorized.
+Apply convexity of $1/(a-b)$ for $a>b$ first in the leading
+variables $a$, then convexity and monotonicity in the trailing
+variables $b$. For $r=d$ both cross sums vanish.
+Continuity gives $F_r(x)<F_r(y)+r\epsilon$ on a left
+neighborhood of the contact. Shrink it to avoid all earlier
+multiple-root times and integrate \eqref{airy:cross} up to
+the contact by continuity. This contradicts first contact,
+even if roots collide there. Let $\epsilon$ decrease to zero.
+\end{proof}
+
+\begin{corollary}\label{airy:initial}
+In Lemma~\ref{airy:flow} one may drop the half-plane hypothesis
+and replace the comparison list by the decreasing zeros of
+\[
+ e^{-t\partial_z^2/2}\prod_{j=1}^d(z-b_j),
+ \qquad x(0)\preceq b,\quad b_1\ge\cdots\ge b_d\quad\text{real}.
+\]
+\end{corollary}
+\begin{proof}
+For distinct $b_j$ the comparison roots stay real and simple.
+Up to first collision the logarithm of the absolute Vandermonde
+has derivative equal to the sum of the squares of their velocities,
+since its gradient is the velocity field. Thus it cannot approach
+minus infinity, and the roots are bounded on compact time intervals
+by the polynomial coefficients. Add $\epsilon(1+t)$ to every
+comparison root and apply precisely the first-contact argument
+above. Pass to general $b$ by perturbing each $b_j$ upward by
+$(d+1-j)\epsilon$ and taking limits.
+\end{proof}
+
+\subsection{The Hermite limit}
+Put $c=N^{1/3}$, $X=2\sqrt N+N^{-1/6}z$ and $d=N-k+1$.
+For $m=N,d$ choose a positive normalizing constant so that
+\[
+     \Psi_{N,m}(z)=\mathrm{const}\cdot
+                 e^{-cz-z^2/(4c)}\mathrm{He}_m(X)
+\]
+has value $\Ai(1)$ at $1$. The Hermite differential equation
+gives
+\begin{equation}\label{airy:herm}
+       \Psi_{N,m}''=V_{N,m}\Psi_{N,m},\qquad
+       V_{N,m}(z)=z+\frac{z^2}{4c^2}+\frac{N-m-1/2}{c}.
+\end{equation}
+Since $V_{N,m}>0$ on $[1,\infty)$, the solution decaying
+at infinity and eventually positive is positive and decreasing
+there. This justifies the normalization. Its derivative at
+$1$ is bounded, by integrating \eqref{airy:herm} twice on
+$[1,2]$ and using $0<\Psi_{N,m}\le\Ai(1)$ there.
+Compactness of initial data and continuous dependence on the
+coefficients imply local uniform convergence on $\mathbb C$
+to $\Ai$ with all derivatives. Indeed any limit solves the
+Airy equation and is nonnegative and decreasing on
+$[1,\infty)$ with the prescribed value at $1$, which determines
+it uniquely.
+
+Let $y_j=N^{1/6}(h_{d,j}-2\sqrt N)$. Then for each fixed
+$j$ we have $y_j\to-\alpha_j$, the $j$th Airy zero from
+the right. This follows from convergence at simple zeros
+and absence of zeros to the right of $1$. We will use
+\begin{equation}\label{airy:ybound}
+ \inf_{N\ \mathrm{large}}(y_1-y_2)>0,\qquad
+ \sum_{j>1}\frac1{(y_1-y_j)^2}
+       =-\frac{V_{N,d}(y_1)}3-\frac1{2c}=O(1).
+\end{equation}
+The identity compares the linear terms of the logarithmic
+derivative at $y_1$ from \eqref{airy:herm} and from its
+polynomial factorization.
+
+Write $\Phi_N=e^{z^2/(4c)}\Psi_{N,N}$. Again $\Phi_N\to\Ai$
+locally with derivatives. In the variable $w$ start the
+polynomial flow of Lemma~\ref{airy:flow} from
+\[
+          p_0(w)=P(N^{-1/6}\partial_w-c)w^N .
+\]
+It has degree $N$ for large $N$ since $P(-c)\ne0$ eventually,
+and at least $d$ zeros at $0$. Set $t=e^{\tau/c}$. Up to
+nonzero factors the polynomial $p_t(\sqrt t\,X)$ has precisely
+the zeros in $z$ of
+\begin{equation}\label{airy:deform}
+ G_N(z,\tau)=P\big(t^{-1/2}\partial_z+
+                     c(t^{-1/2}-1)\big)\Phi_N(z).
+\end{equation}
+Indeed $e^{-t\partial_w^2/2}w^N=t^{N/2}\mathrm{He}_N(w/\sqrt t)$
+and conjugating the derivatives past $e^{cz}$ gives
+\eqref{airy:deform}. On compact sets of $z,\tau$ we have
+\[
+             G_N(z,\tau)\longrightarrow
+                  P(\partial_z-\tau/2)\Ai(z).
+\]
+Order the zeros in $z$ by decreasing real part and delete the
+first $k-1$. Denote the remaining zeros by $Z_j(\tau)$ with
+real parts $x_j(\tau)$, $1\le j\le d$. Lemma~\ref{airy:flow}
+after this common change of scale and origin gives
+\begin{equation}\label{airy:maj}
+                       x(\tau)\preceq y
+                \qquad \text{for every real }\tau.
+\end{equation}
+
+As a consequence, for any selection of $k+s-1$ zeros of
+$P(\partial_z)\Ai$ with real parts $\xi_1\ge\cdots\ge\xi_{k+s-1}$,
+counting multiplicity, we have the tail bound
+\begin{equation}\label{airy:tail}
+             \sum_{i=k}^{k+s-1}\xi_i
+                  \le -\sum_{j=1}^s\alpha_j\qquad(s\ge1).
+\end{equation}
+Indeed the selected zeros are limits of zeros of $G_N(\cdot,0)$
+by local convergence and the nonidentity proved just below.
+Sorting the full list can only increase each order statistic.
+For $s=1$ we need to rule out equality.
+
+\subsection{A quantitative gap for the last selected zero}
+Here is a stronger form of the strict half-plane conclusion.
+\begin{theorem}\label{airy:quant}
+Let $P$ be nonzero of degree less than $k$, $k\ge2$. Select
+any $k$ zeros of $P(\partial_z)\Ai$, counting multiplicity,
+and write
+\[
+ b_0=-\alpha-\min_i\Re z_i,\qquad
+                   D_*=\max_{i,j}|z_i-z_j|.
+\]
+With absolute implied constants,
+\begin{equation}\label{airy:globalgap}
+                     b_0\gg \frac{k}{k+D_*^2}.
+\end{equation}
+There is also a bound independent of the distances of far
+zeros. Suppose at least two selected zeros have $|z_i|\le L$
+with $L\ge1$, and every selected zero outside this disk
+has $\Re z_i>|z_i|/3$. Then
+\begin{equation}\label{airy:localgap}
+                 b_0\gg\frac1{k^2(k+L^2)} .
+\end{equation}
+\end{theorem}
+In particular \eqref{airy:globalgap} proves
+Theorem~\ref{airy:dyson}. We give both proofs together.
+
+The function $G=P(\partial_z)\Ai$ is not identically zero.
+The Airy equation gives triangular expansions of consecutive
+derivatives in $\Ai,\Ai',z\Ai,z\Ai',\ldots$ with diagonal
+one, and the two functions are independent over polynomials
+by the infinitely many simple Airy zeros. Approximate the
+selected zeros by zeros of $G_N(\cdot,0)$, using local uniform
+convergence on disjoint small disks, with multiplicities.
+We may take $N$ arbitrarily large at each fixed $k,P$.
+Write
+\[
+             b(\tau)=y_1-x_1(\tau)\ge0,\qquad
+             b_2(\tau)=y_1+y_2-x_1(\tau)-x_2(\tau)\ge0.
+\]
+Then $\limsup b(0)\le b_0$ by the selection. It suffices
+to consider $b_0$ less than a sufficiently small absolute
+constant. By \eqref{airy:maj}, $x_2(0)\le y_2+b(0)$, so
+the selected approximations occupy exactly the first $k$
+places for large $N$. Call these $k$ places, including
+$Z_1$ and the $k-1$ deleted roots, the leading group.
+
+\paragraph{Two partial sums.}
+In scaled time and space each simple root satisfies
+\[
+ \frac{\dd Z_i}{\dd\tau}
+       =\sum_{\ell\ne i}\frac1{Z_i-Z_\ell}
+                        -c-\frac{Z_i}{2c},
+\]
+where the sum includes the deleted roots. The list $y$
+is stationary under this equation without deleted roots.
+For $b$ smaller than a fixed positive constant, say a quarter
+of the lower gap bound in \eqref{airy:ybound}, the tail
+$(x_j)_{j\ge2}$ is weakly majorized by
+$(v_j)_{j\ge2}=(y_2+b,y_3,\ldots,y_d)$. In particular
+$x_1>v_2\ge x_2$. For $f(s)=1/(x_1-s)$ put
+\[
+ \mathcal L=\sum_{j\ge2}
+                 \left(f(v_j)-\Re\frac1{Z_1-Z_j}\right).
+\]
+Then, with $f'(x_{d+1})$ interpreted as zero,
+\begin{align*}
+ \mathcal L&=\sum_{j\ge2}
+ \left(\frac{(v_j-x_j)^2}{(x_1-v_j)(x_1-x_j)^2}
+          +\frac1{x_1-x_j}-\Re\frac1{Z_1-Z_j}\right)\\
+ &\quad+\sum_{j=2}^d(f'(x_j)-f'(x_{j+1}))
+                              \sum_{\ell=2}^j(v_\ell-x_\ell).
+\end{align*}
+The identity follows by subtracting tangents and summing by
+parts. All displayed terms are nonnegative. In particular
+\begin{equation}\label{airy:linloss}
+                   \mathcal L\gg\min(1,b_2).
+\end{equation}
+Indeed $v_2-x_2=b_2$. If this exceeds a small absolute
+constant, the first square term is bounded below by a
+positive constant even for $x_2\to-\infty$. Otherwise
+$x_3\le y_3+b_2$ by \eqref{airy:maj}, so $x_2-x_3$ is
+bounded below and the $j=2$ term of the last sum is
+$\gg b_2$. Here we used the fixed limiting second and
+third Airy zeros.
+
+By \eqref{airy:ybound} the sum of $f(v_j)$ for $j\ge2$
+is at most $\sum_{j\ge2}(y_1-y_j)^{-1}+C b$ for an
+absolute $C$. The real interactions of $Z_1$ with the
+deleted roots are nonpositive. Thus
+\[
+                       b'\ge-Cb+\mathcal L.
+\]
+Integrating with the factor $e^{C\tau}$ shows that for
+$\epsilon=b(0)$ sufficiently small, on $[-1,0]$ we have
+\begin{equation}\label{airy:smallgap}
+       b\le C_1\epsilon,\qquad
+                  \int_{-1}^0\mathcal L\dd\tau\le C_1\epsilon .
+\end{equation}
+Indeed any first backward contact with the fixed smallness
+threshold would give the same bound there. As in
+Lemma~\ref{airy:flow}, use local Lipschitz continuity on
+intervals of simple roots and pass by continuity through the
+finitely many collision times. Nonnegative losses can be
+integrated up to either endpoint by monotone convergence.
+
+While $b_2$ is also sufficiently small we have
+$x_2=y_2+b-b_2$ and
+$(x_j)_{j\ge3}\preceq(y_3+b_2,y_4,\ldots)$, with a
+positive absolute lower bound for $x_2-x_3$. The same
+convexity comparison, now on two leading sums, gives
+\[
+ b_2'\ge -C_2(b+b_2)+
+             \sum_{W\ {\rm deleted}}\Re\frac1{W-Z_2}.
+\]
+Indeed the force between $Z_1,Z_2$ cancels. The tail
+interactions compare by convexity and monotonicity for
+each leading argument, then the mean value theorem,
+using the reciprocal-square identity of \eqref{airy:ybound}
+also at $y_2$. Discard the nonpositive real forces of the
+deleted roots on $Z_1$ and keep those on $Z_2$.
+
+Fix $0<l\le1$. If $\epsilon/l$ is sufficiently small, by
+\eqref{airy:linloss}--\eqref{airy:smallgap} choose a regular
+time $\tau_2\in[-l/4,0]$ with $b_2(\tau_2)\ll\epsilon/l$.
+The second differential inequality then gives
+$b_2\ll\epsilon/l$ throughout $[-l,\tau_2]$ by the same
+backward integration, and bounds the integrated deleted
+sum there by $O(\epsilon/l)$. Averaging with
+\eqref{airy:smallgap} yields a regular time in this interval
+with
+\[
+       \mathcal L\ll\epsilon/l,\qquad
+       \sum_{W\ {\rm deleted}}\Re\frac1{W-Z_2}\ll\epsilon/l^2 .
+\]
+At that time $x_1-x_2$ is bounded above and below by
+absolute positive constants, and the imaginary part loss
+at $j=2$ gives $|\Im Z_1-\Im Z_2|\le1$, by making
+$\epsilon/l$ small enough. Consequently
+\begin{equation}\label{airy:force}
+          \sum_{W\ {\rm deleted}}\frac1{1+|W-Z_1|^2}
+                       \ll \epsilon/l^2.
+\end{equation}
+We must control the distances on the left going backward
+from the selected zeros. Only the leading group is involved.
+
+\paragraph{Diameter of the leading group.}
+These roots are separated from all others by a fixed real
+gap, by \eqref{airy:smallgap}. Their common external field
+in the differential equation is
+\[
+ H_\tau(z)=\sum_{j\ge2}\frac1{z-Z_j}
+                         -c-\frac{z}{2c},
+\]
+with indices referring to the list after deletion. It has
+an absolute Lipschitz constant on $\Re z\ge x_1$. Indeed
+$\sum_{j\ge2}(x_1-x_j)^{-2}$ is bounded there by the tail
+majorization, convexity and \eqref{airy:ybound}.
+
+Use backward time $s=-\tau$. Let $D(s)$ denote the diameter
+of the leading group. Subtract a common translation by
+integrating the external field at any measurable choice
+of one leading root. Each residual external velocity then
+has modulus at most $C D(s)$. In backward time the mutual
+forces have nonpositive real part at a rightmost root and
+nonnegative real part at a leftmost root. Thus the range
+of real parts is at most $D(0)+2C\int_0^s D(v)\dd v$.
+
+For the imaginary parts the backward pair force has precisely
+the repulsive sign in Lemma~\ref{airy:flow}. In fact
+$\Im(-1/(z_i-z_j))=\Im(z_i-z_j)/|z_i-z_j|^2$.
+Subtract $\int_0^s C D(v)\dd v$ from each translated height,
+so the residual velocity in that direction is nonpositive.
+The first-contact proof of the lemma, comparing with the
+initial maximum height plus the ordered zeros of
+$\mathrm{He}_k$ times $\sqrt s$, gives an upper bound for
+the maximum. Apply it also to the negative heights. The
+largest Hermite zero is at most $2\sqrt k$ by the row-sum
+bound on the symmetric tridiagonal matrix with off-diagonals
+$\sqrt1,\ldots,\sqrt{k-1}$ and zero diagonal, whose characteristic
+polynomial is $\mathrm{He}_k$ by the recurrence.
+Hence the range of heights is at most
+$D(0)+4\sqrt{ks}+2C\int_0^s D(v)\dd v$.
+It follows by Gronwall's inequality that
+\[
+                  \sup_{0\le s\le1}D(s)\ll D(0)+\sqrt k.
+\]
+Apply \eqref{airy:force} with $l=1$ to all $k-1$ deleted
+roots and take $N\to\infty$. This proves
+\eqref{airy:globalgap}, including the case of large $b_0$
+by decreasing the implied constant.
+
+\paragraph{Persistence of a neighbor in a bounded region.}
+For \eqref{airy:localgap} take $M=10(L+\sqrt k)$ and
+$l=c_0/k$ with $c_0>0$ a small absolute constant. We may
+assume $\epsilon/l$ small enough to use \eqref{airy:force},
+since otherwise the desired lower bound for $\epsilon$
+already holds. We show that at each time in $[-l,0]$ some
+deleted root is within $20M$ of $Z_1$.
+
+This time subtract the common translation
+$A(\tau)=\int_0^\tau H_s(Z_1(s))\dd s$, taking any
+measurable choice at ties. For each $N$ this is well
+defined. The translated positions $w_i$ have mutual forces
+$1/(w_i-w_j)$ and residual velocities bounded by
+$C|w_i-w_*|$, where $w_*=Z_1-A$ has smallest real part
+in the group. Take smooth functions $0\le\psi,\phi\le1$
+on the plane with $\psi=1$ on $|z|\le M$ and $\psi=0$
+on $|z|\ge2M$. Take $\phi=0$ for $|z|\le M$ or
+$\Re z\ge 2|z|/7$, and $\phi=1$ on the intersection
+of $|z|\ge2M$ and $\Re z\le |z|/4$. Radial and angular
+cutoffs give first derivatives bounded by $C/(M+|z|)$
+and second derivatives bounded by $C/M^2$.
+Initially $\sum_i\psi(w_i)\ge2$ and $\sum_i\phi(w_i)=0$
+by the hypotheses and convergence. While the first sum
+exceeds one and the second stays below one, $|w_*|\le8M$.
+Indeed some root has modulus below $2M$, and $w_*$
+has no larger real part, so at modulus greater than $8M$
+it would give $\phi(w_*)=1$. At least two roots have
+modulus below $2M$, giving the stated neighbor bound.
+
+For either cutoff $\chi$ the derivative of $\sum_i\chi(w_i)$
+has absolute value $O(k+k^2/M^2)=O(k)$ while these strict
+inequalities persist. The residual terms use the first
+derivative bound, and the pair of mutual forces for $i,j$
+contributes in absolute value at most
+\[
+       |\nabla\chi(w_i)-\nabla\chi(w_j)|/|w_i-w_j|
+                                      \ll M^{-2}.
+\]
+Integrate as before, using continuity at collisions. For
+$c_0$ sufficiently small both inequalities persist throughout.
+Thus the sum in \eqref{airy:force} is $\gg M^{-2}$, giving
+$\epsilon\gg1/(k^2(k+L^2))$. Passing to the limit proves
+\eqref{airy:localgap} and completes the proof.
+
+\paragraph{Far zeros with a small reciprocal sum.}
+For later use the same local estimate permits a smaller
+count in place of $k$. Suppose again at least two selected
+zeros have $|z_i|\le L$, with $\Re z_i>|z_i|/3$ for those
+outside. For a real $m\ge1$ suppose
+\[
+ L\ge\sqrt m,\qquad k\ll m^{50},\qquad
+            \sum_{i=1}^k \frac1{L+|z_i|}\ll\frac mL .
+\]
+Then, with constants depending only on the implied constants,
+\begin{equation}\label{airy:weightgap}
+                         b_0\gg \frac1{m^2 L^2}.
+\end{equation}
+Indeed repeat the preceding comparison with $M=10L$ and
+$l=c_0/m$. Take the angular cutoff $\phi$ to be the
+fiftieth power of the cutoff above, so
+$|\nabla\phi(z)|\ll\phi(z)^{49/50}/(M+|z|)$. Put
+\[
+   D=\sum_i d(w_i),\qquad d(z)=(M^2+|z|^2)^{-1/2}.
+\]
+Initially $D\ll m/M$. While the strict cutoff inequalities
+persist one has
+\[
+ \begin{split}
+     |D'|&\ll D+D^2/M,\\
+     \left|\left(\sum_i\psi(w_i)\right)'\right|
+          &\ll MD+D^2,\qquad
+     \left|\left(\sum_i\phi(w_i)\right)'\right|
+          \ll k^{1/50}+D^2 .
+ \end{split}
+\]
+For the residual velocities use $|w_*|\le8M$,
+$|\nabla d|\ll d^2$, and count the roots with
+$|w_i|\le2M$ by $O(MD)$. For $\phi$ use H\"older's
+inequality and $\sum_i\phi(w_i)<1$. For the mutual
+forces the divided gradient bound improves to
+\[
+ \frac{|\nabla\chi(w_i)-\nabla\chi(w_j)|}{|w_i-w_j|}
+             \ll d(w_i)d(w_j)
+          \qquad(\chi=\psi,\phi,Md).
+\]
+Indeed these functions have first and second derivatives
+$O(d)$ and $O(d^2)$ respectively. Use the second derivative
+if $|w_i-w_j|\le(M+\max(|w_i|,|w_j|))/2$ and the first
+otherwise. The first differential bound keeps $D\ll m/M$
+for a fixed small time since $m\le M^2$. The other two
+derivatives are then $O(m)$, proving persistence through
+time $l$. As before \eqref{airy:force} proves
+\eqref{airy:weightgap}.
+
+
+\section{Strict rotation on a horizontal line}
+\label{airy:threesec}
+The following alternative proof at size three gives additional
+information about the phase, which is lost in a comparison of
+real parts of roots.
+\begin{theorem}\label{airy:three}
+For every $x_1,x_2,x_3\ge-\alpha$ and $\eta\in\mathbb R$,
+$\mathcal A_3(x,\eta)\ne0$. Consequently the sharp aperture
+and equality assertion of Theorem~\ref{airy:two} hold with at
+least $n-3$ equal entries and an arbitrary opposite list, for
+all sufficiently large $n$.
+\end{theorem}
+
+The proof uses a property of the logarithmic derivative
+$M=\operatorname{Ai}'/\operatorname{Ai}$ in a quarter plane.
+In fact the direction of its derivative rotates strictly
+along every horizontal line above the real axis to the
+right of the first zero. We include the boundary estimate.
+
+\begin{lemma}\label{airy:rotation}
+If $\Re z\ge-\alpha$ and $\Im z>0$, then
+\[
+                \Im M'(z)>0,\qquad
+                \Im\frac{M''(z)}{M'(z)}>0 .
+\]
+\end{lemma}
+
+\begin{proof}
+The first sign follows immediately from
+$M'(z)=-\sum_{j\ge1}(z+\alpha_j)^{-2}$. We first prove the
+second sign on the line $z=-\alpha+\ii y$, $y>0$, and write
+\[
+     M(-\alpha+\ii y)=-u(y)-\ii v(y),\qquad
+     \lambda_j=\alpha_{j+1}-\alpha,\quad j\ge1 .
+\]
+Since $\operatorname{Ai}''(-\alpha)=0$, the regular part of
+$M$ at that zero has constant term zero. Subtracting this
+constant in the partial fractions gives
+\[
+ u=\sum_{j\ge1}\frac{y^2}{\lambda_j(\lambda_j^2+y^2)},
+ \qquad
+ v=\frac1y+\sum_{j\ge1}\frac y{\lambda_j^2+y^2}.
+\]
+Thus $u,v,u'>0$. The Riccati equation $M'=z-M^2$ implies
+\[
+ u'=y-2uv,\qquad v'=\alpha+u^2-v^2,\qquad
+ u''=1-2vu'-2uv'.
+\]
+For $q=|M'|^2=u'^2+v'^2$ one further has
+\begin{equation}\label{airy:decay}
+              q'=-2(2vq-u'),\qquad
+              \Im(M''/M')=-q'/(2q).
+\end{equation}
+We will show
+\begin{equation}\label{airy:pairbounds}
+       2vu'>1\quad(0<y\le3/2),\qquad
+       u''<0\quad(y\ge3/2).
+\end{equation}
+
+To see why these suffice, consider the two intervals separately. The first sign gives $2vq>u'$
+on its interval. On the remaining interval this still follows
+if $v'\le0$ from $u''=1-2vu'-2uv'<0$. Once $v'>0$ it
+stays positive since $v''=2uu'-2vv'>0$ at any zero of $v'$.
+On this part $u'/(2v)$ decreases strictly. Hence $q$ cannot
+meet $u'/(2v)$ from above, since its own derivative at a
+meeting is zero by \eqref{airy:decay}.
+
+\paragraph{Small heights.}
+Put $t=y^2$ and $S_d=\sum_{j\ge1}\lambda_j^{-d}$.
+Expanding $M'=z-M^2$ at $-\alpha$ gives
+\[
+ S_2=\alpha/3,\quad S_3=1/4,\quad
+ S_4=\alpha^2/45,\quad S_5=\alpha/36.
+\]
+In detail the Laurent series of $M$ starts with
+$w^{-1}-S_2w+S_3w^2-S_4w^3+S_5w^4$, $w=z+\alpha$.
+Write
+\[
+ U=\sum_{j\ge1}\frac1{\lambda_j^2+t},\qquad
+ V=\sum_{j\ge1}\frac{\lambda_j}{(\lambda_j^2+t)^2},
+                    \qquad 2vu'=4(1+tU)V.
+\]
+It suffices to retain one pole separately. The first two
+Airy zeros give $2.33810<\alpha<2.33811$ and
+$1.74983<\lambda_1<1.74985$ \cite[Table 9.9.1]{airyzeros}.
+For $R_d=S_d-\lambda_1^{-d}$ the above formulas therefore give
+\[
+ .326<\lambda_1^{-2}<.327,\quad
+ \lambda_1^{-3}<.187,\quad
+ R_2>.452,\quad R_4/R_2<.034,\quad R_5/R_3<.071 .
+\]
+Jensen's inequality for $(1+tx)^{-1}$ in the tail with
+weights $\lambda_j^{-2}$ and for $(1+tx)^{-2}$ with weights
+$\lambda_j^{-3}$ gives
+\[
+ U\ge\frac{.326}{1+.327t}+\frac{.452}{1+.034t},
+ \qquad
+ V\ge\frac{.187}{(1+.327t)^2}+\frac{.063}{(1+.071t)^2}.
+\]
+For $V$ we also used $S_3=1/4$ and increased the mass at
+the smaller lower bound. Substituting these two rational
+bounds gives $4(1+tU)V>1$ for $0<t\le9/4$. Indeed after
+subtracting one and clearing the positive denominators the
+coefficients in degrees one through six have signs
+$+,+,-,-,-,-$ with constant term zero, and at $9/4$ the
+rational expression before clearing is greater than $.03$.
+
+\paragraph{Larger heights.}
+Termwise differentiation shows that
+\[
+ -\tfrac12 y^3 u''=\sum_{j\ge1}g(\lambda_j/y),\qquad
+                 g(x)=\frac{x(3-x^2)}{(1+x^2)^3}.
+\]
+The positive part of $g$ has its maximum at $\sqrt2-1$,
+and the negative part $g_-=\max(-g,0)$ is unimodal with
+maximum at $\sqrt2+1$.
+
+We use elementary counting bounds for the poles. Under
+$r=2(\alpha+s)^{3/2}/3$ the function
+$(\alpha+s)^{1/4}\operatorname{Ai}(-\alpha-s)$ satisfies
+$w_{rr}+(1+5/(36r^2))w=0$. Thus the angle of
+$w_r+\ii w$ has derivative
+$1+(5/(36r^2))\sin^2\theta$, where $\theta$ is that angle.
+With $\lambda_0=0$, consecutive poles therefore satisfy
+\[
+ \int_{\lambda_j}^{\lambda_{j+1}}\sqrt{\alpha+s}\dd s\le\pi.
+\]
+For any interval $I\subset[0,\infty)$ the number of positive
+poles inside it is at most
+\[
+ \frac1\pi\int_I\sqrt{\alpha+s}\dd s+
+        1+\frac5{24\pi\alpha^{3/2}},
+\]
+by integrating the upper bound from the same angle, with the
+last term allowing the whole phase correction. Integrating
+this count over the level sets of $g_-$ yields
+\begin{equation}\label{airy:negative}
+ \sum_{j\ge1} g_-(\lambda_j/y)
+ \le\frac y\pi\int_{\sqrt3}^{\infty}
+                   \sqrt{\alpha+yx}\,g_-(x)\dd x+.022,
+\end{equation}
+since $(1+5/(24\pi\alpha^{3/2}))g_-(\sqrt2+1)<.022$.
+The elementary integrals are
+\[
+          \int_0^\infty g_-=\tfrac1{16},\qquad
+          \int_0^\infty xg_-(x)\dd x=\tfrac{3\sqrt3}{16}.
+\]
+
+If $3/2\le y\le 2.7$, Jensen's inequality bounds the
+right side of \eqref{airy:negative} by
+\[
+                    \frac y{16\pi}\sqrt{\alpha+3\sqrt3\,y}+.022 .
+\]
+On $[3/2,1.75]$ this is below $.14$, whereas
+$g(\lambda_1/y)>.145$. On $[1.75,2.7]$ it is below $.24$,
+whereas $g(\lambda_1/y)>.25$. Thus the very first pole
+pays for the negative part.
+
+If $y\ge2.7$, at least one $\lambda_j/y$ is in $[.25,.65]$.
+Indeed the first one suffices until $y=4\lambda_1$, and
+thereafter the gaps in the unscaled variable are at most
+$\pi/\sqrt\alpha<.4y$. Everywhere on $[.25,.65]$ one
+has $g(x)\ge g(.65)$, and $g$ decreases from $.65$ to
+$\sqrt3$. Thus, using the bound on consecutive poles as a
+left rectangle estimate starting from the selected pole,
+\[
+ \sum_{j\ge1}\max(g(\lambda_j/y),0)
+     \ge\frac y\pi\int_{.65}^{\sqrt3}
+                       \sqrt{\alpha+yx}\,g(x)\dd x.
+\]
+In subtracting \eqref{airy:negative}, use that
+$\sqrt{\alpha+yx}/\sqrt x$ is decreasing and at $\sqrt3$
+is at least $\sqrt y$. Now
+\[
+ \int_{.65}^{\sqrt3}\sqrt x\, g(x)\dd x
+       \ge .8\int_{.65}^{\sqrt3}g(x)\dd x>.164,\qquad
+ \int_0^\infty\sqrt x\,g_-(x)\dd x
+       \le \int_0^\infty(1+x/4)g_-(x)\dd x<.144 .
+\]
+The net sum is therefore at least
+$.020\, y^{3/2}/\pi-.022>0$. This proves
+\eqref{airy:pairbounds} and hence the desired vertical sign.
+
+\paragraph{The quarter plane.}
+The imaginary part of $M''/M'$ is harmonic in the open
+quarter plane, with value zero along its horizontal boundary.
+Near the corner,
+$M''/M'=-2/(z+\alpha)+O(|z+\alpha|)$, so the lower bound
+on a small quarter circle tends to zero. At infinity the
+same counting estimates give
+\[
+ M'(z)\sim-\frac1{2\sqrt{z+\alpha}},\qquad
+ M''(z)=O(|z+\alpha|^{-3/2})
+\]
+uniformly there. Indeed the positive pole count through
+$s$ is $2s^{3/2}/(3\pi)+O(1+\sqrt s)$ by the angle estimate.
+Integrate by parts in the partial fractions using
+$|z+\alpha+s|\ge(|z+\alpha|+s)/\sqrt2$. The main integral
+for $-M'$ is
+$\pi^{-1}\int_0^\infty\sqrt s\,(z+\alpha+s)^{-2}\dd s$.
+The minimum principle on quarter annuli and the strict
+vertical sign prove the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{airy:three}]
+Use \eqref{airy:real} for $\eta=0$ and conjugation to assume
+$\eta>0$. The equation $\operatorname{Ai}''=z\operatorname{Ai}$
+reduces the three columns, after division by
+$\operatorname{Ai}(z)$, to $1,M(z),z$. By
+Lemma~\ref{airy:rotation} the argument of $M'(x+\ii\eta)$
+belongs to $(0,\pi)$ and increases strictly with $x$.
+For $x_1\le x_2\le x_3$ with $x_1<x_3$, the divided
+differences on $[x_1,x_2]$ and $[x_2,x_3]$ have strictly
+ordered arguments. Indeed each is an average of derivatives
+whose arguments lie strictly between the endpoint arguments
+in the interior of a nondegenerate interval, and for a
+point interval it is the derivative. Thus the second divided
+difference cannot vanish. With three equal arguments this
+follows from $M''\ne0$. Theorem~\ref{airy:fixed} finishes
+the proof.
+\end{proof}
+
+\section{A short interval and two inverse saddle maps}
+\label{cl:sec}
+A repeated row of high multiplicity gives a degree bound on
+a polynomial in the contour integral. We will replace equality
+of the knots by a fixed bound on their span. Even a small
+fixed spread can change the exponential rate of that integral.
+We absorb the whole cluster into its phase, choosing the
+forward and inverse contours together.
+
+\begin{theorem}\label{cl:main}
+There is an absolute $c_*>0$ with the following property
+for every sufficiently large $n$. Normalize each list
+separately to span $[0,1]$. Suppose that after deleting
+at most $n^{1/1000}\log n$ entries of either list, the
+remaining entries lie in an interval of length $c_*$.
+Through aperture $2A_n$ the only singular pairs are those of
+Theorem~\ref{airy:universal}, at $2A_n$. The other list is
+unrestricted. With both lists distinct the infimum in this
+class is still $2A_n$ and is unattained.
+\end{theorem}
+
+The infimum assertion follows by resolving ties in the
+equality pair, keeping the opposite list symmetric. The first
+zero is simple by \cite[Section 4]{fifth} and survives these
+small real perturbations. We will also prove a bound with
+more exceptions away from the first root.
+
+\begin{theorem}\label{cl:many}
+Suppose along a sequence of singular pairs with $n\to\infty$
+one normalized list, on deletion of
+$r_0=o(\sqrt n/\log n)$ entries, lies in an interval of
+length $o(1)$. Then the lower limit of the aperture divided
+by $n$ is at least one. If the ratio tends to one, the
+opposite normalized empirical law converges to
+$(\delta_0+\delta_1)/2$. The cluster must approach an endpoint.
+\end{theorem}
+
+To prove Theorem~\ref{cl:main} it suffices to exclude
+a sequence of counterexamples with $c_*\downarrow0$ and
+$n\to\infty$. In both theorems we may thus take the
+normalized cluster diameter to tend to zero. We use
+$r_0$ for the number of deletions, and in the second theorem
+we need only consider subsequences with limiting ratio at
+most one. Use the normalization of Section~\ref{airy:sec},
+with the cluster in physical time and frequencies in
+$[-1,1]$. Subtract the mean of the selected $n-r_0$ times,
+writing the resulting cluster as $c_1,\ldots,c_{n-r_0}$.
+Reflect if needed so that the largest absolute time is
+positive, and call it $T$. Write $-b_-\le0$ for the
+smallest time. Put
+\[
+ \epsilon=\max_i|c_i|/n=o(1),\qquad
+ V=\sum_{i=1}^{n-r_0}(c_i/n)^2,\qquad
+ \ell=\min(1000\sqrt V,\sqrt\epsilon).
+\]
+In particular
+\[
+ T+b_-\le (1+o(1))p,\qquad
+ V\le 2\epsilon b_-=o(b_-),\qquad
+ \ell\le2000 b_-,\qquad
+ \epsilon\le\ell/1000 .
+\]
+Use $\sum|c_i|\le2n b_-$ for the two bounds involving
+$b_-$. For the first theorem $T+b_-\le A$.
+
+Write the nonzero null function as
+\[
+ g_*(t)=\frac1{2\pi\ii}\oint\frac{P_*(z)e^{tz}}{Y(z)}\dd z,
+                \qquad \deg P_*<n,
+\]
+with a positive circuit around all frequency poles. Such
+functions span the required space by partial fractions, also
+in the confluent cases. We use
+\[
+ \bar u=n^{-1}\sum u_j,\quad v_j=u_j-\bar u,\quad
+ H(w)=w^{n-1}P_*(\ii\bar u+1/w),\quad
+ \mathcal D(w)=\prod_j(1-\ii v_j w).
+\]
+A missing degree of $H$ counts as a root at infinity.
+If $\ell=0$ the zeros at zero imply $\deg P_*<r_0$.
+In this case include all additional copies of zero
+in the cluster and skip to \eqref{cl:factor} with the
+corrections below identically zero. Assume for now $\ell>0$.
+
+\subsection{Matching two Cauchy transforms}
+Use scaled time $x=t/n$. Put
+\[
+  X(x)=x^{r_0}\prod_{i=1}^{n-r_0}(x-c_i/n),\qquad
+  h_0(w)=w-\frac{w^2}n\frac{\mathcal D'(w)}{\mathcal D(w)}
+              =\frac1n\sum_j\frac{w}{1-\ii v_j w}.
+\]
+The factor $x^{r_0}$ is for normalization only.
+By centering $h_0(w)=w+O(w^3)$ near zero.
+Write $a=\ell/100$ and
+$\chi=V/(na^2)=o(1)$, using $V\le n\epsilon^2$.
+
+\begin{lemma}\label{cl:weld}
+For any fixed sufficiently large $C_0$ there are holomorphic
+functions $b$ for $|w|>a$, vanishing at infinity, and $d$
+for $|x|<2C_0\ell$, such that on $2a\le|w|\le C_0\ell$
+\begin{equation}\label{cl:inverse}
+ h(w)=h_0(w)+w^2b'(w),\qquad
+   \frac1w=\frac{X'(h(w))}{nX(h(w))}+d'(h(w)).
+\end{equation}
+Here $h$ is one-to-one, $h(w)=w+o(|w|)$,
+$h'=1+o(1)$, and
+\begin{equation}\label{cl:bounds}
+ |b(w)|+|d(x)|=o(1),\quad
+ |[w^{-j}]b|\ll \chi a^j\ (j\ge1),\quad
+                    |[w^{-1}]b|\ll a V/n
+\end{equation}
+on these ranges. In the scaled variables $w/\ell,x/\ell$
+the smallness estimates hold with any fixed number of
+derivatives on closed subannuli and subdisks.
+\end{lemma}
+
+\begin{proof}
+In this proof use $w=a z$, $x=a y$. Write
+\[
+  p_0(z)=h_0(az)/a-z,\qquad
+  U(y)=aX'(ay)/(nX(ay))-1/y .
+\]
+The first has Taylor coefficients starting at degree three
+and is $O(a^2)$ on every fixed disk. The second starts at
+degree $-3$ and has sum of absolute Laurent coefficients
+$O(\chi)$ even on $|y|=1/2$, by centering and
+$\epsilon/a\le1/10$.
+
+Use the norm of absolute summation of Laurent coefficients
+on the unit circle. For a series $v$ in nonpositive powers
+of small norm let
+\[
+                  H_v(z)=z+p_0(z)+v(z).
+\]
+At $2\le |z|$ up to any needed fixed radius this is a
+small perturbation of the identity. In fact differences
+of the perturbation are bounded by $O(a^2+\|v\|)$ times
+the distance, by the power series. Its inverse $Z_v(y)$
+exists on $3\le|y|$ up to any required fixed radius,
+by Rouch\'e on small circles about $y$. Let $D_v(y)$ be
+the nonnegative part of the Laurent series of $1/Z_v(y)$
+there. It is analytic on a disk larger than $|y|\le
+2C_0\ell/a$ and is $O(a^2+\|v\|)$ there, by projection
+from a larger fixed circle.
+
+We seek a series $v$ for which
+\[
+ R(z)=1/H_v(z)+U(H_v(z))+D_v(H_v(z))-1/z
+\]
+has no powers of degree at most $-2$. This is the fixed
+point equation
+\[
+       v=\Pi_{\le0}\left(z^2 R(z)+v\right),
+\]
+where $\Pi_{\le0}$ keeps the nonpositive powers. On
+$\|v\|\le C\chi$ the right side has Lipschitz constant
+$O(a^2+C\chi)$ for a fixed large $C$. Indeed the linear
+term $-v/z^2$ from the reciprocal cancels, and the bound
+for $U$ also controls its substitution by an argument
+near the identity in the Laurent norm, by geometric series.
+For $D_v$ the change of its argument costs
+$O(a^2+C\chi)$ times the norm of the change by the larger
+disk estimate. In the change of $D_v$ itself first substitute
+$z+p_0(z)$ as argument. This gives only nonnegative powers
+and disappears after multiplication by $z^2$ and projection.
+The error of restoring $v$ in the argument is
+$O(C\chi)$ times the change of the series, since the map
+$v\mapsto D_v$ is uniformly Lipschitz on the larger disk
+by inverse comparison on the defining circle. These
+estimates use the submultiplicativity of the Laurent norm.
+At $v=0$ the projected right side is $O(\chi)$ since
+only $U$ can contribute. Hence it contracts the indicated
+ball into itself for $C$ large and $n$ sufficiently large.
+
+At the fixed point $R$ is meromorphic inside the annulus
+with at most a simple pole at zero. On a circle $|z|=5$,
+it is also the composition with $H_v$ of a function
+holomorphic outside $|y|=3$ vanishing to order at least
+two at infinity. Indeed $1/Z_v$ has coefficient one at
+$y^{-1}$, by the integral of $H_v'(z)/z$, and all its
+nonnegative terms are $D_v$. If $R$ were nonzero, choose
+a nearby circle free of zeros. Its winding number would
+be at least $-1$ by the first description and at most
+$-2$ by the second. Thus $R=0$. The identity extends
+throughout the required annulus by analytic continuation.
+
+Set $h(az)=a H_v(z)$, $a d'(ay)=D_v(y)$, $d(0)=0$,
+and $z^2\frac{d}{dz}b(az)=v(z)$, with $b(\infty)=0$. This gives the required
+equations and coefficient bounds except possibly the
+improvement in degree one. The coefficient of $y^{-2}$
+in $1/Z_v$ vanishes since $U$ starts at $y^{-3}$.
+Integration after substitution gives
+$[z^1]H_v^2/2=0$. Hence $[z^0]v=O(a^2\chi)$, since
+$v^2$ has no positive powers. This proves
+$|[w^{-1}]b|\ll a^3\chi=aV/n$ and finishes the proof.
+\end{proof}
+
+
+\subsection{Two directions of the saddle comparison}
+On the annulus define the phase
+\[
+ {\cal P}(x,w)=x/w-\frac1n\log X(x)-d(x)
+                         +\log w-\frac1n\log\mathcal D(w)+b(w).
+\]
+Use local logarithms, combining the two terms in $\log x$
+and $\log w$ by their ratio near $x=h(w)$. By
+\eqref{cl:inverse} both derivatives vanish at $(h(w),w)$.
+Consequently
+\[
+                   {\cal P}(h(w),w)=C_\circ,\qquad C_\circ=1+o(1).
+\]
+Indeed $\mathcal D(w)^{1/n}=1+o(1)$, and
+$n^{-1}\log(X(x)/x^n)=O(V/(n|x|^2))=o(1)$ when
+$|x|\ge\ell/32$, by centering. The estimates for the
+exponentials below use the real part of the phase and
+are independent of branch choices.
+
+Put $g_c(t)=e^{-\ii\bar u t}g_*(t)$ and define
+\[
+ M(w)=w^{-n}H(w)e^{-nb(w)},\qquad
+ K(x)=\sqrt{2\pi n}\,e^{-nC_\circ-nd(x)}
+                     g_c(nx)/X(x).
+\]
+Then $M$ is holomorphic outside $|w|=a$, vanishing at
+infinity, and $x^{r_0}K(x)$ is holomorphic on the disk
+of $d$ by the prescribed zeros. Denote the maximum
+modulus of $M$ on a circle of radius $s$ by $M^*(s)$.
+We claim
+\begin{equation}\label{cl:ann}
+                M^*(\ell/4)\le e^{O(1+r_0)}M^*(\ell).
+\end{equation}
+All constants below can depend on fixed contour radii.
+
+First, for $\ell/16\le |w|\le C_0\ell$, substitute
+$z=\ii\bar u+e^{\ii\theta}/w$ in the original integral.
+This gives exactly
+\begin{equation}\label{cl:forward}
+ K(h(w))=\sqrt{\frac n{2\pi}}\int_{-\pi}^{\pi}
+ e^{n({\cal P}(h(w),we^{-\ii\theta})-C_\circ)}
+                           M(we^{-\ii\theta})\dd\theta .
+\end{equation}
+The phase in parentheses is
+$e^{\ii\theta}-1-\ii\theta+o(1)\theta^2$ uniformly.
+Indeed the linear term cancels exactly, and the second
+derivative of the error is small by \eqref{cl:bounds}
+and the centered logarithm series. This gives Gaussian
+decay, hence $|K(h(w))|\ll M^*(|w|)$. For $|w|\le\ell$
+in this range apply the maximum principle to $x^{r_0}K(x)$
+inside the image of $|w|=\ell$. For $|w|\ge\ell$ use
+the exterior maximum principle for $M$. Thus
+\begin{equation}\label{cl:kin}
+ |K(h(w))|\le e^{O(1+r_0)}M^*(\ell)
+           \qquad(\ell/16\le |w|\le C_0\ell).
+\end{equation}
+
+For $|w|=\ell/4$ the exact inverse is
+\[
+          H(w)=\mathcal D(w)\int_0^\infty e^{-u}g_c(uw)\dd u .
+\]
+Indeed the coefficients of $H/\mathcal D$ are the Taylor
+derivatives of $g_c$ by the residue formula, and termwise
+integration here is absolutely convergent. Put $x=uw/n$.
+Use the segment from zero to $h(w/4)$, then the curve
+$x=h(tw)$ for $1/4\le t\le8$, then a horizontal ray to
+the right in $u$. The integrand is entire and decays
+at infinity in each fixed horizontal strip in $u$ by
+the contour bound below.
+
+After the normalization defining $M$, the middle integral is
+\[
+ \sqrt{\frac n{2\pi}}\int_{1/4}^8
+      e^{-n({\cal P}(h(tw),w)-C_\circ)}
+                          K(h(tw))h'(tw)\dd t .
+\]
+The derivative in $t$ of $\mathcal P(h(tw),w)$ is exactly
+$(1-1/t)h'(tw)$ by \eqref{cl:inverse}. Thus the exponent
+has real part at most $-cn(t-1)^2$ for some $c>0$, and
+\eqref{cl:kin} suffices. On the first segment $\Re u\ge0$.
+Bound $g_c(nx)$ there using the image of $|w'|=\ell/14$.
+On that curve \eqref{cl:kin} and the normalization give
+\[
+          |g_c(nx)|\le(\ell/14)^n e^{n+o(n)}M^*(\ell).
+\]
+The maximum principle extends this to the segment. Its
+normalized contribution is exponentially small by $4e<14$.
+On the ray $\Re u\ge(8-o(1))n$ and $|\Im u|=o(n)$.
+The original contour $|z-\ii\bar u|=1/\ell$ gives
+\[
+             |g_c(uw)|\le\ell^n M^*(\ell)
+                                      \exp(|u|/4+o(n)).
+\]
+After multiplication by the normalizing factor of
+modulus $(4/\ell)^n\exp(o(n))$ the integral with the
+weight $e^{-u}$ is exponentially small. This proves
+\eqref{cl:ann}.
+
+\subsection{Counting the central roots}
+Write $r_*=1+r_0$. It follows from \eqref{cl:ann} that
+at most $O(r_*)$ roots $\alpha$ of $H$ lie outside
+$|\alpha|\le\ell/2$, including roots at infinity.
+Moreover
+\begin{equation}\label{cl:sums}
+  L_0(w)=\sum_{|\alpha|\le\ell/2}\log(1-\alpha/w)-n b(w)
+\end{equation}
+has modulus and scaled derivative $|w L_0'(w)|$ bounded
+by $O(r_*)$ for $|w|\ge\ell$, using the logarithms that
+vanish at infinity.
+
+Indeed apply the maximum modulus comparison at four and
+one to the holomorphic function $M(\ell/z)$ on $|z|\le4$.
+Remove its zeros in $|z|<2$ by Blaschke factors for the
+disk of radius four. On $|z|=1$ each such factor has modulus
+uniformly below one, giving the count, since the zeros at
+the origin include all missing degrees. Removing the same
+zeros by ordinary monic factors gives a zero-free function
+on $|z|<2$ proportional to $\exp L_0(\ell/z)$. The maximum
+of the quotient at four is at most that of the original
+function there, and its maximum at one is at least that
+of the original times $3^{-O(r_*)}$. Apply Harnack's
+inequality to the logarithm of the ratio of the original
+maximum at four to the modulus of the quotient. It is
+$O(r_*)$ on $|z|\le3/2$. The Fourier coefficients of
+the real part on this larger circle give the asserted
+bounds for $L_0$ and its derivative.
+
+Choose a large fixed $M_0$ and take $C_0>10M_0$ in
+Lemma~\ref{cl:weld}. There is a $\lambda\in[M_0,2M_0]$
+such that the circle $|w|=\lambda\ell$ has distance
+at least $c\ell/r_*$ from the inverse images under $h$
+of all prescribed scaled times $t_i/n$ in the annulus, and
+\begin{equation}\label{cl:dist}
+ \mathcal S:=
+ \sum_{\ell/2<|\alpha|<\infty}
+                  \frac{|\alpha|}{\big||\alpha|-\lambda\ell\big|}
+                   \ll r_*\log(2r_*)=o(\sqrt n).
+\end{equation}
+Indeed the original cluster is well inside the image curve,
+so at most $r_0$ times require attention. Remove intervals
+of radius $c/r_*$ about all relevant scaled moduli of inverse
+images and polynomial roots with $c$ sufficiently small.
+At least half the range remains. Integrate the sum over
+that set, using $O(\log(2r_*))$ per root.
+Call the times whose scaled values are inside the image curve
+central. Let $r_1\le r_0$ be the number of other times.
+All central times are $o(n)$.
+
+On the chosen circle
+\begin{equation}\label{cl:circle}
+                      K(h(w))=M(w)(1+o(1)).
+\end{equation}
+To see this, factor $M$ into a scalar, a power $w^{-j}$
+with $j=O(r_*)$, the factor $\exp L_0$, and the factors
+$1-\alpha/w$ for the finite roots outside $|\alpha|\le\ell/2$.
+The first power accounts for missing degrees. The product
+bound $|\prod(1+a_i)-1|\le\exp(\sum|a_i|)-1$ and
+\eqref{cl:dist} give
+\[
+   |M(we^{-\ii\theta})/M(w)-1|
+                       \le\exp(o(\sqrt n)|\theta|)-1.
+\]
+Apply \eqref{cl:forward} and rescale the Gaussian at zero.
+The same factorization gives $|wM'/M|\ll r_*\log(2r_*)$
+on the circle.
+
+By winding numbers the count $m_0$ of polynomial roots
+inside the circle equals the count of zeros of $g_c(nx)$
+inside its image. Indeed both counts are the respective
+windings in \eqref{cl:circle} plus $n$, since $b$ and $d$
+are single valued. Thus $m_0\ge n-r_1$. The central
+prescriptions alone already require this many zeros.
+In particular $r_1\ge1$.
+
+
+\subsection{Removing the central roots}
+Let $I$ be the selected cluster and $J$ the central indices,
+so $I\subset J$ and $|J\setminus I|\le r_0$. Write
+$S_0=\sum_{i\in J\setminus I}\max(t_i/n,0)$.
+Absorb an overall scalar in $P$ and put
+\begin{align}
+ P_*(z)&=P(\rho(z-1))\,B_0(z),\qquad
+              \deg P\le n-1-m_0<r_1,\label{cl:factor}\\
+ B_0(z)&=\prod_{|\alpha|<\lambda\ell}
+              \frac{1-\alpha(z-\ii\bar u)}
+                   {1-\alpha(1-\ii\bar u)},\qquad
+ \psi(z)=b(1/(z-\ii\bar u)).\notag
+\end{align}
+A root $\alpha=0$ corresponds to a missing degree of $P_*$.
+If $\ell=0$, take the central times to be all prescribed
+copies of zero, $m_0$ their number, $r_1=n-m_0$,
+$S_0=0$, $B_0=1$ and $b=\psi=0$.
+
+Separate the analytic exponential by defining
+\[
+ \mathcal B(z)=B_0(z)e^{-n(\psi(z)-\psi(1))},\qquad
+ \Lambda=-n\psi'(1),\qquad
+ \widehat Y(z)=Y(z)e^{-n(\psi(z)-\psi(1))-\Lambda(z-1)}.
+\]
+From \eqref{cl:sums} and the $O(r_*)$ other factors in $B_0$,
+and from \eqref{cl:bounds}, we obtain
+\begin{align}
+ |[v^j]\log\mathcal B(1+v)|&\le r_*(C_*\ell)^j
+                                    \quad(j\ge1),\label{cl:log}\\
+ |\Lambda|&\ll V=o(b_-),\qquad
+ |\log(\widehat Y/Y)(z)|\ll V |z-1|^2 .
+                                      \label{cl:shift}
+\end{align}
+The logarithms vanish at one. For the second estimate,
+the coefficients of $n\psi$ about $\ii\bar u$ are
+$O(aV)$ at degree one and $O(V a^{j-2})$ at degrees $j\ge2$.
+Thus \eqref{cl:shift} holds up to $|z-\ii\bar u|\le1/(2a)$,
+with the corresponding differentiated bounds on smaller disks.
+
+When $\deg P=r_1-1$ we need a sharper estimate even if
+every displacement from equality is arbitrarily small.
+In this case
+\begin{equation}\label{cl:mean}
+ -B_0'(1)=S_0+o(b_-+S_0),\qquad
+ |[v^j]\log B_0(1+v)|\le
+         C_*^j(b_-+S_0)\ell^{j-1}\quad(j\ge1).
+\end{equation}
+Use zero errors at a zero scale. For $\ell>0$ we have
+$m_0=n-r_1$, so all zeros of $g_c$ in the image curve
+are prescribed. Let $\omega=h_0^{-1}$ near zero.
+On $|w|=\lambda\ell$,
+\[
+     \omega(h(w))=w+O(\chi\ell),\qquad
+                        (\omega\circ h)'=1+O(\chi)
+\]
+by the construction of $h$. Integrate the logarithmic
+derivatives in \eqref{cl:circle} against
+$\omega(h(w))^j$ with factor $1/(2\pi\ii)$. Integration
+by parts against the small logarithm of the ratio costs
+$o(1)j(C_*\ell)^j$. On the left this evaluates to
+$\sum_{i\in J\setminus I}\omega(t_i/n)^j$ by residues,
+since the poles at the original cluster cancel and the
+extra denominator zeros at zero cost nothing.
+On the right we may replace the multiplier by $w^j$
+at cost
+\[
+           O\big(j(C_*\ell)^j\chi r_*\log(2r_*)\big)
+            =o(1)jC_*^j b_-\ell^{j-1},
+\]
+by $V\le2\epsilon b_-$ and $\epsilon\le\ell/1000$.
+The resulting integral is exactly
+\[
+           \sum_{|\alpha|<\lambda\ell}\alpha^j
+                                     +n j[w^{-j}]b .
+\]
+The first term comes from $H'/H$ and the second from
+$-nb'$. Now $\sum_{i\in J\setminus I}|t_i/n|
+\le S_0+O(r_0 b_-/n)$ and $\omega(x)=x+O(x^3)$.
+The $b$ contribution is $O(aV)$ in degree one and
+$O(jV a^{j-2})$ in degrees $j\ge2$.
+Use $\ell\le2000b_-$, $V\le 2\epsilon b_-$ and
+$\epsilon\le\ell/1000$. Thus the first signed sum of
+the roots is $S_0+o(b_-+S_0)$ and the higher ones are
+bounded by $C_*^j(b_-+S_0)\ell^{j-1}$. Expanding
+$\log B_0$ first at $\ii\bar u$ and then at one proves
+\eqref{cl:mean}.
+
+\subsection{Control of the amplitude and the perturbed phase}
+Fix any large absolute $D_1$, then take $M_0$ sufficiently
+large in terms of $D_1$. We describe the estimates on
+the finite contours needed below. For an exterior time $s$
+we have $|s|\gg n\ell$ and
+\begin{equation}\label{cl:shiftrel}
+     |\Lambda/s|\ll V/|s|=o(1).
+\end{equation}
+In particular the estimate holds also when $\ell=0$.
+Use
+\[
+  t(z)=\widehat Y'(z)/\widehat Y(z)
+      =\sum_j(z-\ii u_j)^{-1}-n\psi'(z)-\Lambda .
+\]
+The equation for the saddle at time $s-\Lambda$ is
+$t(z_*)=s-\Lambda$. In reciprocal coordinates it is
+\begin{equation}\label{cl:exterior}
+              h(w_*)=s/n,\qquad
+                  w_*=(z_*-\ii\bar u)^{-1},
+\end{equation}
+with $h=h_0+w^2b'$ continued by this formula. If
+$s/p\to0$, this has a solution $w_*\sim s/n$ exterior
+to the central circle. Indeed $h(w)=w(1+o(1))$ and
+$h'(w)=1+o(1)$ uniformly there as $w\to0$, by the
+coefficient bounds. Rouch\'e gives the solution in a
+small relative disk, and if $|s|/n$ is comparable to
+$\ell$ the exterior assertion follows from the image
+curve and univalence. The solution is separated from the
+central circle by at least $c\ell/r_*$ when $\ell>0$. When $|s|/p$
+stays bounded below, the saddles below stay bounded.
+
+Take $z$ within relative distance $o(1)$ of $z_*$
+in the coordinate $z-1$. In the unbounded regime require
+also $|(z-\ii\bar u)^{-1}|\ge\lambda\ell$. On these
+sets $|p/t(z)|=O(1+|z_*|)$ by the saddle equation and
+the local estimates below. For $|v|\le D_1$, including
+complex $v$, we have $\mathcal B(z)\ne0$ and
+\begin{equation}\label{cl:outer}
+ \left|\frac{\mathcal B(z+\ii vp/t(z))}{\mathcal B(z)}-1\right|
+                  \le \exp(C_{D_1}r_*\log(2r_*)|v|)-1 .
+\end{equation}
+For bounded saddles use \eqref{cl:log}. For unbounded
+ones the scaled arguments $a(z+\ii vp/t(z)-\ii\bar u)$
+are $O(D_1/M_0)$, so the whole contour is in the disk
+of \eqref{cl:shift}. Use \eqref{cl:sums} for the inner
+roots and the analytic exponential together, with
+argument $(z+\ii vp/t(z)-\ii\bar u)^{-1}$ of modulus at
+least $\ell$. The remaining factors in $B_0$ have
+ratios differing from one by at most
+$C |v||\alpha|/(\lambda\ell-|\alpha|)$.
+Use \eqref{cl:dist} and the product bound as before.
+In the same scaled variable the phase
+$n^{-1}\log(\widehat Y/Y)$ and its derivatives of
+any fixed order are $o(1)$ on these contours since
+$V/(n\ell^2)=o(1)$ for $\ell>0$.
+
+
+\section{The sharp threshold with a growing number of exceptions}
+\label{grow:sec}
+We complete both theorems of Section~\ref{cl:sec}. Far from the transition a
+Gaussian argument assigns a polynomial root to each remaining
+time. In the transition we represent the error in the cubic
+phase to high order by auxiliary polynomial roots, all in a
+sector where each one supplies an additional Airy zero. The
+Hermite comparison can then absorb the added degrees. To make
+it quantitative we keep the interactions at the first two roots
+left after deletion.
+
+Continue with the sequence of Section~\ref{cl:sec}. Take
+$r=\lceil1+r_0+\log n\rceil$. Thus $r\le n^{.001+o(1)}$
+for Theorem~\ref{cl:main}, and $r=o(\sqrt n/\log n)$
+for Theorem~\ref{cl:many}. This is an upper
+bound for the number $r_1$ of times left after the central
+comparison. Use $Y,f,E,\rho$ of Section~\ref{airy:sec}, and
+write
+\[
+           \zeta(s)=E(s-\Lambda)/\rho,\qquad h_*=(D/2+\Im\Lambda)/\rho,
+                    \qquad R=r^{1.01}.
+\]
+By \eqref{cl:factor} our null function is
+\begin{equation}\label{grow:null}
+  g_*(t)=P\big(\rho(\partial_t-1)\big)B_0(\partial_t)f(t),
+                   \qquad 0\ne P,\quad\deg P<r_1 .
+\end{equation}
+This identity follows on the finite contour and includes
+every multiplicity. We call the $r_1$ times exterior to the
+central circle the exceptional times. For the contour
+comparisons use
+\[
+        \widehat g(t)=e^{-\Lambda}g_*(t+\Lambda)
+       =\frac1{2\pi\ii}\oint
+          P(\rho(z-1))\mathcal B(z)\frac{e^{tz}}{\widehat Y(z)}
+                                     \dd z .
+\]
+Thus $\widehat g$ has the prescribed exterior zeros at
+$s-\Lambda$. In Theorem~\ref{cl:main}, for every prescribed $s$,
+\begin{equation}\label{grow:shift}
+ \begin{split}
+ \rho\Re\zeta(s)&\ge p-A+(A-s)/2+C/2,\\
+        A-s+C+|D|+V+|\Lambda|&\ll \rho(1+|\zeta(s)|).
+ \end{split}
+\end{equation}
+Use $A-s\ge b_-$ and \eqref{cl:shift} for the first
+bound and then $\Im E(s-\Lambda)=D/2+\Im\Lambda$ for the
+second. In particular $\Re\zeta(s)\ge-\alpha-o(1)$.
+
+We first justify the reduction to the limiting regime
+\begin{equation}\label{grow:rigid}
+        T/p\longrightarrow1,\qquad b_-=o(p),\qquad
+        \frac1n\sum_j\delta_{u_j}
+               \ \longrightarrow\ \tfrac12(\delta_{-1}+\delta_1).
+\end{equation}
+Pass to limits of $T/p$ and the empirical law. If $T/p$
+has limit strictly below one or the limiting law is different,
+all exceptional times are in the compact regular saddle range
+of \cite[Section 10]{fifth}. In our normalization the saddle
+$z_*$ there for the shifted time satisfies
+\[
+ s-\Lambda=\widehat Y^\prime(z_*)/\widehat Y(z_*),\qquad
+ |\Re z_*|>1,\qquad \operatorname{sgn}(\Re z_*)=\operatorname{sgn}s .
+\]
+Uniformly on this range $|z_*-1|\asymp p/|s|$ with a
+constant depending on the regular range. The separation
+from $|\Re z_*|=1$ is uniform by compactness, using the
+scaled saddle at $s=0$. Indeed the regular saddle
+continues analytically under \eqref{cl:shift} and
+\eqref{cl:shiftrel}, using \eqref{cl:exterior} when $s/p\to0$.
+This
+preserves the limiting scaled saddle and the nondegenerate
+Gaussian bounds. The regular case of the counting
+argument just below then assigns at least one root of $P$
+per exceptional time, counting multiplicity. This contradicts
+$\deg P<r_1$ (and $r_1=0$ is already impossible).
+Thus \eqref{grow:rigid} follows since $T+b_-\le(1+o(1))p$.
+This proves Theorem~\ref{cl:many} once the compact comparison
+has been justified. Indeed the physical span must be
+asymptotic to $p$ and the cluster center within $o(p)$
+of one endpoint.
+In this limiting regime $T$ itself is an exceptional time.
+
+\subsection{Counting the outer rows}
+Work either in the compact regular case just described,
+taking every exceptional time, or under \eqref{grow:rigid} for Theorem~\ref{cl:main},
+taking each exceptional $s$ with $|\zeta(s)|\ge R^2$.
+In the remainder of this section $a$ denotes the scaled
+saddle coordinate, replacing the radius $\ell/100$ used
+in Section~\ref{cl:sec}. For each such time $s$ write $a_s=\rho(z_*-1)$ using the saddle
+\[
+          s-\Lambda=\widehat Y^\prime(z_*)/\widehat Y(z_*).
+\]
+For the compact regular case and for times bounded away from
+the positive edge under \eqref{grow:rigid}, use the saddle in \cite[Section 10]{fifth} in the
+current coordinates. In the remaining edge case use that in
+Lemma~\ref{airy:transition}, with $E=E(s-\Lambda)$.
+Its local construction still applies. Indeed
+\eqref{grow:shift} gives $C+|D|\ll |E|$ there and
+$\Re E\ge-O(\rho)$. In addition the logarithm of
+$\widehat Y/Y$ has zero first derivative at one and all
+fixed higher derivatives $O(V)=o(|E|)$ there, by
+\eqref{cl:shift} and $V=o(b_-)$. This gives the same
+Taylor estimates and relative error as before. In particular in the latter case
+\begin{equation}\label{grow:edge}
+                 a_s\sim\sqrt{\zeta(s)},\qquad
+                   \Re a_s\ge |a_s|/2 .
+\end{equation}
+Here the square root has positive real part. In the regular case $|a_s|\asymp\rho p/|s|$, and under \eqref{grow:rigid} the argument tends to
+zero for positive $s$, to $\pi$ modulo $2\pi$ for negative
+$s$. Indeed for the limiting balanced law the saddle is
+$(1+\sqrt{1-(s/p)^2})/(s/p)$, with the pole at zero
+removed after multiplication by $s/p$. These descriptions
+can be used uniformly by splitting at $s/p=1-\epsilon$
+with a sufficiently small fixed $\epsilon>0$. On the edge
+side the saddle construction by Taylor expansion has relative
+error $O(\sqrt{|E|/p})$ in \eqref{grow:edge} when
+$|\zeta|\ge R^2$, from the derivative bounds in
+Lemma~\ref{airy:transition}. On any common compact regular
+range the branches agree by local uniqueness. For Theorem~\ref{cl:main} we will use $|a_s|\gg R$.
+
+Take any selection of such times with multiplicities and
+put disks around the $a_s$. For Theorem~\ref{cl:main} at $|z_*|>10$ use radii
+$\tau |a_s|$ with a common $\tau\in[r^{-4},2r^{-4}]$.
+It can be chosen so that on these boundaries
+$|a-\beta|\gg r^{-7}|a|$ for all roots $\beta$ of $P$,
+since fewer than $r^2$ pairs each exclude intervals of
+length $O(r^{-7})$.
+
+For all other centers, including every center for
+Theorem~\ref{cl:many}, take the larger radii $\nu|a_s|$,
+$\nu\in[\eta,2\eta]$, where
+\[
+       \eta=\max\{1/\log r,(r\log r/\sqrt n)^{1/2}\}=o(1).
+\] Choose $\nu$ so that on the
+boundary of their union
+\begin{equation}\label{grow:separate}
+             \sum_\beta\frac{|a|}{|a-\beta|}
+                        \ll r\log r/\eta =o(\sqrt n).
+\end{equation}
+Indeed put $\Delta(\beta)=\min_s|\beta-a_s|/|a_s|$ over
+this second group. Delete intervals of radius $r^{-2}$
+about all $\Delta(\beta)$, then average on the remaining
+set to get $\sum_\beta|\nu-\Delta(\beta)|^{-1}\ll r\log r/\eta$.
+On the boundary $\Delta(a)=\nu$. When
+$|\beta-a|<|a|/10$, the minimizing centers for both
+arguments have moduli comparable with $|a|$, so
+$|\nu-\Delta(\beta)|\ll|a-\beta|/|a|$. This proves
+\eqref{grow:separate}. Choices can avoid tangencies, merging
+identical centers.
+
+If $\ell>0$, restrict the union to
+$|z-\ii\bar u|<1/(\lambda\ell)$, where $z=1+a/\rho$.
+This retains all centers by \eqref{cl:exterior}. The small
+disks in the first theorem never reach this cut by the
+separation there. For the second theorem the added boundary
+still obeys \eqref{grow:separate}. In fact a root $\beta$
+of $P$ corresponds to a root $\alpha$ of $H$ outside the
+central circle, with
+$\beta=\rho(\ii\bar u+1/\alpha-1)$, including $\alpha=\infty$.
+Thus on that boundary
+$|a|/|a-\beta|\ll|\alpha|/(|\alpha|-\lambda\ell)$,
+with the limiting interpretation. Use \eqref{cl:dist}.
+
+Each component of the resulting union contains
+at least as many polynomial roots as assigned times.
+We justify this comparison including the uniformity for
+large $r$.
+
+Use $z=1+a/\rho$ and $t=t(z)=\widehat Y^\prime(z)/\widehat Y(z)$ on
+the disks. This is analytic, takes $a_s$ to $s-\Lambda$, and has
+nonzero derivative there by the nondegenerate saddle.
+Different real times have different centers. In particular
+$\widehat g$ composed with $a\mapsto t(z)$ has at least the
+prescribed zeros. We apply Rouch\'e on each component using
+$P(a)\mathcal B(z)$ times the usual nonvanishing saddle factor.
+
+More explicitly use the line $w=z+\ii v p/t$, $v$ real,
+for the integral with phase $\Phi(w)=tw-\log\widehat Y(w)$, closing
+to the left in $tw$. This works also for the negative times
+and their small complex neighborhoods, since
+$\Re(tz)\gg p$ and the poles there have real parts $o(p)$.
+The Gaussian main factor is
+\[
+          \frac{e^{tz}}{\widehat Y(z)}
+              \frac{p/t}{\sqrt{2\pi\,\Phi''(z)(p/t)^2}},
+\]
+with the square root of positive real part. Uniformly on the
+disks, for $|v|\le c_0$ with small fixed $c_0$,
+\begin{equation}\label{grow:gaussian}
+ \Re\big(\Phi(w)-\Phi(z)\big)
+                \le -c_1 p(\theta v^2+v^4),\qquad
+ \theta=\min(1,|a|/\rho).
+\end{equation}
+Also $\Phi''(z)(p/t)^2$ has modulus and real part comparable
+to $p\theta$. To see uniformity it suffices to test sequences
+of disks, passing to a limit of $s/p$. In the regular case these
+are the compact estimates of \cite[Section 10]{fifth} in the
+scaled variable $tw/n$, also valid at the limit $s/p=0$.
+In fact $\rho^{-1}|a-a_s|=o(|z_*-1|)$ implies
+$t/s=1+o(1)$ there by the saddle equation. In the remaining edge case,
+write $\omega=|a|/\rho$. Then $t/p=1+O(\omega^2)$,
+$C+|D|+V\ll p\omega^2$ and
+$\Phi''(z)\sim p a/\rho$. The scaled third derivative
+$\Phi'''(z)(p/t)^3$ has imaginary part $O(p\omega)$
+and the fourth has real part $-3p+o(p)$.
+This proves \eqref{grow:gaussian} by the same Taylor bound
+as in Lemma~\ref{airy:transition}. Indeed the phase corrections
+on a bounded disk have fixed derivatives $O(V)$, and the first
+derivative of the correction vanishes at one.
+The fixed compact annular estimates there apply
+unchanged, since along each such sequence the scaled saddle
+and poles have the same limits as for the original real times
+and the additional logarithm is $o(n)$ in the scaled variable
+by \eqref{cl:shift} and the estimates after \eqref{cl:outer}.
+For the remote part of the contour take the line only for
+$|v|\le D_1$ and close it with the semicircle
+$|(w-z)t/p|=D_1$ on the left in the $tw$ coordinate.
+For a sufficiently large absolute $D_1$ it encloses every
+pole and the phase ratio on the arc is bounded by
+$(C_*/D_1)^n e^{o(n)}$, since the real exponential does not increase
+and $|(z-\ii u_j)t/p|$ is uniformly bounded. Indeed
+$|(s-\Lambda)(z_*-\ii u_j)|\le o(n)+\sum_l(1+2/|\Re z_*|)
+\le(3+o(1))n$ by the saddle equation, and the errors in this bound
+are $o(n)$. This choice
+fixes $D_1$ and hence $M_0$ of the preceding section.
+
+On the boundary of each component the amplitude divided
+by its value at the saddle is
+\[
+       \frac{P(a+\ii v\rho p/t)}{P(a)}
+                     \frac{\mathcal B(z+\ii vp/t)}{\mathcal B(z)} .
+\]
+The factors $\mathcal B(z)$ are nonzero throughout by
+\eqref{cl:outer} and are included in the main term.
+On a boundary piece from the larger disks or the new cut
+use \eqref{grow:separate} and \eqref{cl:outer}. The difference
+of the ratio from one is at most
+$\exp(O((r\log r)/(\eta\theta))|v|)-1$ by the product bound.
+On a piece from the smaller disks it is at most
+$\exp(O(r^8)|v|)-1$, since $\theta=1$. On the Gaussian
+scale $v=u/\sqrt{p\theta}$ the coefficients of $|u|$
+in both bounds tend to zero. Indeed for Theorem~\ref{cl:main}
+we have $\eta=1/\log r$, $p\theta^3\gg R^3$ and
+$r\le n^{.001+o(1)}$. For Theorem~\ref{cl:many} we are
+in the compact regular case with $\theta$ bounded below.
+The normalized cubic Taylor
+error on bounded $u$ tends to zero by the same bound. Thus
+\eqref{grow:gaussian} gives the Gaussian approximation with
+relative error $o(1)$ on each boundary. On the annulus and
+the closing arc one can use
+$(1+O(r^7|v|/\theta))^r\exp(O(r\log r\, |v|))=\exp(o(n))$,
+absorbed by exponential decay. This proves the claimed
+Rouch\'e comparison.
+There is no assumption on spacings of the times. In particular,
+the compact regular case is impossible, as is the case
+of \eqref{grow:rigid} with all exceptional times satisfying
+$|\zeta|\ge R^2$. In either case the polynomial would have
+at least $r_1$ roots, which is impossible.
+
+From here on we need only prove Theorem~\ref{cl:main}.
+A time with $|\zeta|<R^2$ has been found.
+By \eqref{grow:shift} we know
+$C+|D|+V+|\Lambda|=O(R^2\rho)$ and $|h_*|\le R^2$. Also
+$A-T=O(R^2\rho)$, so every negative time has
+$|s|=O(R^2\rho)$ and $|a_s|\gg n/R^2$.
+Choose $L\in[10R,20R]$ separated by at least $c_0R/r$
+from every $|\zeta(s)|^{1/2}$ and every modulus of a root
+of $P$, with $c_0$ small and absolute, and satisfying
+\begin{equation}\label{grow:radius}
+     \sum_\beta\frac1{\big||\beta|-L\big|}
+                                     \ll r\log r/R .
+\end{equation}
+Indeed after deleting the excluded intervals at least half
+the range remains and one can average as before. Call the
+$k\ge1$ times with $|\zeta(s)|^{1/2}<L$ inner and assign
+disks to all the others, but intersect the union with
+$|a|>L$. This keeps every assigned center. In fact, when
+$|\zeta|^{1/2}\asymp R$ the relative Taylor error in
+\eqref{grow:edge} is $O(R/\rho)=o(1/r)$, and all larger
+scales pose no issue. The extra circular boundary obeys
+\eqref{grow:separate} by \eqref{grow:radius}. Thus the same
+Rouch\'e comparison holds. On every disk of a positive
+outer time the argument of $a$ has absolute value less than
+$1/20$, by \eqref{grow:edge}, $|h_*|\le R^2$ and
+$\Re\zeta\ge-\alpha-o(1)$ near the edge, and by the compact
+estimates otherwise. The negative disks are in a shrinking
+sector about the negative real axis.
+
+Choose one root for each outer time, counting multiplicity,
+in the same component. For the positive assignments we have
+\begin{equation}\label{grow:sector}
+       |\arg\beta|<1/20,\qquad |\beta|> L+c_0 R/(2r).
+\end{equation}
+For any assigned time with $s/p\to0$ we still have
+$\beta/a_s\to1$. Indeed $|a_s|/\rho\to\infty$, and the
+component of its small disks has relative diameter
+$O(r^{-3})$ by following at most $r$ intersecting disks.
+It cannot meet a larger disk, all of which have
+$|a|=O(\rho)$.
+
+\subsection{An equal-weight moment lemma in a sector}
+The following lemma will let us match the higher coefficients
+of the phase using additional roots in a prescribed sector.
+\begin{lemma}\label{grow:moment}
+Let $J\ge4$, $S=\{w:|w|\le1,\ |\arg w|\le\pi/6\}$ including
+zero, and $v(w)=(w^4,\ldots,w^J)$. Put
+$D=\operatorname{conv}\{\pm v(w):w\in S\}$ in the underlying
+real vector space. Every $b\in D$ is a sum of $O(J^{14})$
+vectors $v(w_\ell)$ with $w_\ell\in S$. Furthermore if
+a real linear functional
+$\ell(v(w))=\Re\sum_{j=4}^J a_j w^j$
+is bounded by one in absolute value on $S$, then
+$|a_j|\le (C J^2)^j$ for an absolute constant $C$.
+\end{lemma}
+
+\begin{proof}
+The coefficient bound follows from the polynomial Markov
+inequality applied successively on the radial segments of
+angles $0$ and $\pi/(2j)$, taking the $j$th derivative at
+zero. In particular $D$ is full dimensional. First we show
+\[
+              \operatorname{conv} v(S)\supset\eta D,
+                        \qquad \eta\gg J^{-10}
+\]
+for an absolute implied constant. By separation it suffices, for
+$H(w)=\ell(v(w))$ normalized by $\max_S|H|=1$, to prove
+$\epsilon=\max_S H\gg J^{-10}$. Write $\theta=\pi/6$.
+On the boundary define the positive measure $\mu$ with
+density $(1-r^6)/r^4$ on both radii and $2\cos(3\phi)$
+on the circular arc $e^{\ii\phi}$, $|\phi|\le\theta$.
+We have $\int H\dd\mu=0$. Indeed the integral of $w^j$
+on the radii for $j\ge4$ is
+$12\cos(j\theta)/(j^2-9)$, canceled by that on the arc.
+
+Put $I=\int |H|\dd\mu=2\int H_+\dd\mu$. On either radius
+$H/r^4$ is a polynomial of degree at most $J-4$, so its
+maximum modulus on $[0,1/2]$ is $\ll J^2 I$.
+Indeed the Markov inequality bounds its derivative by
+$O(J^2)$ times that maximum, which therefore persists
+within a factor two on an interval of length $\gg J^{-2}$.
+Consequently the two segments $0<r<c/J^2$ contribute at
+most $I/4$ to $\int H_+\dd\mu$ for small absolute $c$.
+The remaining measure is $O(J^6)$, so $I\ll J^6\epsilon$.
+
+On the other hand $I\gg J^{-4}$. The maximum modulus of
+the harmonic function occurs on the boundary. Along the
+radii the derivative is $O(J^2)$ by Markov, and this holds
+also on the arc. Indeed with $x=\sin(\phi/2)$ the even and
+odd parts on the arc are $A(x)$ and $\sqrt{1-x^2}\,B(x)$,
+where $A,B$ are polynomials of degree at most $2J$ bounded
+by two on $|x|\le\sin(\theta/2)$. Thus $|H|\ge1/2$ along
+a boundary interval of length $\gg J^{-2}$, where the
+measure is at least a constant times the squared length.
+This proves the required inclusion with $\eta\gg J^{-10}$.
+
+Put $d=2(J-3)$ and choose a basis $e_1,\ldots,e_d$ of
+maximum absolute determinant among vectors in $D$.
+Every point of $D$ then has coordinates of modulus at most
+one. Express each $\pm\eta e_i$ as a convex combination of
+at most $d+1$ points $v(w)$ by Carath\'eodory's theorem.
+For $x\in[-1,1]^d$ multiply these representations by
+$M(1\pm x_i)/2$ respectively and sum over both signs and
+all $i$, where $M$ is a positive integer. The resulting
+vector is $M\eta\sum_i x_i e_i$.
+
+Replace each summand $a v(w)$, $0\le a\le M$, by
+$\lfloor a\rfloor$ copies of $v(w)$ and a single
+$v((a-\lfloor a\rfloor)w)$. The sum depends continuously
+on $a$, including at integers since $v(0)=0$. The error
+in every coordinate is at most two per summand, thus at
+most $4d(d+1)$ overall. Write the resulting map in these
+coordinates as $M\eta x+E(x)$. Choose $M$ just large
+enough that $M\eta>1+4d(d+1)$. The map
+$x\mapsto(b-E(x))/(M\eta)$ takes the cube into itself,
+so has a fixed point by Brouwer's theorem. The resulting
+sum equals $b$ and uses $O(d^2(M+1))=O(J^{14})$ terms.
+\end{proof}
+
+\subsection{Replacing the phase correction by polynomial factors}
+Let $q$ be the number of positive outer times. Remove the roots
+assigned to negative times and normalize by an overall scalar,
+writing
+\[
+ P(v)=P_+(v)\prod_{\beta\ {\rm negative\ assignment}}(1-v/\beta),
+ \qquad \deg P_+<k+q,\qquad\max_j|[v^j]P_+|=1 .
+\]
+For the inner points use
+\[
+ F(\zeta)=\rho e^{-t}Y(1)\widehat g(t),
+                  \qquad t=p+(C+\ii D)/2-\rho\zeta .
+\]
+In its integral with $z=1+v/\rho$, the integrand is
+\begin{equation}\label{grow:integrand}
+          P_+(v)\exp\big(v^3/3-\zeta v+H(v)\big),
+      \qquad H(v)=\sum_{j\ge1}h_j v^j.
+\end{equation}
+Here $H$ is independent of $\zeta$. It includes the logarithms
+of all removed factors, $\log\mathcal B(1+v/\rho)$ and
+$\log(Y/\widehat Y)(1+v/\rho)$, using branches at zero.
+By \eqref{cl:log} and \eqref{cl:shift}, the latter two
+contribute $O(r\ell/\rho)$ at $j=1$ and at most
+$C_*^j(V+r)\rho^{-j}$ to the modulus at $j\ge2$. By the phase
+derivatives of Lemma~\ref{airy:transition} and
+$|\beta|\gg n/R^2$ for these factors,
+\[
+ |h_1|\ll rR^2/n+r\ell/\rho,\qquad |h_2|\ll R^2/\rho,\qquad
+ |h_3|\ll R^2/\rho^2,\qquad
+ |h_j|\le C_*^j n\rho^{-j}\quad(j\ge4).
+\]
+In particular for any sufficiently small fixed $\gamma>0$,
+say $\gamma=.082$, we have
+\begin{equation}\label{grow:small}
+         H(0)=0,\quad
+         \sup_{|v|\le n^\gamma}|H(v)|\le n^{-c}
+                 \quad\text{for a fixed } c>0.
+\end{equation}
+The local approximation below only needs \eqref{grow:small}
+with this $\gamma$ and some fixed $c>0$. Thus it also permits any
+additional analytic nonvanishing amplitude independent of
+$\zeta$ whose normalized logarithm obeys this bound, provided
+the same tail bound outside the local integral holds.
+
+Put $B=n^{.072}$ and $J=\lceil r^{7/2}\rceil$.
+Consider $b_j=-jB^j h_j$ for $4\le j\le J$.
+This vector is in $D$ of Lemma~\ref{grow:moment}. Indeed
+$|h_j|\le n^{-c-j\gamma}$ by Cauchy's formula, and for
+every functional normalized as there
+\[
+     |\ell(b)|\le n^{-c}
+               \sum_{j=4}^J j(CJ^2 n^{-.010})^j=o(1)
+\]
+since $J\le n^{.0035+o(1)}$. Apply the lemma, omit all zero summands
+and form
+\[
+                Q(v)=\prod_{\ell=1}^d(1-w_\ell v/B).
+\]
+Here $d\ll J^{14}\ll r^{49}\le n^{.049+o(1)}$. All roots have modulus at least $B$ and
+argument of absolute value at most $\pi/6$. The logarithm
+agrees with $H$ in degrees $4,\ldots,J$. Consequently for
+$U=r^{2.2}\log n\le n^{.0022+o(1)}$,
+\begin{equation}\label{grow:match}
+ H(v)=\log Q(v)+b'_1 v+b'_2 v^2+b'_3 v^3+
+                   O(n^{-.06J}),\qquad |v|\le2U,
+\end{equation}
+where $|b'_j|\le n^{.049-.072j+o(1)}$, $j=1,2,3$.
+Indeed beyond degree $J$ the logarithm coefficients are
+bounded by $dB^{-j}$, and the bound for $H$ is stronger.
+
+Complete the cubic by $v=\sigma w+b_0$, where
+\[
+ \sigma=(1+3b'_3)^{-1/3},\qquad
+ b_0=-b'_2/(1+3b'_3),\qquad
+ \xi=\sigma\left(\zeta-b'_1+
+                     \frac{(b'_2)^2}{1+3b'_3}\right).
+\]
+Use the branch near one. The new cubic exponent in
+\eqref{grow:integrand} after removing $Q$ is
+$w^3/3-\xi w+C(\zeta)$ up to the error in \eqref{grow:match},
+where $C(\zeta)$ is the value of the old polynomial exponent
+at $b_0$. On $|\zeta|\le100 L^2$ one has
+\[
+     |\xi-\zeta|+|C(\zeta)|\le n^{-.023+o(1)} .
+\]
+Set
+\[
+       \widetilde P(w)=P_+(\sigma w+b_0)Q(\sigma w+b_0),
+       \qquad
+       G(\zeta)=\sigma e^{C(\zeta)}
+                          \widetilde P(-\partial_\xi)\Ai(\xi).
+\]
+Then
+\begin{equation}\label{grow:high}
+ \sup_{|\zeta|\le100L^2}|F(\zeta)-G(\zeta)|
+                         \le n^{-r^{3.4}} .
+\end{equation}
+
+Here are the contour details. For $F$ take $v=1+\ii u p/t$
+as in the outer argument. Outside $|u|\le U$ the absolute
+integral is $O(e^{-c_3 U^2})$. Indeed for
+$U<|u|\le c_0\rho$ the real normalized phase is bounded by
+\[
+            O(L^2(1+|u|))-c_4(u^2+u^4/\rho)
+\]
+by the derivatives at $1+1/\rho$ in
+Lemma~\ref{airy:transition}, with factors $(p/t)^j$ and
+$p/t=1+O(L^2/\rho^2)$. On this range the polynomial factor is at most
+$(3+2|u|)^{2r}\exp(O(R^2u^2/\rho))$ by \eqref{cl:log},
+\eqref{cl:shift} and the bounds on the removed roots. The previous annular and closing arc
+bounds apply beyond this interval, closing at $|u|=D_1\rho$.
+On these bounded $z$ contours one has $|\mathcal B(z)|\le\exp(O(R^2\rho))$. On
+$|u|\le U$ deform the segment to
+$v=b_0+\sigma(L+\ii u)$, joining the ends by straight
+segments. There are no poles there. On either joining
+segment $\Re v\in[1/2,2L]$ and $|\Im v|\sim U$, giving
+Gaussian decay $O(e^{-c_5 U^2})$ by
+\eqref{grow:integrand}--\eqref{grow:small}, since
+$L^2=o(U)$. Use \eqref{grow:match} on the deformed segment.
+The new integrand has absolute integral at most
+$\exp(O(L^3+r\log(2r)))$, by the bound
+$\exp(O(L^3)-Lu^2/2)$, the coefficient bound on $P_+$
+and $|Q(v)|\le\exp(d|v|/B)$. Its tails on this line are
+$O(e^{-c_6 U^2})$. Extending to the full line proves
+\eqref{grow:high} by the Airy contour. In particular the same
+argument with $P=B_0=1$ for the reference frequencies at $t=A$,
+using the original line through one and dropping $H$
+by its Taylor bound on $|v|\le n^{.04}$, gives
+\begin{equation}\label{grow:wall}
+                       (p-A)/\rho=-\alpha+O(n^{-c_7})
+\end{equation}
+with $c_7=.05$, by \eqref{airy:scale} and simplicity. In particular
+\eqref{grow:shift} gives
+$\Re\zeta(s)\ge-\alpha-O(n^{-.05})$ for all prescribed $s$.
+
+\subsection{Counting zeros of the Airy combination}
+Put $K=k+q+d\ll r^{49}$ and
+$g(\xi)=\widetilde P(-\partial_\xi)\Ai(\xi)$, so
+$\deg\widetilde P<K$. We first show that the $k$ inner
+points give at least $k$ zeros of $g$ with
+\begin{equation}\label{grow:inner}
+       |\xi|\le L^2+1,\qquad
+       \Re\xi\ge-\alpha-n^{-c_8}
+\end{equation}
+with $c_8=.02$.
+
+On $|\zeta|\le100L^2$ the preceding bounds give
+$|G|\le\exp(r^{3.1})$ for large $r$. We also have
+$|G(\zeta_*)|\ge\exp(-r^{3.1})$ at some $|\zeta_*|\le10L^2$.
+To see this choose $a\in[2L,3L]$ with sum of inverse
+distances to the roots of $P_+(\sigma w+b_0)$ bounded by
+$O(r\log r/L)$, by the averaging in \eqref{grow:radius},
+and take $\xi=a^2$.
+The vertical Airy contour through $a$ gives
+\begin{equation}\label{grow:wkb}
+            g(a^2)=\frac{e^{-2a^3/3}}{2\sqrt{\pi a}}\,
+                               \widetilde P(a)(1+o(1)).
+\end{equation}
+Indeed the exponential on $a+\ii u$, after the central
+value is removed, is $\exp(-a u^2-\ii u^3/3)$.
+The ratio of the amplitude to its value at $a$ differs from
+one by at most $\exp(O(r\log r/L+d/B)|u|)-1$ by root separation,
+so the Gaussian estimate follows. Also $|Q(\sigma a+b_0)|$
+tends to one and $|P_+(\sigma a+b_0)|\ge\exp(-O(r\log r))$.
+For the latter bound divide each root distance by one plus
+the modulus of that root, using the normalization of $P_+$
+and the coefficient bound from multiplying its linear factors.
+This proves both bounds on $G$.
+
+Jensen's formula around $\zeta_*$ at radius $80L^2$ gives
+at most $r^{3.2}$ zeros within radius $40L^2$. Factor off
+the disk Blaschke factors for all zeros inside a concentric
+disk of radius between $30L^2$ and $40L^2$ with boundary
+avoiding the zeros. The zero-free quotient has modulus
+at most $\exp(r^{3.1})$ by the boundary values and at least
+$\exp(-r^{3.1})$ at the center. By Harnack's inequality for
+$r^{3.1}$ minus its logarithmic modulus, its modulus is at
+least $\exp(-O(r^{3.1}))$ throughout radius $15L^2$.
+There each Blaschke factor has modulus at least the distance
+to its zero divided by $80L^2$. Thus outside disks of radius
+$n^{-1}$ around these zeros the modulus of $G$ in that
+smaller region exceeds twice the bound in \eqref{grow:high}.
+Every inner point is in such a disk. On the boundary of
+each component meeting the inner points Rouch\'e gives equal
+counts for $F$ and $G$, enlarging the radius infinitesimally
+to avoid tangencies if necessary. Component diameters are
+$O(n^{-.99})$, so the comparison is inside the smaller
+region and the affine change to $\xi$, with
+\eqref{grow:wall}, proves \eqref{grow:inner}.
+
+If $q+d>0$, a further $q+d$ zeros are supplied by the $q$ positive
+assignments and the $d$ auxiliary roots. In the $a$ plane
+these transformed polynomial roots have
+$|\arg a|\le\pi/6+o(1)$ and modulus greater than
+$L+c_0R/(3r)$ by \eqref{grow:sector} and the small change
+of variable. Surround them by an annular sector of half-angle
+in $[.58,.60]$, inner radius $L$ and outer radius greater
+than twice the largest modulus of any root and twice $B$.
+Choose the angle so the sum of reciprocal distances to all
+absolute arguments of nonzero roots of $P_+(\sigma w+b_0)$
+is $O(r\log r)$, by averaging after excluding distances
+below $c/r$. On the inner arc use \eqref{grow:radius}, which
+persists up to an absolute factor for the transformed roots
+since the change in each root of modulus comparable to $L$
+is $o(R/r)$. On the rays use the chosen angular bound.
+Throughout the boundary the sum of inverse distances to
+roots of $\widetilde P$ is therefore
+$O(r\log r/R+d/B)$, since the auxiliary roots have
+moduli at least $B(1-o(1))$ and lie a fixed angle away
+from the rays. The same sector can also be used with
+inner radius chosen between $B/3$ and $B/2$ by the same
+averaging as in \eqref{grow:radius} on that larger scale.
+In both cases \eqref{grow:wkb} holds uniformly on the
+boundary by the same Gaussian argument with
+$\Re a\gg|a|$. Rouch\'e applied to $g(a^2)$ and the
+injectivity of squaring there thus give at least $q+d$
+zeros in
+\begin{equation}\label{grow:external}
+                |\xi|>L^2,\qquad
+                \Re\xi>|\xi|/3 ,
+\end{equation}
+including at least $d$ of modulus greater than $B^2/9$.
+We can exclude the thin annulus $L^2<|\xi|\le L^2+2$
+as well by using inner radius $L+2/L$ in place of $L$,
+since $1/L=o(R/r)$.
+
+\subsection{Exclusion of two or more inner rows}
+Suppose $k\ge2$. From \eqref{grow:inner} and
+\eqref{grow:external} we can select $K$ zeros with at
+least two in the disk of radius $L^2+1$, and all outside
+it in $\Re\xi>|\xi|/3$. We have $K\ll r^{49}$ and
+\[
+      \sum_{\rm selected}\frac1{L^2+1+|\xi|}
+                         \ll r/L^2+d/B^2\ll r/L^2.
+\]
+Thus \eqref{airy:weightgap} with $m=r$ gives
+\begin{equation}\label{grow:b}
+                         n^{-.02}\gg 1/(r^2L^4),
+\end{equation}
+a contradiction.
+
+\subsection{The remaining single inner row}
+Suppose $k=1$. The inner point is at $T$ because the
+largest positive time is either closest to the center of
+the transition from the left or has
+$|\Re\zeta(T)|\le\alpha+o(1)$ on the right, and
+$|h_*|\le R^2$. All $r_1-1$ roots of $P$ have been assigned to
+outer times, and we may normalize $P(0)=1$.
+
+First, $|\zeta(T)|$ stays bounded. Otherwise pass to a
+subsequence on which it tends to infinity. Take the saddle
+$a_T$ of Lemma~\ref{airy:transition}, with
+$|a_T|\sim|\zeta(T)|^{1/2}$. In fact
+$|a_T|<L$ by the choice of $L$ and the relative Taylor
+error $O(R/\rho)$ when $|a_T|\asymp L$. Thus the sum of
+inverse distances to all roots of $P$ is $O(r\log r/R)$
+by \eqref{grow:radius} and the assignment outside that
+circle. On the saddle line the polynomial amplitude divided
+by its central value differs from one by at most
+$\exp(O(r\log r/R)|v|)-1$ in the coordinate
+$v=\rho(z-z_*)$ along the vertical. The Gaussian width
+in this coordinate is $O(|a_T|^{-1/2})$. The factor
+$\mathcal B$ has relative variation bounded by
+$\exp(O(r\ell|v|/\rho))-1$ there by
+\eqref{cl:log} and the derivative estimate used in
+\eqref{cl:outer}. The proof of \eqref{grow:gaussian}, now
+with $p\theta^3\to\infty$, gives a nonzero result, a
+contradiction.
+
+For bounded $\zeta(T)$ use the fixed Airy line, now comparing
+$P(v)\mathcal B(1+v/\rho)(Y/\widehat Y)(1+v/\rho)$ to one. On it the correction is
+at most $\exp(O(r|v|/L+R^2|v|^2/\rho))-1$ up to the closing
+arc, which itself has exponential decay. This gives
+$F(\zeta(T))=\Ai(\zeta(T))+o(1)$. Thus
+$\zeta(T)\to-\alpha$, so \eqref{grow:shift} gives
+$A-T+C=o(\rho)$. Hence $b_-+V+|\Lambda|=o(\rho)$, and
+the imaginary part gives $D=o(\rho)$. We can return to
+the unshifted function and put $L_0=A-T+H=o(\rho)$ with
+$H$ as in Lemma~\ref{airy:reference}. Put
+\[
+       S=\rho\sum_\beta|\beta|^{-1},\qquad
+       B_1=\rho\sum_\beta\beta^{-1},
+\]
+where all roots of $P$ are included. Then $S/\rho=O(r/R)=o(1)$.
+We need the sign even when both the spread and the exceptional
+displacements from the common point are arbitrarily small.
+
+Put $f_B=B_0(\partial_t)f$. On the unit complex disk about
+$E(T)/\rho$ use the same bounded-argument contour as above.
+On the whole finite contour $|z|$ stays bounded.
+With $W_*=b_-+S_0=o(\rho)$, since $S_0\ll r\ell$, we have
+\[
+ |B_0(z)-1-B_0'(1)(z-1)|\ll
+  W_* (1+W_*) |z-1|^2 \exp(C_* W_* |z-1|).
+\]
+Indeed expand the logarithm using the last bound in
+\eqref{cl:mean}. This estimate includes $W_*=0$.
+
+Thus $\rho e^{-t}Y(1) f_B(t)$ is uniformly bounded there and,
+using simplicity of the limiting Airy zero,
+\begin{align*}
+ \frac{f_B(T)}{f'(T)-f(T)}
+    &=\frac{f(T)}{f'(T)-f(T)}+B_0'(1)+O(W_* (1+W_*)/\rho),\\
+ \frac{f_B'(T)-f_B(T)}{f'(T)-f(T)}&=1+o(1).
+\end{align*}
+Indeed the integrals of each of the first two absolute powers
+of $v=\rho(z-1)$ against the normalized contour weight are
+bounded even with $\exp(C_* W_*|v|/\rho)$ inserted, since
+$W_*=o(\rho)$. This keeps the small factor $W_*$
+even on the remote arc, and $W_* (1+W_*)/\rho=o(b_-+S_0)$. Cauchy's estimate on the same disk gives
+\[
+ \left|\frac{(\partial_t-1)^j f_B(T)}{f'(T)-f(T)}\right|
+                       \le C_* j!\rho^{1-j}\qquad(j\ge2).
+\]
+In \eqref{grow:null} the coefficient of $(\partial_t-1)^j$
+in the first factor has modulus at most $S^j/j!$, and that
+of the first power is $-B_1$. The tail after the linear
+term costs $O(S^2/\rho)=o(S)$, including zero error for
+$S=0$. Because $\deg P=r_1-1$, formula \eqref{cl:mean}
+applies and gives
+\begin{equation}\label{grow:comparison}
+      \frac{f(T)}{f'(T)-f(T)}
+             =B_1+S_0+o(S+b_-+S_0).
+\end{equation}
+
+The negative exceptional times contribute $O(r b_-/n)=o(1)L_0$
+to $S$, by the estimate of their centers and the relative
+component diameter bound. Let $S_+$ be the sum of $\rho/|\beta|$
+over the remaining positive assignments. Thus
+$S\le S_++O(b_-)$, and the corresponding complex terms lie in
+$|\arg z|<1/20$ by \eqref{grow:sector}. The leading term in
+\eqref{airy:ref} has modulus $\gg L_0$ and real part at most
+the absolute value of its imaginary part by \eqref{airy:distance}.
+Divide \eqref{grow:comparison} by $S_++S_0+L_0$ and pass
+to a limit. This divisor is positive because its vanishing
+gives $T=A$, $b_-=0$, $H=0$, no outer times and all central
+times zero, the excluded equality pair. The two closed cones
+intersect only at zero, and the two modulus bounds would
+force the normalized $S_++S_0$ and $L_0$ both to tend to
+zero. This contradiction proves Theorem~\ref{cl:main}.
+
+\begin{thebibliography}{9}
+\bibitem{fifth} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/2396e14b81a73cabbc44e090ef7a04cd0dce6909/research/dynamical-recovery/the-fifth-singular-sample.tex}{The fifth and sixth singular samples}, Sections 1--22.
+\bibitem{quwong}
+C.~K.~Qu and R.~Wong,
+\emph{\textquotedblleft Best possible\textquotedblright\ upper
+and lower bounds for the zeros of the Bessel function $J_\nu(x)$},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{351} (1999), 2833--2859.
+\href{https://doi.org/10.1090/S0002-9947-99-02165-0}{doi:10.1090/S0002-9947-99-02165-0}.
+
+\bibitem{airyzeros}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/9.9.T1}{Table 9.9.1, zeros of $\operatorname{Ai}$
+and $\operatorname{Ai}'$}.
+
+\end{thebibliography}
+\end{document}

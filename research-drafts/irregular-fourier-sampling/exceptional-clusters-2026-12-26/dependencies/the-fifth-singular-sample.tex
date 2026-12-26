@@ -1,0 +1,3904 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\dd}{\,d}
+\setlength{\emergencystretch}{2em}
+\title{The fifth and sixth singular samples\\[4pt]
+\large Complex cancellation and the first zero of an irregular Fourier determinant}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The infimum of the products of diameters at which two five-point lists, each with distinct entries, give a singular Fourier matrix is $4\pi$.
+It is unattained. After division by the Vandermondes, the first zero
+has four knots at one end on one side, and two at each end with a
+single midpoint on the other. We classify all equality cases and
+prove a two-sided linear estimate. The lower bound uses a finite
+integer calculation with a different separating line allowed on
+each of 275 boxes. An interpolation error that vanishes at the
+corners lets the calculation reach the exact endpoint.
+In order six we prove the sharp threshold $2j_{5/2,1}$ and the
+unique $5+1$ against $3+3$ extremal geometry up to symmetry.
+For every order we solve the rank-one problem with a symmetric
+second spectrum, and prove local optimality under unrestricted
+perturbations from order four on. We exhibit strict competing local minima in every even order
+from six on, and solve the balanced endpoint spectrum against
+arbitrary knots in even orders through twenty.
+If $n-r$ entries on one side have root mean square deviation $h$ with
+$r+nh=o(\sqrt n/\log n)$, zeros require aperture at least
+$(1-o(1))n$ and at that scale force equal endpoint masses
+in the opposite limiting law.
+For the product of the top five
+singular values of arbitrary rectangles the sharp power-sum budget
+rises from eight to ten at the endpoint.
+\end{abstract}
+
+\section{The first zero in order five}
+For real lists $a,b$ of length $n\ge2$, with no repetitions within either list, consider
+\[
+ A=(e^{\ii a_j b_k})_{j,k=1}^n,\quad Q=\diam(a)\diam(b),\quad
+ Q_n=\inf\{Q:\det A=0\}.
+\]
+The first three answers are $Q_2=2\pi$, $Q_3=4\pi$ and
+$Q_4=2z_*$, where $z_*$ is the first positive root of $\tan z=z$
+\cite[Sections 1--3]{first}. Order four determines the universal
+threshold over $n\ge3$. The question here is what happens when
+the order is prescribed.
+
+Write $x,y$ for the lists rescaled separately to have minimum zero and
+maximum one. Allow ties in this closed space. Put $x^\circ=x-\bar x$,
+$X=\operatorname{diag}(x^\circ)$, and similarly for $y$.
+For Haar unitary $U$ of order $n$, define
+\begin{equation}\label{hciz}
+ F_n(x,y;q)=\E e^{\ii qT},\qquad T=\tr(XUYU^*).
+\end{equation}
+With $K_n=\prod_{j=0}^{n-1}j!$, $N=\binom n2$,
+$\Delta(x)=\prod_{j<k}(x_k-x_j)$, the orbital integral formula
+\cite[(12)]{orb} gives
+\begin{equation}\label{det}
+ F_n=\frac{K_n e^{-\ii q(\sum x_j)(\sum y_j)/n}
+                 \det(e^{\ii qx_j y_k})}
+                {(\ii q)^N\Delta(x)\Delta(y)}.
+\end{equation}
+Thus $|\det A|=|\Delta(a)\Delta(b)F_n(x,y;Q)|/K_n$.
+Equation \eqref{hciz} supplies all confluent values.
+Permutations and exchange leave $F_n$ unchanged.
+Reflection of either list in $1/2$ conjugates it.
+
+Let $P=4\pi$ and let $\cE$ consist of the images under these
+symmetries of
+\begin{equation}\label{pair}
+      x_*=(0,0,0,0,1),\qquad y_*=(0,0,1/2,1,1).
+\end{equation}
+Use $\ell^1$ distance in the pair of lists.
+
+\begin{theorem}\label{main}
+For all normalized five-point lists, including ties, and $0\le q\le P$,
+\begin{equation}\label{comparison}
+  |F_5(x,y;q)|\asymp P-q+\dist((x,y),\cE)
+\end{equation}
+with absolute constants. Hence $Q_5=4\pi$, with full rank for
+distinct lists through equality. In fact all sufficiently close
+apertures above $4\pi$ occur with distinct singular lists.
+\end{theorem}
+
+The two orders with the same answer behave differently. In order
+three equal spacing on both sides gives singularity at $4\pi$.
+In order five every sequence of singular pairs approaching the
+threshold must collide. The midpoint in \eqref{pair} survives the
+collision. Its displacement can be invisible to the first variation
+of the real part.
+
+\section{Where the upper bound comes from}
+For $x_*$ the variable $T$ is a random convex combination of
+the centered $y$'s. The weights are uniform on the simplex,
+since a row of $U$ is obtained by normalizing independent standard
+complex Gaussians. Their squared moduli before normalization are
+independent exponentials. Grouping the four noncentral weights of
+$y_*$ gives their sum $r$ with density $4r^3$ and, independently,
+the fraction on the right with density $6w(1-w)$. With $z=q/2$,
+\begin{align}
+ F_5(x_*,y_*;q)
+ &=4\int_0^1 r^3\frac{3(\sin(rz)-rz\cos(rz))}{(rz)^3}\dd r
+   =12\frac{2-2\cos z-z\sin z}{z^4}\notag\\
+ &=\frac{24}{q^4}\big[16-16\cos(q/2)-4q\sin(q/2)\big].\label{explicit}
+\end{align}
+Here the inner transform follows by integrating $6w(1-w)$ twice
+by parts. The expression extends to one at zero. Its numerator
+in the $z$ form factors as $4\sin(z/2)(\sin(z/2)-(z/2)\cos(z/2))$.
+The second factor is positive up to $z=2\pi$ by differentiation.
+At $P$ the derivative in $q$ is $-48/P^3$.
+
+\begin{proposition}\label{branch}
+For sufficiently small $h>0$ the distinct lists
+\[
+ x_h=(0,h,2h,3h,1),\qquad y_h=(0,h,1/2,1-h,1)
+\]
+give a zero at $q(h)=4\pi+10\pi h+O(h^2)$.
+\end{proposition}
+\begin{proof}
+Reflection of $y_h$ keeps the integral real. Analyticity and the
+simple zero give a real analytic branch. At $h=0$ equal knots have
+equal derivatives. The average velocity of the four left $x$ knots
+is $3/2$. On the $y$ side the end velocities average to $1/2$ and
+$-1/2$, and the midpoint is fixed. These averaged velocities are
+affine on each list. Translation drops out and the two ranges
+therefore have product $1-(5/2)h+O(h^2)$. More precisely, the
+first range changes by $-3h/2$ and the second by $-h$. Thus
+$q'(0)=(5/2)P$.
+\end{proof}
+
+\section{A certificate that uses both components}
+The endpoint lists $(0,0,0,0,1)$ and $(0,0,0,1,1)$ already have
+negative real part at $P$. Indeed the observation before centering
+is $\mathrm{Beta}(2,3)$ and integration gives
+$e^{-2\ii P/5}(-12/P^2+72\ii/P^3)$ at $P$.
+The order-four real-part test in \cite{first} must therefore change.
+We allow a separate real linear functional on each box. The
+interpolation will have an error budget at each Bernstein label,
+with zero cost at every corner for the analytic remainder.
+
+\subsection{Grid and derivatives}
+Write $x=(0,x_1,x_2,x_3,1)$, $y=(0,y_1,y_2,y_3,1)$ without
+ordering the interior variables. Each has four intervals of width
+$1/4$. Give $[5,P]$ five equal intervals. Interpolate at six
+equally spaced nodes per interval, including the ends, in each
+of the seven variables. The step sizes are $1/20$ in shape and
+$(P-5)/25<.357$ in aperture. Write $I_x,I_y,I_q$ for the three
+groups of interpolation operators and $G=I_qI_xI_y F_5$.
+
+For a uniform simplex vector $W$ in five coordinates and
+$A_y=\sum W_i(y_i-\bar y)$,
+\begin{equation}\label{six}
+ |A_y|\le4/5,\qquad \E A_y^6<.00052.
+\end{equation}
+The sixth moment is convex on the cube. At the vertices, up to
+sign, it is zero or the sixth centered moment of
+$\mathrm{Beta}(k,5-k)$, $k=1,2$. By the binomial expansion these
+moments are $\sum_{j=0}^6\binom6j(-k/5)^{6-j}(k)_j/(5)_j$,
+with rising factorials, respectively $.0005180952\ldots$ and
+$.0005104761\ldots$. Each coefficient of an $x_i$ in $T$ has
+this law. The same bounds apply to the $y$ coefficients.
+Also
+\[
+ |T|\le6/5,\qquad \E T^2=\frac{\tr X^2\tr Y^2}{24}\le .06.
+\]
+Indeed $\tr X^2\le6/5$ by convexity and evaluation at vertices.
+Use the Hilbert--Schmidt inequality for $T$. A diagonal entry of
+$UYU^*$ has variance $\tr Y^2/30$ by the simplex second moments,
+and distinct entries have covariance $-1/4$ times this variance
+since their sum is zero. This proves the formula. In particular
+$\Re F_5\ge1-.03q^2\ge1/4$ for $0\le q\le5$.
+
+\subsection{Charging the remainder only to interior labels}
+Use the degree-five basis $B_j(v)=\binom5j v^j(1-v)^{5-j}$ on
+$[0,1]$, and write $B_\alpha$ for its tensor products on a
+rescaled box. Put $b(v)=1-B_0(v)-B_5(v)$.
+If $u=5v$ and the node spacing is $h$, the error in interpolating
+a scalar or complex function with sixth derivative bounded by $M$
+is at most
+\begin{equation}\label{remainder}
+ \frac{Mh^6}{720}\left|\prod_{j=0}^5(u-j)\right|
+ \le \frac{Mh^6}{4} b(v).
+\end{equation}
+Project onto the direction of the error to use the real remainder
+formula. The four inner factors have product of modulus at most
+24 (pair them around $5/2$). The Bernstein coefficients of
+$u(5-u)$ are $5j(5-j)/4\le7.5$, zero at the ends.
+
+The norm of one interpolation operator is at most $L=3.2$.
+Here is a short rational check of this constant. For
+$\ell_r(u)=\prod_{k\ne r}(u-k)/(r-k)$, $0\le r,k\le5$,
+and $0\le a<10$ integral, form
+\[
+ \sum_r \operatorname{sgn}\ell_r((2a+1)/4)\,
+            \ell_r((a+v)/2)=\sum_{j=0}^5 c_j v^j.
+\]
+The signs are constant inside each half interval. The maximum
+over $a$ and $0\le l\le5$ of
+$\sum_{j\le l}c_j\binom lj/\binom5j$ is $1023/320$.
+This is the Bernstein coefficient conversion, by the factorial
+moments of a binomial variable. Thus the sum of absolute cardinal
+polynomials is at most this maximum.
+
+\begin{lemma}\label{err}
+Let $s(\alpha)$ count the shape labels strictly between zero and
+five, and let $t(\alpha)$ indicate an interior aperture label.
+On each box,
+\[
+ |F_5-G|\le\sum_\alpha B_\alpha
+             \big(.0005s(\alpha)+.00007t(\alpha)\big).
+\]
+\end{lemma}
+\begin{proof}
+For fixed $U,y,q$ the integrand is a constant phase times three
+one-variable exponentials in the free $x_i$. Each interpolated
+factor has modulus at most $1+\epsilon$ with
+$\epsilon=(12.57\cdot .8/20)^6/4$ by \eqref{remainder}.
+Telescope the three products before averaging. Using \eqref{six}
+on the one factor in error bounds $|(1-I_x)F_5|$ by
+\[
+ C\sum_{i=1}^3 b(v_{x_i}),\quad
+ C=(1+\epsilon)^2(12.57/20)^6\cdot .00052/4 .
+\]
+This step uses no independence of the three coefficients.
+The same bound holds for $y$. In
+$1-I_xI_y=(1-I_x)+I_x(1-I_y)$ the second error costs a factor
+$L^3$. Average with the reverse order. Applying $I_q$ costs
+one more $L$, so the coefficient for each shape is at most
+$CL(1+L^3)/2<.00044$. Finally $(1-I_q)F_5$ costs at most
+$.357^6(6/5)^4\cdot .06/4<.00007$ times $b(v_q)$.
+Expand each $b$ in the product basis using partition of unity.
+\end{proof}
+
+\subsection{The finite assertion}
+For $d=-6,-5,\ldots,6$ put
+$D_d(w)=(4\Re w+d\Im w)/(4+|d|)$, of norm at most one.
+Let $g_\alpha$ be the degree-five tensor Bernstein coefficients of
+$G$. Call a corner exceptional if it represents \eqref{pair} up
+to symmetry at $q=P$.
+
+\begin{lemma}\label{check}
+On every box there is a single $d$ such that, at every label
+except exceptional corners,
+\[
+ D_d(g_\alpha)\ge .0009+.0005s(\alpha)+.00007t(\alpha).
+\]
+\end{lemma}
+\begin{proof}[Integer verification]
+The companion \texttt{five.cpp} evaluates the following finite test.
+The arithmetic error bounds are detailed below. Use
+$S=10^{17}$. At the nodes store real and imaginary parts scaled
+by $S$ as integers. Apply along each axis the matrix
+\[
+ \frac1{240}\begin{pmatrix}
+ 240&0&0&0&0&0\\
+ -308&1200&-1200&800&-300&48\\
+ 269&-1450&2950&-2300&925&-154\\
+ -154&925&-2300&2950&-1450&269\\
+ 48&-300&800&-1200&1200&-308\\
+ 0&0&0&0&0&240
+ \end{pmatrix},
+\]
+truncating each output toward zero. Multiplication by
+$(B_j(k/5))_{k,j=0}^5$ verifies the inverse. Apply it in order
+$x_1,x_2,x_3,y_1,y_2,y_3,q$. For each $d$ take the minimum,
+omitting exceptional corners, of
+\begin{equation}\label{test}
+ \operatorname{trunc}\frac{4X+dY}{4+|d|}
+ - S\left(10^{-6}+\frac{s}{2000}+\frac{7t}{100000}\right),
+\end{equation}
+where $(X,Y)$ are the resulting integers. Stop at the first
+$d$ with minimum at least $S/1000$, trying in increasing order.
+
+For node triples with labels from $0$ to $20$, sort each triple and
+keep the lexicographically smaller of it and its sorted reflection.
+Restore the conjugation sign for each reflected list when filling
+a box. For boxes themselves do the same with interval numbers
+$0$ to $3$ (reflection reverses local coordinates).
+Exchange the two triples as needed. This leaves 891 node triples,
+10 box triples, $26\cdot891\cdot892/2$ node pairs with aperture
+and $5\cdot10\cdot11/2=275$ boxes. Each has $6^7$ labels.
+There is one exceptional corner in the reduced tests. The least
+accepted minimum in \eqref{test} is $102970794273171$.
+
+\paragraph{Node calculation.}
+Use integer knot labels $a,b$ in units of $1/20$, and $p,r$
+the numbers of preceding equal knots in the respective sorted
+lists. In the determinant of \eqref{det} use the mixed derivative
+divided by $p!r!$, namely
+\begin{equation}\label{entry}
+ e^{\ii qab/400}\sum_{j=0}^{\min(p,r)}
+ \frac{(\ii q)^{p+r-j}(a/20)^{r-j}(b/20)^{p-j}}
+ {j!(p-j)!(r-j)!}.
+\end{equation}
+This follows by expanding in both knot increments, or taking
+divided differences within each cluster. In the Vandermondes
+retain only unequal pairs. If $s_0$ is the sum of all row and
+column multiplicity indices, the reciprocal Vandermondes give
+$20^{20-s_0}$ divided by the product of the positive integer
+differences. The centering factor is
+$\exp(-\ii q(\sum a)(\sum b)/2000)$ and $K_5/\ii^{10}=-288$.
+
+\paragraph{Roundoff bounds.}
+Put $D=2^{220}$. Use $\lfloor10^{60}\pi\rfloor/10^{60}$
+in the grid (the digits follow, for example, from 50 terms of
+the alternating arctangent series in Machin's formula
+$\pi=16\arctan(1/5)-4\arctan(1/239)$).
+Truncate $q$ to units of $1/D$, changing the true aperture
+by less than $10^{-58}$ in total. By \eqref{hciz} this costs
+at most $(6/5)10^{-58}$ in $F_5$. Work at that rational aperture.
+
+All phase arguments have modulus less than 41. Truncate them
+to units of $1/D$ and evaluate the exponential series through
+260 by multiplying the previous real power term by the argument
+and dividing by the next index, truncating to these units, and
+applying the appropriate power of $\ii$. Each truncation in the
+recurrence propagates with total amplification at most $e^{41}$,
+since the later factorial ratios are bounded by reciprocal
+factorials. The total error is at most
+\[
+ (1+260e^{41})/D+41^{261}/261!<2\cdot10^{-46}.
+\]
+In \eqref{entry} truncate the components of each summand once more
+to these units. After factoring out $4\cdot13^{p+r}$ per entry,
+its exact modulus is at most one and the error is less than
+$3\cdot10^{-46}$ since $p,r\le3$. The same error works for the
+centering phase. A product of six such bounded quantities changes
+by less than $2\cdot10^{-45}$. The determinant and all remaining
+factors are computed with integers until the final division.
+The total amplification including all permutations is at most
+\[
+ 120\cdot4^5\cdot 13^{s_0}\cdot288\cdot20^{20-s_0}/5^{10}
+ <4\cdot10^{26}.
+\]
+Thus each stored component is within $2/S$ after rescaling.
+The conversion has row norm below 34. After seven axes the
+component error is bounded by
+$(2\cdot34^7+\sum_{j=0}^6 34^j)/S$.
+Including the last division this is less than $2\cdot10^{-6}$,
+well within the slack in the lemma.
+
+The node arithmetic uses GMP integers. Conversion checks each
+output against $2S$ and uses signed 128-bit accumulators
+(the absolute row sums before division are below 8160).
+The final signed 64-bit numerators are bounded by $20S$.
+These rules and \eqref{test} specify the test independently of
+the implementation.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+At an exceptional corner the true coefficient is exactly zero
+by \eqref{explicit}, and the analytic error costs zero there.
+By Lemmas~\ref{err} and \ref{check}, $|F_5|\ge D_d(F_5)\ge
+.0009(1-W)$, where $W$ is the total Bernstein weight of exceptional
+corners in the box. No box contains two such corners, since
+different configurations differ by at least $1/2$ in one knot.
+At such a corner $W=\prod_i(1-\delta_i)^5$ in fractional
+distances $\delta_i$ from its faces. Hence $1-W$ is comparable
+to the sum of distances. The small-aperture bound and compactness
+give the lower bound everywhere. Bounded first derivatives in
+\eqref{hciz} give the reverse bound. Finish with
+Proposition~\ref{branch}.
+\end{proof}
+
+\paragraph{Replay.}
+On a 64-bit Linux system with GMP development headers, run
+\begin{verbatim}
+g++ -O3 -std=c++17 -fopenmp five.cpp -lgmpxx -lgmp -o five
+OMP_NUM_THREADS=4 ./five
+\end{verbatim}
+The last line is \texttt{low 102970794273171 bad 0 zeros 1}.
+
+\section{The order-dependent problem}
+\label{general}
+Consider the rank-one list $x=(0^{n-1},1)$, where exponents
+on entries denote multiplicity. Suppose $y$ is symmetric about
+$1/2$. The doubled centered knots are $\pm c_1,\ldots,\pm c_m$,
+$0\le c_j\le1$, with an extra zero in odd order. Here
+$m=\lfloor n/2\rfloor$. Write $H_m(z)$ and $J_m^*(z)$ for
+$F_n(x,y;2z)$ with all $c_j=1$ in orders $2m$ and $2m+1$,
+respectively. The star distinguishes the odd transform from a
+Bessel function. As in Section 2,
+\begin{align}
+ H_m(z)&=\E e^{\ii z(2W-1)}
+ =\sum_{k\ge0}\frac{(-z^2/4)^k}{k!(m+1/2)_k},
+   \quad W\sim\mathrm{Beta}(m,m),\label{even}\\
+ J_m^*(z)&=2m\int_0^1 r^{2m-1}H_m(rz)\dd r.\label{odd}
+\end{align}
+The series follows by integrating the even powers against
+$(1-t^2)^{m-1}$ on $[-1,1]$. Let $a_m=j_{m-1/2,1}$ be the
+first positive zero of $H_m$, by the defining Bessel series.
+Write $b_m$ for the first positive zero of $J_m^*$.
+
+\begin{theorem}\label{family}
+In the rank-one, symmetric family the first possible positive
+aperture of a zero is $2a_m$ in order $2m$ and $2b_m$ in order
+$2m+1$. Equality requires all $c_j=1$. For $m\ge2$ both zeros
+are simple, and
+\begin{equation}\label{orderbounds}
+ a_{m+1}<b_m<a_m+\pi,\qquad
+ b_m-a_{m+1}\sim 1/m.
+\end{equation}
+For unrestricted distinct lists this yields
+$Q_{2m}\le 2a_m$, $Q_{2m+1}\le 2b_m$, and
+$\limsup Q_n/n\le1$.
+\end{theorem}
+
+\subsection{A mixture of dilations}
+\begin{lemma}\label{mix}
+Let $V$ be uniform on the $m$-coordinate probability simplex
+and $R^2=\sum V_j c_j^2$. For the symmetric lists above,
+\[
+ F_n(x,y;2z)=\begin{cases}
+   \E H_m(zR)&n=2m,\\
+   \E J_m^*(zR)&n=2m+1.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+For a uniform $n$-coordinate simplex vector $W$ and knot vector
+$u$, integration of monomials gives
+$\E(\sum W_i u_i)^d=d!h_d(u)/(n)_d$, where $h_d$ is the
+complete homogeneous polynomial. In the paired list the generating
+function is $\prod_j(1-c_j^2 t^2)^{-1}$, even after inserting
+a zero. Relative to all $c_j=1$, the moment of order $2k$ is
+multiplied by
+$h_k(c_1^2,\ldots,c_m^2)/\binom{m+k-1}k=\E R^{2k}$.
+Odd moments vanish. Sum the entire series.
+\end{proof}
+In particular the transform is positive before the indicated
+root and stays positive there if any $c_j<1$, since then $R<1$
+almost surely. This reduces the extremal problem within the
+family to proving the assertions about the odd zero.
+
+\subsection{Comparing the first two lobes}
+Write $a=a_m$, $f(t)=t^mH_m(t)$ and $D=-f'(a)>0$.
+The series gives
+\begin{equation}\label{ode}
+ f''+\left(1-\frac{m(m-1)}{t^2}\right)f=0,
+ \qquad H_{m+1}(t)=-(2m+1)H_m'(t)/t.
+\end{equation}
+Simplicity of positive zeros of $f$ follows from uniqueness.
+For $m\ge2$ the function $f$ is convex up to $\sqrt{m(m-1)}$
+and concave from there to $a$, so $0\le f(t)\le D(a-t)$ on
+$[0,a]$. Indeed the tangent dominates on the concave interval,
+and on the convex interval use both endpoints. On the other
+side, $-f(a+s)\ge D\sin s$ for $0\le s\le\pi$.
+To see this, solve $u''+u=m(m-1)u/(a+s)^2$ with $u(0)=0$,
+$u'(0)=D$ using the sine kernel. Its integral term is positive
+through $\pi$ by continuation up to a hypothetical first zero.
+
+By \eqref{odd} the sign in question is that of
+$I(z)=\int_0^z t^{m-1} f(t)\dd t$. The positive contribution
+through $a$, in units $Da^{m-1}$, is at most $a^2/(m(m+1))$.
+The magnitude of the negative contribution up to $a+\pi$ is at
+least $2+(m-1)\pi/a$, by keeping the first two terms of
+$(1+s/a)^{m-1}$ against $\sin s$. For $m\ge4$ the latter
+strictly exceeds the former. Indeed
+\[
+ a^2\le (2m+1)(2m+5)/2
+\]
+by testing $1-r^2$ in the Rayleigh quotient with weight $r^{2m}$
+on $[0,1]$. For a direct verification divide the test function
+by $H_m(ar)$ and integrate the square of the derivative of this
+quotient against $r^{2m}H_m(ar)^2$. Integration by parts gives
+the numerator minus $a^2$ times the denominator by \eqref{ode}.
+The resulting upper bound on $a^2/(m(m+1))$ is decreasing and
+below 3 at four, while $(m-1)\pi/a>1$ by the same bound.
+For $m=3$ use $a<6$, since
+$H_3(6)=15((3-36)\sin6-18\cos6)/6^5<0$
+(use $0<2\pi-6<.29$). For $m=2$ use \eqref{explicit}
+and $a_2>\pi$. Thus $I$ crosses zero exactly once between
+$a$ and $a+\pi$, with strictly negative derivative there.
+
+Coefficient comparison in \eqref{even}--\eqref{odd} gives
+\begin{equation}\label{next}
+ \frac{2m+1}{2m}J_m^*(z)=H_{m+1}(z)
+           +z^{-2m}\int_0^z t^{2m-1}H_{m+1}(t)\dd t.
+\end{equation}
+This proves strict positivity through $a_{m+1}$, giving the
+other half of the bracket. In order three $J_1^*(z)=
+2(1-\cos z)/z^2$ has a double zero at $2\pi$. The sign
+argument for resolving ties is unnecessary there. In all orders
+$m\ge2$, split the knots preserving the symmetry of $y$ and
+both diameters. The simple sign change survives by continuity,
+giving the unrestricted upper bounds for distinct lists.
+
+\subsection{The odd root and its next even neighbor}
+We include the asymptotic comparison because the two answers
+are remarkably close. First $a/m\to1$. The turning point in
+\eqref{ode} gives the lower bound. For any $\eta>0$ the
+coefficient of $f$ in \eqref{ode} is at least
+$c=1-(1+\eta)^{-2}>0$ beyond $(1+\eta)m$. Comparison with a
+sine of frequency $\sqrt c$ gives a zero by
+$(1+\eta)m+\pi/\sqrt c$ if none has occurred earlier
+(integrate the two equations against each other's solutions
+on this half wave). This already proves the stated limsup.
+
+Set $u_m(s)=f(a+s)/D$ and
+\[
+ v_m(s)=\frac{(a+s)^{m+1}H_{m+1}(a+s)}{(2m+1)D}
+       =\frac{m}{a+s}u_m(s)-u_m'(s).
+\]
+On every fixed bounded $s$-interval, $u_m\to-s$ in $C^2$
+and $v_m\to1-s$ in $C^1$, by \eqref{ode} with fixed initial
+data and coefficient tending uniformly to zero. Also $a_{m+1}>a$
+since $(t^{2m}H_m')'=-t^{2m}H_m$ gives $H_m'<0$ through $a$.
+Consequently $a_{m+1}-a\to1$.
+
+For $z=a+s$, $0\le s\le\pi$, the equation at an odd zero
+in \eqref{next} becomes
+\[
+ 0=v_m(s)+\frac{1}{z}B_m(s),\qquad
+ B_m(s)=\int_0^z(t/z)^{m-2}v_m(t-a)\dd t .
+\]
+Integration by parts gives
+\[
+ B_m(s)=-u_m(s)+\frac{2m-2}{z}
+                \int_0^z(t/z)^{m-3}u_m(t-a)\dd t .
+\]
+For any $s_m\to s$ in this interval the last integral tends
+to $\int_0^\infty e^{-r}(r-s)\dd r=1-s$, on setting $r=z-t$.
+Indeed $|u_m(t-a)|\le a-t$ for $t\le a$, and it is uniformly
+bounded for the remaining $t$. The kernel is bounded by
+$e^{-r/2}$ for large $m$. Thus $B_m(s_m)\to2-s$.
+Taking convergent subsequences at $s_m=b_m-a$ gives $s_m\to1$
+and $B_m(s_m)\to1$. The mean value theorem between the zeros
+of $v_m$ and $v_m+B_m/z$ now gives $m(b_m-a_{m+1})\to1$.
+This completes Theorem~\ref{family}.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$m$ & $2a_m$ & $2b_m$ & $2a_{m+1}$\\
+\midrule
+2 & 8.986819 & 12.566371 & 11.526918\\
+3 & 11.526918 & 14.628840 & 13.975864\\
+4 & 13.975864 & 16.842954 & 16.365123\\
+5 & 16.365123 & 19.089008 & 18.711624\\
+6 & 18.711624 & 21.337821 & 21.025671\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are illustrative evaluations of \eqref{even} and \eqref{odd}
+(the latter inserts $m/(m+k)$ in the series). The bounds are globally sharp
+in orders four through six, with $Q_6=2a_3<12<Q_5$ by
+Theorem~\ref{sixmain}. For the large-order context, Novak
+\cite[Theorem 1.2]{novak} states nonvanishing for a fixed
+neighborhood of zero in the coupling multiplying $n\tr(AUBU^*)$,
+with spectra in the unit disk. Setting $A=X$, $B=Y$
+and the coupling to $\ii q/n$ gives the corresponding linear
+lower scale. None of our finite constants uses that result.
+The smaller $\sqrt n$ scale of the uniform singular-value
+equivalents in \cite{growth} concerns relative accuracy and
+can coexist with a much larger first zero.
+
+\subsection{Local optimality against arbitrary perturbations}
+\begin{proposition}\label{local}
+For each $n\ge4$, let $P_n$ denote the family threshold of
+Theorem~\ref{family} and $E_n$ its attaining configurations up
+to the usual symmetries. In a neighborhood of $E_n$ and for
+$q\le P_n$ sufficiently close to $P_n$,
+\[
+ |F_n(x,y;q)|\asymp_n P_n-q+\dist((x,y),E_n)
+\]
+without imposing symmetry or any equality of knots.
+\end{proposition}
+\begin{proof}
+At the displayed family extremizer let $A$ be the average
+inward displacement of the $n-1$ left knots of $x$ and
+$B,C$ the average inward displacements of the left and right
+groups of $y$. The singleton right knot of $x$ is fixed.
+As in Proposition~\ref{branch}, endpoint group means give
+affine velocities, moving the midpoint of $y$ by $(B-C)/2$.
+Let $d$ be its actual displacement minus that prediction in
+odd order. In even order put $d=0$. If the derivative in $q$
+is $-\gamma<0$, the linear term is
+\[
+ \gamma(P_n-q+P_n(A+B+C))+\ii\kappa d .
+\]
+In odd order differentiate the single central knot. At the
+zero the derivative of the centering phase contributes zero.
+With $z=b_m$, the remaining coefficient is
+\[
+ \kappa=P_n\,2m\int_0^1(1-r)r^{2m-1}H_m(zr)\dd r>0.
+\]
+Indeed without $1-r$ the integral is zero, and $H_m(zr)$
+changes sign exactly once from positive to negative. Subtract
+the value of $1-r$ at the sign change. The linear term controls
+the full distance because each endpoint displacement is
+one-sided. The Taylor remainder is quadratic, proving the claim.
+\end{proof}
+Thus an earlier zero in any fixed order would have to stay a
+positive distance from these candidates. A global lower bound
+requires control of genuinely different configurations. Even the
+mixture proof has a precise limitation. Without paired knots the
+generating function acquires odd powers, and with two or more
+outliers a single Dirichlet row no longer gives the trace.
+
+\section{What the fifth exterior power costs}\label{budget}
+Take rectangular lists of arbitrary lengths at least five, distinct
+within each list. Put
+\[
+ V_j=\left(\sum_{|I|=|J|=j}|\det A_{I,J}|^2\right)^{1/2},
+ \qquad M_j=\prod_{k=1}^j\sigma_k(A),
+\]
+in decreasing singular-value order. These are the Hilbert--Schmidt
+and operator norms of the exterior power. Fix the aperture and
+give the observer both lengths and both pairs of endpoints. As in
+\cite[Section 8]{first}, a budget $D$ means the first $D$
+consecutive power sums of each list, with exact precision, for an
+estimate within a factor independent of spacings and lengths.
+
+\begin{theorem}\label{money}
+For either $V_5$ or $M_5$ the minimum budget is eight at
+$0<Q<4\pi$ and ten at $Q=4\pi$. Even knowing the second list
+exactly, nine moments of the first do not suffice at $4\pi$ for
+$\sigma_5$ either.
+\end{theorem}
+
+\subsection{An interior knot from endpoint counts}
+Write $Z_j(a)=\sum_{|I|=j}\Delta(a_I)^2$ and independently
+draw subsets of size $j$ with probabilities
+$\Delta(a_I)^2/Z_j(a)$ and the analogous law for $b$.
+With $x,y$ normalized globally, \eqref{det} gives
+\begin{equation}\label{volume}
+ V_j^2=\frac{Z_j(a)Z_j(b)}{K_j^2}
+       \E |F_j(x_I,y_J;Q)|^2 .
+\end{equation}
+Keep sublists at their original scale. For $j=5$ and
+$Q<P$ the expectation is bounded above and below by positive
+constants depending on $Q$ by Theorem~\ref{main} applied at the
+subaperture. The factors $Z_5$ are Gram determinants of powers
+zero through four, using moments through eight.
+
+At $Q=P$, let $p(v)\in\R^6$ be the coefficient vector of
+$\prod_{i=1}^5(1-v_i+v_i z)$ in increasing powers. Set
+$A_0=\operatorname{span}(e_1,e_4)$ and
+$B_0=\operatorname{span}(e_2+e_3)$, numbering from zero. Then
+\begin{equation}\label{feature}
+ |F_5(v,w;P)|\asymp
+ \dist\big(p(v)\otimes p(w),
+       (A_0\otimes B_0)\oplus(B_0\otimes A_0)\big)
+\end{equation}
+for arbitrary $v,w\in[0,1]^5$, in Euclidean distance on the right.
+
+Indeed the left side is comparable to distance to $\cE$ on the
+full cube. At ranges $c,d$ use $q=Pcd$ after normalizing.
+Near any zero, $1-cd\asymp(1-c)+(1-d)$ accounts for the
+displacement of the extremes, and rescaling moves each knot by
+at most its range deficit. Elsewhere use compactness, including
+constant lists for which the integral is one.
+
+On the right a nonzero simple tensor in the indicated space
+must have one vector in $A_0$ and the other in $B_0$. Project
+each to their common orthogonal complement and then test the
+two diagonal blocks. The support of a Bernoulli count is an
+integer interval, from the number of certain successes to the
+number of possible successes. Thus $A_0$ forces exactly one or
+four ones, with all entries deterministic. Membership in $B_0$
+forces two ones, two zeros and a single probability $1/2$.
+This proves equality of zero sets.
+
+For the linear estimate near \eqref{pair}, the projection onto
+the orthogonal complement retains, at first order, both
+$\delta p(v)_{A_0^\perp}\otimes p(y_*)$ and
+$p(x_*)\otimes\delta p(w)_{B_0^\perp}$, which are orthogonal.
+For $v$, coordinates zero and two of the variation give the
+inward displacement of the one and the total of the four
+displacements from zero. For $w$, coordinates one and four
+give half the respective inward sums from the right and left.
+The difference of coordinates two and three then determines
+the midpoint displacement, with coefficient $-2$.
+Nonnegativity of the inward movements gives control of every
+displacement. The reverse estimate is Lipschitz. This proves
+\eqref{feature}.
+
+The squared right side is quadratic in each separate knot.
+All needed second moments of $p$ are coefficients of
+\[
+ \frac{1}{Z_5(x)}
+ \det\left[\sum_i x_i^{r+s}
+        (1-x_i+x_i z)(1-x_i+x_i t)\right]_{r,s=0}^4
+\]
+by Cauchy--Binet. This uses ten moments and proves the upper
+bound for $V_5$. The projection in \eqref{feature} is important.
+Merely testing which counts are possible cannot recover the
+location of the midpoint.
+
+\paragraph{Passing to the product.}
+For clarity we give the dependence on the high-index estimate
+\cite[Section 1]{growth}. Uniformly for $Q\le P$ and all large
+$j$ up to the smaller length, that estimate gives
+$\sigma_j\asymp h_{j-1}(a)h_{j-1}(b)/(j-1)!$ where $h_k$
+is the minimum Euclidean norm of a monic degree-$k$ polynomial
+on the list. Multiplication by the variable minus the left endpoint
+gives $h_{k+1}\le\diam(a)h_k$ on $a$. Thus consecutive singular
+values have ratio $O(P/j)$ beyond a fixed index. It follows that
+$\sum_{i\ge5}\sigma_i^2\le C\sigma_5^2$, including shorter
+rectangles by monotonicity. Expand $V_5^2$, the fifth elementary
+symmetric polynomial of the squared singular values, by the
+number $r$ of indices at least five. Their contribution to each
+choice of the other indices is at most
+$(C\sigma_5^2)^r/r!$. Hence $M_5\le V_5\le C'M_5$.
+
+\subsection{Why nine can fail}
+We detail the lower bounds to distinguish the exterior norm
+from an individual singular value. For increasing rational knots
+$t_0,\ldots,t_{2k}$ take
+$w_i=\prod_{l\ne i}|t_i-t_l|^{-1}$. The laws on even and odd
+indices with these weights, normalized, agree through degree
+$2k-1$ by the leading coefficient of Lagrange interpolation.
+
+We recall the distinct-point transfer of \cite[Section 8]{first}.
+Clear the rational masses to equal total integer multiplicity
+$N$. For a base $B>N$ partition $0\le i<B^{2k}$ by digit sum
+modulo $B$. Every $2k-1$ digits are jointly uniform in each
+class, hence all classes have identical sums of powers through
+$2k-1$. Replace each copy of a knot $t$ by a separate class of
+points $\epsilon+(1-3\epsilon)t+\epsilon i/B^{2k}$ and adjoin
+zero and one on both sides. For small $\epsilon$ the lists are
+distinct within each side and still match. As $B\to\infty$ and
+$\epsilon\to0$, the empirical laws converge to the specified
+atomic laws. Divide the matrix by the square root of the row
+count. Its column Gram matrix converges by continuity, so
+comparisons for fixed knots transfer, with the same scaling
+on both sides. In \eqref{volume} this normalization replaces
+$Z_j(a)$ by the sum over atom subsets of squared Vandermondes
+times the product of their masses, with the corresponding
+change of probabilities. This follows also by integrating over
+$j$ independent draws and dividing by $j!$.
+
+For $k=4$ use nine equally spaced knots from zero to one,
+and five equally spaced columns from zero to $Q$. The odd law
+has only four atoms. The even law gives rank five by Vandermonde
+since $Q/4<2\pi$. This rules out seven moments.
+
+For $k=5$ at $Q=P$, take small rational $h>0$ and the eleven knots
+\[
+ 0,h,2h,3h,4h,5h,6h,7h,\quad 1/2,\quad 1-h,1 .
+\]
+Use columns $P y_h$ from Proposition~\ref{branch}.
+Both atomic laws have the same $Z_5$ and $Z_4$ by the Gram
+formulas. Under the odd law the five selected rows are forced
+and the expected square in \eqref{volume} is comparable to $h^2$.
+Under the even law omit one of six atoms. The omission weights
+are proportional to
+\[
+ \left(w_i\prod_{l\ne i,\ l\ {\rm even}}|t_i-t_l|^2\right)^{-1}.
+\]
+At a left knot the two factors inside are of orders $h^{-7}$
+and $h^6$, at the right they are of orders $h^{-1}$ and one,
+and at the midpoint both are of order one. Hence the midpoint
+is retained with probability comparable to $h$. Retention
+forces a fixed distance from $\cE$, and otherwise the distance
+is $O(h)$. The expected square is therefore comparable to $h$.
+The ratio of the two $V_5$ values grows like $h^{-1/2}$.
+With five columns $M_5=V_5$ exactly.
+
+Finally $V_4$ is comparable on the two sides. Under either law
+the right atom has mass of order $h^6$, each left atom has
+mass of order one, and the even midpoint has mass of order
+$h^7$. In the four-row sampling law three left atoms and the
+right one contribute order $h^{12}$, the largest order
+(four left give $h^{12}$, three left with midpoint $h^{13}$,
+two left with both other atoms $h^{15}$).
+In the four-column law omitting a member of an endpoint pair
+has probability bounded away from zero, since its omission
+weight is of order $h^{-2}$ versus order one for the center. At the resulting limit the lists are $(0,0,0,1)$
+and $(0,0,1/2,1)$ up to reflection. The normalized determinant
+is nonzero. In \eqref{det} the first list gives a third divided
+difference of $e^{\ii Pt}$ up to a nonzero factor. All function
+values at the three different knots agree, but the derivative
+at the double knot is nonzero, so the Hermite interpolant has
+degree three. Consequently the fourth expectations are bounded
+below, proving the comparison. Since $M_4\le V_4\le\sqrt5 M_4$
+here, $\sigma_5=M_5/M_4$ also has unbounded ratio. Apply the
+distinct-point transfer for each fixed $h$ and then let $h$
+decrease. This proves Theorem~\ref{money}.
+
+\section{Order six}\label{order6}
+\begin{theorem}\label{sixmain}
+Let $P_6=2a_3=11.526918393789\ldots$. For normalized lists
+of length six and $0\le q\le P_6$,
+\[
+ \Re F_6(x,y;q)\asymp |F_6(x,y;q)|\asymp
+ P_6-q+\dist((x,y),E_6),
+\]
+where $E_6$ consists of $(0^5,1)$ against $(0^3,1^3)$ up to
+symmetry. Thus $Q_6=P_6$ is unattained by distinct lists.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{family} gives the upper bound and the exact zero
+at the indicated corner. Through 9 use \cite[Theorem 1.2]{first}.
+Here are the changes to Section 3 that certify the entire interval
+$[9,P_6]$. In this case one functional, the real part, suffices.
+
+\paragraph{Interpolation.}
+Split each of eight free knot coordinates in half. Do not split
+the aperture interval. In fractional position on each interval
+use the seven nodes
+\[
+ U=(0,1,4,8,12,15,16)/16 .
+\]
+The interpolation norm is below $2.11$ and
+\[
+ \Big|\prod_{u\in U}(v-u)\Big|
+ \le .00092\big(1-v^6-(1-v)^6\big).
+\]
+For a rational check, on each $v=(j+t)/32$, $0\le j<32$,
+use degree-seven Bernstein coefficients in $t$ as in Section 3.
+For the sum of cardinal polynomials signed at the midpoint the
+largest coefficient is below $2.104$. For the product the largest
+ratio of absolute coefficient to corresponding coefficient of
+$1-v^6-(1-v)^6$ is $15/16384$ (both vanish at zero denominators).
+The exact checks are in \texttt{six\_bounds.py}.
+
+The row variable has absolute value at most $5/6$. Its sixth
+and eighth moments are at most $.000357$ and $.000073$ by the
+same convexity test, now using $\mathrm{Beta}(k,6-k)$ for
+$k=1,2,3$. Thus its seventh absolute moment is below $.000162$
+by Cauchy--Schwarz. We have $|T|\le1.5$ and
+$\E T^2\le 1.5^2/35<.0643$ by the same covariance calculation.
+Repeating Lemma~\ref{err} with four factors in each list gives
+a charge per interior shape label bounded by
+\[
+ \frac{.00092\,(5.765)^7}{7!}(.000162)
+ \left(1+\frac{.00092\,(4.81)^7}{7!}\right)^3
+ \frac{2.11(1+2.11^4)}{2}<.0002 .
+\]
+For an interior aperture label the charge is at most
+$.00092(2.53)^7(1.5)^5(.0643)/7!<.001$.
+All these charges vanish at corners.
+
+\paragraph{Node arithmetic.}
+In \texttt{six.cpp} the analogue of \eqref{entry} uses denominator
+32 in the knots, $p,r\le4$, and the centering denominator
+$6\cdot32^2$. Take the negative imaginary part of the centered
+determinant since $\ii^{-15}=\ii$, and multiply by
+$34560\cdot32^{30-s_0}/q^{15}$ divided by the product of the
+unequal integer differences. Use $D=2^{340}$ and $S=10^{27}$.
+The integer \texttt{end} in the program is $\lfloor10^{79}P_6\rfloor$.
+The companion rational check brackets the root using
+$(3-z^2)\sin z-3z\cos z$ at the two half apertures.
+This is the first root since $H_3$ is decreasing to the first
+zero of $H_4$ by \eqref{ode}, or directly since the numerator's
+derivative is $z(\sin z-z\cos z)$, positive until $a_2$ and
+negative thereafter through $2\pi$.
+
+Phase arguments are below 49 in modulus. Truncation through
+350 has error at most $(1+350e^{49})/D+49^{351}/351!<10^{-78}$.
+As in Section 3 divide each entry by $5\cdot12^{p+r}$ for the
+error estimate. Each normalized error is below $2\cdot10^{-78}$
+and the amplification for products of seven factors is at most
+$720\cdot5^6\cdot34560\cdot32^{30}/9^{15}<3\cdot10^{42}$,
+using $12/32<1$. This leaves node error below $2/S$ including
+final truncation and the aperture approximation. The integer
+matrix in the program divided by 727650 is inverse Bernstein
+collocation at $U$ and has maximum absolute row sum below 47.
+After nine conversions the error is below
+$(2\cdot47^9+\sum_{k=0}^8 47^k)/S<10^{-9}$. Intermediate
+converted values are checked against $2S$, so the integer
+accumulators need at most $2S\cdot47\cdot727650<2^{127}-1$.
+
+\paragraph{Keeping identical coordinates together.}
+Reflection and permutation reduce the 13-node grid to 924 sorted
+quadruples and reduce boxes to the numbers $0\le u\le w\le2$
+of right-half variables in the two lists. Reflection does not
+change the real part. Apply the aperture conversion first.
+Within each list apply the four conversions in sequence, keeping
+indices sorted separately within each of four classes given by
+half interval and whether the coordinate has already been
+converted. At each step
+permutations within the still unconverted group commute with
+the previous steps. For converted variables the exact tensor
+is symmetric, but truncation need not commute with exchanging
+the order of two conversions. In that case the stored value
+still approximates the same exact coefficient within the stated
+bound by induction with row norm 47. Thus only the error bound,
+not equality of rounded representatives, is needed.
+
+For each final label subtract $10^{-9}+.0002s+.001t$ in the
+notation of Lemma~\ref{err}, with interior indices 1 through 5.
+Omit the one corner $u=0,w=2$ at the top aperture with labels
+$(0,0,0,0)$ and $(0,0,6,6)$. Over 12,275,284 labels including
+that corner, the minimum remaining margin multiplied by $10^{12}$
+and rounded down is $3199275697$. It occurs for $u=w=2$ at the
+top aperture. Each box contains at most one exceptional corner.
+The same corner weight argument as in Section 3 proves the result.
+\end{proof}
+
+For replay use the Section 3 compiler command with \texttt{six}
+in place of \texttt{five}. The 42 summary lines give $u,w$,
+aperture label, number of labels, scaled minimum and omitted count.
+Run \texttt{python3 six\_bounds.py} with SymPy for the rational checks.
+
+\section{How many different knots can survive at a first zero?}
+\label{reduction}
+The symmetric minimization in Section 4 left two freedoms.
+One could break symmetry on the side facing a single outlier,
+or abandon the single outlier too. We give a reduction for the
+first freedom. The main point is to approach a zero from below
+by minimizing the modulus. This supplies second-order information
+even at a singular point of the complex zero set.
+
+\begin{theorem}\label{few}
+Fix $x=(0^{n-1},1)$, $n\ge 4$. Let $q_0$ be the least aperture
+giving a normalized zero against any opposite list in the closure.
+There exists a minimizing list with $k$ distinct locations strictly
+between its extremes satisfying
+\[
+                  (2k-1)\pi\le q_0\le P_n.
+\]
+In fact every minimizing list satisfies the bound. If $k=0$ then
+$n$ is even and the split is balanced. Thus a strict improvement
+on $P_n$ in this class must have
+$1\le k\le\lfloor(1+P_n/\pi)/2\rfloor$. In order seven this
+leaves one or two free interior locations with arbitrary multiplicities.
+As $n$ grows the upper bound on their number is
+$(1/(2\pi)+o(1))n$.
+\end{theorem}
+
+\begin{proof}
+Existence follows from compactness, positivity at zero and
+Theorem~\ref{family}. By \eqref{det}, removing the centering
+phase and a nonzero scalar, the function to be made zero is
+\[
+                D(y)=[y_1,\ldots,y_n]\,e^{\ii q_0 t},
+\]
+the divided difference with the indicated knots. This follows
+also by coalescing the first $n-1$ rows into the monomials of
+degrees zero through $n-2$.
+
+Fix any minimizing list $y^*$. We first explain a second-order
+necessary condition that does not require a regular zero.
+Work with the distinct knot groups of $y^*$, of multiplicities
+$m_i$, allowing their locations $s_i$ to move independently
+in the unit interval. Write $D$ for the resulting analytic
+function of the locations. Put $s^*$ for the original locations.
+For $0<\epsilon<1$ minimize on $[0,1-\epsilon]$ in each
+variable the function
+\[
+             |D(s)|+\sqrt\epsilon\,\|s-s^*\|^2 .
+\]
+There are no zeros there by minimality and translation and
+scaling of the knots. Clipping $s^*$ to the box gives cost
+$O(\epsilon)$ by smoothness. Therefore minimizers converge
+to $s^*$, so their groups eventually remain distinct. Pass to a
+subsequence on which $\overline D/|D|$ converges to a unit
+complex number $\lambda$. At the limit the real function
+$G=\Re(\lambda D)$ has zero first derivatives in all interior
+coordinates. Its left and right endpoint derivatives are
+respectively nonnegative and nonpositive by the one-sided tests.
+
+On the interior coordinates the Hessian of $G$ has at most one
+strictly negative eigenvalue. Indeed at each approximant the
+Hessian of the modulus equals the Hessian of the real projection
+in its current direction, with that direction held fixed, plus
+\[
+ \frac{1}{|D|}\,v v^t,\qquad
+ v=\Im\big((\overline D/|D|)\nabla D\big).
+\]
+A rank-one correction cannot repair two negative eigenvalues,
+and the penalty Hessian tends to zero. More strongly, the test
+applies if we let \emph{every} copy move separately, using the
+same clipping and penalty argument in $n$ coordinates. In what
+follows use this latter choice of $\lambda$.
+
+Set $g(t)=\Re(\lambda e^{\ii q_0t})$, let $p$ be its Hermite
+interpolant at $y^*$ of degree at most $n-1$ and put
+\[
+ R(t)=\frac{g(t)-p(t)}{\prod_i(t-s_i^*)^{m_i}}
+     =[y_1^*,\ldots,y_n^*,t]g.
+\]
+The removable values are understood. Since $G(y^*)=0$,
+$\deg p\le n-2$. The derivative for any one copy at $s_i^*$
+is $R(s_i^*)$, by duplicating that knot. In particular $R$
+vanishes at every interior location and $R(0)\ge0$, $R(1)\le0$.
+For different interior locations the mixed derivative is
+$[s_i^*,s_j^*]R=0$. For the $m_i$ copies at an interior
+location the Hessian block is
+\[
+           R'(s_i^*)\big(I_{m_i}+\mathbf 1\mathbf 1^t\big).
+\]
+These identities follow by taking differences in one knot
+and passing to the limit, with two identical contributions for
+the pure second derivative. Thus at most one interior location
+can have $R'<0$, and such a location must be simple in the list.
+
+Here is the zero count including degeneracies. For $k\ge1$
+let $d$ count the designated interior roots with $R'<0$ and
+$u$ those with $R'>0$. Every other designated root counts
+at least twice. Each upward crossing requires a preceding
+downward transition from the nonnegative left boundary or
+the preceding upward crossing, and another transition after
+the last upward crossing to the nonpositive right boundary.
+For $u>0$ these $u+1$ disjoint gaps cost at least $u+1-d$
+additional zeros, counting an endpoint zero if necessary.
+A designated multiple root used to change sign costs at least
+three instead of two. Thus the total is at least
+$u+d+2(k-u-d)+u+1-d=2k+1-2d\ge2k-1$.
+For $u=0$ the designated roots alone suffice.
+
+It follows that $g-p$ has at least $n+2k-1$ zeros with
+multiplicities on $[0,1]$. After $n-1$ differentiations,
+Rolle's theorem leaves at least $2k$ zeros of a nonzero
+sinusoid of angular frequency $q_0$. This gives the bound.
+In particular if every interior group has multiplicity at
+least two, the stronger count $2k+1$ for $R$ holds when
+$u>0$. When $u=0$ either an endpoint vanishes or there is
+a sign change, giving the same stronger count. Then
+$q_0\ge(2k+1)\pi$.
+
+Finally with only the endpoints, let their multiplicities
+be $b,a$ and $W\sim\mathrm{Beta}(a,b)$. Up to phase the
+transform is $f(z)=\E e^{\ii z(2W-1)}$ at $z=q/2$.
+Integration by parts against $(1-t^2)$ times the density of
+$2W-1$ gives
+\[
+ zf''+nf'+(z-\ii(a-b))f=0,\qquad
+ (z^n\Im(\overline f f'))'=(a-b)z^{n-1}|f|^2.
+\]
+The current on the left before differentiation vanishes at zero.
+If $a\ne b$ it can never return to zero, excluding a positive
+real zero of $f$. The balanced case is \eqref{even}.
+\end{proof}
+
+\paragraph{The remaining obstruction.}
+The rank-one Hessian correction holds for any scalar complex
+determinant with both lists free. In that case one clips just
+one list and penalizes both. It is the vanishing of the
+off-diagonal Hessian blocks that needs a further idea.
+For a single outlier the duplication rule gives, in uncentered
+divided-difference coordinates,
+$(y_i-y_j)D_{ij}=D_i-D_j$. It is this identity that turns
+one negative eigenvalue into one possible downward crossing.
+A general alternant has several nonpolynomial rows. Differentiating
+two columns need no longer produce the divided difference of a
+single common remainder. Thus the count above neither forces an
+outlier nor excludes all asymmetric competitors against one.
+
+\section{A strict local minimum without a single outlier}
+\label{trap}
+Let $C_n$ be the first aperture of a zero in the compactified
+problem allowing ties in both normalized lists. Then
+$C_n\le Q_n\le P_n$. The first inequality need not follow in
+reverse from continuity alone. We now test the local necessary
+conditions at configurations different from $E_n$.
+
+\begin{lemma}\label{both}
+At any zero at $C_n$ there is a unit complex multiplier such that
+the real projection of $F_n$ has inward nonnegative endpoint
+derivatives and zero interior derivatives. Its Hessian on all
+interior copies of both lists together has at most one strictly
+negative eigenvalue. At a zero with a nonzero imaginary projected
+gradient there, the Hessian is nonnegative on the kernel of that
+imaginary differential restricted to the interior.
+\end{lemma}
+\begin{proof}
+Minimize the modulus plus the penalty of Theorem~\ref{few} on
+$[0,1-\epsilon]^n\times[0,1]^n$ at fixed $q=C_n$. There is
+no zero by the product of the ranges. Clip the target and take
+the same limit as in that theorem. The rank-one correction now
+contains the concatenated imaginary gradient. If its limiting
+direction is nonzero, project a vector in the limiting kernel
+onto the approximating kernels before passing to the limit.
+\end{proof}
+
+\begin{proposition}\label{corner}
+Let $x=(0^a,1^b)$ and $y=(0^c,1^d)$, $a+b=c+d=n$ with all
+multiplicities positive. Every simple positive zero $q_*$ of
+$F_n(x,y;\cdot)$ is a strict local minimum of aperture among
+zeros in the full normalized closure. With $L_x,R_x,L_y,R_y$
+the sums of the four groups' inward displacements, nearby zeros satisfy
+\[
+ q-q_* = q_*\left(\frac{L_x}a+\frac{R_x}b+
+                  \frac{L_y}c+\frac{R_y}d\right)+O(\delta^2),
+ \qquad \delta=L_x+R_x+L_y+R_y.
+\]
+If either list is balanced, this local minimum is approached
+by distinct-list zeros.
+\end{proposition}
+\begin{proof}
+Within a tied group all partial derivatives agree. Replace
+velocities by their group averages. These averaged velocities
+are affine on each list. Translation disappears and the two
+dilations multiply the aperture. Thus the linear term of the
+integral is its nonzero aperture derivative times the difference
+of the two sides of the displayed formula without the remainder.
+Project along that derivative. First absorb the quadratic
+remainder to obtain $|q-q_*|=O(\delta)$, then substitute back.
+The linear cost is strictly positive on every nonzero feasible
+shape motion. For the last assertion resolve ties keeping the
+balanced list symmetric and apply the real implicit function
+theorem.
+\end{proof}
+
+This is stronger than passing a test on a zero-dimensional
+interior. The entire feasible cone of shape velocities has a
+strict first-order cost. Even a complete local description of
+the zero set cannot distinguish such a minimum from the global
+one without comparing apertures.
+
+\begin{theorem}\label{doublethree}
+In order six the pair $(0^3,1^3)$ against itself has its first
+zero at $q_*=4t_*$, where $2.964<t_*<2.966$ is the root of
+\[
+ (2t^2-\cos^2 t)\sin t+t\cos t=0 .
+\]
+It is a strict local minimum in the unrestricted problem,
+above $P_6$. The cost is $q_*\delta/3+O(\delta^2)$.
+\end{theorem}
+\begin{proof}
+Center and scale so that the functions are the products of
+$1,s,s^2$ with $\cos s,\sin s$, evaluated to order two at
+$\pm t$, $t=q/4$. This follows by differentiating the exponential
+in each repeated frequency and time. Even and odd combinations
+of the two sets of jets separate the determinant into Wronskians
+at $t$ of $(\cos s,s\sin s,s^2\cos s)$ and
+$(\sin s,s\cos s,s^2\sin s)$. Up to a factor $-2$ each, these
+are the displayed expression and
+$(2t^2-\sin^2 t)\cos t-t\sin t$.
+Theorem~\ref{sixmain} covers $t\le P_6/4$. From there to
+$\pi$ the second expression is negative. The first vanishes when
+$-\tan t=t/(2t^2-\cos^2 t)$. The left derivative is at most
+$-1$, and the right derivative has modulus below one by direct
+differentiation for $t\ge 2.8$ up to $\pi$. The first expression
+has opposite signs, positive then negative, at $2.964,2.966$
+by the degree-24 sine and cosine Taylor polynomials with errors
+at most $3^{25}/25!$. Apply Proposition~\ref{corner}.
+\end{proof}
+
+\section{A global comparison for a balanced endpoint spectrum}
+\label{balanced}
+A simple zero at two endpoint lists is always locally competitive.
+We must compare the actual first zeros. We do this when one list
+is $y=(0^m,1^m)$, $n=2m$. The change of parameter in this section
+is continuous even though the number of knots is discrete.
+
+\begin{theorem}\label{splits}
+For $y$ as above and $x=(0^{2m-k},1^k)$, $1\le k\le m$,
+the following hold.
+\begin{enumerate}
+\item Every positive zero is simple. For even $k$ there are none,
+at any aperture.
+\item For $k=3,5,7$ there are no zeros on $0<q\le 2a_m$.
+For $k=3$ there is exactly one between $2a_m$ and twice the
+second positive zero of $H_m$.
+\item For $2\le m\le8$ and \emph{arbitrary} $x$, the first
+possible zero is $2a_m$ and requires a single outlier up to
+reflection and permutation.
+\end{enumerate}
+\end{theorem}
+
+This specializes the Fourier problem to the critical length
+problem of Carnicer, Mainar and Pe\~na \cite{cmp}. Kounchev
+and Render \cite{kr} prove the three-row exclusion (D3).
+We give one argument for all three odd sizes and a separate
+argument for all even sizes. We use their result for context only.
+
+\subsection{A real parameter and a simple-zero principle}
+For real $\mu\ge1$ put $c=2\mu-2$ and
+\[
+ f(t)=t^{2\mu-1}H_\mu(t),\qquad
+ W_k(t)=\det(f^{(i+j)}(t))_{0\le i,j<k}.
+\]
+Use the series \eqref{even}, so $tf''=cf'-tf$.
+Write $a_\mu$ for the first positive zero of $f$.
+
+For integer $\mu=m$ the space of solutions of
+$(\partial^2+1)^m g=0$ is spanned by $f,f',\ldots,f^{(2m-1)}$.
+Indeed $f$ is a nonzero multiple of the transform of
+$(t^2-s^2)^{m-1}$ integrated against $e^{\ii s}$ from $-t$
+to $t$ by the beta integral. Alternatively
+$(\partial^2+1)f=c f'/t$ and $f'/t=(2m-1)t^{2m-3}H_{m-1}(t)$
+for $m>1$, by the series. Start with $\sin t$. The distinct
+vanishing orders at zero give independence. Imposing $2m-k$
+zeros at zero leaves precisely the first $k$ basis vectors.
+The remaining $k$ jet conditions at $t=q/2$ give $W_k(t)$.
+This is the confluent determinant for $y$ after centering its
+frequencies and using $s=qx/2$ as time. Elimination of the left
+jets, powers of $q$ and basis changes give only nonvanishing
+analytic factors for $q>0$. In particular multiplicities agree.
+Reflection interchanges $k$ and $2m-k$.
+
+\begin{lemma}\label{simple}
+For $k\ge2$, $\mu\ge k/2$, $W_k$ has only simple zeros on
+$(0,\infty)$.
+\end{lemma}
+\begin{proof}
+Fix $t>0$ and define $L(z^j)=f^{(j)}(t)$. Differentiating
+the differential equation gives, for every polynomial $h$,
+\begin{equation}\label{pearson}
+ L((1+z^2)h')=L((cz-t(1+z^2))h).
+\end{equation}
+No monic real polynomial $p$ of degree $r\le k-1$ can satisfy
+$L(p z^j)=0$ through $j=r+1$. Indeed choose a counterexample
+of least degree. The form $L(uv)$ on degrees below $r$ is
+nonsingular. Otherwise a null vector $v$ there is orthogonal to
+all degrees below $r$ and also to $z^r$ by subtracting $p$,
+contradicting minimality. Use \eqref{pearson} on $h=pv$ for
+arbitrary $\deg v<r$. Then $(1+z^2)p'$ is orthogonal to those
+degrees. Subtracting a linear multiple of $p$ leaves a remainder
+of degree below $r$, still orthogonal, hence zero. Thus $p$
+divides $(1+z^2)p'$, forcing $p=(1+z^2)^l$ by root multiplicities
+and reality. But $l\le(k-1)/2<\mu$ and
+$(\partial^2+1)^l f$ is a nonzero multiple of
+$t^{2(\mu-l)-1}H_{\mu-l}(t)$ by the preceding series recurrence.
+The multipliers at each step are nonzero since $\mu-l>0$.
+This function and its derivative cannot vanish together.
+This includes $r=0$.
+
+At a zero of $W_k$ the kernel therefore has dimension one,
+spanned by a monic polynomial $p$ of degree $k-1$. Otherwise
+one could cancel the leading coefficient. The adjugate is a
+nonzero scalar times the outer square of its coefficient vector.
+The derivative of the determinant is consequently that scalar
+times $L(zp^2)=L(z^k p)\ne0$, by the same impossibility.
+\end{proof}
+
+\subsection{Even sizes cannot acquire a zero}
+At zero the leading term of $W_k$ is a nonzero constant times
+$t^{k(2\mu-k)}$ of sign $(-1)^{k(k-1)/2}$. Factor the powers
+from rows and columns and take the determinant of the falling
+factorials $(2\mu-1)^{\underline{i+j}}$. After taking out the
+positive row factors this is a Vandermonde on descending
+arguments. The estimate is locally uniform in $\mu\ge k/2$.
+
+Take $k=2s$. We also need that no zero can enter from infinity.
+Here are details uniform on every compact parameter interval
+$\mu\ge s$. With $b=\mu-1$, $g=t^{-b}f$ solves
+$g''+g=b(b+1)g/t^2$. Thus for some continuous real coefficients
+$A,B$, never simultaneously zero,
+\[
+ g(t)=A\cos t+B\sin t+O(t^{-1}).
+\]
+The error holds through any fixed number of differentiations.
+Indeed rotate $(g,g')$ back by the free oscillator flow.
+The resulting first-order system has coefficient norm
+$O(t^{-2})$, so its fundamental matrix and inverse stay bounded
+and converge with that error $O(t^{-1})$. Differentiate the
+equation for the higher derivatives.
+
+Change the monomial basis of $L(uv)$ to pairs
+$(1+z^2)^j,z(1+z^2)^j$, $0\le j<s$. For $l=i+j$ the leading
+entry uses $(\partial^2+1)^l f$. Applying $\partial^2+1$ to
+$f^{(r)}$ gives $\partial^r(2b f'/t)$. More generally, applying
+it to $t^{-l}f^{(r)}$ gives
+$2(b-l)t^{-l-1}f^{(r+1)}$ plus terms with at least $l+2$
+inverse powers of $t$ times derivatives of $f$. Induction gives
+the leading term $2^l b^{\underline l}t^{-l}f^{(l)}$, including
+the case of zero coefficient. The rule persists on taking
+one or two derivatives, with all errors $O(t^{b-l-1})$.
+
+Write $A\cos t+B\sin t=R\cos\theta$, $\theta=t-\phi$.
+After extracting $t^{b-i-j}$ from block $(i,j)$ by row and
+column scalings, that block is
+\[
+ R\,2^{i+j} b^{\underline{i+j}}
+ \begin{pmatrix}\cos\psi&-\sin\psi\\-\sin\psi&-\cos\psi\end{pmatrix}
+ +O(t^{-1}),\qquad \psi=\theta+(i+j)\pi/2.
+\]
+The orthogonal matrix factors as rotations through $-i\pi/2$
+and $-j\pi/2$ on either side of the same matrix at $\theta$.
+Remove those rotations. The remaining leading determinant is
+$(-1)^s R^{2s}\det(2^{i+j} b^{\underline{i+j}})_{i,j<s}^2$,
+bounded away from zero by the same falling-factorial argument
+since $b\ge s-1$. Thus all zeros stay in a common compact
+subinterval of $(0,\infty)$ on compact parameter ranges.
+By Lemma~\ref{simple} their number is constant. At $\mu=s$
+the determinant is the full fundamental Wronskian, never zero.
+This proves the even assertion.
+
+\subsection{Odd sizes by comparison at a single moving point}
+Let $k=2s+1\ge3$. Start at $\mu=s+1$, where by reflection
+$W_k$ has precisely the positive zeros of $f$, with the same
+multiplicities. As $\mu$ increases, a root can enter
+$(0,a_\mu]$ only across its right boundary. In fact if
+\begin{equation}\label{comparisonwall}
+       (-1)^s W_k(a_\mu)>0\quad(\mu>s+1)
+\end{equation}
+then there is never such a root. Initially the boundary zero is
+simple and the sign on the left agrees with the displayed sign,
+so the root moves outside. Continue by simplicity and the uniform
+small-$t$ sign. The moving boundary is continuous by simplicity
+of the scalar zeros.
+
+At any positive zero $t$ of $f$ put $x=1/t$ and form
+\[
+ h_0=0,\quad h_1=1,\qquad
+ h_{j+1}=(c-j+1)x h_j-h_{j-1}-(j-1)x h_{j-2}\quad(j\ge1)
+\]
+with the last term omitted at one. These are $f^{(j)}/f'$ by
+\eqref{pearson}. Write $D_k=\det(h_{i+j})_{i,j<k}$ indexing
+from zero. Since $f'(a_\mu)<0$, we need
+$(-1)^{s+1}D_k>0$. For $k=3$,
+$D_3=c(c-2)x^3$. This calculation also gives opposite signs
+of $W_3$ at the first two positive scalar zeros. Their open
+gap contains exactly one zero of $W_3$: at $\mu=2$ the two
+boundary zeros are simple and there are no others in the gap.
+Just above two the first enters the gap and the second moves
+to its right, by the displayed signs at both boundaries.
+The count cannot change. This gives strict local competitors
+by Proposition~\ref{corner} for every even order $2m\ge6$.
+Their ratio to $P_{2m}$ tends to one. Indeed the sine comparison
+of Section 4 applies to two consecutive half waves beyond
+$(1+\eta)m$, so the second scalar zero also has ratio one to $m$.
+
+\paragraph{A rational enclosure for the moving point.}
+Here is the full sign test for $k=3,5,7$. Write $c=u^3$,
+$w=4a_\mu^2/c^2-1$. Then $0<w\le N(u)/D(u)$ as follows.
+The first eigenfunction $r^{1-\mu}f(a_\mu r)$ on $(0,1)$
+has potential $c(c+2)/(4r^2)$ and eigenvalue $a_\mu^2$.
+The lower bound follows by integration against itself.
+For the upper bound take
+\[
+ A=1+7u^2/6,\quad B=9u^2/4,\quad
+ p(z)=z(1+Bz),\quad V(r)=r^A p(1-r).
+\]
+The Rayleigh quotient bounds the eigenvalue above, as follows
+also by integrating the squared derivative of the ratio to the
+positive eigenfunction against its square. The boundary terms
+vanish since $A>1$ and both functions vanish linearly at one.
+With $I$ integration against $(1-z)^{2A-2}$ on $[0,1]$, set
+\[
+ \frac ND=\frac{4I(((1-z)p'-Ap)^2)+c(c+2)I(p^2)}
+                  {c^2 I((1-z)^2p^2)}-1.
+\]
+Cancel to a fraction with positive denominator. Both polynomials
+have positive nonzero coefficients (zero coefficients allowed).
+The beta integral uses only degrees through six.
+
+\paragraph{Integer certificate.}
+The following are polynomial identities and sign tests
+replayed by \texttt{odd\_splits.py} with SymPy.
+Divide $(-1)^{s+1}D_k$ by $(c-k+1)x^e$, obtaining a polynomial
+$P$ in $x^2,c$ of degree $M$ in $x^2$.
+\[
+\begin{array}{c|rrr}
+ k&e&M&u_0\\\hline
+ 3&3&0&1\\
+ 5&9&3&3/2\\
+ 7&19&8&9/5
+\end{array}
+\]
+Expand $c^{2M}(1+w)^M P(2/(c\sqrt{1+w}),c)$ at $c=u^3$
+as $\sum L_j(u)w^j$. For each $0\le i\le M$ the polynomial
+\[
+ \sum_{j=0}^i \binom{M-j}{i-j}L_j N^j D^{M-j}
+\]
+has nonnegative coefficients in $u-u_0$ and is nonzero.
+This checks the coefficients after substituting
+$w=Nv/(D(1+v))$ and multiplying by $D^M(1+v)^M$,
+including the limit $v=\infty$ by the leading coefficient.
+Since $u^3>k-1>u_0^3$, this proves \eqref{comparisonwall}.
+The upper enclosure matters. At $k=7$ the sign need not persist
+if we test every $t$ above the turning point in place of the
+first scalar zero.
+
+\subsection{Removing the other list for small balanced spectra}
+Suppose $2\le m\le8$. Reflection and the preceding results give
+$W_j\ne0$ throughout $(0,a_m)$ for $1\le j\le 2m$, and at
+$a_m$ for $2\le j\le 2m-2$ as well. Translate the extreme
+knots to $0,T$ with $T\le a_m$. If $l$ knots lie at zero,
+the remaining $d=2m-l$ conditions act on the ordered basis
+$f,\ldots,f^{(d-1)}$ on $[\delta,T]$ for some $\delta>0$.
+For $T<a_m$ the initial Wronskians never vanish, excluding $d$
+zeros with multiplicities. Indeed divide by the first function
+and differentiate. The new initial Wronskians are the old ones
+of size one greater divided by the corresponding powers of the
+first function, by the product rule. Induct using Rolle.
+
+When $T=a_m$ and either endpoint has multiplicity at least two,
+reflect to take $l\ge2$. If $d=1$ the sole remaining knot is
+the simple zero at $a_m$. For $d\ge2$ replace $f$ by
+$f-\epsilon f'$ for small positive $\epsilon$ so it is positive
+on $[\delta,T]$. All higher initial Wronskians are unchanged.
+The same argument excludes singularity. Finally, if both endpoints
+are simple, $d=2m-1$. The first $d-1$ Wronskians after this same
+replacement are nonzero on $[\delta,T]$ and the last is nonzero
+in the interior. A putative $d$ zeros include only a simple one
+at $T$, so the first Rolle step leaves $d-1$ zeros strictly to
+its left, where all the required Wronskians are nonzero. This
+proves Theorem~\ref{splits}.
+
+\paragraph{What remains.}
+For each higher odd size a sufficient scalar problem is
+\eqref{comparisonwall} throughout the continuous parameter range.
+The enclosure and coefficient tests above were verified only for
+the three sizes in the table. Solving that hierarchy would handle
+the balanced endpoint spectrum. There remains the independent
+question of why a globally first pair should have such a spectrum
+or its odd-order analogue. The competing strict minima show why a
+local selection rule alone is inadequate.
+
+\section{The sharp linear scale for a growing set of exceptions}
+\label{sparse}
+The empirical limit of the conjectured first list is a point mass.
+Replacing that list by its limit destroys the zero. We keep every
+exceptional row and eliminate the entire common part exactly.
+
+\begin{theorem}\label{logrank}
+For each $0<\eta<1$ there is $b_\eta>0$ such that, for all
+sufficiently large $n$, if one list has at least $n-b_\eta\log n$
+equal entries, then $F_n\ne0$ for $0\le q\le(1-\eta)n$.
+The other normalized list is arbitrary. Moreover if one list
+has $n-o(\log n)$ equal entries and $F_n=0$ with $q/n\to1$,
+the other empirical law tends to $(\delta_0+\delta_1)/2$ and
+the largest distance from the common entry tends to one.
+\end{theorem}
+Thus in the closure with at most $r_n$ exceptions, for any
+$1\le r_n=o(\log n)$, the first aperture divided by $n$ tends
+to one, by Theorem~\ref{family}. This includes the asymmetric
+single-outlier problem. No lower bound on gaps between the
+exceptions is assumed. A second consequence applies to fully
+arbitrary lists. At a zero with $q/n$ bounded, if either list
+has $n-o(\log n)$ entries confined to an interval of sufficiently
+small width depending on $n$, the same exclusions persist by
+compactness at each $n$. This last statement gives no useful
+width estimate.
+
+\subsection{An exact quotient on either side}
+Translate the common value to zero, take the $r$ remaining
+parameters $s_j=q x_j/n$ after this translation, and let
+$Y(z)=\prod_{l=1}^n(z-y_l)$, $\nu=n^{-1}\sum_l\delta_{y_l}$.
+For $0\le k<r$ put
+\[
+ B_k(s)=\frac1{2\pi\ii}\oint
+       \frac{z^{r-1-k}e^{\ii ns z}}{Y(z)}\dd z
+\]
+with a positive circuit around all knots. Up to nonzero factors
+the normalized determinant at $q>0$ is
+\begin{equation}\label{quotient}
+ \frac{\det(B_k(s_j)/(\ii s_j)^{n-r})_{j,k}}{\Delta(s)}.
+\end{equation}
+Indeed in $\mathbb C[z]/(Y)$ the pairing taking the coefficient of
+$z^{n-1}$ in the product remainder is perfect by complementary
+leading terms. The contour implements that coefficient on Hermite
+interpolants. The annihilator of degrees below $n-r$ consists
+of degrees below $r$. The first $n-r$ Fourier jets span the
+former subspace, and the remaining rows pair against the latter.
+More explicitly, the change from evaluations to remainder
+coefficients removes $\Delta(y)$, and the pairing on the last
+$r$ monomials against the reversed test basis is triangular
+with unit diagonal. The remaining row Vandermonde gives exactly
+the divisors in \eqref{quotient} up to constants. This proves the
+identity also at ties by analytic continuation. This use of the
+quotient pairing follows the elimination in \cite[Section 1]{completion}.
+
+In particular singularity demands one polynomial of degree $<r$
+annihilating all the exceptional rows under the pairing, and
+one combination of the exceptional rows belonging to the low
+polynomial space. At coincident parameters use jets of the
+divided rows. We will rule out the two kernels simultaneously
+by constructing a uniformly invertible change of basis.
+
+\subsection{Where the saddle can fail}
+For $s>0$ look for $z=x-\ii h$ with $h>1/2$ satisfying
+\[
+             \int(z-y)^{-1}\dd\nu(y)=\ii s.
+\]
+For fixed $h$ the real equation is stationarity in $x$ of
+$\tfrac12\int\log((x-y)^2+h^2)\dd\nu$.
+At any stationary point tilt $\nu$ by $((x-y)^2+h^2)^{-1}$
+and normalize to a probability $\rho$. Then $x$ is its mean
+and $V=\operatorname{Var}_\rho y\le1/4$. The second derivative
+divided by the normalizing integral is
+\[
+ \int\frac{h^2-(x-y)^2}{h^2+(x-y)^2}\dd\rho
+ \ge\frac{h^2-V}{h^2+V}>0
+\]
+by convexity in the squared distance. All critical points are
+strict minima, hence there is just one. Along these minima
+the imaginary equation reads $s=h/(h^2+V)$. This decreases
+strictly with $h$: the minimized potential has derivative $s$
+and second derivative $-U_{xx}-U_{xh}^2/U_{xx}<0$ by harmonicity
+of the original potential $U$. At infinity $s\to0$, and at
+$h\downarrow1/2$ its limit is at least one. Equality requires
+$V\to1/4$, so the limiting tilted law is balanced on the endpoints.
+The two endpoint tilt factors then agree, forcing the original
+law to be balanced too.
+
+Use $w=\ii s z$ and let $w=w(s)$ denote the saddle, continued
+by conjugation for negative $s$, with $w(0)=1$. It solves
+\[
+ \int(w-\ii s y)^{-1}\dd\nu=1,\quad
+ A(s)=\int(w-\ii s y)^{-2}\dd\nu,\qquad
+ U(s)=\ii s/w(s).
+\]
+Here $\Re A>0$ by the strict minimum on the vertical line.
+All estimates below hold uniformly on $|s|\le1-\eta$ for all
+probabilities on $[0,1]$, and even on $|s|\le1+\epsilon$
+for any compact family of laws excluding the balanced law,
+with some $\epsilon>0$ depending on that family. Indeed the
+strict saddle persists by the implicit function theorem, including
+at zero. Compactness in the weak topology gives a common complex
+neighborhood with $\Re w,\Re A$ bounded below and all denominators
+separated from zero. The uniqueness for real $s$ makes the local
+branches agree. The function $U$ is one-to-one with an analytic
+inverse on its image, since
+\[
+            s=-\ii U\int(1-Uy)^{-1}\dd\nu .
+\]
+Shrink the neighborhood when necessary. In particular on the
+real interval $|U(s)-U(t)|\ge c|s-t|$ by subtraction in this
+last formula, uniformly.
+
+\subsection{Uniform estimation before taking the determinant}
+The substitution $v=\ii s z$ and closing a vertical line on
+the left give
+\[
+ \frac{B_k(s)}{(\ii s)^{n-r}}=
+ \frac{(\ii s)^k}{2\pi}\int_{\R}
+ \frac{(w+\ii t)^{r-1-k} e^{n(w+\ii t)}}
+ {\prod_l(w+\ii t-\ii s y_l)}\dd t .
+\]
+Use $n>r+1$. The formula persists at zero and on the complex
+neighborhood by analyticity. Remove the nonvanishing common
+row factor
+\[
+ M(s)=\frac{w^{r-1}e^{nw}}
+ {\sqrt{2\pi n A(s)}\prod_l(w-\ii s y_l)} .
+\]
+Then the resulting entries satisfy
+\begin{equation}\label{saddleerror}
+              G_k(s)=U(s)^k+O(C^r/\sqrt n)
+\end{equation}
+uniformly there for $r\le\log n$.
+Here are details of the relative estimate. After removing the
+value at zero the exponential part is
+$e^{\ii nt}\prod_l(1+\ii t/(w-\ii s y_l))^{-1}$.
+Its log divided by $n$ is $-At^2/2+O(|t|^3)$ near zero.
+For real $s$ its modulus to the power $1/n$ is strictly below
+one off zero by the unique vertical minimum, including $s=0$
+by inspection. On any fixed annulus in $t$ compactness gives
+a uniform gap persisting for complex $s$ sufficiently close.
+At infinity it is bounded by $C_0/|t|$. The remaining amplitude
+$U^k(1+\ii t/w)^{r-1-k}$ and its derivative on bounded intervals
+are bounded by $C^r$ and its growth outside is at most
+$C^r(1+|t|)^r$. Thus outside a small fixed interval the integral
+is exponentially small, splitting at a fixed radius greater than
+$2C_0+2$. Inside, replacing the exponential by its Gaussian
+and the amplitude by its value at zero costs at most
+\[
+ C^r\sqrt n\int_{\R}(|t|+n|t|^3)e^{-c n t^2}\dd t
+       =O(C^r/\sqrt n).
+\]
+The Gaussian integral supplies exactly the stated leading term.
+
+\subsection{Retaining arbitrarily close exceptions}
+Apply successive Newton divided differences at $U(s_j)$ to
+each column, dividing the determinant by $\Delta(U(s_j))$.
+The ratio to the original Vandermonde never vanishes, even at
+collisions. The leading matrix in \eqref{saddleerror} becomes
+unit upper triangular. Its inverse consists of coefficients of
+the Newton polynomials $\prod_{j<l}(u-U(s_j))$, so has norm
+at most $C_1^r$. The errors after the same operation are bounded
+by $C_2^r/\sqrt n$. Indeed use a fixed rectangular contour
+around the real parameter interval inside the common neighborhood,
+mapping it by $U$. Its length is bounded and distance from the
+nodes bounded below by the inverse formula. The divided-difference
+integral divides by at most $r$ linear factors on this contour.
+This controls Hermite limits as well. Thus for sufficiently
+small $b>0$ and $r\le b\log n$ the transformed matrix is an
+invertible perturbation, uniformly. The case $q=0$ is immediate.
+
+This proves Theorem~\ref{logrank}. For the rigidity assertion,
+a subsequence of laws staying away from the balanced law would
+admit the larger interval, and a maximal exceptional displacement
+bounded below one by a fixed margin would admit the smaller
+interval. Both contradict a zero. The proof bounds the cost
+of recovering the exceptional coordinates by an exponential in
+their number. It does not allow a positive proportion of exceptions.
+\subsection{A common dual polynomial removes the exponential loss}
+The preceding argument explains why close knots are harmless,
+but estimating the columns separately is wasteful. At a singularity
+one and the same polynomial must vanish after averaging at
+every exceptional parameter. We choose a contour after seeing
+this polynomial.
+
+\begin{theorem}\label{tube}
+All conclusions of Theorem~\ref{logrank} hold with $\log n$
+replaced throughout by $\sqrt n/\log n$.
+\end{theorem}
+\begin{proof}
+For a nonzero polynomial $p$ of degree $<r$ combine the $G_k$
+using the coefficients of $p$. Write the resulting analytic
+function as $G_p$. Use the image under $U$ of the real parameter
+interval and surround it by the images of slightly larger
+rectangles in the common complex neighborhood. Specifically
+expand both ends of the interval by $h$ and use imaginary heights
+$\pm h$ for $h$ in a fixed small interval $[h_0,2h_0]$.
+The contours $\Gamma_h$ at $h,h'$ have distance at least
+$c|h-h'|$ by the uniform inverse estimate. Thus for each root
+$\alpha$ of $p$ the set of $h$ with
+$\dist(\alpha,\Gamma_h)<a$ has length at most $2a/c$.
+Discard distances below $c_0/r$ for all roots, leaving at
+least half the interval for fixed sufficiently small $c_0$.
+Integrating reciprocal distances on the remaining set by
+dyadic shells now gives some $h$ with
+\[
+ \sup_{\xi\in\Gamma_h}\sum_{p(\alpha)=0}
+           |\xi-\alpha|^{-1}\le C r\log(2r),
+\]
+counting multiplicities. For constant $p$ this is automatic.
+
+On this contour put $\xi=U(s)$. In the Gaussian calculation
+the amplitude of $G_p(s)/p(\xi)$ is exactly
+\[
+ (1+\ii t/w)^{r-1-\deg p}
+ \prod_{p(\alpha)=0}\left(1-
+           \frac{\ii t\alpha}{w(\xi-\alpha)}\right).
+\]
+Thus its difference from one is at most
+$\exp(C r\log(2r)|t|)-1$ by expanding the product.
+For large $|t|$ use instead $(1+Cr|t|)^r$ by the discarded
+distances. The tail estimates of Section 10 still give exponential
+decay since $r\log(2r)=o(n)$ and the far power is $r-n$.
+On the small interval the constant-amplitude Gaussian approximation
+costs $O(n^{-1/2})$. The extra error is bounded by
+\[
+ C\int_{\R}e^{-c v^2}
+    \left(\exp(Cr\log(2r)|v|/\sqrt n)-1\right)\dd v .
+\]
+For $r\le b\sqrt n/\log n$ with sufficiently small fixed $b$,
+the total is strictly below one. Rouch\'e's theorem gives
+$G_p$ exactly as many zeros in the parameter rectangle as
+$p\circ U$, at most $r-1$ by injectivity. Singularity of the
+normalized evaluation determinant requires $r$ zeros counting
+multiplicity. This contradiction proves nonvanishing, and the
+same compact-family argument proves rigidity.
+\end{proof}
+
+\section{Distinct clusters by simultaneous interpolation}\label{live}
+We next remove the exact equalities. The two null equations
+have different uses. Interpolation at the cluster gives a bound
+on the growth of a reversed polynomial. The same polynomial in
+a contour integral must then produce too many zeros. The contour
+may depend on the polynomial, but must serve every row at once.
+
+\begin{theorem}\label{cluster}
+Fix $0<\eta<1$. For a constant $b_\eta>0$ and all sufficiently
+large $n$, suppose some interval of width $\epsilon$ contains
+$n-r$ knots of one normalized list, where
+\[
+             1+r+n\epsilon\le b_\eta\sqrt n/\log n .
+\]
+Then $F_n\ne0$ for $0\le q\le(1-\eta)n$, uniformly in the
+other list. If $1+r+n\epsilon=o(\sqrt n/\log n)$ and a sequence
+of zeros satisfies $q/n\to1$, the other empirical law tends to
+equal endpoint masses and the cluster approaches an endpoint
+in distance to $\{0,1\}$. These conclusions include distinct lists.
+\end{theorem}
+
+\begin{proof}
+Center the clustered list at the mean of the selected $N=n-r$
+knots. Write $s_j=q x_j/n$, so the first $N$ parameters sum to
+zero and have modulus at most $2\epsilon$ when $q\le2n$.
+Translate the other list to mean zero. Section 10 works unchanged
+on the translated support: only its diameter and bounded location
+were used. Work on any of the uniform saddle intervals of that
+section containing all parameters.
+
+If the normalized determinant is zero, the perfect pairing on
+remainders gives a polynomial $P\ne0$ of degree at most $n-1$
+such that
+\[
+ E(s)=\frac1{2\pi\ii}\oint\frac{P(z)e^{\ii nsz}}{Y(z)}\dd z
+\]
+has all $n$ prescribed zeros with multiplicity. This is the
+right null vector expressed in the dual of the remainder basis.
+Put $H(v)=v^{n-1}P(1/v)$, $B(v)=\prod_l(1-y_lv)$ and
+$H/B=\sum h_jv^j$. Expansion at infinity gives
+$E(s)=\sum h_j(\ii ns)^j/j!$.
+
+\paragraph{Cluster information.}
+Let $R=\sqrt{\epsilon+1/n}$, $K=r+nR^2$ and
+$M(a)=\max_{|v|=a}|H(v)|$. We claim
+\begin{equation}\label{annulus}
+ M(R/4)\le 4^{-N}e^{CK}M(R).
+\end{equation}
+On $|v|\le R$, both $B$ and its inverse have modulus at most
+$e^{CnR^2}$ by centering and the logarithm series. Hence
+$|h_k|\le M(R)e^{CnR^2}R^{-k}$. This suffices for the tail
+$k\ge N$. For lower coefficients take remainders of $s^k$
+modulo $J(s)=\prod_{i\le N}(s-s_i)$. For $k\ge N$,
+$j<N$, the degree-$j$ coefficient of that remainder is bounded
+by
+\[
+ (k-j+1)e^{Cn\epsilon^2/R^2}(R/40)^{k-j}.
+\]
+Indeed put $B_0(v)=\prod_{i\le N}(1-s_i v)$.
+On $|v|=40/R$ both $B_0$ and its inverse are bounded by
+$e^{Cn\epsilon^2/R^2}$ since $80\epsilon/R\to0$.
+Long division subtracts $s^k B_0(1/s)$ times the truncation
+of $1/B_0(1/s)$ through order $k-N$. Apply Cauchy's estimate
+to the two sets of coefficients. The remainder of $E$ vanishes
+by Hermite interpolation, and
+$n^{k-j}j!/k!\le (en/N)^{k-j}\le(2e)^{k-j}$ by the geometric
+mean of the factors through $N$ and $N!\ge(N/e)^N$.
+Consequently for $j<N$,
+\[
+ |h_j|(R/4)^j\le M(R)e^{CK}4^{-j}
+       \sum_{k\ge N}(k-j+1)(2e/40)^{k-j}.
+\]
+Summing uses $4(2e/40)<1$. Multiplication by $B$ proves
+\eqref{annulus}. Power series may be reduced termwise because
+the remainder uses only finitely many continuous jet evaluations.
+
+\paragraph{What the annular bound preserves.}
+Form $L(z)=z^{n-1}H(R/z)$, a polynomial. Its maximum on radius
+four is at most $e^{CK}$ times its maximum on radius one, by
+\eqref{annulus}. There are $O(K)$ roots in $|z|\le2$.
+For instance divide out the disk-of-radius-four Blaschke factors
+for these roots. They have modulus at most a fixed constant
+below one on $|z|=1$, and modulus one at radius four.
+Remove the same roots by ordinary monic division to get $L_0$.
+If $z_0$ realizes the unit maximum of $L$, then
+$|L_0(z_0)|\ge3^{-O(K)}\max_{|z|=1}|L(z)|$, and its radius-four
+maximum is at most that of $L$, since each removed factor has
+modulus at least two there. Harnack's inequality applied on
+$|z|<2$ to $\log(\max_{|w|=4}|L(w)|/|L_0(z)|)$ and the interior
+gradient estimate give $|L_0'(0)/L_0(0)|\le CK$.
+
+Equivalently, counting the missing degree of $H$ as roots at
+infinity, only $O(K)$ of its $n-1$ roots are outside $|\alpha|<R/2$.
+For the inside roots we have
+\[
+ \left|\sum_{\rm in}\alpha\right|\le CKR,\qquad
+ \sum_{\rm in}|\alpha|^2\le nR^2 .
+\]
+The first assertion follows by logarithmic differentiation,
+since a nonzero root corresponds to $R/\alpha$ in $L$.
+It is essential here to keep the signed sum.
+
+\paragraph{Counting all the rows.}
+Choose the contour of Theorem~\ref{tube} for the finite outside
+roots only, with reciprocal sum $O(K\log(2K))$ and distances
+at least $c/K$. Along it $|\xi|=|U(s)|$ is bounded below since
+the parameter interval includes zero. The vertical formula for
+$E$ is the one in Section 10 with polynomial $P$ in the numerator.
+After substitution the numerator including the change of variables
+is $v^{n-1}H(\ii s/v)$. Divide by the nonvanishing factor
+\[
+ M_*(s)=\frac{w^{n-1}e^{nw}}
+ {\sqrt{2\pi n A(s)}\prod_l(w-\ii s y_l)}.
+\]
+The amplitude relative to $H(\xi)$ is the product of factors
+$1-\ii t\alpha/(w(\xi-\alpha))$ over the roots, using
+$1+\ii t/w$ at infinity. The outside factors cost at most
+$\exp(C K\log(2K)|t|)$ in the product bound of Section 10.
+For the inside factors the sum of linear coefficients is
+$O(K)$ by expanding $\alpha/(\xi-\alpha)=\alpha/\xi+O(|\alpha|^2)$.
+The sum of squared moduli of the coefficients is $O(K)$ as well.
+Their product on any fixed bounded $t$ interval is therefore
+$\exp(O(K(|t|+t^2)))$ by the complex logarithm series.
+In particular on the small interval the total difference from
+one is at most $\exp(CK\log(2K)|t|)-1$. The same Gaussian
+estimate applies as before, with $K$ in place of $r$.
+
+For completeness, the vertical integral can now be only
+conditionally convergent. Close the line by a left semicircle
+for each fixed $n$, using the exponential and the rational
+factor $O(1/|v|)$, or integrate by parts at infinity. For
+$|t|\ge T$ the rational amplitude including the denominator
+ratios, but excluding $e^{\ii nt}$, has modulus bounded by
+\[
+ \frac{C}{|t|}\,[C(1/T+R)]^{n-1-O(K)}(CK)^{O(K)} .
+\]
+Indeed each inside numerator factor is at most $1+CR|t|$,
+each outside factor at most $1+CK|t|$, and each denominator
+ratio at most $C/|t|$. Differentiating the product gives the
+same bound times $Cn/|t|$ by termwise estimates, without
+dividing by any numerator. Choose $T$ large and then $n$ large.
+Integration by parts gives an exponentially small contribution.
+On the intervening compact annulus the original exponential
+gap absorbs $\exp(O(K\log(2K)))$.
+
+Thus $|E/M_*-H(U)|<|H(U)|$ on the rectangle boundary for
+sufficiently small $b_\eta$. The vertical representation there
+uses a line to the right of every pole, as ensured by the
+common neighborhood. The two functions compared are holomorphic
+throughout the rectangle by the original finite circuit and
+the analytic saddle. Rouch\'e now allows at most $n-1$ zeros,
+a contradiction. As in Section 10 a compact family away from
+the balanced law permits a larger interval, proving the rigidity
+claim.
+\end{proof}
+
+\begin{corollary}\label{rms}
+Theorem~\ref{cluster} remains valid when width is replaced
+by the root mean square deviation of the selected $n-r$
+entries from their own mean.
+\end{corollary}
+\begin{proof}
+Keep $R^2=\epsilon+1/n$. Discard entries farther than
+$R/1000$ from that mean, at most $10^6 n\epsilon^2/R^2$ of
+them by the sum of squares. Recenter the rest. Their maximum
+distance is at most $R/500$ and their total squared deviation is
+at most $n\epsilon^2$. For $q\le2n$ the product estimate for
+$B_0$ still holds since $40\max|s_i|/R\le .16$ and
+$\sum s_i^2\le4n\epsilon^2$. These are the only uses of the
+cluster width in \eqref{annulus}. The adjusted $K$ is at most
+a fixed multiple of the original one. All subsequent estimates
+apply, with the original small constant decreased. The new mean
+differs from the original by $o(1)$, giving the same endpoint
+conclusion.
+\end{proof}
+
+In particular a hypothetical sequence with $q\le(1-\eta)n$
+must, on \emph{both} sides and after any $o(\sqrt n/\log n)$
+deletions, retain centered sum of squares at least
+$c_\eta/(\log n)^2$. This test is insensitive to the weak limit
+alone. A number of isolated entries growing faster than
+$\sqrt n/\log n$ can escape the test while still disappearing
+in that limit.
+
+\section{A two-sided comparison for nine rows}\label{nine}
+\begin{theorem}
+The exclusions in Theorem~\ref{splits}(2) extend to $k=9$
+as regards nonvanishing through $2a_m$. Part (3) holds through
+$m=10$, hence through order twenty.
+\end{theorem}
+\begin{proof}
+Use the continuation in Section 9 with $c=u^3>8$. The previous
+lower enclosure $w\ge0$ loses information about the distance
+from the turning point. We prove instead
+\[
+       (5u+2)/u^3\le w=4a_\mu^2/c^2-1\le N/D .
+\]
+For the lower bound put $z=u^2(1-r)$ in the eigenvalue problem.
+Subtract $c(c+2)$ from four times the operator and divide by $u^4$.
+Since $r^{-2}\ge1+2(1-r)$, the result dominates
+$-4\partial_z^2+2z$ on $(0,u^2)$ with Dirichlet boundaries.
+Take a positive function $g$ with logarithmic derivative
+$1/z-z/(2+z)$. Then
+\[
+ -4g''/g+2z-5
+ =\frac{1/4+(z-1)^2(z/2+3/4)}{(1+z/2)^2}\ge0 .
+\]
+Integrate the square of the derivative of the eigenfunction
+divided by $g$, with weight $g^2$. Equivalently expand
+$\int|v'-(g'/g)v|^2$ for the Dirichlet eigenfunction $v$.
+There is no boundary term since $g$ has a simple zero at zero
+and is positive at the other end. Thus $4a_\mu^2\ge c(c+2)+5u^4$.
+
+For the upper bound use the same Rayleigh quotient as in
+Section 9 with
+\[
+ A=1+7u^2/4,\qquad p(z)=z(1+41u^2 z/20+3u^4z^2/4+u^6z^3).
+\]
+Here $z=1-r$ as in that quotient. The integral uses degrees
+through ten. In the notation of the integer certificate,
+$e=33$, $M=15$. Write $l=5u+2$, $d=u^3$. Substitute
+$w=(l+Nv)/(d+Dv)$ and clear $(d+Dv)^{15}$. The coefficient
+of $v^i$ is
+\[
+ \sum_{j=0}^{15}L_j\sum_{h}
+ \binom jh\binom{15-j}{i-h}
+ l^{j-h}d^{15-i-j+h} N^h D^{i-h},
+\]
+with the natural binomial ranges. The exact check in
+\texttt{ninth\_split.py} gives nonnegative coefficients in
+$u-2$ for all sixteen polynomials, each nonzero, of degrees
+$168+19i$. Both $N,D$ have nonnegative coefficients and are
+positive at positive arguments. This covers the full closed
+interval including the leading coefficient at infinity.
+The resulting sign is \eqref{comparisonwall}. Reflection
+and Section 9.4 finish the proof since the next split size
+ten is even.
+\end{proof}
+
+\section{Paired compression and the two null equations}\label{pairing}
+There are two different ways to lose phase information in a
+descent. Taking moduli forgets the random trace of a compression.
+Testing the null equations independently forgets that all row and
+column deletions have to fit the same adjugate. We record exact
+tests retaining both kinds of information.
+
+\subsection{An identity with the trace retained}
+Choose any two $x$ knots, of mean $a$ and gap $d$. Let $x'$ be
+the remaining list with mean $b$. For $n\ge3$ choose a uniform
+complex two-plane, compress the centered $Y$ to that plane and to
+its orthogonal complement, and call the eigenvalues $\lambda,\mu$
+respectively. Put $T_2=\sum\lambda_i$ and $g=|\lambda_1-\lambda_2|$.
+Then, keeping the original scale,
+\begin{equation}\label{pairid}
+ F_n=\E\big[e^{\ii q(a-b)T_2}\,
+       \operatorname{sinc}(qdg/2) F_{n-2}(x',\mu;q)\big],
+\end{equation}
+where $F_1=1$ and $\operatorname{sinc}(t)=\sin(t)/t$ with
+value one at zero. Given the plane, the bases in the two blocks
+are independently Haar. The complementary trace is $-T_2$,
+so removing the block means leaves precisely the displayed
+phase. In the plane one squared entry is uniform on $[0,1]$,
+giving the sinc. This is the two-step version of the orbital
+disintegration in \cite[Section 3]{rectangle}. Both compressions
+come from one plane.
+
+For $q<2\pi(n-1)$ one may choose a closest pair, ensuring
+$qdg<2\pi$ for every plane. At a zero put
+$Z=F_{n-2}(x',\mu;q)$ and suppose $\Pr(Z\ne0)>0$.
+Tilt the plane law by $|Z|\operatorname{sinc}(qdg/2)$ and normalize,
+writing $\mathbb E_*$ for the result. For any measurable real
+lift $\theta$ of the argument of $Z$ we obtain
+\begin{equation}\label{phasecost}
+ |q(a-b)|\,\operatorname{sd}_*(T_2)+
+ \operatorname{sd}_*(\theta)\ \ge\ \pi/2 .
+\end{equation}
+Indeed a real $V$ with $\mathbb E_*e^{\ii V}=0$ has
+$\operatorname{Var}_*V\ge\pi^2/4$. Apply
+$t^2+\pi\cos t\ge\pi^2/4$ to its centered version
+(the minima are at $\pm\pi/2$), then use the triangle inequality
+for standard deviations on the sum in \eqref{pairid}.
+The test applies to every pair with $qd<2\pi$ and in both
+orientations. For example, if $a=b$ and the child values lie
+strictly in a common open half plane bounded by a line through
+zero almost surely, vanishing is impossible. A child can be
+identically one and the parent zero: use $x=(0,0,1)$ against
+$(0,1/2,1)$, remove the two zeros and take $q=4\pi$.
+
+There is also an exact sign test on fluctuations of $g$.
+Use the common projection $\lambda_0$ of Lemma~\ref{both} at
+$C_n$ and take two equal interior knots. If the imaginary projected gradient
+on the interior coordinates is nonzero, then
+\begin{equation}\label{gtest}
+ \E\big[g^2\Re(\lambda_0 e^{\ii q(a-b)T_2} Z)\big]\le0.
+\end{equation}
+The same expectation without $g^2$ is zero. Indeed the
+antisymmetric splitting direction has zero complex derivative
+by permutation invariance. When the imaginary gradient on the free
+coordinates is nonzero the claim follows directly by expanding
+$\operatorname{sinc}(qhg)$ for the split $a\pm h$. Without that
+regularity the conclusion is the following simultaneous version:
+among all repeated interior groups on both sides at most one
+group may violate \eqref{gtest}, and that group has multiplicity
+two. In fact on the sum-zero subspace of a group of multiplicity
+$l$ the projected Hessian is scalar by permutation symmetry.
+All mixed terms with outside coordinates vanish on that subspace.
+A positive expectation gives $l-1$ negative directions, and the
+total allowed by Lemma~\ref{both} is one.
+
+\subsection{A compatibility equation for all deletions}
+For distinct normalized knots, let $C_{ij}$ be the signed
+cofactor of $A=(e^{\ii q x_i y_j})$, and define
+$B_{ij}=A_{ij}C_{ij}$. At a zero both row and column sums of
+$B$ vanish. If the corank is one then $C$ is a nonzero outer
+product of the two null vectors, with transpose convention.
+In particular
+\[
+ B_{ij}B_{kl}=e^{\ii q(x_i-x_k)(y_j-y_l)} B_{il}B_{kj}.
+\]
+This uses all entries, without dividing by a possibly vanishing
+minor. Let $J_{ij}=F_{n-1}(x_{\hat i},y_{\hat j};q)$ be
+the centered deletion with no rescaling. Substituting
+\eqref{det} in the cofactor identity gives
+\begin{equation}\label{deletion}
+ J_{ij}J_{kl}=e^{-\ii q(x_i-x_k)(y_j-y_l)/(n-1)}
+               J_{il}J_{kj}.
+\end{equation}
+Indeed the deleted Vandermondes separate, and the mixed term of
+the centering exponent for a deletion is $q x_i y_j/(n-1)$.
+For higher corank every $J$ vanishes. The identity extends at
+a normalized zero with ties by the Desnanot--Jacobi identity:
+before cancellation the difference of the cofactor products
+equals the full determinant times a doubly deleted minor up
+to sign. On dividing by the four deleted Vandermonde factors
+the remaining ratio on each side is, up to sign,
+$x_i-x_k$ or $y_j-y_l$, so the right side still contains
+$F_n$ with a bounded coefficient at fixed positive aperture.
+Thus even isolated confluent zeros obey \eqref{deletion}.
+
+For instance if no deletion vanishes, every mixed difference
+of $\log|J_{ij}|$ must be zero, while the corresponding phase
+difference is prescribed modulo $2\pi$. A single nonzero
+mixed log difference rules out singularity. This is stronger
+than a separate lower bound for each deletion. The two tests
+above still permit cancellations: \eqref{phasecost} uses a
+tilted law, and the absolute values in \eqref{deletion} can
+factor at nonglobal minima. Neither test alone forces balance.
+
+\section{Two spread lists and a run of consecutive knots}\label{grid}
+Here the common part of the first list can itself have diameter
+one. Suppose it contains
+\[
+       x_0,\ x_0+h,\ldots,x_0+(m-1)h,\qquad h>0,\quad m\ge2.
+\]
+Write $r=n-m$, $\theta=qh$, and write the other entries of
+this list as $x_0+h\alpha_j$. Put $u_l=\theta(y_l-c)$, where
+$c$ can be chosen freely subject to $|u_l|<\pi$. In this section
+$q>0$. The case $r=0$ is the ordinary Vandermonde test.
+
+\begin{theorem}\label{realgrid}
+Suppose $-1<\alpha_j<m$ for all $j$. For $t>0$ put
+\[
+  V=\int_0^\infty\left|\sum_l
+       \frac{\sin u_l}{t^2+2t\cos u_l+1}\right|\dd t .
+\]
+If $V<\pi$ then $F_n\ne0$, with no bound on $r$.
+In particular symmetry of $y$ suffices whenever $\theta<2\pi$.
+More generally one may remove reflected pairs about $c$ and
+charge only the remaining entries, at cost $|u_l|$ each.
+\end{theorem}
+
+\begin{proof}
+Set $z_l=e^{\ii u_l}$, $D(t)=\prod_l(t+z_l)$. The Fourier
+rows, after removal of nonzero row and column factors, are
+the powers $0,\ldots,m-1$ and the principal powers $\alpha_j$
+evaluated at $z_l$. The column Vandermonde change is harmless
+because the arc is injective with nonzero tangent. Use the
+perfect pairing of Section~\ref{sparse} with test monomials
+$t^k$, $0\le k<r$. Opening the circuit for the power
+$\alpha+k$ onto the negative real axis gives, up to fixed signs
+and a constant,
+\[
+     (-1)^k\sin(\pi\alpha)
+             \int_0^\infty \frac{t^{\alpha+k}}{D(t)}\dd t .
+\]
+The small and large arcs disappear by the strict inequalities
+on $\alpha$. Division by $\prod_{j=0}^{m-1}(\alpha-j)$ removes
+all the sine zeros in the interval. The remaining determinant
+is divided by the Vandermonde of the exceptional exponents.
+Thus at a zero there would be a nonzero complex polynomial
+$P$ of degree $<r$ with
+\[
+ \int_0^\infty t^\alpha(\log t)^j P(t)D(t)^{-1}\dd t=0
+\]
+for every exceptional exponent and $0\le j$ below its
+multiplicity. This includes exponents coinciding with grid
+points, by the triangular product rule for a nonvanishing
+row factor.
+
+Every nonzero real projection of $P/D$ must change sign at
+least $r$ times. Indeed the first $d+1$ test functions, ordered
+by exponent and then log degree, have combinations with at
+most $d$ zeros counting multiplicity. In log coordinates this
+follows inductively by dividing by the first exponential and
+differentiating, using Rolle's theorem. If there are $d<r$
+sign changes, impose zeros there on such a combination. Its
+zeros are simple and exhaustive, giving a strictly signed
+integral after multiplication.
+
+Let $b$ count positive roots of $P$ with multiplicity. Off
+these roots the phase variation is at most
+$(\deg P-b)\pi+V$, since each other linear factor sweeps at
+most a half turn. Averaging over projection directions modulo
+$\pi$, the expected number of crossings off the roots is at
+most this variation divided by $\pi$. This follows by splitting
+the argument into monotone pieces (its derivative is rational)
+and integrating the number of preimages. Constant pieces cost
+zero for almost all directions. Adding $b$ still gives less
+than $r$, a contradiction. Reflected terms cancel in $V$,
+and one term alone integrates in absolute value to $|u_l|$.
+\end{proof}
+
+For example, a run spanning $[0,1]$ with $m/n\to\lambda>
+1/(2\pi)$ excludes zeros even at $q/n\to1$ against a symmetric
+list, regardless of the placement of every remaining knot.
+The variation argument pays for asymmetry once, independently
+of the number of exceptional rows.
+
+\subsection{No symmetry and no endpoint restriction within the run}
+\begin{theorem}\label{complexgrid}
+Fix $0<\theta_0<\pi$. There are $b,\delta>0$ such that
+for all sufficiently large $n$, for arbitrary $y$ and
+$0<\theta\le\theta_0$, one has $F_n\ne0$ provided
+\[
+ r\le b\sqrt n/\log n,\qquad
+ -\delta\le(\alpha_j+1)/(m+1)\le1+\delta .
+\]
+\end{theorem}
+Thus even a small fixed proportional extension beyond either
+end of the run is permitted. In particular, for runs spanning
+the unit interval with $r=o(\sqrt n/\log n)$, the lower limit
+of the first aperture divided by $n$ is at least $\pi$.
+
+\begin{proof}
+Take $c=1/2$, $N=m+1$, $a=(\alpha+1)/N$ and set
+\[
+ d_l(v)=v+(1-v)z_l,\quad W=\prod_l d_l^{-1},\qquad
+ L_a(g)=\frac{\int_0^1 v^{Na-1}(1-v)^{N(1-a)-1}W(v)g(v)\dd v}
+                   {\mathrm B(Na,N(1-a))}.
+\]
+Initially $0<\Re a<1$. Substitution $v=t/(1+t)$ identifies
+the polynomial test space with $g(v)=(1-v)^{r-1}P(v/(1-v))$,
+the full space of degree $<r$. The row factor
+$\sin(\pi\alpha)\mathrm B(\alpha+1,m-\alpha)/
+\prod_{j=0}^{m-1}(\alpha-j)$ is a nonzero constant by reflection.
+Thus continuation of $L_a$ tests even the exterior exponents.
+The saddle equation is $A(v)=a$, where
+\[
+ A(v)=v+\frac{v(1-v)}N\sum_l d_l'(v)/d_l(v)
+      =\frac1N\sum_l v/d_l(v)+(1-n/N)v .
+\]
+
+\paragraph{A common inverse.}
+First replace $N$ by $n$. With $t=e^w=v/(1-v)$ the map becomes
+the average of $t/(t+z_l)$.
+For fixed $R=e^{\Re w}$ maximize
+\[
+  \Phi_R(p)=\frac1{2n}\sum_l\log(1+R^2+2R\,p\cdot z_l)
+\]
+over the closed real unit disk, identifying complex numbers
+with vectors. This concave function (with $\log0=-\infty$)
+has gradient with strictly positive first component wherever
+finite. Its maximum lies on the circle and is unique, since
+two maxima would give an interior maximum. The outward normal
+there is parallel to the gradient, a positive combination of
+the $z_l$. Thus the maximizing angle $\phi(\log R)$ lies
+in $[-\theta_0/2,\theta_0/2]$. The angular second derivative
+there is at most $-|\nabla\Phi_R|<0$ by concavity in the disk.
+It is uniformly negative on compact radius intervals.
+
+At $w=\log R+\ii\phi(\log R)$ this says $\Im A=0$ and
+$\Re A_w>0$ by harmonicity, since the function on the circle
+is the mean log modulus of $t+z_l$. The angle is smooth by
+implicit differentiation, with uniformly bounded derivatives
+on compact intervals. Along this curve $\Re A$ increases
+from zero to one with derivative $|A_w|^2/\Re A_w$.
+At $v=0,1$ the derivatives in $v$ are averages of
+$z_l^{-1},z_l$ respectively, bounded away from zero.
+Compactness of probability laws on the closed arc and the
+analytic inverse theorem now give a single branch $s(a)$
+on a uniform complex neighborhood of $[0,1]$, also for the
+$O(r/n)$ perturbation restoring $N$. Indeed local inverses
+agree along the real interval before perturbation and persist
+on a finite chain of overlapping disks by local uniqueness.
+The same construction works for all nearby laws, giving
+uniform radii by compactness. The branch is injective since
+$A(s(a))=a$, with uniform separation
+$|s(a)-s(a')|\ge c_1|a-a'|$ by the rational formula away
+from its poles.
+
+\paragraph{Uniform estimates at the ends.}
+We give details since a Gaussian approximation along a ray
+is not uniform as $a$ approaches zero. For $|a|\le\rho$ with
+$\rho$ small, the functional continues holomorphically and
+satisfies on a fixed thin closed neighborhood $K$ of $[0,1]$
+\begin{equation}\label{endcost}
+ |L_a(g)|\le e^{\epsilon(\rho)N}\|g\|_K,\qquad
+ \epsilon(\rho)\to0
+\end{equation}
+for $g$ analytic there and $N$ sufficiently large depending
+on $\rho$. To see this use a loop from 1 to $\rho$, once
+around zero at radius $\rho$, and back to 1. Divide by
+$e^{2\pi\ii Na}-1$ as well as the beta factor. At positive
+integer $Na<N$ the apparent pole cancels by the original
+integral. At zero and negative integers reflection removes
+the singularity. For the bound, first work on $|Na|=H$,
+where $H$ is the next half integer of the form $k+1/2$
+above $N\rho$. The combined reciprocal has modulus at most
+\[
+ \frac{e^{\pi H}}{2\pi}
+    \prod_{j=1}^{N-1}|1-Na/j|^{-1}
+ \le \exp(O(N\rho\log(e/\rho))).
+\]
+Indeed for $j\le 2H$ the ordered distances $|j-H|$
+are at least a quarter of their ranks, so this part costs
+at most $e^{O(H)}$ by the factorial bound. For $j>2H$ sum
+$2H/j$ in the logarithm. Apply the maximum principle to the
+whole normalized loop integral after estimating on this boundary.
+On the circle the same
+exponential bound, up to a fixed factor depending on $\rho$,
+follows from $|d_l|\ge1-2\rho$. On the real segment
+$|d_l|\ge1-(1-\cos(\theta_0/2))v
+\ge (1-v)^{1-\cos(\theta_0/2)}$ by concavity of the power.
+Hence $(1-v)^{N-H-1}$ absorbs $|W|$ for small enough $\rho$
+and large $n$, proving
+\eqref{endcost}. At the other end substitute $1-v$ and
+conjugate the arc, up to a constant of modulus one.
+
+Write $s=s(a)$ and
+\[
+ Tg(v)=v(1-v)\frac{d}{dv}\left(\frac{g(v)-g(s)}{A(v)-a}\right).
+\]
+Integration by parts followed by continuation gives
+$L_a(g)=g(s)L_a(1)+N^{-1}L_a(Tg)$.
+On a fixed neighborhood of the real segment, $(A(v)-a)/(v-s)$
+is uniformly bounded away from zero near $a=0$. At $a=0$
+this follows from the positive real parts of $1/d_l$ on the
+segment and the small perturbation, then from compactness.
+Shrink $K$ if necessary. Iterating $J=\lfloor\gamma N\rfloor$
+times gives
+\begin{equation}\label{itergrid}
+ L_a(g)=L_a(1)\sum_{j<J}N^{-j}(T^jg)(s)
+              + O(e^{-c_2N}\|g\|_{K'})
+\end{equation}
+on a slightly larger fixed neighborhood $K'$ for the norm.
+Indeed use nested neighborhoods between $K'$ and $K$ separated
+by a constant times $1/J$. Division of $g-g(s)$ by $v-s$
+costs a constant by the maximum principle on a fixed disk about
+$s$ inside $K$, and differentiation costs $O(J)$ by Cauchy's
+estimate. Choose $\gamma$ small so $(CJ/N)^J$ decays
+exponentially, then $\rho$ small in \eqref{endcost}.
+All estimates are uniform on replacing $u_l$ by $\tau u_l$,
+$0\le\tau\le1$.
+
+In particular $L_a(1)$ cannot be exponentially smaller than
+the remainder. Along this deformation its derivative is
+$N L_a(g_\tau)$ with $g_\tau=N^{-1}\partial_\tau\log W$,
+uniformly bounded on $K'$. By \eqref{itergrid} this gives
+a scalar linear equation with forcing $O(Ne^{-c_2N})$
+and coefficient $N g_\tau(s)+O(1)$, since the $j$th term
+is bounded by $C(Cj/N)^j$ using $j$ nested neighborhoods.
+At zero $g_\tau(0)$ is purely imaginary and $s=O(\rho)$.
+Thus the integrating factor and its inverse have modulus at
+most $e^{CN\rho+C}$. Starting at $L_a(1)=1$ for $\tau=0$
+and decreasing $\rho$ again proves
+$|L_a(1)|\ge e^{-c_2N/3}$ for large $N$.
+
+\paragraph{Comparison for a single polynomial.}
+Surround $[-\delta,1+\delta]$ by the rectangles of
+Theorem~\ref{tube}, taking $\delta$ and their enlargements
+sufficiently small. For any nonzero $g$ of degree $<r$ that
+argument selects one boundary on whose image under $s$
+the sum of reciprocal root distances is at most
+$D=C r\log(2r)$. Consequently
+\[
+       |g(v)/g(s)-1|\le e^{D|v-s|}-1 .
+\]
+On the endpoint parts of the boundary, in \eqref{itergrid}
+applied to $g/g(s)$ the remainder divided by $L_a(1)$ tends
+to zero since $D=O(\sqrt N)$. For the $j$th term, work on a
+disk of radius $R_j=M\sqrt{j/N}$ around $s$, and shrink to
+half radius in $j$ steps. Division now costs $O(1/R_j)$
+and differentiation $O(j/R_j)$. The bound is
+\[
+            (C/M^2)^j e^{D M\sqrt{j/N}}.
+\]
+Choose $M$ large, decrease $\gamma$ so all disks fit, then
+choose $\rho$ as above and finally $b$ small. The sum for
+$j\ge1$ is less than $1/3$. The choices of $\gamma,\rho$
+here are independent of the rectangles and of $b$.
+
+\paragraph{The interior.}
+On the remaining compact subinterval of $(0,1)$ use the
+curved contour just constructed. Apart from the beta normalization
+the integrand is $g(v)e^{N f(w)}\dd w$, where
+\[
+ f(w)=aw+(n/N-1)\log(1+e^w)
+              -N^{-1}\sum_l\log(e^w+z_l).
+\]
+Here $f'=a-A(v)$. For real interior $a$ and $N=n$,
+write $w_0(x)=x+\ii\phi(x)$, choosing $x_*$ where $A=a$.
+Along the curve the derivative of $\Re f$ is $a-\Re A$,
+strictly decreasing from $a$ to $a-1$. For complex $a$ use
+this reference curve for $\Re a$ and $N=n$, translated by
+the small constant $w_*-w_0(x_*)$, where
+$e^{w_*}=s(a)/(1-s(a))$ for the actual parameters.
+The new path $w(u)=w_0(x_*+u)+w_*-w_0(x_*)$ crosses no poles
+during deformation from the real axis, since the arc width is
+strictly below $\pi$. Its speed stays bounded even in the
+tails. Indeed the angular equation after division by
+$R/(1+R^2)$ is
+\[
+ \sum_l\frac{\sin(\phi-u_l)}
+  {1+(2R/(1+R^2))\cos(\phi-u_l)}=0 .
+\]
+The derivative in $\phi$ divided by $n$ stays bounded below
+by the gradient estimate above, while the normalized derivative
+in $\log R$ is bounded. Horizontal truncation and exponential
+decay therefore justify deformation.
+
+The real part of $f(w(u))$ drops from its stationary value
+by at least $c\min(u^2,|u|)$. Indeed on bounded intervals
+strict negative curvature persists by compactness for small
+perturbations. In the two tails the slopes are uniformly close
+to $\Re a$ and $\Re a-1$ since $w'$ has real part one and
+bounded imaginary part and $|\Im a|$ is small. Choose the
+rectangles thin enough outside the endpoint disks.
+For $g=1$, scaling by $\sqrt N e^{-N f(w_*)}$ before beta
+normalization gives
+\[
+ w'(0)\sqrt{\frac{2\pi}{-f''(w_*)w'(0)^2}}+O(N^{-1/2})
+\]
+by the Taylor estimate of Section~\ref{sparse}, bounded away
+from zero. The square root has positive real part.
+Replacing 1 by $g(v)/g(s)$ costs at most
+\[
+ C\sqrt N\int_{\R}e^{-cN\min(u^2,|u|)}
+           (e^{CD\min(|u|,1)}-1)\dd u ,
+\]
+arbitrarily small for sufficiently small $b$ and large $N$.
+These estimates for 1 hold throughout the interior strip.
+Together with the endpoint argument they show that $L_a(1)$
+is zero-free in the entire rectangle, and on its boundary
+\[
+             |L_a(g)/L_a(1)-g(s)|<|g(s)|.
+\]
+By Rouch\'e's theorem and injectivity there are at most $r-1$
+zeros with multiplicity inside. This contradicts the required
+$r$ exceptional evaluations, completing the proof.
+\end{proof}
+
+\section{Moving every row independently}\label{jitter}
+The curve of Section~\ref{grid} also controls the inverse
+interpolation problem. No exact arithmetic progression is needed
+for the following result.
+
+\begin{theorem}
+Fix $\theta_0<\pi$. For some $c>0$ depending only on $\theta_0$,
+suppose after translation and reordering that
+\[
+ x_j=h(j+\epsilon_j),\quad 0\le j<n,\qquad
+ |\epsilon_j|\le c/\log(2n),\quad 0<qh\le\theta_0 .
+\]
+Then $F_n\ne0$ for every opposite list of diameter one, including
+all multiplicities. In particular for normalized lists with
+$\max_j|(n-1)x_j-j|=o(1/\log n)$ the lower limit of the first
+aperture divided by $n$ is at least $\pi$.
+\end{theorem}
+
+\begin{proof}
+Take the same $z_l$ as in Section~\ref{grid}, with $c$ there
+equal to $1/2$ and $\theta=qh$. In the quotient by
+$\prod_l(z-z_l)$ let $L$ have as row $j$ the coefficients of
+$z^j\log z$ in the monomial basis, using principal Hermite
+interpolation. This definition makes sense for arbitrary row
+parameters too. The exact test for distinct first knots is
+invertibility of the matrix with rows $e_j^T\exp(\epsilon_j L)$,
+since these represent $z^{j+\epsilon_j}$ and the change to
+Hermite evaluations is invertible. We bound $L$ after one
+diagonal similarity valid for all rows.
+
+\paragraph{Two estimates on the same curve.}
+Write $D(t)=\sum_{l=0}^n d_l t^l=\prod_l(t+z_l)$ and
+\[
+ B(x)=\log\max_{|t|=e^x}|D(t)|,\qquad
+ H(p)=\inf_x(B(x)-px),\quad V(p)=p(n-p)/n .
+\]
+On the maximizing curve $t=e^{x+\ii\phi(x)}$ of Section~\ref{grid},
+put $R=e^x$. We have
+\[
+ B''(x)\asymp nR/(1+R)^2,\quad
+ B'(x)\asymp nR/(1+R),\quad n-B'(x)\asymp n/(1+R).
+\]
+Indeed the gradient bound on the disk gives
+$\Re A_w\ge \cos(\theta_0/2)R/(1+R)^2$ for $N=n$,
+while $|t+z_l|\gg1+R$ gives the reverse upper bound for
+$|A_w|$. Use $B''=n|A_w|^2/\Re A_w$ and integrate from
+both ends. Thus $H(0)=H(n)=0$ and $-H''(p)\asymp1/V(p)$
+in the interior. Uniformly,
+\[
+ |d_l|\ll e^{H(l)}/\sqrt{1+V(l)},\qquad
+ \int_{\R}e^{ix-B(x)}\dd x\ll e^{-H(i)}/\sqrt{V(i)}
+ \quad (i=1,\ldots,n-1),
+\]
+where $i$ in this display is a real index.
+For the first bound apply Cauchy's formula at $B'(x)=l$.
+Concavity on the disk bounds the loss in log modulus at
+angular displacement $\psi$ below by
+$c_1 nR(1-\cos\psi)/(1+R)^2$ using the supporting plane
+at the maximum. Integrate the resulting Gaussian bound.
+The endpoint coefficients have modulus one. For the second
+bound at $B'(x_i)=i$, the curvature on $|x-x_i|\le1$
+is comparable to $V(i)$. Outside, convexity continues the
+quadratic lower bound by linear growth with slope in modulus
+at least a constant times $V(i)\ge1/2$.
+
+\paragraph{Resolvent and cancellation of the weights.}
+Use
+$\log z=\int_0^\infty((1+t)^{-1}-(z+t)^{-1})\dd t$
+on the curved path, legitimate by deformation and the uniform
+angular margin from the poles. The coefficient of $z^k$ in
+$(z+t)^{-1}$ in the quotient is
+\[
+ (-1)^k t^{-k-1}\sum_{l>k}d_l t^l/D(t),
+\]
+by division of $1-D(-z)/D(t)$ by $z+t$.
+For $z^j/(z+t)$ multiply this coefficient by $(-t)^j$,
+replacing the sum by $-\sum_{l\le k}d_l t^l$ if $j>k$
+by polynomial division. Put $W_j=e^{H(j+1/2)}$ and
+$M_{jk}=W_j L_{jk}/W_k$. For $j\ne k$ each term in the
+resulting bound for $|M_{jk}|$ is at most a constant times
+\[
+ \frac{e^{E(u)}}{\sqrt{(1+V(k+u))V(j+u)}},\quad
+ E(u)=H(k+u)-H(j+u)-H(k+1/2)+H(j+1/2),
+\]
+where $u=l-k$. Indeed $1\le j+u\le n-1$ and
+$|\dd t|\ll R\dd x$ by the bounded speed estimate.
+
+Here $E(1/2)=0$ and $E$ decreases in the direction of summation
+(increasing $u$ from 1 for $j<k$, decreasing from 0 otherwise).
+On the half unit interval immediately preceding each term
+let $D_u$ denote the drop of $E$. We claim
+\[
+ e^{D_u}-1\gg |j-k|/\sqrt{(1+V(k+u))V(j+u)} .
+\]
+Indeed $-H''(p)=1/V(p)+O(1/n)$. At small $R$ both $B'$
+and $B''$ equal $nR|\sum z_l/n|+O(nR^2)$, by expanding
+$A,A_w$ and using $\Im A=0$ with positive real part.
+At large $R$ use the reciprocal polynomial, and in between
+use comparability. This proves the additive estimate by
+inverting $B''$. For the two shifted indices $a<b$ at any
+interior point of the half interval, integration of $1/V$
+gives $\log T$ with $T=b(n-a)/(a(n-b))$. Thus $|E'|$
+is both comparable to $\log T$ and at least $\log T-O(1)$.
+Taking the infimum of $T$ there shows that $e^{D_u}-1$
+dominates a constant times $\inf(\sqrt T-1/\sqrt T)$,
+using comparability for bounded infimum and the additive
+estimate otherwise. But $\sqrt T-1/\sqrt T=(b-a)/
+\sqrt{V(a)V(b)}$, proving the claim since $V$ is Lipschitz
+with constant one and $V(j+u)\ge1/2$.
+Consequently the terms telescope by bounding each by a
+constant times the drop of $e^E$ on its half interval divided
+by $|j-k|$. Hence $|M_{jk}|\ll1/|j-k|$.
+
+For the diagonal the integrand against $\dd t/t$ is
+$t/(1+t)-\sum_{l>j}d_l t^l/D(t)$. Between radii $1/n$
+and $n$ the first term and the $l=n$ term cost $O(\log(2n))$
+since $B(x)\ge nx$. The interior terms cost at most
+$C\sum_{l=1}^{n-1}1/V(l)=O(\log(2n))$ by the two estimates.
+Below $1/n$ the sum is $O(nR)$ by the binomial bound and
+$B\ge0$. Above $n$ use the complementary sum and obtain
+$O(n/R)$ for the difference. This proves
+$\|M\|_\infty\le C\log(2n)$ in maximum absolute row sum.
+After the same similarity the exact test matrix differs from
+identity by at most $e^{Cc}-1$ in that norm, strictly below
+one for small enough $c$.
+\end{proof}
+
+The exact exponential test allows arbitrary displacements.
+The norm argument loses the signs in the off-diagonal sum
+and controls only small displacements. In particular, neither
+this estimate nor the preceding grid theorem settles two
+unrestricted lists.
+
+\section{A fixed fraction of a spacing}\label{fixedshift}
+\begin{theorem}
+In Section~\ref{jitter} one can replace $c/\log(2n)$ by a
+constant $c>0$ depending only on $\theta_0$. Consequently the
+same lower limit $\pi$ holds for displacements $o(1)$ in grid
+units.
+\end{theorem}
+\begin{proof}
+We retain the phase of the maximizing curve. Put
+$G(w)=\log D(e^w)$ with a continuous branch along it,
+$G'(w(p))=p$ for $0<p<n$, and
+\[
+ S(p)=G(w(p))-p w(p),\quad S'=-w,\quad
+ \Re S=H,\quad w'=1/G''(w).
+\]
+Here $w(p)$ is the point of the curve of real part $x_p$.
+The preceding curvature estimates give
+$\Re w'\asymp |w'|\asymp 1/V(p)$ and $|w''|\ll1/V(p)^2$,
+since $G'''=O(V(p))$ there. Indeed all fixed derivatives
+of order at least two are $O(V(p))$ on a fixed small disk
+about that point by differentiation and angular separation.
+
+\paragraph{Reciprocal saddle estimates.}
+Write $I_l=\int t^l D(t)^{-1}\dd t/t$ along the curve.
+For integers $0<l<n$, with square roots of positive real part,
+\[
+ d_l=e^{S(l)}\sqrt{w'(l)/(2\pi)}(1+O(V(l)^{-1/2})),\qquad
+ I_l=e^{-S(l)}\sqrt{2\pi w'(l)}(1+O(V(l)^{-1/2})).
+\]
+For the coefficient use the circle of radius $\exp x_l$.
+The quadratic term is $-G''(w(l))\psi^2/2$ in angular
+offset $\psi$, with cubic error $O(V(l)|\psi|^3)$.
+For the integral use real offset $x-x_l$, writing $b$ for
+the tangent $1+\ii\phi'(x_l)=w'(l)/\Re w'(l)$. The quadratic
+term is $-G''(w(l))b^2(x-x_l)^2/2$ and the differential
+has leading factor $b$. The Gaussian factor therefore uses
+$b/\sqrt{G''b^2}=\sqrt{w'}$. The curve has bounded second
+derivative by the bounds on $w',w''$, giving the same cubic
+error and a linear amplitude error. Both real quadratic drops
+are comparable to $V(l)$ times squared offset. The tail bounds
+of Section~\ref{jitter} outside a small fixed interval and
+integration of $(|u|+V(l)|u|^3)e^{-cV(l)u^2}$ inside give
+the displayed relative errors.
+
+\paragraph{The signed kernel.}
+Conjugate $L$ by the diagonal with entries
+$(-1)^j e^{S(j+1/2)}$ on the left and its inverse on the
+right, calling the result $K$. The absolute bounds of
+Section~\ref{jitter} persist. Write $m_j=\min(j+1,n-j)$,
+$d=|j-k|$. For $1\le d\le m_j/8$ we claim
+\[
+ K_{jk}=\frac1{j-k}
+    +O\left(\frac1{m_j}+\frac1{d\sqrt{m_j}}
+                   +\frac{e^{-c_0d}}d\right).
+\]
+Use the same $u,E$ as before and put
+$Z(u)=S(k+u)-S(j+u)-S(k+1/2)+S(j+1/2)$.
+The resolvent sum has overall sign $\operatorname{sgn}(j-k)$
+and summands
+$e^{S(j+1/2)-S(k+1/2)}d_{k+u}I_{j+u}$.
+Take the first $\lfloor m_j/4\rfloor$ terms in the indicated
+direction. Throughout these cells of length one centered at
+$u$, both variances are comparable to $m_j$. In the direction
+of summation the negative derivative of $Z$ is the integral
+of $w'$ between the two indices in increasing order. Its
+real part is comparable to $d/m_j$. Thus the remaining tail
+is $O(e^{-c_0d}/d)$ by the previous telescoping bound.
+
+On these cells the negative derivative along the path
+divided by $d$ differs from the following product by the stated error. Namely, it equals
+$\sqrt{w'(k+u)}\sqrt{w'(j+u)}$ plus $O(d/m_j^2)$, by the
+second derivative bound and the right half-plane condition.
+Also $e^Z$ varies by $O(e^{E(u)}d/m_j)$ there.
+The two saddle estimates therefore identify each summand with
+the oriented drop of $e^Z$ across its cell divided by $d$,
+up to $O(e^{E(u)}(d/m_j^2+m_j^{-3/2}))$.
+Sum using $\sum e^{E(u)}\ll m_j/d$ on these cells and
+$Z(1/2)=0$. This proves the claim.
+
+\paragraph{Removing the diagonal during evolution.}
+Put $D_0=\operatorname{diag}K$ and $B_0=K-D_0$.
+Direct subtraction in the diagonal resolvent gives
+$K_{jj}-K_{j-1,j-1}=d_jI_j$, of modulus $O(1/V(j))$.
+Consequently the diagonal differences for nearby indices
+are $O(d/m_j)$, and globally they are bounded by
+\[
+ C\left(1+\left|\log\frac{j+1}{k+1}\right|
+            +\left|\log\frac{n-j}{n-k}\right|\right).
+\]
+We show $\|e^{-tD_0}B_0e^{tD_0}\|_{2\to2}\le C_1$ for
+$|t|\le c_1$ uniformly. On nearby pairs the conjugation
+adds an $O(1/m_j)$ error. All displayed local errors have
+bounded absolute row and column sums since $m_k\asymp m_j$
+there. The full kernel $1/(j-k)$ off the diagonal has norm
+at most $\pi$ by compression of the Fourier multiplier
+$\ii(\pi-x)$ on $0<x<2\pi$ (up to sign).
+
+It remains to bound both far parts. There $m_j,m_k\le9d$,
+and for small $c_1$ both kernels are bounded by
+\[
+ \frac C d (1+d/m_j)^{1/4}(1+d/m_k)^{1/4}.
+\]
+Indeed for $j<k$ the two ratios greater than one are
+$(k+1)/(j+1)$ and $(n-j)/(n-k)$, and conversely for $k<j$.
+Use the weighted Schur test with weights $m_j^{-1/2}$.
+On $R\le d<2R$ the weighted row sum divided by its weight
+is at most
+$C m_j^{1/4}R^{-1/2}\sum_{l\le18R}l^{-3/4}
+\ll(m_j/R)^{1/4}$, since each depth occurs at most twice.
+Sum over dyadic $R\ge m_j/16$ and likewise for columns.
+
+Finally $U(t)=e^{-tD_0}e^{tK}$ solves
+$U'=e^{-tD_0}B_0e^{tD_0}U$, so $\|U'\|\le C_1 e^{C_1|t|}$.
+After similarity and nonzero row scalings the exact matrix
+has row $j$ taken from $U(\epsilon_j)$. Its difference from
+identity is the integral from zero to $c$ of
+\[
+ \operatorname{diag}({\bf1}_{\epsilon_j\ge t})U'(t)-
+ \operatorname{diag}({\bf1}_{\epsilon_j\le-t})U'(-t).
+\]
+The norm is at most $2(e^{C_1c}-1)<1$ for small fixed $c$.
+\end{proof}
+
+\section{Arbitrary pair displacements and a diagonal potential}
+Keep $n-2$ rows $X$ and all opposite knots fixed, with arbitrary
+multiplicities. Write $f(s,t)=F_n((X,s,t),y;q)$ with no
+rescaling and $w(t)=f(t,t)$. Where $w\ne0$ put
+\[
+       P(t)=3\left.\partial_s\partial_t\log f(s,t)\right|_{s=t}.
+\]
+These are data on the collision locus. In particular
+$P=3((\log w)''/4-\partial_h^2\log f(t-h,t+h)|_{h=0}/4)$,
+so the second measurement splits a double row symmetrically.
+
+\begin{theorem}
+Suppose $w$ has no zero on $[a,b]$. Choose a continuous square
+root there. For $a\le s\le t\le b$,
+\[
+ \frac{(t-s)f(s,t)}{\sqrt{w(s)}\sqrt{w(t)}}=u_s(t),\qquad
+ u_s''+P u_s=0,\quad u_s(s)=0,\quad u_s'(s)=1.
+\]
+Consequently $f(a,b)=0$ requires, with $d=b-a$,
+\[
+ \max\Re P\ge\pi^2/d^2,\qquad
+ \int_a^b\frac{(t-a)(b-t)}d(\Re P(t))_+\dd t\ge1,\qquad
+ \min\Im P\le0\le\max\Im P .
+\]
+If the imaginary part has one weak sign, it must vanish identically.
+More quantitatively, if $\Re P\le k^2$ with $0<kd<\pi$ then
+\[
+ |f(a,b)|\ge\sqrt{|w(a)w(b)|}\,\frac{\sin(kd)}{kd}.
+\]
+\end{theorem}
+\begin{proof}
+The alternating kernel $(t-s)f(s,t)$ is decomposable, meaning
+it is the determinant of two planar vectors $v(s),v(t)$.
+For distinct knots this follows by quotienting the row space
+by the fixed rows, absorbing the centering and the Vandermonde
+factors involving $X$ as separate scalar multipliers. Dependent
+fixed rows give the zero kernel. Equivalently the four-point
+Pl\"ucker relation holds, and hence persists at all ties by
+continuity. Choosing two reference arguments with nonzero
+kernel recovers analytic planar coordinates directly from this
+relation, even across the fixed knots.
+
+Now $\det(v,v')=w$. Dividing $v$ by $\sqrt w$ gives a vector
+$V$ with $\det(V,V')=1$, so $V''=-pV$ for some scalar $p$.
+The determinant $\det(V(s),V(t))$ is therefore
+$(t-s)-p(s)(t-s)^3/6+O((t-s)^4)$. Taking the mixed derivative
+of the logarithm after division by $t-s$ identifies $p=P$.
+At a second zero integration by parts gives
+$\int |u_a'|^2=\int P|u_a|^2$. Use the Dirichlet Poincar\'e
+inequality and
+$|u_a(t)|^2\le (t-a)(b-t)\int|u_a'|^2/d$
+by Cauchy--Schwarz on the two subintervals. Zeros of the
+nontrivial solution are isolated. Finally before its first
+subsequent zero the modulus $r=|u_a|$ satisfies
+$r''+k^2r=(k^2-\Re P)r+r(\arg u_a)'^2\ge0$.
+The sine Green kernel for the initial value problem is positive
+up to length $\pi/k$, proving the comparison and excluding
+an earlier zero.
+\end{proof}
+
+There is an unrestricted extremal consequence. At the first
+positive normalized zero allowing ties, fix one opposite list
+and minimize the sorted first list lexicographically from the
+largest entry down among zeros in the unit cube. Compactness
+allows these successive minimizations. For \emph{every} pair
+$a<b$ of entries the associated $w$ cannot vanish anywhere
+on $[a,b)$, since replacing both by $t<b$ strictly decreases
+the sorted list. If $w(b)=0$, cross multiplication in
+\[
+ (b-a)^2(f f_{st}-f_s f_t)(a,b)=w(a)w(b)-f(a,b)^2
+\]
+requires a vanishing first partial at the separated zero.
+Indeed the identity follows by differentiating the planar
+determinant in both variables and taking its two by two minor.
+In fact the potential tests extend to \emph{all} pairs
+$0<a<b$, even for a singular right endpoint, using supremum,
+infimum and improper integrals. For $v(b)=0$ would give
+$f(t,b)=0$ for every $t$, allowing a decrease of $a$.
+Thus $v(b)\ne0$ and is parallel to $v(a)$. In coordinates
+$v(t)=g(t)(1,h(t))$ near $b$, $g(b)\ne0$, let $l$ be the
+order of $h(t)-h(b)$ there. It is finite by nonvanishing of
+$w$ on the open interval. Then $w=g^2h'$ has order $l-1$
+and $u_a$ is $(b-t)^{(l+1)/2}$ times an analytic unit.
+This justifies the same energy argument up to the endpoint,
+since $P=-u_a''/u_a=O((b-t)^{-2})$ and the boundary term
+vanishes. The argument includes $a=0$ if zero is simple,
+since $v(b)=0$ would then allow deletion of the lower endpoint
+by moving it to $b$, contradicting minimal aperture.
+
+In particular with $k\ge2$ distinct positive locations the
+supremum of $\Re P$ for some pair is at least
+$\pi^2(k-1)^2$, by choosing the closest two. Both lists
+can be chosen successively lexicographically minimal (first
+minimize over all pairs of lists, then over the remaining
+second lists), giving these tests on both sides at once.
+The unproved step is controlling the real potential or its
+imaginary cancellation. The formula by itself gives no uniform
+bound as a diagonal determinant approaches zero.
+
+\section{An explicit linear exclusion for two unrestricted lists}\label{heat}
+We now dispense with the location hypotheses altogether. The
+price is in the constant. Instead of moving rows separately,
+let the entire exponential diffuse on the group. The gradient
+of its logarithm transports itself. The part of this velocity
+that can leave the unitary group decays by a curvature identity.
+
+\begin{theorem}\label{heatbound}
+For all $n\ge2$ and all normalized lists, including ties,
+\[
+ F_n(x,y;q)\ne0\quad\text{if}\quad
+ |q|<n\sup_{r>0}\frac{r}{2\cosh(2r)}\qquad(q\in\R).
+\]
+In particular $C_n\ge 0.165 n$. For complex $q$ one has
+nonvanishing throughout $|q|<n/(4e)$.
+\end{theorem}
+The real constant follows already from $r=3/5$. The result
+gives explicit finite-order constants on the linear scale
+discussed after Theorem~\ref{family}. The same proof works
+with the two diameters absorbed in $q$.
+
+\begin{proof}
+Use Hermitian matrices $A,B$ shifted to have operator norms
+at most $1/2$. The shift changes the integral only by a nonzero
+factor. On $GL_n(\mathbb C)$ start with
+\[
+ f_0(Z)=\exp(\ii q\tr(AZBZ^{-1})).
+\]
+For a skew-Hermitian orthonormal basis $E_i$ in the metric
+$-\tr(E_iE_j)=\delta_{ij}$ put
+$L_H f(Z)=\partial_s f(e^{sH}Z)|_{s=0}$ and
+$\mathcal L=\sum_i L_{E_i}^2$. Write $L_i=L_{E_i}$.
+Let $f_t$ solve $\partial_t f_t=\mathcal L f_t$ by averaging
+$f_0(UZ)$ against the group heat kernel from identity. This
+is holomorphic in $Z$ by compactness, smooth up to time zero,
+and preserves the Haar average on the unitary group. These
+facts also follow by solving the ordinary compact group heat
+equation on each left orbit, using bi-invariance.
+
+Where $f_t\ne0$ take a local logarithm $h$ and put
+$g=\sum_i(L_i h)E_i$. This is globally defined there and
+traceless by scalar invariance. Holomorphy makes $L_H$ complex
+linear in $H$. Since $\mathcal L$ commutes with the $L_i$,
+\[
+ \partial_t g=\mathcal Lg+2L_g g .
+\]
+Indeed $\partial_t h=\mathcal Lh+\sum_i(L_i h)^2$, and
+commuting the two derivatives in the quadratic term adds
+zero by antisymmetry of the structure constants. In $L_g$
+the direction is frozen at the point of differentiation.
+
+\paragraph{Curvature in operator norm.}
+Put $\mathcal D_i=L_i-\tfrac12\operatorname{ad}_{E_i}$.
+Then
+\[
+ \partial_t g=\sum_i\mathcal D_i^2g+2L_g g-\tfrac n2g .
+\]
+To check the sign, $[L_H,L_K]=-L_{[H,K]}$. The component of
+$\sum_i[E_i,L_i g]$ against $E_j$ in the bilinear metric is
+$\sum_i L_i L_{[E_j,E_i]}h
+=-\tfrac12\sum_i L_{[E_i,[E_j,E_i]]}h=-nL_jh$,
+using antisymmetry in the summed derivative indices.
+Also $\sum_i[E_i,[E_i,M]]=-2nM+2\tr(M)I$, by
+$\sum_i E_i M E_i=-\tr(M)I$ (expand in matrix units).
+Expansion gives the asserted identity. Each $\mathcal D_i$
+differentiates along a unitary translation accompanied by
+unitary conjugation of the value. In particular the second
+derivative test applies to its square at a maximum of any
+unitarily invariant norm, using a supporting real linear
+functional at the maximizing value.
+
+\paragraph{How far the velocity travels.}
+Put $T_r=\{Z:\|Z\|,\|Z^{-1}\|\le e^r\}$ in operator norm.
+Write $g_H=(g+g^*)/2$. Initially
+$g=-\ii q[ZBZ^{-1},A]$, so on $T_r$
+\[
+ \|g\|\le M=|q|e^{2r}/2,\qquad
+ \|g_H\|\le m=|q|\cosh(2r)/2
+\]
+for real $q$. Indeed with $Z=e^S U$ in polar form the Hermitian
+part of $ZBZ^{-1}$ is $\cosh(\operatorname{ad}_S)(UBU^*)$,
+and $\|\operatorname{ad}_S\|\le2r$. For complex $q$ take
+$m=M$. Only $g_H$ costs radius. Although the transport direction
+is complex, $L_g g$ is the ordinary real derivative of the
+holomorphic field along $s\mapsto e^{sg}Z$. Thus taking its
+Hermitian part transports $g_H$ by the very same real flow.
+Along that flow both log norms defining the tube increase
+at speed at most $\|g_H\|$, by differentiating squared vector
+lengths, also for the inverse.
+
+Choose $\eta>0$ with $4(m+\eta)/n<r$ and set
+\[
+ R(t)=r-4(m+\eta)(1-e^{-nt/2})/n.
+\]
+As long as the solution is zero-free on these shrinking tubes,
+\[
+ \sup_{T_{R(t)}}\|g_H\|\le m e^{-nt/2},\qquad
+ \sup_{T_{R(t)}}\|g\|\le M e^{-nt/2}.
+\]
+Indeed first assume the weaker bound $(m+\eta/2)e^{-nt/2}$
+on the first norm, valid initially. For either field multiplied
+by $e^{nt/2}$ the damping disappears. Subtract a small positive
+multiple of time from its norm and maximize over the tubes
+up to any finite time. At a positive-time maximum use a
+supporting functional as above. The diffusion contributes
+nonpositively since unitary translations preserve the tube.
+The backwards comparison point at time $t-s$ is
+$e^{2s g(t,Z)}Z$, which lies in the earlier tube for small
+$s>0$ by the strict speed margin. Thus the time derivative
+minus twice the transport derivative of the supported field
+must be strictly positive, a contradiction. Letting the small
+multiple decrease to zero proves both estimates, closing the
+weaker bound by continuity.
+
+There is no finite first zero on these tubes. Otherwise on
+each earlier time slice the ratio of the values at any two
+points of the tube is bounded in modulus by a fixed constant
+for fixed $n,q,r$. Indeed join each point to identity by
+polar paths with generators of operator norm at most $r$
+and $\pi$ on unit time intervals. Integrate
+$L_H h=-\tr(gH)$ along them. Hence a first zero forces
+vanishing on the entire unitary group at that time. This is
+impossible by injectivity of the compact heat semigroup
+(each Laplacian eigencomponent is multiplied by a strictly
+positive scalar). Compactness and continuity justify the
+first-time argument.
+
+Finally on the unitary group the same path estimate gives
+$|f_t(U)/f_t(I)-1|\le \exp(n\pi M e^{-nt/2})-1$.
+At a sufficiently large finite time this is less than one.
+The preserved average is therefore nonzero. Substitution of
+$m$ gives the real bound and taking $r=1/2$ gives the complex
+bound.
+\end{proof}
+
+\subsection{The accumulated loss and a general criterion}
+The argument applies beyond bilinear traces. Let $\Psi$ be
+holomorphic near $T_r$, invariant under scalar multiplication
+locally, and real on the unitary group. Use $f_0=e^{\ii\Psi}$
+and define $g(0,Z)$ as above. Write
+\[
+ m=\sup_{T_r}\|g_H(0,Z)\|,\qquad
+ b=\sup_{T_r}\|g_H(0,Z)\|_{\rm HS}.
+\]
+If $4m<nr$, then
+\[
+       \left|\int e^{\ii\Psi(U)}\dd U\right|
+                 \ge \exp(-b^2/n).
+\]
+Indeed the same supported maximum argument applies to the
+Hilbert--Schmidt norm, with the tube speed still governed by
+the operator norm. On the group integrate the real part of
+the logarithmic heat equation. The Laplacian integrates to
+zero and the real part of $\sum_i(L_i h)^2$ is
+$\|\tfrac12(g-g^*)\|_{\rm HS}^2-\|g_H\|_{\rm HS}^2$.
+The negative contribution is bounded in magnitude by
+$b^2 e^{-nt}$. Initially the integrated log modulus is zero,
+and the preceding uniform ratio estimate and preservation of
+the mean give its limit. In particular this argument needs no
+global choice of argument for the logarithm.
+
+For the Fourier problem write $v_x,v_y$ for the empirical
+variances. For real $q$ and $2|q|\cosh(2r)<nr$ we obtain
+\[
+ |F_n|\ \ge\
+ \exp\big(-q^2\cosh^2(2r)\min(v_x,v_y)\big).
+\]
+In fact the commutator with $A$ has Hilbert--Schmidt operator
+norm at most its spectral diameter. Subtract the mean from
+$B$ inside the commutator and use the same hyperbolic cosine
+series in Hilbert--Schmidt norm, then interchange the lists.
+This controls the normalized volume even at collisions.
+
+\paragraph{A sharp limitation of the initial speed test.}
+For any two diameter-one spectra and real $q$, the supremum
+$m$ in this test is exactly $|q|\cosh(2r)/2$. To see this
+restrict to the two extremal eigendirections of $A$. Rotate
+the two extreme eigenvectors of $B$ into this plane and,
+in a suitable orthonormal basis of it, arrange the two blocks
+after scalar shifts to be
+\[
+ A=\tfrac12\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ UBU^*=\tfrac12\begin{pmatrix}0&-\ii\\\ii&0\end{pmatrix}.
+\]
+Take $S=\operatorname{diag}(r,-r)$ there and zero elsewhere.
+The Hermitian part of $e^S UBU^*e^{-S}$ on the block is
+$\cosh(2r)$ times the displayed second matrix. The commutator
+attains the stated norm. Thus the initial operator norm loses
+all multiplicity information, even for a single outlier.
+Sharpening that initial inequality cannot recover the proposed
+extremizers.
+
+\paragraph{A time-dependent necessary condition.}
+There is a sharper criterion using the actual velocity.
+Start at any $r>0$ and until first contact with a zero or
+radius zero solve
+\[
+ R'(t)=-2\sup_{T_{R(t)}}\|g_H(t,Z)\|-\eta e^{-nt/2},
+ \qquad R(0)=r,\quad \eta>0 .
+\]
+The supremum is locally Lipschitz in radius away from zeros
+by polar coordinates. The same maximum argument, now with
+strict speed margin by construction, excludes finite contact
+at positive radius and excludes a zero average if the radius
+stays positive for all finite times. Hence at a zero of the
+average the radius must reach zero in finite time $T$ and
+\[
+ 2\int_0^T\sup_{T_{R(t)}}\|g_H(t,Z)\|\dd t
+ \ge r-2\eta/n .
+\]
+This holds for every starting radius and on either orientation
+of the Fourier integral. It locates the missing estimate in
+the evolution itself.
+
+\section{Sharp one-outlier comparison without reflection symmetry}\label{energy}
+\begin{theorem}
+For $x=(0^{n-1},1)$ and arbitrary $y$ of diameter one, every
+positive zero satisfies
+\[
+                q\ge 2j_{(n-1)/2,1}.
+\]
+Equality requires even order and equal endpoint multiplicities,
+and then holds at the indicated aperture. In particular the
+single-outlier problem is solved in every even order, including
+all nonsymmetric competitors.
+\end{theorem}
+
+\begin{proof}
+Write $p=n/2$, $u_j=2y_j-1$ after normalization, and $T=q/2$.
+Take the convolution on the positive half-line
+$f=e^{\ii u_1t}*\cdots*e^{\ii u_nt}$.
+It equals $t^{n-1}/(n-1)!$ times the characteristic function
+of the simplex average of the $u_j$, by scaling the integration
+simplex. Thus $f(T)=0$. Write $D=d/dt$ and $R_j f=e^{\ii u_jt}*f$.
+Differentiating the Laplace transform $\prod_j(s-\ii u_j)^{-1}$
+gives $tf=\sum_j R_j f$. Apply $D^2+1$ to obtain
+\[
+ tf''+2f'+tf=nf'+\ii\Big(\sum_j u_j\Big) f
+                     +\sum_j(1-u_j^2)R_jf .
+\]
+In particular $h=t^{1-p}f$ satisfies
+\[
+ h''+\left(1-\frac{p(p-1)}{t^2}\right)h
+ =\frac{\ii\sum_j u_j}{t}h+\sum_j(1-u_j^2)K_{u_j}h,\qquad
+ K_u h=t^{-p}\int_0^t s^{p-1}e^{\ii u(t-s)}h(s)\dd s .
+\]
+Both endpoint values of $h$ vanish, with $h\sim t^p/(n-1)!$
+at zero. The crucial sign comes from the first order equation
+for $v=K_u h$, namely $tv'+(p-\ii ut)v=h$. Hence
+\[
+ \Re\int_0^T\overline h K_u h\dd t
+     =(p-\tfrac12)\int_0^T|v|^2\dd t+\tfrac T2|v(T)|^2>0 .
+\]
+Taking the real part against $h$ and integrating by parts gives
+\[
+ \int_0^T\left(|h'|^2+p(p-1)|h/t|^2\right)\dd t
+ +\sum_j(1-u_j^2)\Re\int_0^T\overline h K_{u_j}h\dd t
+ =\int_0^T|h|^2\dd t .
+\]
+The first integral is at least $(j_{p-1/2,1}/T)^2\|h\|_2^2$.
+Indeed divide by the positive ground state
+$\sqrt t J_{p-1/2}(j_{p-1/2,1}t/T)$ and integrate the square
+of the derivative of the quotient against the squared ground
+state. Boundary terms vanish by the stated behavior and the
+simple right zero. This proves the bound. Equality forces every
+$|u_j|=1$, after which the imaginary part forces
+$\sum_j u_j=0$. The converse follows from \eqref{even}.
+\end{proof}
+
+\subsection{The parity cost and exact rigidity in large odd orders}
+\begin{theorem}
+For all sufficiently large odd $n=2m+1$, with one list a
+single outlier, the first zero against an arbitrary opposite
+list is $2b_m$. Equality requires $m$ copies of each endpoint
+and one midpoint.
+\end{theorem}
+\begin{proof}
+Consider any sequence of odd orders tending to infinity with
+zeros at $T\le T_0=b_m$ in the preceding notation. We prove
+that eventually every such zero is the stated one. Set
+$p=m+1/2$, $\alpha=j_{p-1/2,1}$ and rescale to $0<r<1$.
+With Dirichlet boundary conditions write
+\[
+ L=-\partial_r^2+p(p-1)/r^2,\quad Qh=h/r,\quad
+ B_{u,T}h=\frac{T^2}p\int_0^1 z^{p-1}
+               e^{\ii uTr(1-z)}h(rz)\dd z .
+\]
+The rescaled equation is
+\[
+ (L-T^2)h=-p Vh,\qquad
+ V=\ii (T/p) S Q+\sum_j d_j B_{u_j,T},\quad
+ S=\sum_j u_j,\quad d_j=1-u_j^2 .
+\]
+Here $T/p\to1$ and $0\le T_0^2-\alpha^2=O(p)$.
+Indeed $\alpha$ lies between $a_m$ and $a_{m+1}$ by the
+variational principle, and Section~\ref{general} bounds
+$T_0-a_m$. The spectral gap $\gamma$ above $\alpha^2$
+satisfies $\gamma/p\to\infty$. In fact the next Bessel zero
+exceeds $\alpha$ by a quantity tending to infinity, since
+on every fixed interval to its right the coefficient
+$1-p(p-1)/t^2$ tends uniformly to zero and the solution
+normalized to slope one at $\alpha$ tends to the linear
+solution there. The eigenvalues are the squared successive
+zeros by solving the Dirichlet equation at the regular branch
+at zero.
+
+\paragraph{Uniform estimates.}
+Initially normalize $\|h\|_2=1$. The energy identity gives
+$\|h'\|_2=o(p)$ and $\|(Q-1)h\|_2=o(1)$, since
+$p(p-1)\|Qh\|_2^2+\|h'\|_2^2\le T_0^2$ and $Q\ge1$.
+The same holds for the positive unit ground state $\phi$.
+Uniformly for $|u|\le1$, $\alpha\le T\le T_0$,
+\[
+ \|\partial_u^j B_{u,T}\|_{2\to2}=O(1)\quad(0\le j\le2),
+ \qquad \|\partial_T B_{u,T}\|_{2\to2}=O(1/p).
+\]
+These follow from $\|h(rz)\|_2\le z^{-1/2}\|h\|_2$ and
+integration of the powers of $1-z$. Moreover for $g=h,\phi$
+and $j=0,1$,
+\[
+ \partial_u^j B_{u,T}g=
+       \left(\partial_u^j\frac1{1-\ii u}\right)g+o_{L^2}(1).
+\]
+Indeed put $v=p(1-z)$. For bounded $v$ replacing $g(rz)$
+by $g(r)$ costs $O((v/p)\|g'\|_2)$ by integration of its
+derivative. Replacing $r$ by one in the phase and prefactors
+costs $o(1)$ by concentration. The tails are uniformly
+integrable by $(1-v/p)^{p-3/2}\le e^{-v/2}$ for large $p$.
+The remaining integral is the Laplace integral with weight
+$e^{-v}$.
+
+\paragraph{The semicircle.}
+Testing against $h$ and taking real parts now gives
+$\sum d_j=O(1)$ since every real expectation of $B_{u,T}$
+is at least $1/2-o(1)$. Imaginary parts give $S=O(1)$.
+Thus $\|Vh\|_2=O(1)$ and the gap implies that, after choosing
+phase, $h=\phi+o_{L^2}(1)$. Normalize henceforth by
+$\langle\phi,h\rangle=1$ with the inner product linear in
+its second argument. Projecting the equation gives
+\[
+ \frac{T^2-\alpha^2}p=\langle\phi,Vh\rangle
+   =\sum_j C(u_j)+\ii\sum_j D(u_j)+o(1),\qquad
+ C(u)=\frac{1-u^2}{1+u^2},\quad D(u)=\frac{2u}{1+u^2}.
+\]
+Apply this also to the exact zero $T_0$ to see that its
+left side tends to one. Hence $\sum C\le1+o(1)$ and
+$\sum D=o(1)$. Since $C^2+D^2=1$ and $C\ge0$, rounding
+each $D$ to its nearer sign (ties arbitrary) gives
+\[
+ 1-o(1)\le\sum(1-|D|)\le\sum C\le1+o(1)
+\]
+by odd parity. Since $1-|D|=C^2/(1+|D|)$, the largest
+$C$ tends to one and the sum of all the others tends to zero.
+There is one knot $c=o(1)$, and the remaining signs balance
+because their sum is $o(1)$ and integral. Put
+$\delta=\sum_{u_j\ {\rm remaining}}d_j=o(1)$, counting
+indices. In particular $S=c+O(\delta)$.
+
+\paragraph{Removing the limiting error.}
+Write $h_0$ and $V_0=B_{0,T_0}$ for the reference solution and
+its operator, respectively, meaning $h_0$ has the same
+ground-state normalization. Put $E=|c|+\delta$ and
+$D_*=(T_0^2-T^2)/p\ge0$. The operator bounds give
+\[
+ \|(V-V_0)h\|_2\ll E+D_*/p
+\]
+since $|T-T_0|\ll D_*$. On subtracting the equations,
+$h-h_0$ is perpendicular to $\phi$, so
+\[
+ \|h-h_0\|_2\ll(p/\gamma)
+        (E+D_*+\|h-h_0\|_2).
+\]
+Here the inverse of $L-T_0^2$ on that complement has norm
+at most $2/\gamma$ eventually. Absorb the last term.
+Subtract the scalar projections to obtain
+\[
+ -D_*=\langle\phi,(V-V_0)h\rangle+o(E+D_*) .
+\]
+The term from $Q$ is $\ii S+o(E)$, and changing $T$ in
+the central integral costs $O(D_*/p)$. By the uniform first
+derivative estimate applied along the interval from zero to
+$c$, the central change
+$(1-c^2)B_{c,T}-B_{0,T}$ contributes $\ii c+o(E)$.
+The remaining terms contribute $\sum_{\rm remaining}
+d_j/(1-\ii u_j)+o(E)$. Consequently
+\[
+ D_*+\sum_{\rm remaining} C(u_j)=o(E+D_*),\qquad
+ 2c=O(\delta)+o(E+D_*).
+\]
+The sum is at least $\delta/2$. Together these estimates
+force $E+D_*=0$ eventually. This proves exact rigidity,
+without a uniform local neighborhood assumption.
+\end{proof}
+
+\section{Energy identities for two unrestricted lists}\label{bothenergy}
+We use every zero of a null function as a possible initial
+point. The frequency poles are the same in every experiment.
+The numerator changes, and its roots have the opposite sign
+in the energy. There is also a way to measure the entire
+numerator contribution without finding any of its roots.
+
+\begin{theorem}
+Let $F_n(x,y;q)=0$, $q>0$, with arbitrary normalized lists,
+$u_j=2y_j-1$, $t_i=qx_i/2$, $Y(s)=\prod(s-\ii u_j)$.
+There is one nonzero solution $g$ of $Y(D)g=0$ vanishing
+at all $t_i$ with at least their prescribed multiplicities.
+For any of these starting knots $a$ write $f(t)=g(a+t)$,
+let $l$ be its actual order at zero, $p=(l+1)/2$, and set
+\[
+ P_a(s)=Y(s)\int_0^\infty e^{-st}g(a+t)\dd t\qquad(\Re s>0).
+\]
+This is a polynomial of degree $n-l-1$. Use any later knot
+at distance $T$, and put $h=t^{1-p}f$, normalized to unit
+$L^2(0,T)$ norm by scaling $g$. Write
+\[
+ A=\int_0^T |h|^2/t\dd t,\qquad
+ v_z=t^{-p}\int_0^t s^{p-1}e^{z(t-s)}h(s)\dd s,\qquad
+ B_z=zA+(1+z^2)\langle h,v_z\rangle .
+\]
+With roots counted with multiplicity one has
+\begin{align*}
+ \sum_{P_a(z)=0}B_z-\sum_{j=1}^n B_{\ii u_j}
+ &=\int_0^T (|h'|^2+p(p-1)|h/t|^2)\dd t-1\\
+ &\ge \max\{j_{l/2,1}^2/T^2,\ \pi^2/b^2+p(p-1)/T^2\}-1 ,
+\end{align*}
+where $b$ is the longest successive gap between distinct
+prescribed knots in $[a,a+T]$, including both ends. In
+particular the difference on the left is real. The same
+tests hold in reverse time with reflected frequencies, and
+after exchanging the lists.
+\end{theorem}
+\begin{proof}
+The Hermite determinant gives the solution in the exponential
+polynomial basis, including polynomial multiples at frequency
+ties. Laplace transformation of the differential equation gives
+a polynomial numerator, whose leading term follows from
+$f^{(l)}(0)s^{-l-1}$ in the transform. Logarithmic differentiation
+of the rational transform, followed by multiplication by the
+transform itself, gives
+\[
+ tf=\sum_j e^{\ii u_jt}*f-\sum_{P_a(z)=0}e^{zt}*f .
+\]
+Common factors cancel automatically. Applying $D^2+1$ gives
+the calculation in Section~\ref{energy} with signed poles.
+Their total signed number is $l+1$, precisely the coefficient
+needed for the substitution defining $h$. Integration by parts
+gives the equality. The Bessel comparison applies as before,
+while ordinary Dirichlet comparison on every successive gap
+gives the second bound. All intermediate zeros are retained
+under the change of dependent variable.
+\end{proof}
+
+\paragraph{A test on the roots alone.}
+Let $J$ be the square root of the maximum in the theorem,
+$m=p-1/2$ and $J>T$. Then
+\[
+ \sum_{P_a(z)=0}\left\{(\Re z)_+
+       +\frac{T}{J}|1+z^2|e^{T(\Re z)_+}\right\}
+       \ge m(J/T-T/J).
+\]
+Indeed if $E$ denotes the integral on the right of the identity
+before subtraction of one, Hardy's inequality gives
+$\|h/t\|\le\sqrt E/m$ (expand $\|h'-h/(2t)\|^2$).
+Also $\|v_z\|\le e^{T(\Re z)_+}/m$ by integration of
+$r^{p-1}\|h(rt)\|$ over $0<r<1$. Discard the nonnegative
+real frequency terms, divide by $\sqrt E$ and use
+$\sqrt E\ge J/T$. In particular if consecutive knots approach
+one another with $n$ fixed, a bounded set of numerator roots
+at that starting point is impossible.
+
+\paragraph{Compatibility and a formula without roots.}
+Before normalization the whole family satisfies
+\[
+ \partial_a P_a(s)=sP_a(s)-Y(s)g(a).
+\]
+Thus these tests cannot choose numerators independently.
+Write $f_0$ for the convolution in Section~\ref{energy}.
+Since $l\ge1$, the Laplace transforms of $P_a(D)f_0$ and
+$P_a'(D)f_0$ are $P_a/Y$ and $P_a'/Y$ respectively, with
+no initial terms. The entire subtracted convolution in the
+proof is $P_a'(D)f_0$. Consequently
+\[
+ \sum_{P_a(z)=0} B_z=
+ \left\langle h,t^{-p}(D^2+1)P_a'(D)f_0\right\rangle
+      -(n-l-1)\left\langle h,t^{-p}f'\right\rangle .
+\]
+For $l=1$ take the difference inside the pairing to avoid
+separate divergent terms. The combination is integrable by
+the convolution formula.
+
+\subsection{A finite parity price at every odd order}
+Even without a cutoff for the eventual rigidity theorem one
+can improve the Bessel bound in every odd order. The following
+estimate recovers the entire leading additive parity correction.
+
+\begin{theorem}
+Let $n=2m+1\ge3$, $p=m+1/2$, $\alpha=j_{m,1}$,
+$B=b_m$ and $L=\sqrt{B^2-p(p-1)}$. For one outlier against
+arbitrary opposite knots every zero satisfies
+\[
+ (q/2)^2\ge\alpha^2+
+ \frac{m}{(1+L/B)(1+2B(2L+1)/m^2)} .
+\]
+In particular the improvement in $q$ over $2\alpha$ tends to
+one, the same as $2B-2\alpha$.
+\end{theorem}
+\begin{proof}
+It suffices to work with $T=q/2\le B$ since $B$ itself
+is attained. Normalize $h$ in Section~\ref{energy} to unit
+norm. Then $\|th'\|\le L$. Write $v=K_u h$,
+$z=\langle h,v\rangle$, $a=|u|$. From the first order
+equation and its adjoint tested against $h$ we obtain
+\[
+ \Re z\ge m\|v\|^2,\qquad
+ 1\le \|(p-1)h-th'+\ii ut h\|\ \|v\| .
+\]
+The squared norm on the right is at most
+$T^2+2aTL+a^2T^2$ by integration by parts and
+$\|th'\|^2\le T^2-p(p-1)$.
+Consequently
+\[
+ (1-u^2)\Re z\ge
+ \frac{m(1-a)}{T^2(1+L/B)} .
+\]
+Here one may use $\sqrt{T^2-p(p-1)}$ in place of $L$
+in the cross term, since its ratio to $T$ is at most $L/B$,
+and $(1+a)(1+L/B)\ge1+a^2+2aL/B$.
+
+Set $A=\int_0^T |h|^2/t\dd t\ge1/T$ and
+$D_j=u_j+(1-u_j^2)\Im z_j/A$. The imaginary equation
+says $\sum D_j=0$. A direct bound from the first order
+equation is
+\[
+ |\Im z|\le 1/(2m)
+\]
+since $m|z|^2\le\Re z$. Thus for either nearest sign
+$\sigma_j$ we have
+$|\sigma_j-D_j|\le(1-|u_j|)(1+B/m)$.
+For a bound sharp in the limit, put $M=\sqrt{p(p-1)}$
+and $H=L+1/2+B\sqrt{1-M^2/B^2}=2L+1/2$.
+Testing the same equation against $h$ yields
+\[
+ |(m-\ii uT)z-1|\le H/m.
+\]
+Indeed the adjoint remainder is bounded by
+$\|th'\|+1/2+\|(T-t)h\|$, times $\|v\|\le1/m$.
+For the last term, $\|h/t\|\le1/M$ implies
+$\int t|h|^2\dd t\ge M$ by Jensen, so
+$\|(T-t)h\|^2\le T^2-M^2$.
+Consequently $D_j$ differs from
+$u_j+(1-u_j^2)u_j T/(A(m^2+u_j^2 T^2))$
+by at most $(1-u_j^2)BH/m^2$.
+The added term has the same sign as $u_j$ and modulus at
+most $(1-|u_j|)B/m$ by $2|u_j|Tm\le m^2+u_j^2T^2$.
+If $B/m\le2$ this proves
+\[
+ |\sigma_j-D_j|\le(1-|u_j|)(1+2B(2L+1)/m^2).
+\]
+If $B/m>2$ the direct bound above suffices, since $2L>m$.
+The sum of the left sides is at least one by odd parity.
+Sum the real bounds and use
+$1-\alpha^2/T^2\ge\sum_j(1-u_j^2)\Re z_j$.
+This proves the inequality. Finally $B/m,\alpha/m\to1$,
+$L/m\to0$ and $(B^2-\alpha^2)/p\to1$ by the reference
+projection in Section~\ref{energy}, proving the assertion
+about the additive correction.
+\end{proof}
+
+\paragraph{Why discarding the numerator fails even for simple knots.}
+Fix any $n\ge3$ and take distinct frequencies equally spaced
+from $-1$ to $1$. Put $d=2/(n-1)$ and $T_*=2\pi/d$.
+For $0=s_1<s_2<\cdots<s_{n-1}<T_*$ use
+\[
+ g(t)=e^{-\ii t}\prod_{j=1}^{n-1}
+                    (e^{\ii dt}-e^{\ii ds_j}).
+\]
+It is a null solution for the distinct time list
+$(s_1,\ldots,s_{n-1},T_*)$ and all its designated zeros
+are simple. On the first gap $T=s_2$ the real numerator
+contribution is at least $\pi^2/T^2-1$, since the frequency
+terms have nonnegative real parts. Thus it can be arbitrarily
+large even with the order and total aperture fixed. This
+example is at aperture $2\pi(n-1)$, far above the conjectured
+threshold. It rules out a uniform favorable sign or even a
+bound depending only on order and total aperture across all
+singular lists. It leaves open a comparison exploiting the
+first-zero condition and all the translated polynomials at once.
+
+\section{A joint polynomial at the first zero}\label{joint}
+Use $t_i=qx_i/2$, $u_j=2y_j-1$, $T=q/2$ and the two real
+monic polynomials
+\[
+ X(t)=\prod_i(t-t_i),\qquad U(u)=\prod_j(u-u_j).
+\]
+Brackets $[\,\cdot\,]_{X,U}$ denote simultaneous Hermite
+remainders, including for entire functions. Put
+$\rho_X f=[t^{n-1}][f]_X$, and likewise for $U$. This is
+also the sum of residues of $f/X$ at the roots of $X$.
+The pairing $\rho_X(ab)$ is perfect. We use the determinant
+$D$ of the coefficient matrix of $[e^{\ii tu}]_{X,U}$.
+This removes both Vandermondes, so $D$ differs from the
+centered integral by a smooth nonvanishing factor at positive
+aperture.
+
+\begin{lemma}\label{selectjoint}
+At $C_n$ choose a zero maximizing the total number of distinct
+locations on the two sides. Its matrix has corank one. Each
+repeated location on either side is active, meaning its highest
+jet has a nonzero coefficient in the null relation on that
+side. Both endpoints on both sides are active.
+\end{lemma}
+\begin{proof}
+Work in the jet bases. Corank at least two would allow arbitrary
+replacement of a highest jet, since the other $n-1$ rows would
+still be dependent. Replacing a repeated copy with a fresh
+interior knot contradicts maximality. With all knots distinct
+replace an endpoint by a fresh interior knot, contradicting
+minimal diameter. The same replacements apply if the highest
+jet has zero coefficient in a null relation. Use transposition
+for the other list.
+\end{proof}
+
+Represent the null relations by $\rho_X(A\,\cdot)$ and
+$\rho_U(B\,\cdot)$ with $\deg A,\deg B<n$. Thus
+\[
+ g(t)=\rho_U(B(u)e^{\ii tu})=X(t)G(t),\qquad
+ h(u)=\rho_X(A(t)e^{\ii tu})=U(u)H(u)
+\]
+for entire $G,H$. At a knot $a$ of multiplicity $l$ the
+coefficient of the jet of order $l-1$ divided by its factorial
+in the first relation is $A(a)/(X(t)/(t-a)^l)|_{t=a}$.
+In particular activity is precisely nonvanishing of the
+corresponding polynomial there.
+
+\begin{theorem}\label{jointborder}
+At the selected zero there is a nonzero complex $\kappa$
+such that
+\[
+ C(t,u)=\ii\kappa[A(t)B(u)e^{\ii tu}]_{X,U}
+\]
+has degree at most $n-2$ in each variable and satisfies, for
+one real $d\ge0$,
+\begin{align*}
+ \Re [u^{n-2}]C&=-d\,\frac{X(t)}{t(t-T)},\\
+ \Re [t^{n-2}]C&=-d\,\frac{U(u)}{(u+1)(u-1)}.
+\end{align*}
+Thus subtracting the common real corner gives
+\[
+ \Re C=-d\,\frac{X(t)}{t(t-T)}
+              \frac{U(u)}{(u+1)(u-1)}+C_0,\qquad
+ \deg_t C_0,\deg_u C_0\le n-3.
+\]
+The full complex polynomial after multiplication by the
+inverse exponential and reduction has coefficient rank one.
+Moreover at every time knot $a$ of multiplicity $l$ the
+numerator of Section~\ref{bothenergy} for $g$ satisfies
+\[
+ C(t,u)\equiv \ii\kappa A(t)
+ \left[e^{\ii(t-a)u}\ii^{1-n}P_a(\ii u)\right]_U
+                    \pmod{(t-a)^l}.
+\]
+The transposed statement holds for the numerators of $h$.
+\end{theorem}
+
+\begin{proof}
+The two null equations kill the two highest coefficient
+lines. To see the numerator identification set
+$B_a=[B(u)e^{\ii au}]_U$. Then for $\Re s>0$,
+\[
+ \int_0^\infty e^{-sr}g(a+r)\dd r
+ =\rho_U\left(\frac{B_a(u)}{s-\ii u}\right)
+ =\frac{B_a(s/\ii)}{\ii U(s/\ii)} .
+\]
+The last equality follows by the residue at $s/\ii$.
+Multiplication by $Y(s)=\ii^n U(s/\ii)$ gives the assertion.
+Removing the exponential in the quotient gives exactly
+$\ii\kappa A(t)B(u)$.
+
+For a variation $\dot X$ of the monic polynomial, differentiate
+the interpolation remainder of $g$ at fixed $B$. Since $g=XG$,
+the variation is $[-\dot X G]_X$. The adjugate has rank one,
+so the projected first variation of $D$ is
+\[
+ -\Re\kappa\{\rho_X(A G\dot X)+\rho_U(B H\dot U)\},
+\]
+where the real part acts on the whole product. Here the
+nonzero adjugate scalar is multiplied by the common projection
+from Lemma~\ref{both}, absorbing the factor relating $D$ and
+$F_n$. That lemma transfers to these coordinates by translation
+and positive scaling. In particular the projected derivative
+per copy at $a$ is $\Re(\kappa A(a)G(a))$, since moving that
+copy gives $\dot X=-X/(t-a)$. The sum of these derivatives
+vanishes by translation. They vanish individually in the
+interior, and their sums at $0,T$ are $c,-c$ with $c\ge0$.
+
+Because the top coefficient line vanishes, multiplication
+by $u$ and application of $\rho_U$ give
+\[
+ [u^{n-2}]C=\kappa[A g']_X=\kappa[A X'G]_X
+     =\sum_a l_a\kappa A(a)G(a)\frac{X(t)}{t-a},
+\]
+where $l_a$ is the multiplicity. Taking real parts yields
+the first formula with $d=Tc$. The other follows by exchange,
+with the same $d$ by comparison of the common coefficient.
+\end{proof}
+
+\subsection{A shared count for lost coefficients and extra zeros}
+The two losses in the following bound occur on opposite lists.
+Let $r_t=\deg\gcd(A,X)$ and $r_u=\deg\gcd(B,U)$. With the
+selection of Lemma~\ref{selectjoint} these count inactive
+simple locations. Put $e_t$ equal to the number of zeros
+of $g$ in $0\le\Re z\le T$ beyond the prescribed $n$,
+counting multiplicities and nonreal zeros as well. Define
+$e_u$ using $h$ and $-1\le\Re z\le1$. Put
+$K=\lfloor C_n/(2\pi)\rfloor-1$.
+
+\begin{theorem}
+At the selected zero,
+\[
+ r_u+e_t\le K,\qquad r_t+e_u\le K,\qquad
+ \operatorname{rank} C\ge n-1-r_t-r_u .
+\]
+Here rank means coefficient rank before removing the exponential.
+If $z_t,z_u$ count distinct locations with zero complex first
+derivative per copy on the two sides, then
+\[
+ z_t+z_u\le 2K .
+\]
+In particular if the total number of distinct interior
+locations exceeds $2K$, the projected Hessian is nonnegative
+on the kernel of a nonzero imaginary differential there.
+Every interior splitting of a tied pair must then have
+nonnegative projected second variation.
+\end{theorem}
+\begin{proof}
+We include the strip count. For
+$w(z)=\sum_\nu p_\nu(z)e^{\ii\omega_\nu z}$ at distinct real
+frequencies, put $M=\sum_\nu(1+\deg p_\nu)$ over nonzero terms.
+In a closed vertical strip of width $b$ the number of zeros
+is at most
+\[
+ M-1+b(\max\omega_\nu-\min\omega_\nu)/(2\pi).
+\]
+Enlarge the strip slightly to put no zeros on its two vertical
+edges. At large positive and negative heights the extreme
+terms dominate uniformly, so the combined oriented change of
+argument on the horizontal edges tends to the enlarged width
+times the frequency span. On a vertical edge any nontrivial
+real projection is a real exponential polynomial in height
+with real exponents and at most $M-1$ zeros, by successive
+division by an exponential and differentiation as in
+Section~\ref{grid}. Its net argument change in absolute value
+is at most $(M-1)\pi$ for the complex curve, since a larger
+change would give at least $M$ crossings for a suitable
+projection. Apply the argument principle and decrease the
+enlargement to zero.
+
+The residue expression for $g$ has $M=n-r_u$ since cancellation
+in $B/U$ removes precisely $r_u$ pole orders. Its frequency
+span is at most two. The same argument for $h$ gives the
+second inequality. Multiplication by $A$ on the first quotient
+has rank $n-r_t$ and multiplication by $B$ on the second
+has rank $n-r_u$, by polynomial division. Applying these maps
+to the rank $n-1$ exponential coefficient matrix loses at
+most $r_t+r_u$ ranks.
+
+The unprojected derivative at $a$ is a fixed nonzero multiple
+of $A(a)G(a)$. Thus $z_t\le r_t+e_t$, and similarly for $z_u$.
+Sum the two inequalities. The Hessian conclusion now follows
+from Lemma~\ref{both}, since the real projection vanishes
+on all interior directions and a split of equal copies has
+zero complex differential.
+\end{proof}
+
+There is a further selection consequence. At any selected zero
+with a repeated time location, $g$ has no additional real
+zero at a fresh location in $[0,T]$. Otherwise replacing a
+repeated copy there contradicts maximality. If a time endpoint
+is simple, $g$ cannot have any additional real zero in this
+interval except possibly an excess order at that endpoint
+itself, since the endpoint could be discarded. Both statements
+also hold on the frequency side.
+
+\subsection{Why the phase must survive}
+For $n\ge4$ the selected polynomial $C$ cannot be real up
+to a constant phase. In fact suppose it were. At a repeated
+time location $a$ and any active frequency $b$,
+\[
+ \frac{C_t(a,b)}{C(a,b)}=\frac{A'(a)}{A(a)}+\ii b .
+\]
+Both endpoints are active, so the two ratios cannot both
+be real. The transposed test rules out repeated frequencies.
+With both lists distinct, any rectangle of active locations
+has cross ratio $\exp(\ii(a-a')(b-b'))$, which must be real.
+Writing $N_t=n-r_t,N_u=n-r_u$, multiplication of the smallest
+active gaps gives
+\[
+ C_n\ge\pi(N_t-1)(N_u-1).
+\]
+On the other hand $C_n<\pi n$ for $n\ge4$. For orders four
+through six this follows from the explicit answers. For order seven use $a_3<6$ and $b_3<a_3+\pi$. For odd
+$n\ge9$ the half-interval sine test on $[1/2,1]$ for the
+potential $m(m-1)/r^2$ in Section~\ref{general} gives
+$C_n\le 2a_m+2\pi\le 2\sqrt{4\pi^2+(n-1)(n-3)}+2\pi<\pi n$
+by squaring. For even $n\ge8$ the same test gives
+$C_n\le 2\sqrt{4\pi^2+n(n-2)}<\pi n$.
+The strip count now gives $N_t-1,N_u-1>n/2$,
+a contradiction. Thus even the projected boundary identities
+cannot be used to discard the imaginary part of the joint
+polynomial.
+
+\paragraph{Reconstruction and a caution.}
+For fixed lists a finite compatibility test is to seek a
+polynomial of bidegree at most $(n-2,n-2)$ with
+$[e^{-\ii tu}C]_{X,U}=A(t)B(u)$ of coefficient rank one,
+requiring additionally $[g]_X=[h]_U=0$ with the residue
+definitions above. This is equivalent to singularity whenever
+the original coefficient matrix has corank one, and indeed
+works for higher corank provided the product in the quotient
+does not vanish. The product cannot vanish since the exponential
+is a unit and a nonzero separated tensor of reduced degrees
+is nonzero. The top coefficient lines already give
+$[A g]_X=[B h]_U=0$, so the additional equations are automatic
+at active locations, including every jet there. At an inactive
+simple location one must still impose the missing evaluation.
+The first-zero boundary and strip tests restrict this system
+further. They do not yet exclude all competing solutions.
+
+\subsection{A missing coefficient forces repeated differences}
+\begin{theorem}
+Suppose $n\ge4$ and the frequency knots at the selected first
+zero are distinct. If even one time coefficient is inactive,
+there are two linearly independent functions $g_1,g_2$ in
+the span of $e^{\ii u_j t}$ whose quotient is real wherever
+defined on the real axis. They vanish at all the remaining
+time knots with their prescribed orders. In particular some
+nonzero ordered frequency difference occurs at least twice.
+The same conclusion holds after exchange of the lists.
+\end{theorem}
+\begin{proof}
+An inactive knot is simple and interior. Delete its row.
+The remaining matrix has rank exactly $n-2$, since a relation
+remains and the original rank was $n-1$. Its left relation
+defines the same $h$ as before, independent of the deleted
+time. Let $V$ be the two-dimensional right kernel, viewed as
+coefficient vectors of exponential sums. Restoring a row
+at any $s$ near the deleted knot preserves singularity and
+rank $n-1$ by continuity of a nonzero minor. The resulting
+zero is still a first zero.
+
+For an interior frequency $u_j$ the determinant derivative
+at such a zero is, up to a common nonzero scalar,
+\[
+                     \ell_j(v)=h'(u_j)v_j ,
+\]
+where $v\in V$ spans the restored kernel. This follows by
+differentiating the column and contracting with the left
+relation, using ordinary evaluation coordinates on the
+frequency side. Thus all these complex numbers lie on one
+real line through zero for every such $s$, by Lemma~\ref{both}.
+The line may vary with $s$.
+
+The forms $\ell_j$ span $V^*$ over $\mathbb C$. Indeed
+$r_t\ge1$ implies $e_u\le K-1$. A common nonzero kernel
+vector would consequently use at most $2+K-1$ frequencies,
+counting both endpoints and all possible multiple zeros of
+$h$ in the interior. Its function has at least $n-1$ zeros
+in the time interval. The strip bound gives at most
+$K+C_n/(2\pi)<n-1$, a contradiction.
+
+Choose two independent forms and their dual basis in $V$,
+with functions $g_1,g_2$. The restored kernel in this basis
+has coordinates proportional to $(g_2(s),-g_1(s))$.
+Collinearity therefore gives
+$g_1\overline{g_2}-g_2\overline{g_1}=0$ on an interval,
+hence on the real axis. In fact set $d=n-\lfloor C_n/(2\pi)\rfloor$.
+Every nonzero member of $V$ has at least $d$ nonzero
+coefficients by the strip bound on its $n-1$ zeros.
+Write $a_j,b_j$ for the basis coefficients. For each $j$
+with $(a_j,b_j)\ne(0,0)$, at least $d$ of the numbers
+\[
+               a_j\overline{b_k}-b_j\overline{a_k}
+\]
+are nonzero as $k$ varies, by applying this support bound
+to the conjugate combination. At most one of them has $k=j$.
+Each nonzero term with $k\ne j$ must cancel against another
+term at the same difference by independence of exponentials.
+Thus at least $d(d-1)$ ordered pairs belong to repeated
+nonzero differences. This proves the assertion.
+\end{proof}
+
+\section{The rank of every phase projection}\label{rankphase}
+Suppose the selected zero of Section~\ref{joint} is fully
+active, so $A$ and $B$ are units in their respective quotients.
+We no longer need to specify the projecting line. Put
+\[
+ r=\min_{\theta\in\R}\operatorname{rank}_{\R}
+                    \Im(e^{\ii\theta} C)
+\]
+in coefficient coordinates. In particular every lower bound
+below applies to the imaginary part left over after imposing
+Theorem~\ref{jointborder}. We count knots with multiplicity.
+
+\begin{lemma}\label{twoblocks}
+Fix a projection attaining $r$. From any $r+1$ frequency
+knots one can form a nonzero exponential polynomial $f$
+on those knots such that the jets of $A(t)f(t)$ are real
+at every time knot through its prescribed order minus one.
+For two such choices $f_1,f_2$, the function
+\[
+                 f_1 f_2^\#-f_1^\# f_2,\qquad
+ f^\#(z)=\overline{f(\overline z)}
+\]
+vanishes to the prescribed orders on the entire time list.
+The statements hold also with the lists exchanged.
+\end{lemma}
+\begin{proof}
+For each selected frequency of multiplicity $l$ in the
+sublist take the first $l$ real jet functionals on the
+frequency variable. Their restrictions to degrees below $n$
+are independent by Hermite interpolation. A nonzero real
+combination annihilates the imaginary coefficient rows by
+the rank assumption. On the original expression for $C$
+it gives the remainder modulo $X$ of $A(t)f(t)$, with
+$f$ the corresponding combination of the jets of
+$\ii\kappa e^{\ii\theta}B(u)e^{\ii tu}$. The highest
+participating derivative at each location has nonzero leading
+coefficient because $B$ is a unit. Independence of exponential
+monomials gives $f\ne0$. Multiply the first real remainder
+by the conjugate second and subtract the conjugate product.
+Cancel $AA^\#$ modulo $X$ by full activity.
+\end{proof}
+
+\begin{theorem}
+For $n\ge4$ at a fully active selected zero,
+\[
+                     n\le 2(r+1)^2+8r+1 .
+\]
+More locally, if two strictly separated groups of $r+1$
+knots on either side fit in a fraction $w$ of that side's
+diameter, then
+\[
+                  n\le 2(r+1)^2-1+w C_n/\pi .
+\]
+\end{theorem}
+\begin{proof}
+Take the upper group first. The product $f_1 f_2^\#$ has
+strictly positive frequencies and is nonzero, so it cannot
+equal its reflection. Its total exponential multiplicity is
+at most $(r+1)^2$, since two blocks of multiplicities $a,b$
+produce degree at most $a+b-2$ and $a+b-1\le ab$.
+Apply the strip count of Section~\ref{joint} to the difference
+in Lemma~\ref{twoblocks}, whose frequency span is at most
+twice the width of the two groups. This proves the local test.
+
+A single location cannot have multiplicity $2r+2$ or larger
+if $n>4r+1$. Indeed use the jet orders $0,2,\ldots,2r$
+for one dependence and $1,3,\ldots,2r+1$ for the other.
+After removal of the common exponential the two polynomials
+have leading coefficients whose ratio is purely imaginary
+and nonzero by the factors $\ii^j$. Their product difference
+is a nonzero polynomial of degree at most $4r+1$, impossible.
+
+It remains to consider $n\ge8r+2$. In any block of $4r+2$
+successive copies the first location boundary after at least
+$r+1$ copies occurs by $3r+1$ copies by the multiplicity bound.
+Thus the local test applies within the block. For each
+index $i$ with $1\le i\le n-4r-1$, the window from $i$ to
+$i+4r+1$ contains such a boundary. The sum of the fractional
+widths of these windows is at most $4r+1$, counting each gap
+at most that often. Hence
+\[
+ (n-4r-1)(n-2(r+1)^2+1)\le (4r+1)C_n/\pi .
+\]
+Since $C_n<\pi n$ and $n-4r-1\ge n/2$, the claimed
+inequality follows.
+\end{proof}
+
+\subsection{A linear obstruction for separated groups}
+The quadratic count of frequencies in a product loses the
+fact that the two factors have small individual complexity.
+The following argument keeps the factors separate.
+
+\begin{theorem}\label{linearphase}
+Along any sequence of fully active selected zeros of increasing
+order with $r=o(n)$, every weak limit of either normalized
+empirical law is a point mass. Thus on any family staying
+away from simultaneous concentration, every phase projection
+has rank bounded below by a positive fraction of the order.
+\end{theorem}
+\begin{proof}
+Use coordinates in which the knots on the side of the chosen
+groups lie in $[0,1]$ and the opposite knots in $[0,C_n]$,
+with kernel $e^{\ii tu}$. Translation and scaling in this
+description only change the common unit factor or multiply
+individual jet functions by a common exponential in the
+opposite variable. Equivalently one can simply rescale the
+product difference of Lemma~\ref{twoblocks}, in which common
+exponentials of real frequencies cancel.
+
+Suppose a limit has two distinct support points. Choose disjoint
+relative intervals about them with positive gap $\delta$.
+Both contain $r+1$ knots eventually
+along the converging subsequence. Taking the upper group first,
+shift the frequencies of the two factors of $F=f_1 f_2^\#$
+by opposite amounts so that both spectra lie in
+$[\delta/2,1]$ and the sum of their upper endpoints
+is at most one. This follows by shifting at the midpoint
+of the intervening gap. Translate the argument to center the
+opposite interval at zero. Theorem~\ref{family} gives
+$C_n\le(1+o(1))n$, so all the prescribed zeros of $F-F^\#$
+are in $[-(1/2+o(1))n,(1/2+o(1))n]$.
+
+Put $k=r+1=o(n)$. Normalize each shifted factor $f$ separately
+by a positive constant to have supremum one on $|z|\le k$.
+For its frequency interval $[a,b]$ we have uniformly on
+$|z|\le 2n$
+\[
+ \log|f(z)|\le b(-\Im z)_+-a(\Im z)_++o(n).
+\]
+Indeed list its frequencies $\omega_j$ with multiplicity and
+form the chain $f_0=f$, $f_j=(D-\ii\omega_j)f_{j-1}$ ending
+in zero. Cauchy's estimate gives $|f_j(0)|\le2^j$ since
+$l!/k^l\le1$ through order $k$. Successive integration along
+the segment to $z$ bounds the factor remaining after the
+displayed exponential by $\sum_{j<k}(2|z|)^j/j!$.
+Its logarithm is $o(n)$ by the factorial bound and $k=o(n)$.
+
+Write $J=F-F^\#$. We have
+$\log|J(z)|\le|\Im z|+o(n)$. On $|z|=n$ its angular
+mean upper bound is therefore $(2/\pi+o(1))n$.
+Divide out the $n$ prescribed zeros by disk Blaschke factors.
+For $|z|\le\epsilon n$ each such factor has modulus at most
+$(1/2+\epsilon+o(1))/(1-\epsilon/2-o(1))$.
+The Poisson kernel relative to normalized angle is at most
+$(1+\epsilon)/(1-\epsilon)$. Applying the subharmonic
+inequality to the quotient, using the nonnegative upper bound
+on the boundary, gives
+\[
+ \log|J(z)|\le n\left(
+ \frac{1+\epsilon}{1-\epsilon}\frac2\pi+
+ \log\frac{1/2+\epsilon}{1-\epsilon/2}+o(1)\right).
+\]
+The strict inequality $2/\pi<\log2$ allows a fixed
+$\epsilon>0$ making this at most $-c n$.
+
+On the upper semicircle of radius $\epsilon n$ we have
+$\log|F(z)|\le-\delta|\Im z|+o(n)$. On the lower semicircle
+the same estimate holds for $F^\#$, so $F=F^\#+J$ gives
+\[
+ \log|F(z)|\le-\min(\delta|\Im z|,cn)+o(n)
+\]
+on the full circle. Its mean is bounded above by a negative
+constant times $n$. But each factor has mean log modulus
+at least $-o(n)$ there. Indeed use the Poisson inequality
+from a point of modulus at most $k$ where the factor has
+modulus one. The kernel is $1+O(k/n)$ uniformly and the
+positive part of the log modulus is $O(n)$, so its unweighted
+mean cannot be below $-O(k)$. Adding the two lower bounds
+contradicts the negative mean. This proves the theorem.
+\end{proof}
+
+\subsection{Removing concentration and inactivity together}
+\begin{theorem}\label{allphase}
+There is an absolute $\eta>0$ such that at every selected
+first zero of order $n\ge4$, for every $\theta$,
+\[
+      \operatorname{rank}_{\R}\Im(e^{\ii\theta} C)\ge\eta n .
+\]
+In particular this applies to both the real and imaginary
+parts with the first-variation normalization.
+\end{theorem}
+\begin{proof}
+Suppose otherwise. By the nonconstant phase result of
+Section~\ref{joint} we can take $n\to\infty$, $r=o(n)$.
+Use normalized coordinates on both lists so the kernel is
+$e^{\ii qxy}$. Affine changes of variables preserve coefficient
+rank over the reals. The separated exponential factors from
+translations are absorbed in the two null polynomials by
+multiplication and reduction in the respective quotients.
+Indeed substitution in $A B e^{\ii tu}$ gives precisely this
+rule, and the residue functionals change only by constant
+factors under affine substitution.
+
+Remove inactive simple knots from each side, leaving lengths
+$N_x,N_y$. This divides $C$ by the two real products of
+the discarded linear factors, with no change of projected
+rank. To see this, factor these products out of $A,B$ first.
+Reduction after multiplication by a divisor of the modulus
+amounts to reduction by the complementary factor before
+multiplication. The new factors are units on the retained
+lists and the exponential sums of the two null relations
+are unchanged up to scalars by residue cancellation.
+By the strip count both lengths are at least
+$(1-1/(2\pi)-o(1))n$.
+
+The two-group proof of Theorem~\ref{linearphase} now applies
+to the retained lists with a change of domain to account
+for the missing zeros. In place of the circle of radius $n$
+apply the disk argument to $J(Z(w))$ on $|w|\le1$, where
+\[
+             Z(w)=1.45 n(w-w^3/4).
+\]
+The image lies in $|z|\le2n$. Every retained zero in the
+centered opposite interval has a real preimage of modulus
+at most $0.36$ for large $n$, since
+$1.45(0.36-0.36^3/4)>1/2$, and multiplicities are preserved.
+The boundary majorant has mean at most
+\[
+ n\left(1.45\frac2\pi(1-1/12)+o(1)\right)
+\]
+by integration of $|\sin s-\sin(3s)/4|$. This suffices since
+\[
+ 1.45\frac2\pi(1-1/12)<(1-1/(2\pi))\log(1/0.36).
+\]
+Thus the Blaschke estimate gives exponential smallness on a
+fixed small disk in $w$, whose image contains $|z|\le\epsilon n$
+for some fixed $\epsilon>0$ by the inverse function theorem.
+The remaining semicircle argument is unchanged. Consequently
+after subselection both retained empirical laws converge to
+point masses.
+
+\paragraph{Recovering a square of values from clustered jets.}
+Choose clusters of widths tending to zero containing all but
+$o(n)$ retained knots on each side. Applying the strip count
+to the retained frequency sum on the time cluster gives
+$N_x-o(n)\le N_y-1+o(n)$ and conversely. Thus the two
+lengths differ by $o(n)$. On each side keep for the cluster
+at most $\min(N_x,N_y)$ copies, still losing only $o(n)$.
+Translate each cluster to its own mean zero, absorbing phases
+as above. Denote the resulting unit factors by $A_1,B_1$.
+
+Each of these polynomials has only $o(n)$ roots in any fixed
+bounded disk. Indeed apply the annular argument
+\eqref{annulus} with order $N_y$ to the time-cluster zeros
+of the exponential sum represented by $B_1$ and the retained
+frequency denominator. The proof up through the root count
+uses only $N_y-o(n)$ centered zeros in a shrinking interval
+and bounded $q/N_y$. The denominator knots need not have
+mean zero here. On $|v|\le R$ replace the bound
+$e^{O(N_y R^2)}$ for the product and inverse by
+$e^{O(N_y R)}=e^{o(n)}$ using bounded locations. This still
+gives the radius-four to radius-one ratio $e^{o(n)}$
+for the reversed polynomial in that proof, which is exactly
+$R^{N_y-1}B_1(z/R)$. Hence $B_1$ has $o(n)$ roots even
+in radius $2/R$. Apply the same argument to $A_1$.
+
+Normalize each factor by dividing each linear factor
+$z-\alpha$ by $\max(1,|\alpha|)$ and removing the overall
+scalar, retaining its phase in the projecting angle. On
+$|z|\le1$ both polynomials have modulus at most $e^{o(n)}$.
+Indeed roots outside a large fixed disk of radius $M$ cost
+at most $n/M$ in the logarithm and the others cost $o(n)$,
+then let $M\to\infty$. On any equally spaced grid of
+$\asymp n$ points in a fixed real subinterval of $[-1,1]$
+of positive length the modulus is at least $e^{-o(n)}$
+except at $o(n)$ points. For roots outside radius two the
+same estimate applies to the negative log. For each of the
+$o(n)$ other roots discard its nearest grid point. On the
+remaining grid the sum of the negative parts of the logarithms
+for that root is $O(n)$, since the ordered distances are at
+least a constant times their ranks divided by $n$ and one
+can use the factorial bound. Summing and applying Markov's
+inequality proves the assertion.
+
+Reduce the retained polynomial further to the two cluster
+moduli. This is a real linear operation on each coefficient
+index and cannot increase projected rank. It gives the
+Hermite interpolant of
+\[
+                 A_1(x)B_1(y)e^{\ii qxy}
+\]
+up to the scalar already absorbed. On $|x|,|y|\le a=1/100$
+the error is exponentially small in $n$. Indeed on the unit
+bidisk the function is bounded by $e^{(1+o(1))n}$. In one
+variable the Cauchy remainder formula contributes a factor
+at most
+\[
+ \frac1{1-a}\left(\frac{a+o(1)}{1-o(1)}\right)^{N_x-o(n)}
+\]
+using the unit circle, and likewise for $y$. Expand the
+product of the two interpolation operators as the product
+of identity minus the respective errors. The length lower
+bounds make all three error terms exponentially small.
+
+\paragraph{A Fourier matrix inside the square.}
+Let $L$ be the largest odd integer below $qa^2/(2\pi)$.
+Then $L\asymp n$ by Theorem~\ref{heatbound}. Take
+$x_j=aj/L$ and $y_k=2\pi k/(qa)$ for $0\le j,k<L$.
+The grid lengths stay bounded below, so the preceding
+lower bounds apply (the distance argument only requires
+spacing $\gg1/n$). Delete exceptional rows and columns,
+then divide by the positive moduli of the two factors.
+The resulting imaginary projection differs entrywise by
+$e^{-\Omega(n)}$ from the corresponding submatrix of
+\[
+       S_{jk}=\sin(2\pi jk/L+\alpha_j+\beta_k)
+\]
+for real phases including the projecting angle. The operator
+norm of $S$ is at most $\sqrt L$ by Fourier orthogonality.
+Its squared Frobenius norm is $L^2/2+O(L^{3/2})$ by expanding
+the square and applying the same orthogonality at twice the
+frequency, since $L$ is odd. The deletions cost only $o(L^2)$,
+and the errors cost $o(1)$ in both norms. Thus the projected
+rank is at least $(1/2-o(1))L$ by the ratio of squared
+Frobenius to squared operator norm. This contradicts $r=o(n)$.
+\end{proof}
+
+\paragraph{Two open questions.}
+Is $Q_n=P_n$ for every $n\ge7$? Order seven is the first case
+where a new global exclusion is needed. And at $4\pi$, can
+ten moments estimate $\sigma_5$ uniformly over all rectangles?
+The fifth product is settled. Dividing by the fourth requires
+a theory of the fourth-order zeros beyond their own first
+threshold, or a direct estimate of the quotient.
+
+\enlargethispage{2\baselineskip}
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{first} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/07521ed108143a574c746ab4587740297c7067e9/research/dynamical-recovery/the-first-singular-sample.tex}{The first singular sample},
+24 December 2026.
+\bibitem{orb} G.~Olshanski,
+\href{https://arxiv.org/abs/1302.7116}{Projections of orbital measures,
+Gelfand--Tsetlin polytopes, and splines}, formula (12).
+\bibitem{growth} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/07521ed108143a574c746ab4587740297c7067e9/research/dynamical-recovery/growing.md}{Fourier singular values at growing aperture}, Section 1.
+\bibitem{novak} J.~Novak,
+\href{https://arxiv.org/abs/2203.10746}{Topological expansion of oscillatory BGW and HCIZ integrals at strong coupling}, Theorem 1.2.
+\bibitem{cmp} J.~M.~Carnicer, E.~Mainar and J.~M.~Pe\~na,
+\href{https://doi.org/10.1007/s13398-022-01365-8}{Spherical Bessel functions and critical lengths}.
+\bibitem{kr} O.~Kounchev and H.~Render,
+\href{https://arxiv.org/abs/2505.09964}{On the critical length conjecture for spherical Bessel functions in CAGD}.
+\bibitem{completion} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/3302e413c8eccff9bcd9bd9b24f3c8f385033537/research/operational-physics/hankel-completion.md}{Hankel completion}, Section 1.
+\bibitem{rectangle} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/3302e413c8eccff9bcd9bd9b24f3c8f385033537/research/dynamical-recovery/fourier.md}{The singular spectrum of an irregular Fourier rectangle}.
+\end{thebibliography}
+\end{document}

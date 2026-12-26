@@ -45,7 +45,7 @@ c387a236e08641b788476a9f6f524d5b39eb644090736d35ef042ee4730749a3  continuations-
 d985d5292e7489e18fd61b72b29e8e1a11b39bb72021db525aecbb09f05d3217  continuations-2026-12-26/the-fifth-singular-sample.pdf
 17288d9b9ad1754f24f48eea6152ce3bf036b5546b9646d1b44191024acb5690  continuations-2026-12-26/the-fifth-singular-sample.tex
 406c011dd5c546a29a12e191c936ea265f90d2e745fdd0741aad67efea71d3d5  continuations-2026-12-26/VERIFICATION.md
-cf67f68c741ecd05f8d1091bb729bb173fe47a21cd2860f3ab71ca5653f97ca0  README.md
+89718cffb9e10bccad4a6f6cb538d6ee78e2a56e6a88c71e740f1d8b66ffe431  README.md
 d18cc115525748cc0d1d30b4cd996d9a626c8967af22162f8a907db3e8bdd5c5  orders-seven-eight-2026-12-26/the-seventh-singular-sample.tex
 1c615814572a7c77b600d936183133dfba730c55e28fa8fda523951e8e4ea018  orders-seven-eight-2026-12-26/endpoint-fourier-tests.pdf
 976828e967b74ac2ed4ffae28127a8aa50a99b20e9cf332f5294c8edc50366b0  orders-seven-eight-2026-12-26/one-fourier-outlier.pdf
@@ -98,3 +98,10 @@ b7667f1074e64f7ecfca44534fcf415dd1eb71f1735efa345fdbd63c14685d63  orders-seven-e
 bceec14e61a44ac3fe92bbca6307f5e130f1265dfb0f65cce496c8370816dd4b  orders-seven-eight-2026-12-26/SOURCE-BLOBS.tsv
 b84dacb910c4502873af1aa4bfb397bf22a977a390538777b88ecdab8b3d6478  orders-seven-eight-2026-12-26/VERIFICATION.md
 ed022c167a48337433e124e458059d64776f7fa752dbb2787de23e727ded4032  orders-seven-eight-2026-12-26/SHA256SUMS
+eca3b130bcc3197a08cf151963ee7be6227b12c3e2a74ada09722285ca4a16ee  exceptional-clusters-2026-12-26/exceptional-fourier-knots.pdf
+dae8fc307d5dfb23cc75f1691a0f10cabb80e4c9846e3722310ebe57d3b3b440  exceptional-clusters-2026-12-26/exceptional-fourier-knots.tex
+fb84a423cadd0f53ef83d0214fb543d782b658455c68365957977ca733d9384b  exceptional-clusters-2026-12-26/dependencies/the-fifth-singular-sample.tex
+0a53ba2ed7cbccc55cbc01de65249ce40bb628eb2e268eaa1add75448b77b5c9  exceptional-clusters-2026-12-26/README.md
+567e950d714a1803227688655cb782c3e8a10978b4c8cd6fb267e24f6733de07  exceptional-clusters-2026-12-26/VERIFICATION.md
+ab5314f3a28e9c49e2df33095a17e142f623a1d41560bf65733f7a58208fde28  exceptional-clusters-2026-12-26/SOURCE-BLOBS.tsv
+2309cc4fb5a4aff07c786c95b515b860b602799ba8acb7e44cf505f389fa2738  exceptional-clusters-2026-12-26/SHA256SUMS

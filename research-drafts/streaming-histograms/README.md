@@ -87,3 +87,7 @@ Exact source files and provenance are listed in [SOURCE-BLOBS.tsv](SOURCE-BLOBS.
 ## New continuation — 26 December 2026 UTC
 
 [Online and delayed record costs](online-and-delayed-2026-12-26/README.md): sharp linear threshold, finite deletion-game polynomial classes, pending labels, and the shape/lattice constant. Waiting-time drafts are unchanged.
+
+## Further dated continuation — 26 December 2026 UTC
+
+[The first critical window for a histogram](first-critical-window-2026-12-26/README.md): The first critical window is now addressed; later critical windows and the exact multiplicative constants remain open. No waiting-time supplement is changed.

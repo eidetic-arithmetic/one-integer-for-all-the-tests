@@ -112,3 +112,7 @@ The first four scripts are finite integer certificates used in the written proof
 ## New continuation — 26 December 2026 UTC
 
 [Orders seven and eight](orders-seven-eight-2026-12-26/README.md): exact unrestricted threshold drafts and their certificates, all-order single-outlier principle, odd midpoint, restricted order-nine/ten, exceptional clusters. **Earlier open-order-seven/eight statements are superseded; order nine onward unrestricted remains open.**
+
+## Further dated continuation — 26 December 2026 UTC
+
+[Exceptional Fourier knots: the fixed-interval cluster theorem](exceptional-clusters-2026-12-26/README.md): The fixed-interval cluster theorem supersedes the earlier shrinking RMS-cluster hypothesis; unrestricted order nine and spread-spread spectra remain open.

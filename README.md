@@ -124,3 +124,6 @@ Part of the `eidetic-arithmetic` release series.
 
 - [Orders seven and eight and structural Fourier continuations](research-drafts/irregular-fourier-sampling/orders-seven-eight-2026-12-26/README.md): exact unrestricted thresholds, all-order single-outlier theorem, restricted higher-order progress. Prior open-order-seven/eight wording is superseded.
 - [Online histograms and delayed record costs](research-drafts/streaming-histograms/online-and-delayed-2026-12-26/README.md): sharp linear and polynomial memory thresholds, deferred labels and delay asymptotics.
+
+- [Exceptional Fourier knots, fixed-interval cluster theorem](research-drafts/irregular-fourier-sampling/exceptional-clusters-2026-12-26/README.md): sharp large-order threshold when one tightly clustered spectrum has a controlled number of exceptions; general spread-spread remains open.
+- [First histogram critical window](research-drafts/streaming-histograms/first-critical-window-2026-12-26/README.md): sharp order around the $2/\pi$ threshold, with delay and a shared message.

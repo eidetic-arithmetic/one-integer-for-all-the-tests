@@ -1,0 +1,690 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{ink}{HTML}{153750}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\papertitle}[3]{%
+\hypersetup{pdftitle={#1},pdfauthor={Jason Gray mathematics programme}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}FINITE INFORMATION}
+\fancyhead[R]{\small\sffamily\color{ink}#2}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}FINITE INFORMATION\hfill #3}\par
+\medskip
+\noindent{\LARGE\bfseries\color{ink}#1}\par
+\smallskip\noindent{\large Jason Gray mathematics programme}\par
+\bigskip}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.1em}
+\newcommand{\T}{\mathbb T}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\pos}{\mathrm{pos}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\begin{document}
+\papertitle{The first critical window for a histogram}{The first critical window}{STREAMING HISTOGRAMS}
+
+\noindent\textbf{Abstract.}
+Give a sender $K$ public labels for each of $d$ possible
+input marks. At every date the labels and the sender's
+private state must determine all counts. Throughout a
+neighborhood of $K/d=2/\pi$ the exact private size has order
+$d(1+(2d/\pi-K)_+)$. In particular rounding the critical
+value costs linear memory. A growing deficit of $\Delta$
+labels costs order $d\Delta$ even when $\Delta=o(d)$.
+We damp a sine weight near the origin to charge overlap
+between sparse families. In the opposite direction we pack
+groups of families with shared successors by permuting
+nearly arithmetic arrays. This also prices varying public
+alphabets, a second message on the public channel and
+any fixed disclosure delay.
+
+\heading{The boundary and the message}
+
+Write $E=\{e_1,\ldots,e_d\}$ for the unit vectors of $\Z^d$.
+A sender sees marks in $E$ one by one and emits one of $K$
+labels per date. It may use its private state, the date, the
+entire public past and the new mark. At every stopping date
+the public transcript and the current private state must give
+the exact sum. A delay $r$ requires the label for date $j$
+to be fixed by the first $(j-r)_+$ marks.
+We use the exact conventions of \cite{advance}. In particular
+in the quantum version the delay need only hold for the
+support of each public prefix, and private size means Hilbert
+dimension. One sender must work at every length.
+
+In addition the sender may read a separate infinite string
+of independent message bits, with no assumptions on their
+values. A public reader must recover at least $Rj-o(j)$ nats
+of its prefix at every date $j$, uniformly in the marks and
+message. A bit counts as $\log 2$ nats. Access to this
+string is free, including for choosing a label early.
+The histogram checker has no external message information.
+Write $s_r(d,K;R)$ for the minimum private size. Take $R=0$
+for the ordinary problem.
+
+Set
+\[
+ q=K e^{-R},\qquad \rho=\frac1{2\sin(\pi/(4d+2))},\qquad
+                    \Delta=(\rho-q)_+ .
+\]
+We use $2d/\pi$ and $\rho$ interchangeably in orders involving
+$1+\Delta$, since $\rho=(2d+1)/\pi+O(d^{-1})$.
+
+\begin{theorem}[The first window]\label{window}
+For every fixed integer $r\ge0$ and compact subinterval
+$I$ of $(\alpha_2,1)$, uniformly for $q/d\in I$ and
+$R\ge0$,
+\begin{equation}\label{central}
+            s_r(d,K;R)=\Theta_{I,r}\big(d^{r+1}(1+\Delta)\big).
+\end{equation}
+Here $\alpha_2$ is the threshold for quadratic private size
+from \cite[Theorems 1.1 and 1.2]{powers}. In a fixed absolute
+neighborhood of $2/\pi$ the constants for $r=0$ are absolute.
+The bounds hold for deterministic, randomized and quantum
+senders. They also hold with $R=0$ and a constraint
+$\limsup_{j\to\infty} B_j^{1/j}\le q\le K$ in place of the
+message, where $B_j$ counts attained public strings of length
+$j$.
+\end{theorem}
+
+In particular at delay zero with no message,
+$K=\lfloor2d/\pi\rfloor$ costs $\Theta(d)$, and
+$K=\lfloor2d/\pi-d^\theta\rfloor$ costs $\Theta(d^{1+\theta})$
+for $0<\theta<1$. Inverting the price, a budget $S$ with
+$d\ll S\ll d^2$ permits a deficit of order $S/d$ from
+$\rho$. Here both scale separations mean that the smaller
+quantity divided by the larger tends to zero. At zero delay
+and no message \cite[Theorem 1.1]{before} identifies the same
+size as the threshold for asymptotically sufficient private
+memory on the open iid simplex with the terminal state hidden.
+This statistical interpretation takes the sample length to
+infinity at each fixed alphabet.
+
+\heading{A lower bound on every public tree}
+
+For fixed message use the ordinary virtual tree of
+\cite[Corollary 3.1]{advance}. A mark determines a virtual
+label, made public $r$ dates later. The sets of possible
+sums at virtual nodes satisfy
+\begin{equation}\label{tree}
+       F_\varnothing=\{0\},\qquad
+         F_u+E=\bigcup_{i=1}^K F_{ui}.
+\end{equation}
+The public labels through startup are fixed for that message.
+For randomized and quantum senders take the first supported
+prefixes in lexicographic order as in the same proof.
+The prefixes selected on extensions are consistent, and each
+virtual word of length $j$ in the tree occurs on some supported
+public transcript at date $j+r$. In the ordinary case the
+tree condition is also sufficient. When $r=0$, the state
+indexes the correct sum in the current set. One can use
+covers by larger sets of signed translates, choosing a covering
+child for each actual updated sum and restricting to actual
+histories.
+
+Let $M$ bound the sizes of the virtual nodes, taking their
+maximum over all trees for fixed messages. Infinite private
+size needs no lower bound. With a finite private cap $S$,
+the charge of \cite[Corollary 3.1]{advance} gives
+\begin{equation}\label{price}
+ S\ \ge\
+ \begin{cases}
+    |F_u|,&r=0,\\
+    \displaystyle\sum_{|w|=r-1}|F_{uw}+E|,&r\ge1 .
+ \end{cases}
+\end{equation}
+In particular $M\le S$ and the maximum is attained. At a node
+of size $M$ the union in the charge covers $F_u+rE$.
+This argument also applies to the transcript constraint,
+using just one tree.
+
+Suppose a monotone, subadditive price $\Phi$ satisfies
+$c|F|\le\Phi(F)\le |F|$ and
+$\Phi(F+E)\ge\lambda\Phi(F)$ for every nonempty set $F$
+on a common layer of size at most $M$. The total price at
+depth $j$ is at least $c\lambda^j$, so each message requires
+at least $c\lambda^j/M$ distinct public strings at date $j+r$.
+Different recovered prefixes need disjoint strings.
+Taking one full message per prefix gives
+\[
+              K^{j+r}\ge e^{R(j+r)-o(j+r)} c\lambda^j/M .
+\]
+Thus $q\ge\lambda$, also immediate under the transcript
+constraint. The conclusion is automatic for $\lambda\le0$.
+
+A pair of distinct points has at most one common successor,
+so $|F+E|\ge d|F|-\binom{|F|}2$. Cardinality therefore gives
+\begin{equation}\label{basic}
+                          M\ge2(d-q)+1 .
+\end{equation}
+The following estimate supplies the other factor in the
+critical window.
+
+\begin{theorem}[Uniform expansion]\label{lower}
+For all large $d$ and every positive integer cap $M$ there
+is a monotone subadditive price with
+$|F|/2\le\Phi(F)\le|F|$ such that
+\begin{equation}\label{expansion}
+       \Phi(F+E)\ge(\rho-CM/d)\Phi(F)\qquad (|F|\le M)
+\end{equation}
+on every common layer, for an absolute constant $C$.
+In particular $M\ge c d\Delta$.
+\end{theorem}
+
+\heading{Damping the price of a small star}
+
+Write
+\[
+        \beta=\frac\pi{2d+1},\qquad w(s)=\frac{\sin(\beta s)}{\sin\beta}
+                                                 \quad(0\le s\le d).
+\]
+A star is a subset of any translate of $E$.
+The exact price in \cite[Section 2]{linear} uses
+\begin{equation}\label{sine}
+ w(1)=1,\quad w(d)=\rho,\qquad
+ \sum_{i=0}^{s-1}w(d-i)=\rho w(s),\qquad
+                  2s/\pi\le w(s)\le s \quad(s=1,\ldots,d).
+\end{equation}
+The first sum there evaluates a single star optimally. The
+unmodified price gives an expansion loss of order $\sqrt M$
+in the multiplier when arbitrary families are mixed.
+Here we need $O(M/d)$.
+
+Set $h=\lceil\sqrt M\rceil$, $G=h^2/d$. If $h/d>1/2000$,
+the result follows using cardinality and a large $C$, since
+$M\ge h^2/4$. Otherwise put $l=1-40h/d$ and use
+\begin{equation}\label{damp}
+ W(s)=
+ \begin{cases}
+  ls,&0\le s\le h,\\
+  \min(ls,w(s)-12G),&h\le s\le d .
+ \end{cases}
+\end{equation}
+
+At $h$ the lower sine bound gives $w(h)-lh\ge40G-(h/d)G/2$,
+so the branches agree on a neighborhood of the join.
+The function is increasing and concave, as a minimum of
+concave functions after the join. Its last value is
+$W(d)=\rho-12G>d/2$. Concavity, including that of $w$ on
+$[0,h]$, gives
+\[
+             s/2\le W(s)\le w(s)\le s\qquad(s=0,\ldots,d).
+\]
+Most importantly,
+\begin{align}
+ w(s)-W(s)&\ge12G\qquad (s\ge h),\label{reserve}\\
+ \sum_{i=0}^{s-1}\big(w(d-i)-W(d-i)\big)&\le C_0 Gs
+                            \qquad(1\le s\le d).\label{loss}
+\end{align}
+Indeed the first inequality is built in. For an integer $j>0$
+the bounds $\sin x/x\le1-x^2/8$ on the quarter circle
+and $\beta/\sin\beta\le1+\beta^2/3$ give
+\[
+                  w(j)/j\le1-j^2/(8d^2)+1/d^2.
+\]
+Thus the linear part is confined to $j\le19\sqrt{hd}<d/2$.
+There the extra loss above an allowance of $12G$ is at
+most $40hj/d$ per index, totaling $O(h^2)$. Only suffixes
+of length at least $d/2$ meet it, proving \eqref{loss}.
+
+Define $\Phi(F)$ to be the minimum sum of $W$ of the sizes
+in a partition into stars. Restriction and taking unions of
+partitions with overlaps removed give monotonicity and
+subadditivity. For a star $S_i$ of size $s_i$,
+\begin{equation}\label{single}
+            \Phi(S_i+E)\ge \rho w(s_i)-C_0 Gs_i .
+\end{equation}
+Indeed the transitive assignment of \cite[Lemma 2.1]{linear}
+works for any concave price vanishing at zero. The points of
+the expansion are pairs with loops meeting the $s_i$ marked
+indices. A star of at least two pairs has a common endpoint.
+The first $j$ endpoints can receive at most $jd-\binom j2$
+pairs. Putting the marked indices first and assigning every
+pair to its earlier endpoint gives the majorizing sizes
+$d,d-1,\ldots,d-s_i+1$. Use \eqref{sine} and \eqref{loss}.
+
+\paragraph{Paying for intersections.}
+Take $m=|F|\le M$. As long as possible extract a star of
+size $>h$, taking all remaining points in the chosen translate.
+Write $S_i\subset b_i+E$, $1\le i\le k$, for those stars and
+$R$ for the remainder of size $a$. We use the estimates of
+\cite[Sections 3 and 4]{linear} with the two sources of
+loss separated. We claim
+\begin{equation}\label{ownership}
+ \Phi(F+E)\ge\sum_i\Phi(S_i+E)+\frac{W(d)}d(d-2h)a-4km .
+\end{equation}
+
+First $|R+E|\ge(d-2h)a$. For each successor join its
+predecessors in $R$ by a path. This gives a simple graph with
+$L=da-|R+E|$ edges. When $a>0$ the two-step walk count is
+\[
+                     4L^2/a\le2L(h+2)+4a^2 .
+\]
+Indeed from a common middle point $x$ write both neighbors as
+$x+e_i-e_j$. After fixing the first, at most two have the
+same added index by the path, and at most $h$ the same
+subtracted index by the star bound. Otherwise the endpoints
+differ by $\ell^1$ distance four and specify at most four
+middle points. Since $a\le h^2$ we have $L\le2ha$.
+
+For each $c$ in the union of $b_i+E$ choose one owner $i$
+with $c\in b_i+E$, giving priority to $c\in S_i$. Put
+$U_i=S_i+E\subset b_i+2E$. Delete duplicates among the $U_i$.
+Two different $b_i+2E$ meet in at most a singleton or in
+$c+E$ for the unique common $c$ of $b_i+E,b_j+E$, by
+taking the coordinatewise maximum of the origins. When
+$c\in b_i+E$ is missing from $S_i$, just $s_i$ points of
+$U_i$ lie in $c+E$. Disjointness of the $S_i$ therefore
+bounds the duplicate cost by $\sum_{i<j}(s_i+s_j)$.
+
+From $U_i$ also remove points of $c+E$ for any $c\in b_i+E$
+owned by a different star. There are at most $k-1$ such
+centers per $i$, costing at most $k\sum_i s_i$ points.
+From $R+E$ remove the part in every $b_i+2E$ at cost at most
+$ka$. Indeed $x\in R$ lies outside each $b_i+E$, so $x-b_i$
+has sum one and a negative coordinate, permitting at most
+one correcting increment. Altogether these deletions cost
+at most $3km$ singletons.
+
+In an optimal partition of the disjoint survivors a star in
+$c+E$ has at most $k$ points from outside the owner's family,
+using the remainder if there is no owner. This is because
+for every other family either that intersection was removed
+or $c\notin b_i+E$, permitting at most one point.
+If its size is $t$ and there are $b\le k$ exceptions, splitting
+them off costs at most
+\[
+ W(t-b)+bW(1)-W(t)\le b(1-\cos(\beta t))\le kt/d.
+\]
+Indeed the derivative on $[0,t]$ is at least
+$\min(l,\cos(\beta t))$ almost everywhere, $W(1)=l$, and
+$1-\cos(\pi x/2)\le x$ for $0\le x\le1$.
+This costs at most $km$ over all pieces. Restore the deleted
+points separately at singleton cost at most one per point.
+Use the chord bound $W(t)\ge W(d)t/d$ for the remainder.
+This proves \eqref{ownership}.
+
+\begin{proof}[Proof of Theorem~\ref{lower}]
+Each extracted star contributes a reserve
+\[
+      \rho\big(w(s_i)-W(s_i)\big)\ge12\rho G\ge6h^2\ge6m .
+\]
+This pays the last term of \eqref{ownership}. The remainder
+has coefficient at least $\rho l$, since
+\[
+          (\rho-12G)(1-2h/d)-\rho l
+                          =38\rho h/d-12G(1-2h/d)\ge0 .
+\]
+Using \eqref{single} we obtain
+\[
+ \Phi(F+E)\ge \rho\Big(\sum_i W(s_i)+la\Big)-C_0Gm
+                   \ge(\rho-2C_0G)\Phi(F).
+\]
+For the last step use the partition into extracted stars
+and singletons, and $m\le2\Phi(F)$. Since $G\le4M/d$
+this finishes the proof.
+\end{proof}
+
+\heading{Balancing whole groups with a small error}
+
+The price gained by sharing expansions will be smaller than
+a typical item assigned to a child. The following packing
+fact permits a small absolute discrepancy despite indivisible
+items.
+
+\begin{lemma}[Complementary permutations]\label{pack}
+Let $d/4\le J\le 2d$ and $g\ge1$ with $d$ sufficiently large.
+Fix $\xi>0$ and $C>0$. Call an array a list of $J$ items with
+weights, in some order,
+\begin{equation}\label{array}
+       x_j=gd(\lambda+\xi j/J)+e_j,\qquad
+               0\le j<J,\qquad |e_j|\le Cg^2 .
+\end{equation}
+There is a fixed even $A$ such that, given $A$ such arrays
+and $J$ initial bin loads of range at most $2gd$, one can
+put one item of each array in each bin, ending with every
+load within $C_3g^2$ of the final mean. The constants
+$A,C_3$ depend only on $\xi,C$.
+\end{lemma}
+\begin{proof}
+Use ideal arrays first, ignoring errors. The desired
+corrections, mean minus load, sum to zero and have magnitude
+at most $2gd$. Order the bins to keep every partial sum
+within these same bounds, choosing the next correction of
+opposite sign when the sum is nonzero. Transfer each signed
+partial sum from the next bin back to the preceding one on
+the ordered path. These transfers realize the corrections.
+
+Split the edges into a bounded number of matchings of size
+at most $\lfloor J/8\rfloor$ by taking alternate edges and
+batching the two lists. Pad by empty matchings to a fixed
+number. Divide each transfer into $N\ge16/\xi$ equal parts,
+with $N$ a fixed integer. For one part on a matching use
+two ideal arrays. Assign indices by a permutation in the
+first and by the complementary indices in the second, giving
+a common addition to every bin.
+
+For each desired transfer part choose two indices at the
+absolute distance requested in units $\xi gd/J$, rounded
+to the nearest integer. This is at most $J/4$ for large $J$.
+Ignore zero distances. At each nonzero distance at least
+$3J/4$ pairs are available and each used index forbids
+at most two pairs. Fewer than $J/4$ indices have been used,
+so disjoint pairs exist greedily. Assign them in the correct
+order to the two bins of each edge, filling the rest arbitrarily.
+Swap the second-array entries at those edges. This effects
+the rounded transfers exactly.
+
+Each bin meets at most two edges and only a bounded number
+of parts, so the total rounding error is $O(g)$. There are
+a fixed number $A$ of arrays. Restoring the actual weights
+changes a bin and the final mean by at most $ACg^2$ each.
+\end{proof}
+
+\heading{Using the same successor twice}
+
+We prove the following version allowing changes in the public
+alphabet. Here $J_i$ is the number of choices after mark $i$.
+
+\begin{theorem}[Varying choices]\label{vary}
+Suppose $d/4\le J_i\le2d$ and numbers $1/2\le u_i\le1$
+are given for $i\ge0$ with
+\begin{equation}\label{schedule}
+                    J_i u_i\ge(\rho-D)u_{i-1}\qquad(i\ge1).
+\end{equation}
+For $0\le D\le c_0d$ with a sufficiently small absolute $c_0>0$
+and all large $d$, there is a tree of the form \eqref{tree}
+with $J_i$ children at step $i$ and all its sets of size
+$O(d(1+D))$, with an absolute constant.
+\end{theorem}
+
+For example if on every consecutive interval the product of
+$(\rho-D)/J_i$ is at most two, take $u_0=1/2$ and
+$u_i=\max(1/2,(\rho-D)u_{i-1}/J_i)$. These numbers meet
+\eqref{schedule} with the required bounds.
+
+\paragraph{Related stars.}
+Use the original sine $w$ in the construction. Choose an
+even integer $g\ge2$ small compared with $d$. A group of
+$b\le g$ stars has a base $z$, an ordered list of distinct
+indices $j_1,\ldots,j_b$ and stars
+\[
+                  z+e_{j_k}+\{e_u:u\in I_k\},
+                                             \qquad 1\le k\le b .
+\]
+Require $I_k$ to contain $j_k,\ldots,j_b$ and exclude
+$j_1,\ldots,j_{k-1}$. Their sizes differ by at most $g$.
+A group of size $g$ is complete. Charge the sum of
+$w(|I_k|)$, counting every occurrence even in overlapping
+groups.
+
+To expand this group by $E$, star $k$ needs just the
+increments outside $j_1,\ldots,j_{k-1}$. For $i<k$ a point
+$z+e_{j_k}+e_u+e_{j_i}$ with $u\in I_k$ is obtained from
+star $i$ using its held index $j_k$ and allowed increment
+$u$. Use the transitive assignment on the restricted alphabet
+of size $N=d-k+1$, with the $s=|I_k|$ held indices first.
+The resulting stars have sizes
+\begin{equation}\label{output}
+                         N,N-1,\ldots,N-s+1 .
+\end{equation}
+They share base $z+e_{j_k}$, with new centers from the first
+$s$ positions and held sets the suffixes beginning there.
+Consecutive batches of $g$ from the start form complete groups,
+with possibly one final shorter group. All earlier exclusions
+and required inclusions within each batch hold by construction.
+
+Take $a=1/500$. Every group expands at cost at most $\rho$
+times its weight by \eqref{sine}. In a complete group in
+which every star has size at least $ad$ the saving is at
+least
+\begin{equation}\label{save}
+                             a^2 g^2 d/24 .
+\end{equation}
+Indeed on the last $g/2$ stars, $d-N\ge g/2$. For positions
+$ad/2\le i<ad$ indexed from zero in \eqref{output},
+\[
+                 w(d-i)-w(N-i)\ge (g/2)(a/2).
+\]
+This uses $w'(x)\ge\cos(\pi(1-a/2)/2)\ge a/2$ for
+$x\le d-ad/2$. At least $ad/3$ positions qualify for large
+$d$, proving \eqref{save}.
+
+\heading{The supply of arrays and closure at every date}
+
+\begin{proof}[Proof of Theorem~\ref{vary}]
+Choose a large absolute integer $T$, to be specified.
+Assume $g/d\le\min(a/16,1/(80T))$. Put $B=Tgd$.
+At date $i$ maintain a list of at most $12T$ complete
+groups and at most one shorter group. Require its weight $W$
+to satisfy
+\begin{equation}\label{cap}
+                       Bu_i/2\le W\le Bu_i .
+\end{equation}
+Auxiliary groups may be added to meet the lower cap.
+Throughout, groups are indexed by occurrence, so geometric
+overlap leaves the accounting unchanged.
+
+At least $T/8$ complete groups have every size at least
+$ad$. Indeed all groups with no star of size $2ad$ or more
+contribute at most $2ad(12T+1)g$, and the possible shorter
+group contributes at most $gd$. The total is at least $B/4$.
+Every complete group with one size at least $2ad$ has all
+sizes at least $ad$ and weighs at most $gd$. This proves
+the claim for large $T$. Expand all groups as in Section 5.
+The output weight is at most
+\begin{equation}\label{saving}
+                  W'\le\rho W-c_*Tg^2d,\qquad c_*=a^2/192.
+\end{equation}
+
+\paragraph{Finding the arithmetic arrays.}
+Put $J=J_{i+1}$. At least $Tg/8$ parent stars from the
+large complete groups supply in \eqref{output} every integer
+size in
+\[
+                [(1-a/2)d,(1-a/4)d].
+\]
+All these sizes belong to complete output groups because
+$g\le ad/16$ leaves the final incomplete group below this
+band. The functions $w(xd)/d$ converge uniformly on $[0,1]$
+to $2\sin(\pi x/2)/\pi$. Choose a closed interval
+$[\lambda,\lambda+\xi]$, $\xi>0$, strictly inside the image
+of $[1-a/2,1-a/4]$ under this increasing limit.
+
+For each target $gd(\lambda+\xi j/J)$ in \eqref{array}
+each of these parent stars offers a complete group containing
+one size with weight within one of $d(\lambda+\xi j/J)$.
+Indeed adjacent integer weights differ by at most one.
+All $g$ individual weights then differ from the desired
+individual value by at most $g+1$, so the group differs
+from the target by at most $2g^2$.
+
+Take $A$ as in Lemma~\ref{pack} at error constant two.
+Choose distinct group occurrences for the $AJ$ targets of
+$A$ arrays successively. A parent can be blocked only if
+its suggested group has already been used for a target
+within $4g^2$ of this one. The spacing $\xi gd/J$ and
+$J\le2d$ allow at most $A(1+16g/\xi)$ such targets including
+multiplicities. Taking $T$ large ensures
+$Tg/8>A(1+16g/\xi)$. Thus some parent always remains.
+
+\paragraph{Filling the children.}
+Set these arrays aside. Sort the remaining complete groups
+by decreasing weight and distribute them cyclically to the
+$J$ children. The load range is at most $gd$ by interlacing
+the sorted terms in any two bins, and the group counts
+differ by at most one. There are at most $(12T+1)g\le J$
+incomplete groups, one per parent star. Place them in distinct
+bins, bringing the range to at most $2gd$.
+Apply Lemma~\ref{pack} to the reserved arrays. Including the
+arrays, the total number of complete groups produced was at
+most
+\[
+      \frac1g\sum_{\text{parent stars}}s
+                 \le\frac{\pi}{2g} W\le\frac\pi2 Td
+\]
+by \eqref{sine}. Each child has therefore received at most
+$\lceil 2\pi T\rceil$ complete groups, since each receives
+exactly one from each reserved array.
+
+The weight at each child is at most
+\begin{align*}
+  W'/J+C_3 g^2
+      &\le Bu_{i+1}+
+         \frac{D Bu_i-c_* T g^2d}{J}+C_3 g^2 .
+\end{align*}
+Take $T$ large for all preceding bounds and also
+$T>4 C_3/c_*$. The constants in the arrays and their packing
+were independent of $T$. Take $g$ the least even integer
+at least $\max(2,2D/c_*)$. Then, since $J\le2d$, this
+weight is at most $Bu_{i+1}$. The bounds on $g/d$ hold for
+$D\le c_0d$ with $c_0>0$ sufficiently small and $d$ large.
+
+If a bin weighs less than $Bu_{i+1}/2$, append auxiliary
+complete groups with $j_k=k$, $I_k=\{k,k+1,\ldots,d\}$
+until it reaches that value. Such a group weighs between
+$gd/2$ and $gd$ by \eqref{sine} and the smallness of $g/d$.
+At most $T$ additions are needed, the weight stays below
+the upper cap and the complete group count stays below $12T$.
+Use any signed base of the required sum. Initialize at
+date zero by the same padding, translating one group to
+contain zero. This proves \eqref{cap} by induction. Each
+node contains at most $\pi B/2$ possible sums by \eqref{sine}.
+Restrict to actual sums to finish.
+\end{proof}
+
+\heading{Effective labels, delayed labels and a second message}
+
+\begin{proof}[Proof of Theorem~\ref{window}]
+The estimates \eqref{basic} and \eqref{expansion} give
+$M\ge c_I d(1+\Delta)$ at every fixed delay. Choose in
+a node attaining $M$ a subset of size
+$\lfloor c'_I d(1+\Delta)\rfloor$, decreasing $c'_I$ if
+necessary so this lies between one and $|2E|$ for all large
+$d$. The upper shadow bound of \cite[Lemma 2.1]{many} gives
+an expansion factor at least
+\[
+               \frac{|(2+r)E|}{|2E|}
+                         =\prod_{i=0}^{r-1}\frac{d+2+i}{3+i}
+\]
+under addition of $rE$. Now \eqref{price} yields the claimed
+lower bound.
+
+For the upper bound first suppose that $\Delta+2\le c_0d$
+in Theorem~\ref{vary}. In the message problem put
+\[
+       L_i=\floor{iR/\log 2},\qquad m_i=L_i-L_{i-1},\quad
+       J_i=\floor{K/2^{m_i}},\qquad
+       u_i=2^{L_i}e^{-iR},
+\]
+where $i$ is the integer date. Here $1/2<u_i\le1$ and
+\[
+                 J_i u_i\ge q u_{i-1}-u_i
+                                 \ge (q-2)u_{i-1}.
+\]
+Since $q$ is at least $\rho-c_0d$ and at most $d$, we have
+$d/4\le J_i\le2d$ for small enough $c_0$ and large $d$.
+Use \eqref{schedule} with $D=\Delta+2$.
+
+In the actual label for virtual date $i$ transmit the
+histogram choice from $[J_i]$ together with the next $m_i$
+message bits. This requires at most $K$ labels. There is no
+message buffer in this rule. For delay $r$, publish the
+choice at date $i+r$ and send fixed labels through startup.
+Only the last $r$ histogram choices need to be stored, since
+the message is available on reading. This costs a factor
+at most $(2d)^r$. The released choices and the queue give
+the virtual public history to both sender and histogram
+checker. By date $j>r$ the reader has $L_{j-r}$ bits.
+For a transcript constraint instead, take every $J_i=\floor q$
+and $u_i=1$, so growth is at most $q$.
+
+In the remaining case $\Delta+2>c_0d$, the required upper
+order is $d^{r+2}$. Under a transcript constraint use
+$\floor q$ labels, which lie above $\alpha_2 d$ by a fixed
+fraction of $d$, and the zero-delay construction of
+\cite[Theorem 1.1]{powers}. For a message use the following
+uniform version of the quotient argument of \cite[Section 9]{powers}.
+It also works when $K/d$ and $R$ are unbounded.
+
+Choose $\alpha_2<a<\min I$ and use $J=\ceil{ad}$ virtual
+choices for size $O_I(d^2)$. Send $\ell=\floor{R/\log2}$
+message bits each step separately, leaving $K'=\floor{K/2^\ell}$
+labels and rate $R'=R-\ell\log2\in[0,\log2)$. Then
+$K'\ge q e^{R'}-1$. Write a zero-based virtual choice as
+a quotient and remainder by a fixed integer $A$.
+Send the quotient immediately. This leaves
+\[
+                  D'=\floor{\frac{K'}{\ceil{J/A}}}
+\]
+possible digits. Choose $A$ so large that $D'/A>e^{R'}$
+by a fixed margin uniformly for large $d$, possible since
+$\min I>a$. In blocks of a fixed large length $b$ send
+the previous block's remainders and $\ceil{bR'/\log2}$
+new bits in $b$ digits. Indeed $(D')^b\ge 2 e^{bR'} A^b$.
+Use dummy first remainders. Keep at most two blocks of
+remainders to reconstruct every virtual choice at stopping.
+
+For delay $r$ keep also the last $r$ of the $K'$-ary
+digits, including their quotient parts, and delay publication
+of everything by $r$ as above. This multiplies the bound by
+at most $(2d)^r$, while the separately sent bits can be
+reread. All side information needed at the histogram checker
+is recovered from the transcript and state. This proves
+\eqref{central}.
+\end{proof}
+
+\paragraph{Finite checks and open questions.}
+The companion \texttt{first\_window.py} gives exact packing
+and successor tests, rigorous sine enclosures, message schedules
+and four finite horizon games. The constants in the uniform
+construction above are large. The checks exercise its steps
+separately. What are the optimal multiplicative constants
+in the first window? Does an analogous formula hold at the
+later thresholds? The proof of Theorem~\ref{vary} uses an
+exact single-star price and a controlled supply of expansions
+at every size in a band. The limiting block prices of
+\cite{powers} do not by themselves give these two facts.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{before} Jason Gray mathematics programme,
+\emph{Before the question is known},
+\texttt{before-the-question.tex}, Sections 1 and 5.
+\bibitem{advance} Jason Gray mathematics programme,
+\emph{How early must a sender choose the labels?},
+\texttt{labels-in-advance.tex}, Sections 2 and 3.
+\bibitem{linear} Jason Gray mathematics programme,
+\emph{When does linear memory suffice?},
+\texttt{linear-memory.tex}, Sections 2--4.
+\bibitem{powers} Jason Gray mathematics programme,
+\emph{Every polynomial budget for a histogram},
+\texttt{polynomial-memory.tex}, Sections 1, 6 and 9.
+\bibitem{many} Jason Gray mathematics programme,
+\emph{Many marks and few public labels},
+\texttt{many-marks.tex}, Sections 2 and 8.
+\end{thebibliography}
+\end{document}

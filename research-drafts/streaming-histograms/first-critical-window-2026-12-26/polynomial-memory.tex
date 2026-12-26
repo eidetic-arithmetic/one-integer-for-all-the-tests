@@ -1,0 +1,928 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{ink}{HTML}{153750}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\papertitle}[3]{%
+\hypersetup{pdftitle={#1},pdfauthor={Jason Gray mathematics programme}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}FINITE INFORMATION}
+\fancyhead[R]{\small\sffamily\color{ink}#2}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}FINITE INFORMATION\hfill #3}\par
+\medskip
+\noindent{\LARGE\bfseries\color{ink}#1}\par
+\smallskip\noindent{\large Jason Gray mathematics programme}\par
+\bigskip}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.1em}
+
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\la}{\lambda}
+\newcommand{\al}{\alpha}
+\newcommand{\ga}{\gamma}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\begin{document}
+\papertitle{Every polynomial budget for a histogram}{Polynomial memory}{STREAMING HISTOGRAMS}
+
+\noindent\textbf{Abstract.}
+How many public labels per input mark let an observer keep
+an exact histogram with private memory of polynomial size?
+For each positive integer $t$ there is a computable sharp
+threshold $\al_t$ for memory of order at most $d^t$ on $d$
+marks. Below it by a fixed amount the price is at least of
+order $d^{t+1}$. The thresholds decrease strictly from
+$\al_1=2/\pi$ and satisfy $t\al_t\to1$. We identify them
+by finite games in which the sender holds $t$ marks, releasing
+one after each new arrival. The converse starts with arbitrary
+private information and arbitrary public messages. It recovers
+a legal deletion rule by finding the marks that must agree
+across continuations ending in the same record. We also show
+that a cyclic rule optimal for one held mark is strictly
+suboptimal for every larger budget.
+
+\heading{The thresholds}
+
+A sender sees marks from $[d]$, one at a time. At each date
+it reports one of $K$ public labels and updates a private state.
+It may use the date and all previous labels as well as its
+memory and the new mark. At any stopping date a checker with
+the labels and the last private state must return every count
+exactly. Let $s(d,K)$ be the minimum private state count for
+a single program valid at all dates. We take $d,K\ge2$.
+
+\begin{theorem}[All fixed powers]\label{main}
+There are computable real numbers
+\[
+        1=\al_0>\al_1=\frac2\pi>\al_2>\al_3>\cdots>0.
+\]
+For each fixed $t\ge1$ and $\eps>0$, as $d\to\infty$,
+\begin{align}
+ K/d\ge\al_t+\eps &\quad\Longrightarrow\quad
+                      s(d,K)=O_{t,\eps}(d^t),\label{up}\\
+ K/d\le\al_t-\eps &\quad\Longrightarrow\quad
+                      s(d,K)=\Omega_{t,\eps}(d^{t+1}).\label{down}
+\end{align}
+Consequently if $K/d$ tends to a number in
+$(\al_t,\al_{t-1})$, then $s(d,K)=\Theta(d^t)$.
+The constants obey
+\begin{equation}\label{scale}
+  \frac{\sqrt{1+1/(160(t+1))}}{t+1}
+    \le \al_t\le \frac{1+O(\sqrt{(\log(2t))/t})}{t}.
+\end{equation}
+\end{theorem}
+
+At a critical ratio itself the gap conditions matter. The
+theorem determines all the open intervals and shows that every
+integer exponent actually occurs. It gives thresholds in the
+same game for randomized state count and quantum dimension by
+\cite[Theorem 1.1]{advance}. For the full positive iid simplex
+it also prices asymptotically sufficient statistical records
+with the last state hidden, in the sense of
+\cite[Theorem 1.1]{before} at each fixed $d,K$. The statistical
+limit is in the sample size before taking $d$ large.
+
+\paragraph{A finite game for the constants.}
+On a word of length $n$ hold the first $t$ marks. At each
+further arrival choose one of the $t+1$ marks now present,
+output that mark and remove it. The rule may use the whole
+input prefix. An endpoint consists of the \emph{ordered}
+deletions and the \emph{unordered} final buffer. Let $f_d(n)$
+be the fewest distinct endpoints possible on all inputs.
+Dependence on $t$ is suppressed. There is no bound on the
+number of possible deletions at a step other than the rule
+itself. This auxiliary game charges the number of final records.
+
+\begin{theorem}[Finite certificates]\label{finite}
+For $B_n=\binom{n+t}{t}$ the limits
+\[
+    u_n=\lim_{d\to\infty} f_d(n)/d^n,\qquad
+    \al_t=\lim_{n\to\infty}u_n^{1/n}
+\]
+exist and satisfy
+\begin{equation}\label{outer}
+          (u_n/B_n)^{1/n}\le\al_t\le u_n^{1/n}
+                                     \qquad(n\ge t).
+\end{equation}
+Let $g_d(n)$ be the minimum on words of distinct marks, $d\ge n$,
+and write $(d)_n=d(d-1)\cdots(d-n+1)$. Then
+\begin{equation}\label{inner}
+      \frac{g_d(n)}{(d)_n}\le u_n
+             \le \frac{g_d(n)}{d^n}+1-\frac{(d)_n}{d^n}.
+\end{equation}
+\end{theorem}
+
+For fixed $t$ the multiplicative width of \eqref{outer}
+tends to one. For each chosen $n$ the additive width in
+\eqref{inner} tends to zero with $d$. Only finite enumeration
+is needed. These bounds do not promise a fast algorithm.
+
+The physical rule resembles the sorting buffer in
+\cite{sorting,buffer}. Those problems charge color runs or
+changes along the output of one input word. Our objective
+counts how many distinct records one causal rule produces
+across all input words. Waiving the terminal histogram changes
+the answer. With two marks, one place and length two, two
+deletion strings suffice, while there are three required
+endpoints.
+
+\heading{Finite games and the two limits}
+
+Let $E=\{e_i:i\in[d]\}$ be the set of coordinate vectors,
+and $Q_j=jE$ the set of histograms of weight $j$, with
+$Q_0=\{0\}$. For $A\subseteq Q_t$ start with an initial
+histogram $h\in A$ known to the player. Use $r$ further
+arrivals and $r$ deletions. Denote the least number of
+endpoints by $G_r(A)$, with $G_r(\varnothing)=0$.
+Then $G_0(A)=|A|$. To compute $G_r$ for $r>0$ assign
+each $y\in A+E$ to one $i$ with $y_i>0$ and let $A_i$
+consist of $y-e_i$ for the assignments to $i$. Then
+\begin{equation}\label{dyn}
+       G_r(A)=\min\sum_i G_{r-1}(A_i),\qquad
+       f_d(n)=G_{n-t}(Q_t)\quad(n\ge t).
+\end{equation}
+Indeed for each updated sum select one realizing history and
+its entire continuation policy. This retains a subset of the
+old endpoints and supplies a rule at that sum for every history
+realizing it. The child residual and its deleted letter identify
+the updated sum. Conversely, concatenate the indicated policies.
+The same selection at the first $t$ marks gives the formula
+for $f_d(n)$ even though the player sees their full order.
+By separate play on different starting sets $G_r$ is subadditive
+under union.
+
+\begin{lemma}[A prescribed initial buffer]\label{burn}
+For any $h\in Q_t$ and $n\ge0$, $G_n(\{h\})=f_d(n)$, and
+\begin{equation}\label{B}
+      |A| f_d(n)/B_n\le G_n(A)\le |A| f_d(n).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Spend the first $t$ deletions, or all available ones if fewer,
+on $h$ in a fixed order. This simulates empty-start play.
+Conversely simulate a policy starting at $h$. Charge a deleted
+symbol first to the old copies from $h$ while any remain.
+Queue the other deletions in order. At each date $j>t$ the
+first $j$ simulated deletions have put at least $j-t$ marks
+in that queue, counting those already transmitted. Output
+the next one. This is legal in empty-start play, since every
+queued copy is a new arrival. The initial-buffer endpoint
+determines the order of the new deletions by the charging rule.
+It also determines the aggregate histogram, from which we
+subtract $h$ and the actual outputs to obtain the new residual.
+The induced rule therefore has no more endpoints.
+
+For a general $A$, each endpoint fixes its aggregate histogram
+of size $n+t$. At most $B_n$ initial $t$-histograms could
+have contributed to it, by choosing positions. Restrict to
+each initial value and sum to get the lower bound.
+Subadditivity gives the upper bound.
+\end{proof}
+
+Group play on $m+n$ inputs by the deletion strings on the
+first $m\ge t$ inputs. Their respective residual sets have
+total size at least $f_d(m)$, with equality for an optimal
+first part. For the second part use \eqref{B} on each set.
+The first output strings keep different groups disjoint.
+Thus
+\begin{equation}\label{fekete}
+      f_d(m)f_d(n)/B_n\le f_d(m+n)\le f_d(m)f_d(n).
+\end{equation}
+Also $(d/(t+1))^n\le f_d(n)\le d^n$. Each expansion has
+at most $t+1$ predecessor pairs per updated histogram, even
+during startup. An output and residual specify that histogram.
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+At fixed $n$,
+\[
+           g_d(n)\le f_d(n)\le g_d(n)+d^n-(d)_n
+\]
+by switching to any legal moves at the first repetition.
+Moreover $g_d(n)/(d)_n$ is nondecreasing in $d$. Restrict a
+strategy on the larger alphabet to a uniformly random smaller
+one. Each endpoint uses exactly $n$ distinct symbols, so the
+expected number retained scales by the ratio of falling
+factorials. The normalized limit thus exists and equals $u_n$.
+
+Conversely divide a much larger alphabet of size $D$ into
+$d$ nearly equal classes. On inputs with distinct classes
+simulate an optimum for $g_d(n)$, deleting the unique mark of
+the required class. Each class endpoint lifts to at most
+$\lceil D/d\rceil^n$ actual endpoints. From the first class
+repetition extend arbitrarily. The fraction of words with such
+a repetition tends to $1-(d)_n/d^n$. This proves \eqref{inner}.
+
+Divide \eqref{fekete} by $d^{m+n}$ and pass to the limit.
+For any fixed $n\ge t$, split a long length into blocks
+of $n$ after an initial block of size between $t$ and $t+n-1$.
+The two bounds trap the lower and upper limits of the roots
+between $(u_n/B_n)^{1/n}$ and $u_n^{1/n}$. Since
+$B_n^{1/n}\to1$, this proves existence and \eqref{outer}.
+\end{proof}
+
+\heading{Compiling the finite game at all dates}
+
+For the original game use a tree of possible sums. Each public
+prefix has a set $F$ of possible histograms, with
+\begin{equation}\label{tree}
+             F+E=\bigcup_{i=1}^K F_i,\qquad |F|\le S ,
+\end{equation}
+starting at $\{0\}$ and with $F_i$ the children. This is
+necessary since distinct sums at the same public prefix need
+different states. It suffices by using the state to name the
+current sum inside the public set and choosing one covering
+child for the updated sum. Covers by larger sets can be used
+and restricted to actual sums. In particular auxiliary sets
+may have a known signed translation.
+
+\begin{proof}[Proof of \eqref{up}]
+Choose a fixed $n\ge t$ with $u_n^{1/n}<\al_t+\eps/3$.
+For all sufficiently large $d$, $\la=f_d(n)^{1/n}$ satisfies
+$\la/d<\al_t+\eps/2$. Use pieces that are translates of
+$A\subseteq Q_t$. In a period of $n$ steps, with $r$ steps
+remaining, give a piece the weight
+\[
+                      w_r(A)=G_r(A)/\la^r.
+\]
+The reset from $r=0$ to $n$ costs nothing by \eqref{B}.
+At each step expand each piece by the minimizing assignment
+in \eqref{dyn}, moving the deleted mark into its translation.
+The resulting list of pieces has total new weight exactly
+$\la$ times the old one. The assignment is an auxiliary
+calculation. The original sender is free to put several of
+these pieces under one public label.
+
+Since $d/(t+1)\le\la\le d$, the one-step predecessor and
+trivial word bounds give for $0\le r\le n$
+\[
+ (t+1)^{-n}|A|\le w_r(A)\le (t+1)^n|A|
+                                \le C_{n,t}d^t.
+\]
+Start with a translated singleton. Maintain covers of weight
+at most $W=C_{n,t}d^t K/(K-\la)$. Assign each new piece
+to the least loaded of the $K$ children. Just before its
+last addition any such child has weight at most $\la W/K$.
+The last piece costs at most $C_{n,t}d^t$, so $W$ is invariant.
+All unions have size $O_{t,\eps}(d^t)$ by the lower weight
+bound. This proves the claim.
+\end{proof}
+
+The converse must deal with senders that never announce any
+individual mark. We will count the distinct endpoints they
+create over a fixed number $n$ of steps, simultaneously from
+all starting sums at a public node. There are two possible
+losses. Different starting sums can coalesce at the end, and
+a prefix of the block might give too little information to
+choose deletions consistently.
+
+\heading{How many starting sums can reach one final sum?}
+
+Fix $n\ge t$. For an $n$-set $J\subseteq[d]$ let $\ind_J$
+be its histogram. For a finite family of vectors $F\subseteq
+\Z^d$ and a final vector $y$ put
+\[
+          \mathcal A_y(F)=\{J:|J|=n,\ y-\ind_J\in F\}.
+\]
+At $x\in F$, $y=x+\ind_J$, call $(x,J)$ exposed in $F$
+if some $H\subseteq[d]\setminus J$ of size at most $t$
+meets every member of $\mathcal A_y(F)$ except $J$.
+
+\begin{lemma}[Successive removal]\label{peel}
+With $m=|F|$, one may discard at most
+\[
+      O_{n,t}\left(m d^n (m/d^{t+1})^{1/(t+1)}\right)
+\]
+pairs $(x,J)$ so each final $y$ occurs at most $B_n$ times
+among the survivors.
+\end{lemma}
+\begin{proof}
+We show that some $x$ has only $O_{n,t}(m^{1/(t+1)}d^{n-1})$
+unexposed pairs. Remove it, discard its unexposed pairs
+relative to the current family and repeat. The sum of the
+bounds gives the stated loss.
+
+Suppose every $x$ has at least $\delta d^n$ unexposed pairs
+for some $\delta>0$. We may assume $\delta\ge4(n+t)/d$ since
+otherwise the desired bound is immediate for the minimum.
+From a fixed $x_0$ grow a path in $F$ with current element
+\[
+            x=x_0+\ind_P-v,\qquad
+        v\in\N^d,\quad |v|_1=|P|,\quad P\cap\supp v=\varnothing .
+\]
+Start with $P=\varnothing$. While $|P|\le t$ choose uniformly
+an unexposed $J$ at $x$ disjoint from $P$ and $\supp v$.
+There are at least $\delta d^n/2$ choices since the exclusions
+cost at most $2t d^{n-1}$. Test the set $H=P$ in the definition
+of exposure. There is another $J'\in\mathcal A_{x+\ind_J}(F)$
+disjoint from $P$. Choose one by a fixed rule and move to
+\[
+                 x'=x+\ind_J-\ind_{J'} .
+\]
+Add $J\setminus J'$ to $P$ and $\ind_{J'\setminus J}$ to $v$.
+The supports stay disjoint. The size of $P$ increases strictly.
+Stop at its first size at least $t+1$. This takes at most
+$t+1$ steps and the final size is at most $n+t$.
+
+A terminal vector determines $P$ as the positive support of
+its difference from $x_0$. There are boundedly many ordered
+decompositions of this set into the successive nonempty
+increments. Given any past, a prescribed increment of size
+$h$ requires $J$ to contain $h$ prescribed symbols. Its
+conditional probability is at most $2d^{-h}/\delta$.
+Consequently any one terminal vector has probability at most
+$C_{n,t}\delta^{-t-1}d^{-t-1}$. The terminal probabilities
+sum to one on $F$, yielding $\delta\le C'_{n,t}m^{1/(t+1)}/d$
+as required.
+
+Finally fix $y$ and list the surviving $(J_i,H_i)$ at $y$
+in removal order. We have $J_i\cap H_i=\varnothing$ and
+$H_i\cap J_j\ne\varnothing$ for $i<j$. Pad $H_i$ to size
+$t$ with fresh symbols. This is the skew set-pairs bound,
+with a short proof here. Represent all symbols by vectors on
+a moment curve in $\R^{n+t}$, using the powers $0$ through
+$n+t-1$ of distinct real numbers. Every $n+t$ of them are
+independent. The exterior products for $J_i$ are linearly
+independent since wedging against the products for $H_i$
+gives a triangular matrix with nonzero diagonal. Their space
+has dimension $B_n$.
+\end{proof}
+
+\heading{Which marks are forced by a sparse prefix?}
+
+Fix $n\ge t$ and a cap $1\le S<d^{t+1}$. Set
+\[
+                 \eta=(S/d^{t+1})^{1/(n^2+n)} .
+\]
+For $1\le j\le n$ let $\mathcal F$ be a family of $j$-sets
+in $[d]$, of size $m\le S$. Write
+$\deg(C)=|\{X\in\mathcal F:C\subseteq X\}|$.
+Call a nonempty $B\subseteq X\in\mathcal F$ replaceable if
+\[
+                 \deg(X\setminus B)\ge(\eta d)^{|B|}.
+\]
+Let $P(X)$ be the subset of $X$ outside the union of all
+replaceable subsets. We call these elements stable in this
+family.
+
+\begin{lemma}[Abundance and persistence]\label{stable}
+All but $O_n(\eta m)$ members $X$ have at least $j-t$
+stable elements. For every fixed $X\in\mathcal F$, append
+$n-j$ distinct fresh symbols to get a set $Z$. Except for
+$O_n(\eta d^{n-j})$ ordered extensions, every
+$X'\in\mathcal F$ contained in $Z$ satisfies
+\[
+                           P(X)\subseteq P(X').
+\]
+\end{lemma}
+\begin{proof}
+Sort each $X$ and describe subsets by positions. If fewer than
+$j-t$ elements are stable one can select at most $j$ replaceable
+subsets $B_1,\ldots,B_l$ whose union has size at least $t+1$.
+Fix a pattern of these position sets and let the fraction
+realizing it be $p>0$. Draw a uniform member of this subfamily,
+and write $X_C$ for the coordinates at positions in $C$.
+Use Shannon entropy in natural units.
+
+There are at most
+$\binom j{|B_i|}m/(\eta d)^{|B_i|}$ possible projections
+onto the complement of $B_i$. Indeed each complementary
+set has that many required completions in the sense of the
+degree threshold, while the sum of all such degrees is
+$\binom j{|B_i|}m$. Thus
+\[
+ H(X_{B_i}\mid X_{B_i^c})
+     \ge |B_i|\log(d\eta)+\log p-O_n(1).
+\]
+Take $U_i=B_i\setminus\bigcup_{k<i}B_k$. By the chain rule
+subtract at most $\log d$ per coordinate dropped from $B_i$,
+obtaining
+\[
+ H(X_{U_i}\mid X_{U_i^c})
+  \ge |U_i|\log d+|B_i|\log\eta+\log p-O_n(1).
+\]
+The left sides sum to at most $H(X)\le\log S$ since the $U_i$
+are disjoint and conditioning on fewer coordinates can only
+increase entropy. As $\sum_i|B_i|\le n^2$ and $l\le n$ this gives
+$S\ge c_n d^{t+1}\eta^{n^2}p^n$. Hence $p=O_n(\eta)$.
+The number of patterns is bounded in terms of $n$.
+
+For the second part fix $x\in P(X)$. Every $D\subseteq X$
+missing $x$ has $\deg(D)<(\eta d)^s$ with $s=j-|D|\ge1$.
+If $X'$ omits $x$, use $D=X\cap X'$. The extension must
+contain the $s$ fresh symbols of one of these completions,
+giving at most $O_n(\eta^s d^{n-j})$ choices for fixed $D$.
+
+If $x\in X'$ but a replaceable $W\subseteq X'$ contains
+$x$, set $D=X\cap(X'\setminus W)$ and $L=(X'\setminus W)
+\setminus X$. Write $h=|L|=s-|W|$. Then
+$\deg(D\cup L)\ge(\eta d)^{s-h}$. When $h=0$ this contradicts
+the bound for $D$. Otherwise sum these degrees over all
+$h$-sets $L$ disjoint from $D$. The sum is
+$\binom sh\deg(D)$, so only $O_n((\eta d)^h)$ sets $L$
+can work. All their symbols have to occur in the extension.
+For either case, if more symbols are required than there are
+fresh positions, the event is empty. Taking the union over
+the bounded number of choices of $x,D,h$ proves persistence.
+\end{proof}
+
+\heading{An arbitrary record induces legal deletions}
+
+\begin{proposition}[Expansion over a block]\label{growth}
+In any tree \eqref{tree} with $S<d^{t+1}$, at any nonempty
+node $F$ let $F_w$ be its descendants indexed by the next
+$n\ge t$ labels. Then
+\begin{equation}\label{growthformula}
+   \sum_{|w|=n}|F_w|\ \ge\
+       \frac{|F|}{B_n}\left(f_d(n)-O_{n,t}(\eta d^n)\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Use one deterministic choice of a covering child for each
+updated sum and public history. First fix a single $x\in F$.
+Simulate this tree on blocks of $n$ distinct input symbols.
+At each depth $j$ and each public continuation prefix, let
+$\mathcal F$ consist of the $j$-sets $X$ of distinct input
+prefixes reaching it from $x$. Since $x+\ind_X$ belongs to
+the current node, $|\mathcal F|\le S$.
+
+Play a deletion game by simulating the sender. At $j>t$
+delete the first symbol in $P(X)$ in natural order that has
+not yet been deleted. If none is available, delete any held
+symbol. Switch to arbitrary legal moves at the first repetition.
+This is an online rule. The family used is determined by the
+current public prefix, the starting sum and the fixed tree.
+It does not depend on the future.
+
+At fixed depth $j$ the sum of family sizes over all public
+prefixes is at most $d^j$. Each $X$ in such a family is reached
+by at most $j!$ words. Discard words failing either conclusion
+of Lemma~\ref{stable} at any depth, testing persistence on the
+actual full extension through the end of the block. By the
+two estimates in that lemma the total loss is
+$O_n(\eta d^n)$ words. The $O_n(d^{n-1})$ words with repeated
+marks fit in that loss as well.
+
+On every remaining word a stable symbol is available at each
+$j>t$, as there are at least $j-t$ of them and just $j-t-1$
+previous deletions. Suppose two remaining words finish with
+the same public string and sum. They have the same final
+$n$-set, and at each $j$ their sets belong to the same
+family. Apply persistence from both words to get equality
+of the two stable sets at that depth. Induction now gives
+identical deletion strings, hence identical final residuals.
+The deletion endpoint is therefore a function of the sender's
+endpoint on the remaining words. Dropping one word can lose
+at most one deletion endpoint. We have at least
+$f_d(n)-O_n(\eta d^n)$ sender endpoints for this $x$.
+
+Finally apply Lemma~\ref{peel} to the starting set $F$.
+Discard the words on the removed incidences, at most $n!$
+per incidence. The loss summed over starting sums fits the
+error in \eqref{growthformula} before division by $B_n$, since
+$(|F|/d^{t+1})^{1/(t+1)}\le\eta$. Each final sum now arises
+from at most $B_n$ starting sums. This remains true after
+specifying the output string. Summing the one-start estimates
+and dividing by $B_n$ proves the result.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{down}]
+Take $F$ of largest size. Then the left side of
+\eqref{growthformula} is at most $K^n|F|$. On any sequence
+with $S=o(d^{t+1})$ this forces
+\[
+      \liminf K/d\ \ge\ (u_n/B_n)^{1/n}
+\]
+for every fixed $n\ge t$. Let $n\to\infty$. Failure of
+\eqref{down} for a fixed gap would give just such a sequence
+with $K/d\le\al_t-\eps$, a contradiction.
+\end{proof}
+
+At $t=1$, \cite[Theorem 1.1]{linear} and the two implications
+give $\al_1=2/\pi$. That paper also gives quantitative bounds
+for the critical window. For $t=1$ and $K/d\le1-\eps$
+the required linear lower bound follows from
+$s\ge2(d-K)+1$ of \cite[Theorem 5.1]{before}. For larger $t$
+apply \eqref{down} at $t-1$.
+
+\heading{One extra place always helps}
+
+We prove strict separation of all the thresholds. A spare
+place can change the time of release of a less common class
+of marks. The following bound uses the number of possible
+strings, without a stochastic model for how often that class
+occurs.
+
+\begin{theorem}[Moving a mark of a second class to the end]\label{extra}
+For $t\ge1$, put $a=\al_t$. For any $0<p<1$ and integer
+$L\ge2$,
+\begin{equation}\label{bonus}
+ \al_{t+1}\le
+  \left((pa)^L+(1-p)(pa+1-p)^{L-1}\right)^{1/L}.
+\end{equation}
+In particular $\al_{t+1}<\al_t$.
+\end{theorem}
+\begin{proof}
+Partition the $d$ symbols into classes $A,B$ of sizes
+$D=\lfloor pd\rfloor$ and $d-D$. On inputs of length $n$
+feed just the $A$ subsequence to a $t$-place rule. Its length
+is unknown in advance. Use one policy optimal for length $n$
+on the $D$ symbols, stopping it wherever the subsequence ends.
+If $N_j$ is the number of its endpoints after $j\le n$ steps,
+then for $j\ge t$ the continuation bound \eqref{B} gives
+\[
+        N_j\le B_{n-j}\,f_D(n)/f_D(n-j).
+\]
+For $j<t$ use $N_j\le D^j$. For fixed $n$,
+\begin{equation}\label{prefix}
+       \limsup_{d\to\infty}N_j/D^j\le C_t B_n^2 a^j
+                        \qquad(0\le j\le n).
+\end{equation}
+Indeed \eqref{outer} gives $a^l\le u_l\le B_l a^l$
+for $l\ge t$, and the finitely many positive values at shorter
+lengths cost only a constant.
+
+Form an intermediate string by appending each $A$ deletion
+as it occurs and appending each $B$ arrival immediately. The
+first $t$ arrivals in $A$ append nothing. In consecutive blocks
+of $L$ symbols of this intermediate string, if any $B$ occurs
+move the first such symbol to the end. Preserve the order of
+the other symbols. Apply the same rule to the last incomplete
+block at termination. A complete block is either all $A$ or
+ends in $B$.
+
+Every prefix of length $k$ of the intermediate string fixes
+at least the first $(k-1)_+$ reordered symbols, independently
+of when the last block ends. In a partial block with some $B$
+present omit the first $B$. If none has arrived, release all
+but the last symbol seen so far. At date $i$ at least $i-t$
+symbols have been appended. Thus for $i>t+1$ symbol $i-t-1$
+of the reordered string is known and can be output. Every
+released copy has actually arrived, with no copy used twice.
+This implements legal play with $t+1$ places.
+
+Suppose the input has $j$ symbols of class $A$. Its endpoint
+is specified by the $A$ endpoint, the reordered class string
+and the $B$ symbols in their reordered order. Indeed $A$
+deletions stay in order, and the residual consists of the
+$A$ buffer and the unused tail of the reordered string.
+The latter string has length $n-\min(j,t)$, containing
+$(j-t)_+$ copies of $A$ and $n-j$ copies of $B$.
+
+Divide the endpoint count by $d^n$ and let $d$ grow at fixed
+$n$. By \eqref{prefix}, a class string for a specified $j$
+costs at most $C_t B_n^2 (pa)^j(1-p)^{n-j}$. Give $A,B$
+the respective weights $pa,1-p$. Dropping at most $t$
+unreported $A$ factors only increases this bound. The total
+weight per complete block is
+\[
+                    Z=(pa)^L+(1-p)(pa+1-p)^{L-1}.
+\]
+The incomplete block costs at most one. Summing even over
+all $j$ separately gives
+$u_n^{(t+1)}\le C_t(n+1)B_n^2 Z^{\lfloor(n-t)/L\rfloor}$
+for $n\ge t$, with the superscript specifying the new game.
+Take $n$-th roots and let $n\to\infty$.
+
+For a quantitative separation take $L=\lceil2/a\rceil\le3/a$
+and $1-p=a^2/12$. Then
+\[
+ \frac{Z}{a^L}
+       \le e^{-a/6}+\frac{a}{12}e^{1/4}
+       \le 1-\frac{a}{24}.
+\]
+Here $0<a\le1$, $e^{1/4}<4/3$, and one may use the quadratic
+upper estimate for the negative exponential. Concavity of
+the $L$-th root now gives
+\begin{equation}\label{gap}
+                      \al_t-\al_{t+1}\ge \al_t^3/72.
+\end{equation}
+\end{proof}
+
+\heading{The scale of the thresholds}
+
+\paragraph{Lower bound.}
+There is a uniform strict improvement on counting up to $t+1$
+predecessors per expansion. Put $N=|Q_t|$, $N'=|Q_{t+1}|$,
+$\mu=N'/N=(d+t)/(t+1)$. For $A\subseteq Q_t$ put $p=|A|/N$.
+We claim
+\begin{equation}\label{gain}
+       \frac{|A+E|}{N'}\ge p+\frac{d}{(t+1)(d+t)}p(1-p).
+\end{equation}
+Draw $X$ uniformly on $Q_t$. Add $e_i$ with probability
+$(X_i+1)/(d+t)$ to get $Y$, uniform on $Q_{t+1}$. Conditional
+on $Y$, recover a sample $X'$ of the previous histogram by
+deleting a uniformly chosen copy. Let $q(Y)$ be the conditional
+probability of membership in $A$. The left side minus $p$
+is $\Pr(q>0)-\mathbb E q\ge\mathbb E q(1-q)$.
+
+The transition $P$ from $X$ to $X'$ is self-adjoint for
+the uniform law by conditional independence and symmetry.
+The last expectation is
+$\langle\ind_A,(I-P)\ind_A\rangle$. To bound it, couple two
+starting histograms one unit transfer apart. The additions
+agree except with probability $1/(d+t)$. In that case their
+distance, half the $\ell^1$ distance, becomes two. At deletion
+pair as many common copies as possible and match the remaining
+copies arbitrarily. Delete a uniform matched pair. This reduces
+the conditional expected distance by the factor $t/(t+1)$.
+By shortest paths, $P$ contracts the Lipschitz seminorm by
+at least the resulting gap
+\[
+       1-\frac{t}{t+1}\left(1+\frac{1}{d+t}\right)
+                     =\frac{d}{(t+1)(d+t)} .
+\]
+Apply this to each nonconstant eigenfunction and use the
+variance $p(1-p)$ to get \eqref{gain}.
+
+Use two consecutive expansions from any $A\subseteq Q_t$.
+Write $g=d/((t+1)(d+t))$. If $p\le19/20$, already the first
+expansion gains a factor $1+g/20$ over $\mu|A|$. Otherwise
+consider any deletion assignment from $A+E$, with children
+$A_i$ as in \eqref{dyn}. At most $4\mu/3$ of them have more
+than $3N/4$ points, since $\sum_i|A_i|\le N'$.
+A uniform member of $Q_{t+1}$ avoids all those indices with
+probability at least $1/10$ for all sufficiently large $d$
+at each fixed $t$. Indeed the limiting lower bound from the
+ratio of layer sizes is
+$(1-4/(3(t+1)))^{t+1}\ge1/9$.
+Since $A+E$ occupies at least $19/20$ of the layer, at
+least $N'/20$ of its points go to the smaller children.
+Each of these children gains a factor $1+g/4$ in the next
+expansion. In both cases the endpoint count after two steps
+is at least
+\[
+        \mu^2 |A|(1+g/80)
+              \ge \mu^2 |A|\left(1+\frac1{160(t+1)}\right)
+                                  \qquad(d\ge t).
+\]
+Iterate from $Q_t$, take $d\to\infty$ and then the long-word
+root, giving the lower bound of \eqref{scale}.
+
+\paragraph{Upper bound.}
+The uniform cover in \cite[Lemma 3.2]{many} gives an absolute
+$C$ with the following property. For $1\le u\le d-1$ and
+$q=1+(d-1)/u\le K$ there are a reserve $h$ and block size $b$
+with
+\[
+               h+b\le u+C\sqrt{u\log(2u)}
+\]
+such that $Q_{h+b}$ is covered by at most $K^b$ translates
+of $Q_h$. The sender in \cite[Section 4]{many} uses at most
+$\max_{0\le i<b} K^{b-i}|Q_{h+i}|$ states. For large $t$
+take $u=t-2C\sqrt{t\log(2t)}$ and $K=\lceil q\rceil$.
+For fixed $t$ and all large $d$ this costs $O_t(d^t)$ since
+$h+b\le t$. Thus \eqref{down} implies $\al_t\le 1/u$.
+This proves \eqref{scale} and completes Theorem~\ref{main}.
+
+\heading{A second message on the same channel}
+
+Suppose the sender can also read an independent infinite
+binary string. The checker must still recover the histogram
+at every date with no external knowledge of that string.
+From the public labels alone a reader must recover its first
+$Rj-o(j)$ nats by date $j$, uniformly in both inputs, where
+each bit is $\log 2$ nats. This is the deterministic sharing
+problem of \cite[Section 8]{many}.
+
+\begin{theorem}[Sharing at polynomial cost]\label{share}
+Fix $t\ge1$ and let $K/d\to c\in(\al_t,\infty)$. The supremum
+of fixed message rates attainable for all sufficiently large
+$d$ at cost $O(d^t)$ is
+\[
+                              \log(c/\al_t).
+\]
+Above this rate even $o(d^{t+1})$ memory fails. In fact every
+fixed rate above it requires $\Omega(d^{t+1})$ states.
+\end{theorem}
+\begin{proof}
+Fix $n\ge t$ and a full message. Apply \eqref{growthformula}
+repeatedly in blocks of $n$ steps, summing over all nodes of a
+level, with multiplier
+\[
+                D=\big(f_d(n)-C_{n,t}\eta d^n\big)/B_n .
+\]
+Along a subsequence with $S=o(d^{t+1})$ this is positive for
+large $d$ and independent of the message. Starting at a singleton,
+after $k$ blocks there must be at least $D^k/S$ distinct public
+strings. A different recovered prefix needs disjoint strings.
+Choosing a full message for each such prefix gives
+\[
+                  K^{kn}\ge e^{Rkn-o(kn)}D^k/S .
+\]
+Send $k$ to infinity first. Then let $d$ grow on the
+subsequence and use \eqref{inner}. We obtain
+$c e^{-R}\ge(u_n/B_n)^{1/n}$. Now take $n\to\infty$.
+
+Conversely suppose $R<\log(c/\al_t)$. Choose $a$ strictly
+between $\al_t$ and $ce^{-R}$ and use \eqref{up} with
+$J=\lceil ad\rceil$ virtual labels. Write each zero-based
+virtual label as a quotient and remainder by a fixed integer
+$M$. Always transmit the quotient immediately. This leaves
+\[
+                 D_d=\left\lfloor\frac{K}{\lceil J/M\rceil}
+                                                   \right\rfloor
+\]
+choices at each step. Since $c/a>e^R$, take $M$ large enough
+that $D_d/M>e^R$ by a fixed margin for all sufficiently large
+$d$. In blocks of fixed sufficiently large length $b$, encode
+the previous block's $b$ remainders together with
+$\lceil bR/\log2\rceil$ new bits in $b$ digits over $[D_d]$.
+The capacity condition is $D_d^b\ge 2 e^{bR} M^b$. Use a
+known dummy first block of remainders.
+
+The public record now reconstructs all virtual labels except
+those with remainders not yet fully transmitted. The last two
+blocks of remainders cost at most $M^{2b}$ possibilities.
+Thus the sender can reconstruct its virtual public history
+at each step, and the checker can do the same at stopping.
+Only a constant factor in state count is lost, independent
+of $d$. The message backlog is bounded for each $d$.
+\end{proof}
+
+\heading{A cyclic rule loses from two places onward}
+
+The sliding-window construction of \cite[Section 5]{linear}
+has a computable constant $\ga_t$. For $t=1$ it gives the
+correct threshold. Here we compare with its full rate, before
+any rounding of that constant.
+
+\begin{theorem}\label{sliding}
+For every integer $t\ge2$, $\al_t<\ga_t$.
+\end{theorem}
+\begin{proof}
+For fixed $t$, a state of the cyclic rule is a list
+$z=(z_1,\ldots,z_t)$ of nonnegative integers of sum $|z|<d$.
+After ordering the marks it permits the sorted indices of
+the held marks to have upper bounds
+$a_j=d-\sum_{k=j}^t z_k$. Delete the least of the $t+1$
+indices after each arrival. If its index is $i+1$, cycle
+the first $i$ positions of the order to the end. The
+successor state is $(z_2,\ldots,z_t,i)$. With $\la=\la_{d,t}$
+and $v(0)=1$, the Perron equation and estimates from
+\cite[Theorem 5.1]{linear} are
+\begin{align}
+ \la v(z)&=\sum_{0\le i<d-|z|}v(z_2,\ldots,z_t,i), \label{perron}\\
+ N(z)&\le4^t\la^t v(z),\qquad
+                   \la/d\to\ga_t .\label{caps}
+\end{align}
+Here $N(z)$ counts allowed buffers and equals the number of
+legal $t$-step paths. The positive function $v$ is
+nonincreasing coordinatewise. In particular $\la\le d$ and
+$\la\ge c_t d$ since all appended indices $i\le(d-1)/(t+1)$
+can follow one another indefinitely.
+
+\paragraph{Two colors.}
+Take $d=2h$ and split the alphabet into two ordered classes
+$A,B$ of size $h$. Start with a full range of possible buffers.
+If there are at least two marks from $B$ after the arrival,
+delete the earliest $B$ in its order. Otherwise at least $t$
+are from $A$, so delete the earliest $A$. Count multiplicities.
+For a deletion of rank $i+1$ within its color, put the suffix
+of that color from this rank first, then the other color,
+then the excluded prefix. All remaining indices are at most
+$d-i$. In the $B$ case the first is at most $h-i$ and in
+the $A$ case the first $t-1$ are at most $h-i$. These are
+allowed sets at $h e_1+i e_t$ and $h e_{t-1}+i e_t$ in
+state coordinates. Thus the total next weight is at most
+\[
+            C=\sum_{i=0}^{h-1}
+                 \left(v(h e_1+i e_t)+v(h e_{t-1}+i e_t)\right).
+\]
+Using this full cover for a smaller initial family also works.
+
+\paragraph{The saving.}
+Expand \eqref{perron} for $t$ further steps. Fix the list
+$y$ of appended indices, put $r=d-|y|$ and
+$F_r(u)=\min(r,(h-u)_+)$. From $h e_p+i e_t$, $1\le p<t$,
+the path is legal exactly for
+\[
+           0\le i<r,\qquad i+y_1+\cdots+y_p<h.
+\]
+Indeed $h$ is retained through the $p$-th test, and $i$
+through the last one. From a usual greedy first choice $i e_t$
+only $0\le i<r$ is needed. The two new counts are $F_r(y_1)$
+and $r-F_r(y_t)$, the latter by $d=2h$. Thus
+\begin{equation}\label{gainexact}
+    \la^t(\la-C)=\sum_{|y|<d}v(y)(F_r(y_t)-F_r(y_1)).
+\end{equation}
+
+Pair $y$ with $y^*$ obtained by interchanging first and last
+entries. When $y_1>y_t$, $v(y)\ge v(y^*)$ by \eqref{perron}
+since there are the same number of successors and the lists
+after dropping the first entry are coordinatewise ordered.
+The paired terms in \eqref{gainexact} are nonnegative.
+
+To make the gain uniform, if $|z|\le(1-c)d$ for fixed $c>0$,
+then $v(z)$ is bounded below by a positive constant depending
+on $c,t$. All appended lists of sum less than $d-|z|$ are
+legal, giving at least $\binom{d-|z|+t-1}t$ paths in
+\eqref{caps}. Consequently if $u\le w$ coordinatewise with
+$|w|\le3d/4$ and $|w|-|u|\ge d/5$, then
+$v(u)-v(w)\ge b_t>0$ for large $d$. Compare the common
+successors in \eqref{perron} and retain the extra terms with
+$d-|w|\le i\le d-|u|-d/10$. There are at least $d/10-1$
+of them and each successor has sum at most $9d/10$.
+
+Now restrict to
+\[
+  3d/10\le y_1\le7d/20,\qquad d/20\le y_t\le d/10,\qquad
+                   0\le y_j\le d/(20t)\quad(1<j<t).
+\]
+Here $r\ge d/2$, the difference of $F_r$ values is at least
+$d/5$, and the corresponding successors of $y,y^*$ with
+$0\le i\le d/10$ satisfy the last comparison. Thus
+$v(y)-v(y^*)\ge b'_t>0$. There are $\Omega_t(d^t)$ such
+lists. Dividing \eqref{gainexact} by $\la^t\le d^t$ gives
+$C\le\la-\delta_t d$ for some $\delta_t>0$.
+
+\paragraph{Repeating the gain.}
+If $|z|\le\eta d$ then $v(z)\ge1-O_t(\eta)$. Expand
+\eqref{perron} to depth $t$ from $0$ and $z$. The same
+appended list has the same terminal weight. At most
+$|z|d^{t-1}$ lists are lost, by counting lists of each
+total from $d-|z|$ through $d-1$. Use $\la\ge c_t d$.
+Take $\eta>0$ small enough that throughout this region
+the two-color bound $C$ is at most
+$(1-\delta_t/2)\la v(z)$.
+
+From any state first take $t$ ordinary steps. A share at
+least $M^{-t}$ of the resulting weight reaches the indicated
+region, for an integer $M\ge1/\eta$. Divide each appended
+index by $M$ and round down. This preserves legality, only
+increases terminal weight and has at most $M^t$ preimages.
+At the next step use two colors on the indicated region and
+the ordinary rule elsewhere. In $t+1$ steps the weight
+multiplier is at most $(1-\delta_t/(2M^t))\la^{t+1}$.
+All these choices define a legal deletion game, restricting
+each allowed set to the actual residuals. Its final endpoint
+count is bounded by the sum of the final allowed sizes. Hence
+\[
+ f_d(t+k(t+1))\le 4^t\la^t
+                     \left((1-\delta_t/(2M^t))\la^{t+1}\right)^k.
+\]
+Divide by $d^{t+k(t+1)}$. Send even $d$ to infinity first at
+fixed $k$, then take the long-word root as $k\to\infty$.
+This proves $\al_t\le(1-\delta_t/(2M^t))^{1/(t+1)}\ga_t$
+as claimed.
+\end{proof}
+
+\heading{Checks and open questions}
+
+The companion \texttt{deletion.py} compares the finite
+recursion against full-prefix choices, including an alternative
+terminal convention. The file \texttt{deletion\_structure.py}
+checks removal orders, stable-symbol consistency and both
+parts of the two-color calculation. The file
+\texttt{extra\_place.py} tests the unknown-length simulation,
+availability of every output and the two-step density estimate.
+These are small exact checks. The critical-ratio conclusions
+rest on the two limiting arguments in Theorem~\ref{finite}.
+
+The sharp constants at fixed $t$ are accessible to arbitrary
+precision in principle. Can $\al_2$ be computed in closed
+form, or bounded tightly by practicable certificates?
+Determine the first correction to $t\al_t\to1$. Finally,
+what happens at $K=\lceil\al_t d\rceil$ for $t\ge2$? The
+comparison in \eqref{growthformula} loses information about vanishing
+gaps. For $t=1$ see \texttt{first-window.tex}, Theorem 1.1.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{before} Jason Gray mathematics programme,
+\emph{Before the question is known},
+\texttt{before-the-question.tex}, Sections 1 and 5.
+\bibitem{advance} Jason Gray mathematics programme,
+\emph{How early must a sender choose the labels?},
+\texttt{labels-in-advance.tex}, Sections 1--3.
+\bibitem{linear} Jason Gray mathematics programme,
+\emph{When does linear memory suffice?},
+\texttt{linear-memory.tex}, Sections 1 and 5.
+\bibitem{many} Jason Gray mathematics programme,
+\emph{Many marks and few public labels},
+\texttt{many-marks.tex}, Sections 3, 4 and 8.
+\bibitem{sorting} H. R\"acke, C. Sohler and M. Westermann,
+\href{https://www.cs.cmu.edu/~harry/abstracts/sorting_buffer.html}
+{\emph{Online scheduling for sorting buffers}}.
+\bibitem{buffer} N. Avigdor-Elgrabli and Y. Rabani,
+\emph{A constant factor approximation algorithm for reordering
+buffer management},
+\href{https://arxiv.org/abs/1202.4504}{arXiv:1202.4504}.
+\end{thebibliography}
+\end{document}
