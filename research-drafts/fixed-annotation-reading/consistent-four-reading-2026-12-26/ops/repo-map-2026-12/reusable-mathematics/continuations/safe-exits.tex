@@ -1,0 +1,469 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,headheight=15pt,headsep=18pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16354A}
+\definecolor{sea}{HTML}{096A65}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={Safe exits in a fixed reading game}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Adaptive reading}\quad / \quad Fixed binary annotations}
+\fancyhead[R]{\small\color{sea}24 December 2026}
+\fancyfoot[L]{\small\color{ink}Safe exits in a fixed reading game}
+\fancyfoot[R]{\small\thepage}
+\setlength{\parindent}{1.05em}\setlength{\parskip}{3pt}
+\newtheorem{thm}{Theorem}\newtheorem{lem}[thm]{Lemma}
+\newcommand{\hd}[1]{\section*{\color{ink}#1}}
+\newcommand{\sub}[1]{\par\medskip\noindent\textbf{\color{sea}#1}\quad}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\src}[2]{\href{https://github.com/Jason1649/Math/blob/28d8787d3a6d864322dedbdef23dcf6bf5b726fa/ops/repo-map-2026-12/reusable-mathematics/continuations/#1}{#2}}
+\newcommand{\checkfile}{\src{exits.py}{\texttt{exits.py}}}
+\begin{document}
+\raggedbottom
+\begin{center}
+{\LARGE\bfseries\color{ink} Safe exits in a fixed reading game\par}
+\vspace{5pt}
+{\large How many tasks can rule out every four-page policy?}
+\end{center}
+\noindent
+A selector buys four distinct pages in sequence from a library of $n$.
+Each page gives one bit about a hidden task. The selector may adapt to those bits.
+The reader then sees the task and either succeeds or fails with the unordered
+set of purchased pages. How many tasks might we need to keep before we can
+prove that every selector fails somewhere?
+
+Write $M_n=M(n,4,2)$ for the largest size of an inclusion-minimal losing
+family when the bits are fixed in advance. Allow any family of bad four-sets
+for each task, and even an arbitrary nonempty set of possible complete
+bit vectors per task. The guarantee must hold for every allowed vector.
+
+\begin{thm}[Six pages]\label{main}
+For fixed annotations,
+\[
+                   \boxed{\quad 134\ \le M_6\ \le 145 .\quad}
+\]
+For binary questions that can change with the history the sharp value is
+$300$. In particular the ratio of the two worst witness sizes exceeds two.
+\end{thm}
+
+\noindent
+The upper bound is a finite integer certificate. The lower bound is a list
+of fifteen small integers and a policy recursion. The exact value of $M_6$
+remains open. Both sides are reproducible without an optimizer.
+
+\sub{Why the question has two answers.}
+Private lines in a four-cube can isolate twelve words. Requiring all prefixes
+to agree reduces twelve to eleven. Can the fifteen sets share all those
+prefixes? \emph{Yes.} They can even do so on seven pages. Can every word
+then be indispensable? \emph{No.} In a saturated template deleting any one
+word still leaves a loss. The reason is unusually stark. On any three of
+its pages an eleven-word cover realizes every reply except possibly $111$.
+A policy witnessing a deletion must begin with its normalized zero.
+Consequently a changed third reply must be rescued on another four-set.
+
+\sub{Further results.}
+We determine exactly when every four-set can have eleven words in the
+prefix calculation, and when a single four-set can have eleven indispensable
+words in a real game. For the limiting number of tasks per set we prove
+\[
+          10.40115 < \frac{68242}{6561}
+          \ \le\ \lim_{n\to\infty}\frac{M_n}{\bin n4}
+          \ \le\ \frac{109}{10}.
+\]
+
+\sub{Starting point.}
+The changing-question construction at \texttt{b26c963f}, the private-line
+bound at \texttt{32f5b1fa}, and the later minimal covers at
+\texttt{e16bc1a8} give $300$, $180$ and $165$, respectively.
+See \src{adaptive.md}{the research log} and
+\src{fixed-pages.tex}{the fixed-page paper}, especially Lemma 1.1 and
+Theorem 2.1. We give the reductions needed below. Section 7 explains what
+these witness sizes mean for proof retrieval.
+
+\newpage
+\hd{1. What a deletion certifies}
+\sub{Elementary tasks.}
+Split each task into copies, one per possible full vector and failed
+four-set $E$. A policy wins on the original precisely when it wins on every
+copy. A minimal losing subfamily of the copies contains a copy of every
+original task, since deleting all copies of one task permits a win.
+Symbols off $E$ cannot affect a failure on $E$. Thus it suffices to bound
+families $W_E\subseteq\{0,1\}^E$ of distinct words, each failing only on $E$.
+For the converse, extend each word by zeros off $E$.
+
+For a set $S$ of read pages let $V_S$ be its losing words. If
+$\pi_S$ denotes restriction, backward induction gives the exact test
+\[
+ V_E=W_E\quad (|E|=4),\qquad
+ V_S=\bigcap_{i\notin S}\pi_S V_{S\cup\{i\}}\quad (|S|<4).       \tag{1}
+\]
+Indeed every next page must admit some losing report. On the last page
+this says that some failure is consistent with the first three reports.
+A word outside $V_S$ is called safe. The same recursion works at any
+depth and alphabet for elementary tasks.
+
+\begin{lem}[Unique path]\label{path}
+In a minimal losing game, each word has an ordering of its four pages for
+which each next bit is the unique losing extension on that page.
+Conversely, in a losing game such an ordering makes that word indispensable.
+\end{lem}
+\begin{proof}
+Run a policy winning after deletion through losing positions of the full
+game. A second losing answer could not be repaired by deleting the same
+deterministic task. A page outside the failed set could not be repaired
+by that deletion either. On the final line the deleted word must be alone.
+Conversely follow the indicated order, switching to a winning continuation
+at any other answer. On the intended answers the deletion frees the last page.
+\end{proof}
+
+\sub{Pruning.}
+Keep the root and shrink each $V_S$ in increasing size to an inclusion-minimal
+$U_S$ extending all retained words on each immediate predecessor. Equivalently,
+meet every two-point line obtained by fixing a retained predecessor and freeing
+the remaining bit. Every path of Lemma~\ref{path} survives by induction.
+In particular $U_E=W_E$ at the top. At a singleton normalize the retained bit
+to zero. On a pair keep $00$ whenever losing, otherwise keep $01,10$.
+In the latter case draw an edge of $G$. Thus an edge means that $00$ is
+actually safe. This tie convention matters in Section 4.
+
+\sub{The relaxation.}
+A template keeps only the successive minimal covers $U_S$, forgetting
+the equalities (1). Its maximum total top size is $L_n$. Each retained
+word is alone on some required line, and recursively has a unique path
+\emph{in the template}. This gives $M_n\le L_n$. A discarded losing
+word can still be losing in the real game. That is the precise gap.
+
+\newpage
+\hd{2. The local calculation and its missing replies}
+
+For binary private lines alone the complement must dominate the cube.
+Four missing words are necessary by the ball bound and
+$0000,0001,1110,1111$ suffice. Indeed a present word has a unique
+minority bit in its first three positions. Flipping it reaches a hole.
+For the stronger calculation only lines from retained triples count.
+
+Fix a four-set $E$. If $T\subset E$ has size three, let
+\[
+ B_{E,T}=\{h\in\{0,1\}^T:\ h\ne111,\ h\notin\pi_T W_E\}.
+\]
+We call $(T,h)$ an exit supplied by $E$ when $h\in B_{E,T}$. By (1) a
+non-$111$ word is safe on $T$ exactly when some incident four-set supplies
+it. The omitted word cannot be an alternative third response on a unique
+path, whose first bit is zero.
+
+A possible exit $(T,h)$ can rescue a top word $w$ if all of the following hold.
+First, $u=w|_T$ belongs to $U_T$ and $w$ is alone over $u$ in $W_E$.
+Second, $h\notin U_T$ differs from $u$ just at some $j\in T$.
+Third, $u|_{T-\{j\}}$ is a retained pair word. Lemma~\ref{path} gives
+such a rescue with a safe $h$ for every $w$. This necessary test deliberately
+allows a pair that may have no genuine path from the root.
+
+Take all rescues already supplied by $E$ for free. Cover the remaining
+words by an inclusion-minimal set of external requests $(T,h)$, partitioned
+as $R_{E,T}$ by face. In a real minimal game we can choose all these
+requests safe. For local enumeration permit every possible external
+request. Let $r$ be the minimum number needed and $b$ the number of
+supplied exits with a retained pair line leading to a retained triple
+word, even if the top line over that word is not private.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrrrrrrrr}
+\toprule
+Top size $k$ &1&2&3&4&5&6&7&8&9&10&11\\
+\midrule
+Maximum $b$ &12&20&16&14&12&10&8&6&4&3&0\\
+Minimum $r$ &0&0&0&0&0&0&0&2&3&5&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The extrema are separate. The largest $k$ is eleven. At eleven every
+$B_{E,T}$ is empty, including exits that lack a retained pair line.
+
+\sub{Certificate for the table.}
+Use one representative of each of the eleven graphs on four vertices.
+For every triple take all minimal covers of its pair lines, independently.
+For each of the resulting 2,769 assignments take all minimal covers of
+the top lines, giving 59,387 cases with multiplicity. To enumerate covers
+choose an unhit line and branch on its two endpoints. Recurse on the
+remaining lines, keeping a newly added word only if it has a private line.
+Every minimal cover is reached since removing its chosen word leaves a
+minimal cover of the residual lines. For $r$, branch on the rescuers of
+the first uncovered word. The routines \texttt{local\_checks} and
+\texttt{bill} in \checkfile\ perform these tests.
+
+\newpage
+\hd{3. How much can be shared?}
+
+\begin{thm}[All library sizes]\label{finite}
+For $n\ge5$, writing $N=\bin n4$, we have
+\[
+             M_n\le\left\lfloor N\left(11-\frac6{3n-11}\right)\right\rfloor .
+\]
+On a single four-set in an elementary minimal game the exact largest
+number of words is eleven for every $n\ge5$, and one for $n=4$.
+\end{thm}
+\begin{proof}
+An exit supplied by $E$ can meet requests in at most $n-4$ other four-sets
+through its triple. Its retained pair and triple conditions are the same
+everywhere. Hence $\sum_E r_E\le(n-4)\sum_E b_E$. The two rows of the
+table give $b\le3(11-k)$ and $6-r+b\le4(11-k)$. Thus
+\[
+  6N\le \sum_E\big(4(11-k_E)-b_E+r_E\big)
+     \le (3n-11)\sum_E(11-k_E).
+\]
+Section 5 gives a five-page example with eleven words on one set. To add
+pages, put every word on every new four-set. Reading a new page cannot
+save the selector, as any resulting transcript can end on a failed word.
+Every old deletion is still repaired by its old policy, which uses only
+old pages. Shrinking to a minimal loss preserves all old tasks.
+With four pages the only purchase set is forced.
+\end{proof}
+
+\sub{A sharper intermediate check.}
+For six pages the theorem gives $152$. Give a possible exit a nonnegative
+price depending on the triple graph, its retained words and the missing
+word, modulo permutations. Let $C$ be the sum of prices of the $b$ supplied
+exits and $D$ the cheapest external cover. The 21 prices in
+\texttt{PRICES} in \checkfile\ certify
+\[
+                       201k+2C-D\le2009 .
+\]
+Since the prices are invariant under relabeling, both ends of a request use the same price. The check uses the same recursion with costs in place of cardinalities.
+Since $\sum D\le2\sum C$, it gives $M_6\le149$. We next use the fact
+that two safe words on the \emph{same} triple may be needed together.
+
+\sub{The fully saturated game.}
+If all four-sets have eleven words in a template, the resulting top
+families lose by the extension property. No deletion can win. Indeed
+a deletion-winning policy would still have to follow a unique path
+through the actual losing words. The retained singleton zero is losing
+by extension, so the first reply on this path must be zero. Every
+alternative third reply on the path is present on every completion,
+contrary to safety. This argument needs no minimality assumption on the
+rest of the game. It explains how an optimal template can have
+\emph{zero} indispensable tasks.
+
+\newpage
+\hd{4. A second charge proves the bound of 145}
+
+Work now on six pages. Each triple $T$ lies in three four-sets. Write
+$H_T=\bigcup_{E\supset T}B_{E,T}$ for its safe words other than $111$.
+Let $g_T$ count graph edges on $T$ and $p_T$ count the edges $ij$ on $T$
+for which $000$ and the singleton on $T-\{i,j\}$ both belong to $H_T$.
+A pair $ij$ is an edge exactly when $00$ is safe. By (1) some third page
+then gives two safe replies. Consequently
+\[
+             \sum_T p_T\ge |G|,\qquad
+             \sum_T g_T=4|G|,\qquad
+             \sum_T(4p_T-g_T)\ge0,                              \tag{2}
+\]
+where $|G|$ denotes the edge count. Treating the replies as separately
+available somewhere would lose the first inequality's force.
+
+\sub{The integer certificate.}
+For each incidence $T\subset E$ record
+\[
+             a_{E,T}=(G[T],U_T,B_{E,T},R_{E,T})
+\]
+up to a common permutation of the three coordinates. Choose the external
+requests as in Section 2, with no redundant requests. There are 271
+possible local signatures in the enumeration. The signed integer function
+$P$ in \texttt{TOLLS} of \checkfile\ satisfies
+\begin{align}
+  666|W_E|+\sum_{T\subset E,\ |T|=3} P(a_{E,T})&\le6479 ,
+                                                           \tag{3}\\
+  \sum_{E\supset T}P(a_{E,T})&\ge84(4p_T-g_T).             \tag{4}
+\end{align}
+Summing (3), then applying (4) and (2), gives
+$666\sum_E |W_E|\le 15\cdot6479<666\cdot146$.
+
+\sub{How to verify (3).}
+In each local case from Section 2 remove every word rescued for free.
+Branch on the rescuers of the first remaining word. Keep for each chosen
+request its still uniquely covered words, pruning if any such set becomes
+empty. Further choices cannot restore uniqueness. This visits every
+minimal request cover, since each member of one has a witness even
+when all its companions are chosen. Evaluate the left side for each
+cover. The largest result is $6479$.
+
+\sub{How to verify (4).}
+Put every permutation of every face record in a bucket indexed by the
+labeled $(G[T],U_T)$. For one representative of each bucket orbit take
+all unordered triples of records with repetition. Keep those for which
+the union of requests is contained in the union of supplies. Every actual
+triple occurs here. Compute $p_T$ from the latter union. The least slack
+in (4) is zero. These are \texttt{star\_bill} and \texttt{check\_stars}.
+A key is four bytes in the displayed order, using the smallest relabeling.
+The pair bits are ordered $01,02,12$. Word masks use Section 5's convention.
+Linear optimization helped find the prices. The proof checks only integers.
+
+\newpage
+\hd{5. Explicit failures and the seven-page threshold}
+
+\sub{Replaying the lower bounds.}
+Number pages from zero. Order four-sets $E$ by increasing
+$\sum_{i\in E}2^i$. Within $E=\{i_0<i_1<i_2<i_3\}$ the word $w$ has index
+$\sum_j2^jw(i_j)$. A mask $m$ includes the task $(E,w)$ exactly when bit
+$\operatorname{index}(w)$ of $m$ is set, starting at bit zero.
+The following fifteen masks give the lower bound in Theorem~\ref{main}.
+\[
+\begin{array}{rrrrr}
+28123&29646&17563&15057&19389\\
+11577&22654&26508&26277&26023\\
+27763&15804&14718&23118&27769
+\end{array}
+\]
+Read row by row. The first mask has eleven bits set. All fifteen masks together have 134.
+On five pages the masks
+\[
+(17028,16929,9222,8182,4105)\quad\text{and}\quad (29327,18531,5514,7988,29742)
+\]
+give 26 and 37 tasks respectively. In the first example eleven lie on the fourth set. The routine \texttt{replay} checks a loss and every deletion
+both by computing all pivotal tasks and by separate policy searches.
+The latter tries each next page, discards tasks that cannot fail after
+that purchase, and tests all remaining answer branches. This proves the
+lower bounds independently of the randomized search used to find them.
+
+\begin{thm}[Sharp template threshold]\label{threshold}
+$L_n=11\bin n4$ holds precisely for $4\le n\le7$ among $n\ge4$.
+\end{thm}
+\begin{proof}
+On seven pages take a complete tripartite graph with part sizes $3,3,1$.
+Use just $000$ on triples in a single part, the even words on triples
+meeting two parts, and the words with different bits on the two large
+parts on triples meeting all three. These are minimal triple covers.
+The table in Section 6 shows that every four-set admits eleven.
+Restrict for smaller sizes.
+
+Conversely the graph table in Section 6 forbids an isolated vertex and
+a clique on every four-set attaining eleven. Thus the complement has
+maximum degree two and independence number at most three. On eight
+vertices its components are paths or cycles. If $c$ components are odd
+cycles their combined parity savings give $\alpha\ge(8-c)/2$.
+Hence at least two are odd cycles. The only possibilities are two
+triangles and an edge, or a triangle and a pentagon.
+
+For each candidate, list on each four-set all rows of four triple covers
+that admit eleven. Intersect the supported values of each common triple
+and remove inconsistent rows to stability. Reject an empty table.
+Otherwise branch on each supported value of a nonsingleton triple,
+rejecting only if every branch fails. With singleton domains and no empty
+table all constraints hold. The routines \texttt{relation},
+\texttt{compatible} and \texttt{threshold} reject both candidates.
+Every larger example would restrict to eight.
+\end{proof}
+
+\newpage
+\hd{6. The limiting number per set}
+
+The density $L_n/\bin n4$ decreases weakly by averaging restrictions.
+Its limit is also the limit for $M_n$. To see this, add three spare pages
+to a maximizing template. On a mixed four-set put the retained words on
+its original pages extended by zeros on the spares. The class loses by
+extension. Every original top word has a private template path. After a
+deviation complete using only spares. The original prefix then lies
+outside its retained family, so no mixed task there can fail. Hence all
+original words survive minimization and $L_n\le M_{n+3}$.
+
+\sub{Lower bound.}
+Use the three parts $A,B,C$ of Section 5 with arbitrary sizes, always
+requiring different $A,B$ bits on rainbow triples. With pages ordered
+by part, the three triple masks are $1,105,102$. Direct line covering
+gives the following maxima, allowing interchange of $A,B$ and arbitrary
+choice of the repeated part in the first three columns.
+\[
+\begin{array}{c|ccccc}
+\text{multiplicities}&4&3+1&2+2&AABC&ABCC\\ \hline
+\text{top size}&4&11&11&11&8
+\end{array}
+\]
+For proportions $x,x,y$ with $2x+y=1$ the resulting limit is
+$11-7(2x^4+y^4)-36x^2y^2$. Indeed the exceptional pattern $ABCC$
+has probability $12x^2y^2$ and costs three. Taking
+$(x,y)=(11/27,5/27)$ gives $68242/6561$.
+
+\sub{Upper bound.}
+Write $K(G)$ for the maximum local size, encoding graphs by bits in
+pair order $01,02,12,03,13,23$. For a vector $v$ indexed from zero put
+$f_v(i,j,k)=v_{e_{ik}+2e_{jk}}$, with $e$ the adjacency indicator.
+Sum $c f_v(i,j,k)f_v(i,j,l)$ over all 24 orders of the four vertices
+and the following tests $(e_{ij},c,v)$ applicable to that order.
+\[
+\begin{gathered}
+(0,3,(2,0,0,-1)),\quad(0,2,(2,3,3,-1)),\quad(0,1,(3,1,1,-2)),\\
+(1,1,(1,-2,-2,3)),\qquad(1,10,(0,1,-1,0)).
+\end{gathered}
+\]
+Call the sum $Z$. The complete local check is
+\[
+\begin{array}{c|rrrrrrrrrrr}
+G&0&1&3&7&11&12&13&15&30&31&63\\ \hline
+K&8&8&10&9&11&9&11&11&11&11&10\\
+Z&696&360&116&264&-24&312&-28&-44&-24&-24&216
+\end{array}
+\]
+Thus $Z+24\le240(11-K)$. Given the first pair, the other two vertices
+sample without replacement from $n-2$ points. The mean product is the
+squared population mean minus the population variance divided by $n-3$.
+For each pair the sum of $c\|v\|_\infty^2$ is at most $34$.
+Averaging yields $\mathbb E Z\ge-24\cdot34/(n-3)$, whence
+$L_n/\bin n4\le10.9+3.4/(n-3)$. This proves the limiting upper bound.
+
+\newpage
+\hd{7. What the selector should remember}
+
+\sub{When can two histories share a cache entry?}
+Suppose a search has located the right paper on ternary forms. One reader
+still needs to produce an admissible target and a local point. Another
+can supply both and needs to preserve an odd valuation in a progression.
+The same source can help the second reader partway through its proof.
+A single tag for the paper says little about which line to read next.
+This is the example behind
+\href{https://github.com/Jason1649/Math/blob/28d8787d3a6d864322dedbdef23dcf6bf5b726fa/ops/repo-map-2026-12/reusable-mathematics/What-a-Proof-Can-Still-Do.md}{\emph{What a proof can still do}}.
+
+In the fixed game, two readings that end with the same pages and bits
+have exactly the same continuations. Equation (1) permits the selector
+to reuse the entire calculation. This remains true if the selector
+chooses the next page adaptively. A question that becomes available
+only after seeing the local argument changes the state. For instance,
+asking whether a step preserves a prescribed coset requires a coset
+and a proposed step. If earlier work changes either, a persistent
+page identifier alone cannot key the answer.
+
+\sub{A testable design.}
+Cache the passage and its stable claims by revision. Separately record
+the premises already supplied, the conclusion sought, the operation
+now available, the remaining budget, and the actual question asked.
+Permit two histories to share a decision when their terminal success
+conditions and priced actions agree, with matching answer branches
+leading to equivalent states. This suffices by induction on budget.
+Equality of the records is a sufficient test only to the extent that
+they determine those conditions. A paraphrase alone offers no such guarantee.
+
+An audit can start with one claimed indispensable task. Record the
+purchase order repairing its deletion. At every answer different from
+the intended one, require a continuation certified on all remaining
+consistent tasks. On the last step check privacy. If two exits are
+needed from a common question, record which \emph{one} question gives
+both. The charge in (2) is exactly what an audit of isolated successful
+paths would miss.
+
+\sub{What the number licenses.}
+In the six-page static experiment, if every subfamily of at most 145
+tasks admits some winning policy, the entire family admits one, even
+when the policies for the subfamilies differ. A test capped at 133
+cannot give that guarantee. A random sample of 145 is insufficient.
+For changing binary questions, the sharp witness size is
+$(6\cdot5)(4\cdot3-2)=300$ by the
+\src{adaptive.md}{ordered-prefix construction}. These numbers measure
+the difficulty of certifying impossibility. They imply no improvement
+in recall or accuracy. An untried continuation is unknown, and a
+missed citation alone cannot certify a failed set.
+
+\sub{Open problem and reproduction.}
+Close $134\le M_6\le145$. The certificate matches three records at a
+time. It does not impose all the simultaneous constraints at pairs and first pages. For the full checks run \texttt{python3 -B exits.py} beside
+\src{profiles.py}{\texttt{profiles.py}} and \src{fixed.py}{\texttt{fixed.py}}.
+The solver needs no external package. The stated integer tables and
+example masks are inputs to be checked, independent of the search logs.
+\end{document}

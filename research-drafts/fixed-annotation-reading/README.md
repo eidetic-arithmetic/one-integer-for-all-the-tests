@@ -65,3 +65,7 @@ For fixed $q\ge2$ and $d$ growing, let $\lambda_q(d)$ be the large-library limit
 Run `python3 -B few_symbols_check.py` (Python standard library, assertions enabled). The fresh exact-script replay passed the 648 ternary quotient checks (histogram in the paper), 256 quaternary states each with one minority direction, and all six lifts at alphabet sizes 4–9 (128, 320, 3072, 7168, 65536 and 147456 line profiles respectively). It enumerated all relative orders through length nine for four alphabets, comparing exact second moments, and recovered all 39, 81 and 173 private-path top words on six, seven and eight binary pages. These tests support the finite constructions, not an independent proof audit of the probabilistic asymptotic theorem or Lean verification.
 
 The exact manuscript and checker are from Math `51e8f495b899a303dc483d14716b6969bb4e2136`; the cited fixed-pages and alphabet manuscripts are already present in their exact versions. The mathematical conclusions concern the extremal game, not empirical performance of a retrieval system.
+
+## Continuation: Consistent four-reading bounds (26 December 2026)
+
+[New mathematical research-draft collection](consistent-four-reading-2026-12-26/README.md). The normalized limit lies strictly between **10.610899683** and **10.668222366**, and the upper bound has finite correction 2.642/(n−3). The primary rounded integer certificate and recursive eight-group lower verifier both passed a fresh exact replay. This narrows, rather than resolves, the unrestricted problem; the six-page question remains separate.
