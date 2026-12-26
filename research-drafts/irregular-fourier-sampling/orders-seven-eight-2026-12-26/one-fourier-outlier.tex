@@ -1,0 +1,1539 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,d}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{2em}
+\title{One Fourier outlier against arbitrary knots\\[3pt]
+\large Sharp zeros and conditioning of simplex averages}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How short an interval can contain $n$ real numbers whose
+uniform random convex combination has zero characteristic
+function at frequency one? In even order the shortest list
+uses the two endpoints equally often. In odd order one copy
+must move to the midpoint and the other copies split equally
+between the endpoints. We prove the exact lengths and uniqueness
+in all orders. In odd order we project an accretive differential
+equation onto the first Bessel mode, keeping the actual response
+to a movable knot. The median forces a quantitative defect in
+that projection. A bound on the complementary modes makes
+the defect impossible. The large-order estimates are elementary.
+Finite computations cover the intermediate orders.
+We also determine which lists minimize the modulus up to the
+first zero in every even and all sufficiently large odd orders.
+In odd order the minimizing geometry changes once. We give a
+two-sided conditioning law uniform in the order.
+\end{abstract}
+
+\section{A sharp simplex threshold}\label{sec:main}
+Let $W$ be uniform on the probability simplex with $n\ge2$
+coordinates. For $u_j\in[-1,1]$ put
+\[
+       F(Tu)=\E\exp\left(\ii T\sum_{j=1}^n W_j u_j\right).
+\]
+For the zero problem we can take $\min u=-1$, $\max u=1$
+by translation and scaling.
+Equivalently, $F(Tu)=0$ is the singularity test for time knots
+$(0^{n-1},T)$ against the frequencies $u_j$, including their
+multiplicities. The aperture is $2T$. Indeed the zero-time
+conditions annihilate the powers through degree $n-2$, leaving
+the divided difference of the exponential. The simplex formula
+is the Hermite integral for this divided difference, including
+at ties.
+
+For $m\ge1$ write
+\begin{align*}
+ H_m(t)&=\E e^{\ii t(2X-1)},\quad X\sim{\rm Beta}(m,m),
+ &a_m&=j_{m-1/2,1},\\
+ J_m^*(t)&=2m\int_0^1 r^{2m-1}H_m(rt)\dd r,
+ &b_m&=\min\{t>0:J_m^*(t)=0\}.
+\end{align*}
+Here $j_{\nu,k}$ is the $k$th positive Bessel zero. We have
+$H_m={}_0F_1(m+1/2;-t^2/4)$ with first positive zero $a_m$.
+
+\begin{theorem}\label{main}
+Suppose $T>0$ and $F(Tu)=0$. Then
+\[
+\begin{array}{ccl}
+ n&\text{lower bound on }T & \text{only equality list up to order}\\
+ \midrule
+ 2m&T\ge a_m&((-1)^m,1^m)\\
+ 2m+1&T\ge b_m&((-1)^m,0,1^m).
+\end{array}
+\]
+Superscripts on knots indicate multiplicity. Both equalities
+occur. Thus the smallest diameter of a list $v$ with $F(v)=0$
+is $2a_m$ or $2b_m$, respectively, with just the indicated
+minimizers at that scale, up to translation and permutation.
+\end{theorem}
+
+Grouping the simplex weights gives the stated transforms at
+equality. In the odd case condition on the sum of the $2m$
+noncentral weights. We use the even result and the odd lower
+bound $T>j_{m,1}$ of \cite[Section 19]{fifth}, recalled below.
+In odd order the strict inequality alone loses a nonvanishing
+additive term. We retain this parity cost up to the exact
+threshold, even for knots approaching the equality list
+arbitrarily fast.
+
+At a zero in order three, three distinct knots must have
+coincident phases.
+Indeed the vanishing second divided difference puts the middle
+phase on the chord of the two extreme phases. Thus $T\ge2\pi=b_1$
+with the stated equality. Two coincident knots are impossible
+since the tangent to a circle contains no second point of it,
+and the derivative is nonzero. Orders five and seven follow
+from the unrestricted results of \cite[Theorem 1.1]{fifth}
+and \cite[Theorem 2.1]{seven}. For $m\ge2$ we use the simple
+first zeros and $a_{m+1}<b_m<a_m+\pi$ from
+\cite[Theorem 4.1]{fifth}.
+
+The proof for $m\ge9$ occupies Sections~2--6. It compares
+operators on one fixed function space, with scalar inequalities
+independent of the number of free knots. Section~7 treats
+$4\le m\le8$ directly at the first possible zero, where only
+a bounded number of distinct knot locations can occur.
+
+For the modulus problem we allow all lists in the cube.
+Section~8 proves the exact even comparison and orders all
+endpoint splits at every real aperture. Sections~9--10 give
+uniform conditioning estimates and locate the change in the
+odd minimizer. They use the transition estimates of
+\cite[Section 3]{exceptional}. The competing lists near that
+change can be arbitrarily close, so the argument controls
+derivatives as well as function values.
+
+\section{The energy and its first mode}\label{sec:energy}
+Use inner products linear in the second entry. Set $p=n/2$
+and let $f$ be the convolution on the positive half-line
+of the $n$ functions $e^{\ii u_j t}$. Then
+$f(t)=t^{n-1}F(tu)/(n-1)!$. Logarithmic differentiation
+of the Laplace transform gives $tf=\sum_j e^{\ii u_jt}*f$.
+Apply $\partial_t^2+1$ and put $g(t)=t^{1-p}f(t)$ to get
+\begin{align}
+ g''+(1-p(p-1)/t^2)g
+  &=\ii Sg/t+\sum_j(1-u_j^2)K_{u_j}g,\label{physical}\\
+ K_u g&=t^{-p}\int_0^t s^{p-1}e^{\ii u(t-s)}g(s)\dd s,
+       \qquad S=\sum_j u_j .\notag
+\end{align}
+At a zero the endpoint conditions at $0,T$ are Dirichlet.
+If $v=K_u g$, then $tv'+(p-\ii ut)v=g$. Thus with $m=p-1/2$,
+\begin{equation}\label{realenergy}
+  \Re\langle g,v\rangle=m\|v\|^2+\tfrac T2 |v(T)|^2 .
+\end{equation}
+Testing \eqref{physical} against $g$ and taking real parts gives
+\begin{equation}\label{basic}
+ \|g'\|^2+p(p-1)\|g/t\|^2+
+   \sum_j(1-u_j^2)\Re\langle g,K_{u_j}g\rangle=\|g\|^2 .
+\end{equation}
+The first two terms are at least $(j_{p-1/2,1}/T)^2\|g\|^2$
+by the Dirichlet variational principle, using the positive
+eigenfunction proportional to $\sqrt t\,J_{p-1/2}(j_{p-1/2,1}t/T)$.
+Equality in the length bound requires $|u_j|=1$ for every $j$,
+and the imaginary part then forces $S=0$. This proves the
+even assertion and the strict odd bound.
+
+Hereafter $n=2m+1$. Set
+\[
+ B=b_m,\quad \alpha=j_{m,1},\quad \beta=j_{m,2},\quad
+ A_*=p(p-1).
+\]
+A possible competitor has $\alpha<T\le B$. We have
+$B<\beta$ since $B<a_m+\pi<\alpha+\pi$, and Bessel
+zeros at order $m$ are separated by more than $\pi$
+by Sturm comparison. Define
+\[
+   D_*=\sum_j(1-u_j^2),\qquad
+   c_T=\frac{m/p}{2(1+\sqrt{1-A_*/T^2})}.
+\]
+We will need two estimates from \eqref{realenergy},
+\begin{equation}\label{realimag}
+  |S|\le\frac{T}{2m}D_*,\qquad
+  \frac{T^2}{p}\Re\langle g,K_u g\rangle\ge c_T\|g\|^2 .
+\end{equation}
+Indeed normalize $\|g\|=1$. The number $z=\langle g,K_u g\rangle$
+satisfies $\Re z\ge m|z|^2$, so $|\Im z|\le1/(2m)$.
+Take the imaginary part in \eqref{physical} and use
+$\langle g,g/t\rangle\ge1/T$. For the second estimate,
+integration by parts gives
+\[
+ 1\le\|(p-1)g-tg'+\ii utg\|\,\|K_u g\|.
+\]
+The first two summands inside the norm have squared norm
+$A_*+\|tg'\|^2\le T^2$ by \eqref{basic}. The squared norm
+of the full expression is at most
+$2T^2+2T\sqrt{T^2-A_*}$, which suffices.
+
+\subsection{A comparison on a common interval}
+Rescale to $0<r<1$ and write $h(r)$ for a constant multiple
+of $g(Tr)$. With Dirichlet conditions set
+\begin{align*}
+ L&=-\partial_r^2+A_*/r^2,\qquad Qh=h/r,\\
+ B_{u,T} h(r)&=\frac{T^2}{p}\int_0^1 z^{p-1}
+                 e^{\ii uTr(1-z)}h(rz)\dd z ,\\
+ \mathcal A_{u,T}&=\ii(T/p)uQ+(1-u^2)B_{u,T},\qquad
+ V=\sum_j\mathcal A_{u_j,T}.
+\end{align*}
+Thus $(L-T^2+pV)h=0$. Each $B_{u,T}$ is accretive
+by \eqref{realenergy}. Let $\phi$ be the positive unit first
+eigenfunction of $L$, and let $\Pi$ be projection off $\phi$.
+The first two eigenvalues are $\alpha^2,\beta^2$.
+The real part of the displayed operator on the complementary
+space is at least $\beta^2-T^2$, so we can and do normalize
+$\langle\phi,h\rangle=1$.
+
+Use $u^0=((-1)^m,0,1^m)$ for the reference, with the same
+normalization of its solution $h_0$ at $B$. The reference
+operator is $V_0=B_{0,B}$. Write
+\begin{align*}
+ b&=B^2/(pm),& R&=p/(\beta^2-B^2),&
+ W_0&=(B^2-\alpha^2)/p,&
+ \gamma&=(\beta^2-\alpha^2)/p,\\
+ P_0&=\|\Pi V_0^*\phi\|,& P_1&=\|\Pi V_0\phi\|,&
+ d_0&=R P_1,&
+ \Delta&=(B^2-T^2)/p .
+\end{align*}
+In particular $\|B_{u,T}\|\le b$ by integrating
+$\|h(\cdot z)\|\le z^{-1/2}\|h\|$. Project the reference
+equation onto the complement and test against $h_0-\phi$.
+Accretivity gives $\|h_0-\phi\|\le d_0$. The first projection
+now yields
+\begin{equation}\label{wbound}
+ W_0\le b+P_0d_0\le b(1+Rb).
+\end{equation}
+
+\section{The parity defect in the first mode}\label{sec:defect}
+The first projection must control two errors at once. Sort the
+knots and put $E=\sum_j|u_j-u_j^0|$. We seek a bound for
+$E$ and the aperture loss $\Delta$ by the same complex residual.
+Define for $\alpha\le T\le B$
+\[
+ \begin{gathered}
+ z_T(u)=\langle\phi,B_{u,T}\phi\rangle,\qquad
+ a_T=z_T(0)>0,\qquad H_T=(T/p)\langle\phi,Q\phi\rangle,\\
+ C_T(u)=\frac{(1-u^2)\Re z_T(u)}{a_T},\qquad
+ D_T(u)=u+\frac{(1-u^2)\Im z_T(u)}{H_T}.
+ \end{gathered}
+\]
+The letters $a_T,H_T$ here refer to projections with a continuous
+parameter. The curve $(C_T,D_T)$ is the exact contribution
+of one knot to the real and imaginary projections after
+separate positive scalings. We have $C_T$ even with values
+in $[0,1]$, $D_T$ odd and $D_T(1)=1$. The upper bound for
+$C_T$ follows by taking absolute values in the integral,
+and its strict positivity on $(-1,1)$ by accretivity.
+
+\begin{lemma}\label{median}
+Suppress $T$ in the curve. Suppose $D(c)\ge c$ on $[0,1]$.
+Use a constant $\mu>0$ and any nonnegative function $q$ such that
+\[
+ C(c)\ge\mu(1-c),\qquad
+       1-D(u)\le q(c)C(u)\quad(c\le u\le1),
+ \qquad D(v)-1\le q(c)C(v)\quad(0\le v\le1).
+\]
+For $0<c\le1$ require $b(c)=D(c)-q(c)(1-C(c))>0$. Put
+\[
+ J(c)=\max\left(1,\frac{c+(1-C(c))/\mu}{b(c)}\right),
+ \quad
+ K=\sup_{0\le c\le1}
+     \sqrt{J(c)^2+\big(\mu^{-1}+J(c)q(c)\big)^2},
+\]
+taking $J(0)=1$. Then for every $\tau\ge0$,
+\begin{equation}\label{distance}
+ E+\tau/\mu\le K
+       \left|\tau+\sum_j C(u_j)-1+\ii\sum_j D(u_j)\right|
+\end{equation}
+if $K$ is finite.
+\end{lemma}
+\begin{proof}
+Reflect the list if necessary to make the median $c\ge0$.
+Write $X,Y$ for the real and imaginary parts inside the modulus,
+and $I$ for the sum of the positive knots among the first $m$
+entries. Above the median each $D(u)+q(c)C(u)$ is at least one.
+Below it, a nonpositive knot contributes at least $-1$ and a
+positive one at least $-1+2u$. In particular both directions
+of the estimate on $D$ matter. We have
+\[
+ Y+q(c)(X-\tau)\ge b(c)+2I,
+ \qquad E+\tau/\mu\le X/\mu+c+(1-C(c))/\mu+2I.
+\]
+For the second inequality sum $1-|u_j|$ off the median.
+The first inequality also holds at $c=0$ with $b(0)=0$.
+Combine the inequalities using $J(c)$, then apply
+Cauchy--Schwarz to $X,Y$.
+\end{proof}
+
+\subsection{An explicit sufficient test}
+The following constants may all be upper bounds, except where
+a lower bound is specified. Suprema in $u,T$ are over
+$|u|\le1$ and $\alpha\le T\le B$. Use
+\begin{align*}
+ U_2&=\sup\|\Pi(\partial_u\mathcal A_{u,T})^*\phi\|,\qquad
+ U_3=\sup\|\Pi(\partial_u\mathcal A_{u,T})\phi\|,\\
+ A_1&=\frac b2\|\Pi Q\phi\|+\sup\|\Pi B_{u,T}\phi\|,\qquad
+ L_1=b(\xi+\xi^{-1}),\qquad \xi=B/(m+1),\\
+ q_0&=\sqrt{(B^2-\alpha^2+B^2d_0^2)/A_*},\qquad
+ e=U_3+(B/p)q_0+L_1d_0,\qquad
+ \kappa=1-\frac{p}{B^2}a_B .
+\end{align*}
+In particular $\kappa\ge1-1/m$. Let $d$ be an upper bound
+on the unique nonnegative solution $x$ of
+\begin{equation}\label{self}
+ x=\frac{R A_1}{c_B}
+       \left(W_0-\gamma\frac{x^2}{1+x^2}\right).
+\end{equation}
+
+\begin{proposition}\label{test}
+Suppose Lemma~\ref{median} holds uniformly with constants
+$\mu,K$. Put
+\[
+ \begin{split}
+ E_1&=U_2d+P_0 R e,\\
+ E_2&=P_0 d\,p/B^2+
+        P_0 R\big(d_0+(p/B^2)(P_1+b d_0)\big).
+ \end{split}
+\]
+If
+\begin{equation}\label{testineq}
+    \frac{K}{\min(a_\alpha,H_\alpha)}
+      \max\left\{E_1,\frac{\mu a_B}{\kappa} E_2\right\}<1,
+\end{equation}
+then the odd assertion of Theorem~\ref{main} holds at this $m$.
+\end{proposition}
+
+\begin{proof}
+First $\|h-\phi\|\le d$. Indeed let $x=\|h-\phi\|$ and
+combine \eqref{basic} and \eqref{realimag} with the gap to get
+\[
+ c_B D_*\le W_0-\gamma\frac{x^2}{1+x^2},\qquad
+ \|\Pi V\phi\|\le A_1D_* .
+\]
+For the second estimate use $|S|\le T D_* /(2m)$.
+Accretivity on the complement gives $x\le R\|\Pi V\phi\|$,
+so monotonicity in \eqref{self} proves the claim.
+
+We have $\|Q(h_0-\phi)\|\le q_0$ by the reference energy
+bound $\langle h_0,Lh_0\rangle\le B^2(1+d_0^2)$ and
+orthogonality. The norm of $\partial_u((1-u^2)B_{u,T})$
+is at most $b(2|u|+\xi(1-u^2))\le L_1$ by integrating the
+extra factor $Tr(1-z)$ in the derivative. Consequently
+\[
+  \|\Pi(V-B_{0,T})h_0\|\le e E.
+\]
+Here we matched the sorted knots and integrated each
+operator derivative against the fixed reference solution.
+Subtracting the two equations with $L-T^2+pV$ on the left
+gives, since $B_{0,T}-V_0=-(p\Delta/B^2)V_0$,
+\begin{equation}\label{hdiff}
+ \|h-h_0\|\le R\big\{eE+
+       \big(d_0+(p/B^2)(P_1+b d_0)\big)\Delta\big\}.
+\end{equation}
+
+Finally $\Delta+\langle\phi,Vh-V_0 h_0\rangle=0$.
+Separate $V-B_{0,T}$, $B_{0,T}-V_0$ and the change in the
+solution. The first two operators applied to $h-\phi$
+cost at most $U_2 d E$ and $P_0d\,p\Delta/B^2$ in projection.
+The last difference costs at most $P_0\|h-h_0\|$.
+Taking the exact projection on $\phi$ in the remaining terms
+and using \eqref{hdiff} gives
+\[
+ \left|\kappa\Delta+
+    a_T\left(\sum_j C_T(u_j)-1\right)+
+       \ii H_T\sum_j D_T(u_j)\right|\le E_1 E+E_2\Delta.
+\]
+Since $a_T$ scales as $T^2$ and $H_T$ as $T$, apply
+Lemma~\ref{median} with $\tau=\kappa\Delta/a_T$.
+Inequality \eqref{testineq} forces $E=\Delta=0$.
+\end{proof}
+
+\section{Bounds on the projected curve}\label{sec:curve}
+Return temporarily to the physical interval $(0,T)$.
+Write $h_*(t)=T^{-1/2}\phi(t/T)$, $\omega=\alpha/T$,
+$\mathcal D=\partial_t+p/t$, and
+\[
+ R_u=(\mathcal D-\ii u)^{-1},\quad
+ R_u w(t)=\int_0^t (s/t)^p e^{\ii u(t-s)}w(s)\dd s,\quad
+ r(u)=\langle h_*,R_u h_*\rangle,\quad
+ A_k=\langle h_*,R_0^k h_*\rangle .
+\]
+In this section $A_k$ denotes a resolvent moment. We have
+$\mathcal D\mathcal D^* h_*=\omega^2h_*$ and
+$\mathcal D^* h_*=\omega^2 R_0 h_*$. Also
+$\|R_u\|=\|R_0\|=1/\omega$. In fact $R_u$ is a unitary
+modulation of $R_0$, and $R_0^*R_0$ is the Dirichlet
+inverse of $\mathcal D\mathcal D^*=-\partial_t^2+A_*/t^2$.
+This follows directly by applying the two first-order
+operators and using the terminal condition of the adjoint
+inverse and the regular branch at zero.
+
+Since $K_u=R_u(1/t)$, the identity
+$2p/t=\mathcal D+\mathcal D^*$ gives
+\[
+ \frac{2p^2}{T^2}z_T(u)=1+\ii u r(u)+
+                     \omega^2\frac{r(u)-r(0)}{\ii u}.
+\]
+Here $R_u-R_0=\ii u R_uR_0$ and
+$\omega^2r(0)=p\langle h_*,h_*/t\rangle$ by integration
+by parts. With $N=\omega^2 A_2\le1$ we obtain
+\begin{equation}\label{resolvent}
+ \begin{split}
+ a_T&=\frac{T^2}{2p^2}(1+N),\\
+ \frac{\Re z_T(u)}{a_T}
+  &=\frac{1+(1-u^2/\omega^2)N\,\Im r(u)/(uA_2)}{1+N},\\
+ \frac{\Im z_T(u)}{H_T}
+  &=\frac{1-(1-u^2/\omega^2)\Re r(u)/r(0)}{2u}.
+ \end{split}
+\end{equation}
+
+\begin{lemma}\label{curvebounds}
+For $0\le u\le1$ both $\Re r(u)/r(0)$ and
+$\Im r(u)/(uA_2)$ lie between $\max(0,1-u^2/\omega^2)$
+and one, with the usual limiting convention. Consequently
+$D_T(u)\ge u(3-u^2)/2$ throughout and $D_T(u)\ge1$ when
+$u\ge\omega$.
+\end{lemma}
+\begin{proof}
+The real part of $r$ is nonnegative by testing the
+first-order equation. Write $h_*(t)=t^p v(t)$.
+The function $v$ is positive and log-concave, since
+$v''+(2p/t)v'+\omega^2v=0$ gives $v'<0$ by the integrating
+factor $t^{2p}$, and at a first putative zero of
+$(\log v)''$ its derivative would be
+$(2p/t^2)(\log v)'<0$. The second derivative starts negative
+by the regular expansion at zero.
+
+Now $r$ is the Fourier integral on $0\le s\le T$ of
+\[
+ w(s)=\int_0^{T-s} v(x+s)x^{2p}v(x)\dd x .
+\]
+This decreases and is log-concave by the convolution theorem
+for log-concave functions extended by zero. Pairing consecutive
+positive and negative half-waves shows $\Im r(u)\ge0$.
+Moreover $A_k=\int_0^T s^{k-1}w(s)\dd s/(k-1)!$ for
+$k\ge1$ by iteration of the kernel and $A_0=w(0)=1$.
+Integration by parts gives $A_k/A_{k+1}$ as the expectation
+of $-w'/w$ under density proportional to $s^kw(s)$, also
+at $k=0$. These expectations increase since multiplying
+the density by $s$ increases the expectation of an increasing
+function. Thus $A_3/A_1,A_4/A_2\le A_1^2\le1/\omega^2$.
+Apply the bounds $1-x^2/2\le\cos x\le1$ and
+$x-x^3/6\le\sin x\le x$ for nonnegative $x$.
+The assertions on $D_T$ follow from \eqref{resolvent}, using
+$\omega\le1$ and $u+(1-u^2)/(2u)\ge1$.
+\end{proof}
+
+
+\begin{proposition}\label{shape}
+For $\omega\ge a=0.99$, Lemma~\ref{median} holds with
+$\mu=0.97$ and $K\le3.1$.
+\end{proposition}
+\begin{proof}
+Write $Z=\Re z_T/a_T$. By Lemma~\ref{curvebounds} and
+\eqref{resolvent},
+\[
+ Z(u)\ge
+ \begin{cases}
+ R_*(u)=\big(1+(1-u^2/a^2)^2\big)/2,&0\le u\le a,\\
+ 1-u^2/(2a^2),&a\le u\le1.
+ \end{cases}
+\]
+For the second line, use $Z\ge1/2$ until $\omega$.
+Set $N_*(u)=1/(1+u)-u/2$ and
+\[
+ q(c)=\max\left\{\frac1{16},
+   \begin{cases}
+     N_*(c)/R_*(c),&0\le c\le a,\\
+     2N_*(c),&a<c\le1 .
+   \end{cases}\right.
+\]
+The lower bound for $D_T$ gives $1-D_T(u)\le q(u)C_T(u)$
+since $1-u(3-u^2)/2=(1-u^2)N_*(u)$.
+For the other sign \eqref{resolvent} gives on $(0,1)$
+\[
+ \frac{D_T(u)-1}{C_T(u)}
+  =\frac{(1-u)/(1+u)-(1-u^2/\omega^2)\Re r(u)/r(0)}
+           {2u Z(u)} .
+\]
+For $u\le a$ the numerator is at most
+$u(-2/(1+u)+2u/a^2-u^3/a^4)$. For $u\ge a$ it is at
+most $(1-a)/(1+a)+1/a^2-1$. The ratio is below $1/16$
+on both intervals. This controls a negative knot below the
+median even when its reflected value of $D_T$ exceeds one.
+
+Here are rational details for the small scalar inequalities,
+also implemented in \texttt{odd\_scalar.py}. On each interval
+$[l,h]=[i/1000,(i+1)/1000]$ up to $a$, direct substitution gives
+\[
+ \begin{gathered}
+ (1+l)R_*(h)>\mu,\quad
+ N_*'(h)R_*(h)+2N_*(l)h(1-l^2/a^2)/a^2<0,\\
+ -2/(1+h)+2h/a^2-l^3/a^4< R_*(h)/8 .
+ \end{gathered}
+\]
+Thus $q$ is nonincreasing, and the required bounds on the
+curve hold. For $c\in[l,h]$, bound $(1-C_T(c))/c$ by
+$z=h(1+(1-l^2)(1/a^2-l^2/(2a^4)))$. With
+$d=(3-h^2)/2-q(l)z$ one gets $d>0$ and
+\[
+       J_0^2+(1/\mu+J_0 q(l))^2<3.1^2,\qquad
+       J_0=\max(1,(1+z/\mu)/d).
+\]
+On $[a,1]$ use $(1+a)(1-1/(2a^2))>\mu$ and take
+$l=a$, $J_0=(1+1/(a\mu))/(1-q(a))$, using $D_T(c)/c\ge1$
+and $1-C_T(c)\le1$. These bounds prove the proposition.
+\end{proof}
+
+\section{A scalar test and an elementary cutoff}\label{sec:large}
+Write $F_*=\alpha^2-A_*$ and $\tau_*=B/p$. We first obtain
+bounds using only the three zeros $\alpha,\beta,B$. In this
+section a forward bound refers to $B_{u,T}$ and an adjoint
+bound to $B_{u,T}^*$.
+
+\subsection{A weighted derivative estimate}
+Let $X_1=\|r\phi'\|$, $X_2=\|(1-r)\phi\|$ and
+$X_3=\|(Q-1)\phi\|$. Then
+\begin{equation}\label{threebounds}
+ X_1^2=F_*/3+1/2,\qquad
+ X_2\le F_*/(2A_*),\qquad
+ X_3^2\le\frac{(F_*+3)F_*/(2A_*)+1}{2A_*-3}.
+\end{equation}
+Indeed $\|\phi'\|^2\le F_*$ and
+$\int (1/r-1)\phi^2\dd r\le F_*/(2A_*)$ by the equation.
+Testing against $(1-r)\phi$ gives
+$2A_*X_2^2\le F_*\int(1-r)\phi^2\dd r$.
+For $s=1/r-1$, test against $s\phi$. Since $s''/2=(1+s)^3$,
+\[
+ (2A_*-3)X_3^2+(A_*-1)\int s^3\phi^2\dd r
+           \le 1+(F_*+3)\int s\phi^2\dd r .
+\]
+Finally testing against $r\phi'$ gives $\phi'(1)^2=2\alpha^2$.
+Testing against $r^2\phi$ and $r^3\phi'$ gives
+\[
+ X_1^2=1-A_*+\alpha^2\int r^2\phi^2\dd r,\qquad
+ 3X_1^2=\phi'(1)^2+A_*-3\alpha^2\int r^2\phi^2\dd r .
+\]
+Eliminate the moment. All integrations by parts are justified
+by the regular behavior $\phi(r)\sim c r^p$ at zero.
+
+\subsection{Removing a scalar multiple of the ground state}
+Use the following table of probability variables and factors.
+\[
+\begin{array}{lllll}
+ & Z & J & H & M\\
+\midrule
+ \text{forward}&{\rm Beta}(p,1)&p(1-Z)&(1-Z)Z^{-3/2}&\tau_*^2\\
+ \text{adjoint}&{\rm Beta}(p-1,1)&p(Z^{-1}-1)&(1-Z)Z^{-1/2}
+                                      &\tau_*^2 p/(p-1)
+\end{array}
+\]
+For either operator $\mathcal B$ bound
+$\|\Pi\mathcal B\phi\|$ and $\|\Pi(\partial_u\mathcal B)\phi\|$
+respectively by
+\begin{equation}\label{beta}
+ \begin{split}
+ L_0'&=M\left(X_1\E H+\tau_* X_2\E J\right),\\
+ L_1'&=M\tau_*\left(X_1\E(HJ)+X_2(\E J+\tau_*\E J^2)\right).
+ \end{split}
+\end{equation}
+To see this, the adjoint has the integral
+\[
+ B_{u,T}^*\phi(r)=\frac{T^2}p\int_0^1 z^{p-2}
+     e^{-\ii uTr(z^{-1}-1)}\phi(r/z)\dd z,
+\]
+using zero extension above one. In both integrals replace the
+dilated function by $\phi$ and $r$ in the phase by one. The
+result is a multiple of $\phi$ which drops out of the projection.
+The dilation difference has norm at most $HX_1$ by integrating
+the derivative along the dilation. For example the derivative
+in $z$ of $\phi(\cdot/z)$ has norm at most $z^{-1/2}X_1$.
+The phase change is bounded by $\tau_*J(1-r)$, and differentiating
+introduces an extra factor of modulus $(T/p)Jr$. These estimates
+give \eqref{beta}. Every expectation is an elementary beta integral.
+
+In particular $P_0,P_1$ are bounded by the adjoint and forward
+values of $L_0'$, respectively. Use
+$A_1\le bX_3/2+L_0'$ with the forward bound, and
+\[
+      U_2,\ U_3\ \le\ \tau_* X_3+L_1'+(L_0')^2/L_1'
+\]
+with the adjoint and forward bounds in that order. This
+maximizes the quadratic $2|u| L_0'+(1-u^2)L_1'$ over the
+whole real line in $|u|$.
+
+For the scalar test at moderate orders we use the improvement
+\begin{equation}\label{amin}
+ a_\alpha\ge
+ \left(\frac{\alpha}{p}\right)^2
+ \left(1+\frac{1}{2(p-1)}
+   -\frac{F_*}{2(p-1)(p+1)}
+   -\frac{pX_1^2}{(p-3)(p-2)(p-1)}\right).
+\end{equation}
+Indeed
+$\|\phi(\cdot z)\|^2\ge z^{-1}-(1-z)^2\|\phi'\|^2/(2z)$
+by the vanishing at one. Polarize with $\phi$, use the
+squared forward dilation bound and integrate in $z$.
+
+
+\subsection{The elementary range from 216 onward}
+We give the details of the cutoff to make the finite range
+explicit. Write $\delta=p^{-1/3}\le1/6$. Test the Rayleigh
+quotient for $\alpha^2$ on $r^l(1-r)$, $l=p^{2/3}$. Direct
+integration gives
+\[
+ \alpha^2\le(A_*+l^2)\frac{(2l+2)(2l+3)}{2l(2l-1)},\qquad
+ \frac{F_*}{p^{4/3}}
+ \le1+(1+\delta^2)\frac{3(2+\delta^2)}{2-\delta^2}<4.2 .
+\]
+Thus $\alpha\le p+2.1p^{1/3}$ and $\beta-\alpha>1.2p^{1/3}$.
+Indeed on $[\alpha,\alpha+1.2p^{1/3}]$ the coefficient
+$1-A_*/t^2$ in the Bessel equation after removal of the
+first derivative is at most $(6.6+\delta)\delta^2$.
+Use $(1+x)^{-2}\ge1-2x$ and
+$1.2\sqrt{6.6+1/6}<\pi$ for the comparison.
+
+Starting with $B-\alpha<\pi$ gives $\tau_*<1.073$,
+$b<1.155$, and
+\[
+ R\le\frac{\delta}{2\sqrt{1-\delta^3}(1.2-\pi\delta)}
+    <0.742\delta .
+\]
+Thus \eqref{wbound} gives $W_0<1.321$, and
+$B-\alpha<0.7$. Replacing $\pi$ by $0.7$ in these estimates
+and using \eqref{wbound} again gives
+\[
+ \tau_*<1.063,\quad R<0.47\delta,\quad b<1.134,\quad
+ W_0<1.24,\quad c_B>0.36,\quad \alpha/B>0.99 .
+\]
+By \eqref{threebounds},
+$X_1/p<1.19\delta$, $X_2<2.12\delta^2$ and
+$X_3<2.15\delta^2$. For example
+\[
+ \frac{X_3^2}{\delta^4}\le
+ \frac{(4.2+3\delta^4)\,2.12+\delta^2}
+      {2(1-\delta^3)-3\delta^6}.
+\]
+In both rows of \eqref{beta}, with $v=1/p$,
+\begin{align*}
+ M&<1.136,& p\E H&\le[(1-1.5v)(1-0.5v)]^{-1}<1.010,\\
+ \E J&\le(1-2v)^{-1}<1.010,&
+ \E J^2&\le2/[(1-2v)(1-3v)]<2.048,\\
+ p\E(HJ)&\le\frac{2.020}{1-2.5v}<2.045 .
+\end{align*}
+It follows that $L_0'<1.81\delta$, $L_1'<4.34\delta$
+and $U_2,U_3<5.6\delta$, using these upper bounds before
+maximizing the quadratic. Thus $A_1<2.1\delta$ and in
+\eqref{self} we may take $d=3.5\delta^2$ by dropping its
+negative term. Also $d_0<0.9\delta^2$, $q_0<0.5\delta$,
+$L_1<2.4$ and $e<6.8\delta$. Consequently
+$E_1<26\delta^3$, $E_2<1.5\delta^4$. Here one can use
+$p/B^2\le1/(p-1)$. Finally $H_\alpha\ge\alpha/p>0.99$
+and $a_\alpha>0.49$ by \eqref{resolvent}. The test in
+Proposition~\ref{test} has left side at most
+$3.1\cdot26/(216\cdot0.49)<1$.
+
+\subsection{The finite scalar range}
+For $67\le m\le215$ the script \texttt{odd\_scalar.py}
+uses the three actual zero brackets as described in Section~6.
+It checks $\alpha/B>0.99$, uses Proposition~\ref{shape},
+\eqref{threebounds}, \eqref{beta} and \eqref{amin}, and bounds
+$d$ by bisection in \eqref{self}. It uses $H_\alpha\ge\alpha/p$,
+$\kappa\ge1-1/m$ and $a_B\le b$. The largest upper bound
+in \eqref{testineq} is below $0.995$, at $m=67$.
+
+\section{The intermediate orders and the error audit}\label{sec:arb}
+For $9\le m\le66$ we retain the actual projection of the
+kernels and verify Proposition~\ref{test} with $\mu=1$,
+$K=2.45$. The largest upper bound in \eqref{testineq}
+is below $0.922$ at $m=9$. We describe the full interval
+calculation, including the zero brackets used in Section~5.
+The files for both finite calculations are in \texttt{one-outlier/}.
+
+\paragraph{Identifying the roots.}
+In \texttt{odd\_brackets.json} the four numbers per row are
+centers for $\alpha,\beta,a_m,B$. Give each radius $10^{-7}$.
+For orders $\nu=m,m-1/2$ the regular solution
+$\sqrt t\,J_\nu(t)$ is increasing and positive up to
+$t=\sqrt{\nu^2-1/4}>m-1$. Its first zero comes more than
+$\pi/2$ later and consecutive zeros are separated by more
+than $\pi$, by Sturm comparison. Starting at $m-1$, test
+the sign in steps of $5/2$ and at the ends of each bracket.
+After the first zero start the second search at its upper
+bracket endpoint. The opposite signs across each bracket
+and the step size identify the desired zeros.
+For $B$, check $a_m<B<a_m+\pi$ for the entire brackets,
+and test $J_m^*$ at the two ends. In the series
+\[
+ J_m^*(t)=\sum_{k=0}^\infty
+    \frac{(-t^2/4)^k}{k!(p)_k}\frac{m}{m+k},
+ \qquad (z)_k=z(z+1)\cdots(z+k-1),
+\]
+stop at $k=2m+100$, bounding the tail geometrically by the
+next ratio with $m/(m+k)$ omitted. On the indicated lobe
+$t^{2m}J_m^*(t)$ is strictly decreasing. For use in polynomial
+integrals refine $\alpha$ by intersecting with the interval
+Newton enclosure, using $2J_m'=J_{m-1}-J_{m+1}$.
+
+\paragraph{Polynomials for the projections.}
+Set $x=uT$, write $B_{u,T}=(T^2/p)W_x$, and set
+$L(x)=\langle\phi,W_x\phi\rangle$, $Q_0=\langle\phi,Q\phi\rangle$.
+In this section $L(x)$ denotes a scalar. Up to normalization
+\[
+ \phi(r)=r^p\sum_{k\ge0}a_k r^{2k},\qquad
+ a_k=\frac{(-\alpha^2/4)^k}{k!(m+1)_k}.
+\]
+Using the normalized coefficients, the respective coefficients
+of $(\ii x)^l$ in $W_x\phi$ and of $(-\ii x)^l$ in $W_x^*\phi$
+are
+\[
+  r^p\sum_k\frac{a_k r^{2k+l}}{(2p+2k)_{l+1}},\qquad
+  \frac{r^{p-1}}{l!}\sum_k a_k\int_r^1(s-r)^l s^{2k}\dd s .
+\]
+For $r(u)/T$ in Section~4, multiply the forward vector terms
+by $r$, increase the initial argument of the rising factorial
+by one, and take the scalar product with $\phi$. After removal
+of a common $r^{p-1}$ from vectors, inner products integrate
+polynomials with weight $r^{2m-1}$. Thus projection off $\phi$
+and the Gram matrices of the projected vectors need only
+polynomial operations and real ball arithmetic.
+
+\paragraph{Norm estimates.}
+At fixed $0\le x\le B$ the two derivative vectors are $T/p$
+times the projections of
+\[
+       \big(\pm\ii Q-2xW_x^{\pm}+(T^2-x^2)(W_x^{\pm})'\big)\phi,
+       \qquad W_x^+=W_x,\quad W_x^-=W_x^*,
+\]
+where prime means differentiation in $x$.
+Conjugation covers negative $x$. Bound $T/p$ by $B/p$.
+The bracket norm is convex in $T^2$, so only $T=\max(\alpha,x)$
+and $T=B$ are needed, with the outer ends of the root
+brackets used to enlarge the domain. Compute the squared
+norms by the Gram matrices. For example if $w=\Pi W_x^\pm\phi$,
+$h=\|w\|^2$, $c=\Re\langle\pm\ii\Pi Q\phi,w\rangle$ and
+$A=T^2-x^2$, the squared norm is
+\[
+  \|\Pi Q\phi\|^2+4x^2h+A^2\|w'\|^2-4xc+2A(c'-xh').
+\]
+Integration of $z^{p-3/2}(1-z)^l$ gives
+$\|\partial_x^l W_x\|\le l!/(m)_{l+1}$.
+Thus the bracket norms on either endpoint path are Lipschitz
+with constant at most
+\[
+        \frac2m+\frac{6B}{m(m+1)}
+                  +\frac{2B^2}{m(m+1)(m+2)}.
+\]
+Use 500 equal intervals in $x$, taking the maximum at the
+grid points plus half a step times this constant. For the
+forward norm in $A_1$ use the same rule with constant
+$1/(m(m+1))$. Evaluate the two reference norms at $x=0$.
+Bisection of \eqref{self} starts with a verified upper bound
+of one, and only decreases it on a strictly positive residual.
+This convention also applies in the scalar calculation.
+
+\paragraph{Shape estimates at both ends of the curve.}
+Use the regular functions
+\[
+ Z=\frac{\Re L(x)}{L(0)},\quad R_2=\frac{1-Z}{x^2},
+ \quad J_*=\frac{\Im L(x)}{xQ_0},
+ \quad R_*=\frac{\Re r(u)}{r(0)}.
+\]
+Here $R_*$ denotes the actual resolvent ratio. The zeros
+at $x=0$ are removed algebraically. We have
+\[
+ C=(1-u^2)Z,\qquad D=u+(1-u^2)uT^2J_* .
+\]
+The program verifies on $[0,1]\times[\alpha,B]$ that
+\begin{align}
+ (1+u)uT^2R_2&<1,\label{loss}\\
+ 1+(1+u)(Z/16-uT^2J_*)&>0.\label{overshoot}
+\end{align}
+Thus $C\ge1-u$ and $D-1\le C/16$. For $1-D\le(1-u)C$
+it verifies
+\[
+ \begin{cases}
+ -u-(1-u^2)uT^2R_2+(1+u)T^2J_*>0,&0\le u\le3/4,\\
+ (1+u)Z+1/(2u)-(1+u)^2R_* /(2u)>0,&3/4\le u\le1.
+ \end{cases}
+\]
+The first line divides out $u(1-u)$. For the second use
+\eqref{resolvent}, $R_*\ge0$ and $1-u^2/\omega^2\le1-u^2$
+before dividing out $(1-u)^2$. Either test suffices wherever
+it passes.
+
+Take $q(c)=\max(1-c,1/16)$ in Lemma~\ref{median}.
+The checks for $b(c)>0$ and $K\le2.45$ with $q(c)=1-c$
+use the regular expressions
+\[
+ \frac{1-C(u)}u=u(1+(1-u^2)T^2R_2),\qquad
+ \frac{D(u)}u=1+(1-u^2)T^2J_*.
+\]
+For $c\ge15/16$ use $D(c)\ge c(3-c^2)/2>0.994$ instead,
+so $J(c)\le 2/(0.994-1/16)$, which suffices with $q(c)=1/16$.
+
+The rectangle test starts with the whole domain and bisects
+alternately in $u,T$ until these inequalities hold on every
+box. To enclose $R_2,J_*,R_*$ evaluate at the center of the
+interval for $x$ and use the following Lipschitz bounds.
+Write $L_l$ for the coefficient of $(\ii x)^l$ in $L$
+and $r_l$ for its analogue in $r(u)/T$. The three bounds
+are $L_3/L_0,L_2/Q_0,r_1/r_0$, respectively, by positivity
+of the scalar kernels and the identities
+\[
+ \frac{1-\cos(xs)}{x^2}=s^2\int_0^1(1-v)\cos(xsv)\dd v,\qquad
+ \frac{\sin(xs)}x=s\int_0^1\cos(xsv)\dd v.
+\]
+
+\paragraph{Truncation and rounding.}
+The scripts use Arb enclosures. The file
+\texttt{odd\_kernel.py} performs the polynomial, norm and
+shape checks in this section. The two ranges share the
+bracket tests in \texttt{odd\_scalar.py}. We spell out the additional
+allowances for analytic tails. Truncate the raw Bessel series
+after $m+60$ and normalize the resulting vector. The raw
+absolute coefficient tail divided by the truncated norm is
+below $10^{-42}$ by the geometric bound using the first
+omitted ratio. This also bounds the raw vector error divided
+by that norm after division by $r$. Renormalizing gives less
+than $10^{-40}$ error in both $\phi$ and $Q\phi$ in norm,
+since $\|Q\phi\|\le\alpha/\sqrt{A_*}<10$.
+
+For the kernel series the $l$th vector term has norm at most
+$B^l/(m)_{l+1}$, also for the adjoint and the resolvent divided
+by $T$. For a derivative multiply by $l/B$ in this majorant.
+The first omitted index $l$ must give a tail below $10^{-28}$
+in both cases, using common ratio at most
+$B(l+1)/(l(m+l+1))<0.9$. The same bounds cover removal of
+one or two powers at the origin since $B>1$. The scalar
+divisors $L_0,r_0,Q_0$ exceed $10^{-3},10^{-3},1/2$
+respectively in the calculation. At $m\ge9$, $B<80$, the
+norm of each derivative bracket before projection is below
+$10+160/9+6400/90<100$. Errors in these projected vectors
+are below $2\cdot10^{-24}$ by the preceding bounds, so the
+addition of $10^{-19}$ to every squared norm before taking
+the square root suffices. For the scalar functions and their
+Lipschitz bounds the same allowance covers all omitted terms
+and normalization errors. For instance the truncated
+coefficient errors after division by $L_0$ are bounded by
+the tail times $10^3$ plus the effect of changing the
+normalizing factor by less than $10^{-39}$. These allowances
+are applied before the final interval tests.
+
+\section{Five small odd orders}\label{sec:low}
+For $m=4,\ldots,8$ use physical knots $t_i=Tu_i$ in
+increasing order. Take any minimizer of $T$, which exists
+by compactness. Theorem~7.1 of \cite{fifth} gives
+$(2k-1)\pi\le2T$ for the number $k$ of distinct interior
+locations. Thus the total number of locations, including
+both extremes, is at most $k_*$ in the table below.
+Write $B^+=2^{-16}\lceil 2^{16}B\rceil$ and
+$\varepsilon=2^{-16}$. The last two columns report the
+number of boxes tested and maximum depth.
+\[
+\begin{array}{rrrrrr}
+ m & 2^{16}B^+& k_* & r_* & \text{boxes}&\text{depth}\\
+ \midrule
+ 4&551910&5&0.250&3485&18\\
+ 5&625509&5&0.195&11017&19\\
+ 6&699198&5&0.136&30529&22\\
+ 7&772683&6&0.095&204711&22\\
+ 8&845872&6&0.066&592609&25
+\end{array}
+\]
+The rational check \texttt{odd\_bounds.py} proves
+$B^+-1<\alpha<T\le B<B^+$ and $B^+-\varepsilon<B$.
+It uses the signs of $H_m(B^+)$ and
+\({}_0F_1(m+1;-(B^+-1)^2/4)\), respectively negative and
+positive. The turning-point comparison of Section~6 excludes
+the third zero of the first and the second of the other
+before these arguments. The signs of $J_m^*$ at the two ends
+of the dyadic bracket then give the claim. Use terms $0$
+through $50$ in the series. The omitted terms are alternating
+with decreasing magnitudes. Even for the derivative the first
+omitted term in absolute value is below $10^{-39}$.
+
+\paragraph{A box containing the extremizer.}
+Let $t^0=Bu^0$, $\delta=t-t^0$, and
+$E_*=\sum_{i\ne m+1}|\delta_i|$. The noncentral changes
+are inward since $T\le B$. Remove the phase $e^{\ii\bar\delta}$
+from $F(t)$, where $\bar\delta$ is the mean displacement.
+The linear term at $t^0$ is
+\[
+ c E_*+\ii d\left(\delta_{m+1}
+          -\frac1{n-1}\sum_{i\ne m+1}\delta_i\right),
+ \qquad
+ c=-\frac{(J_m^*)'(B)}{n-1},\qquad
+ d=\int_0^1 r^{n-1}J_m^*(rB)\dd r .
+\]
+Indeed reflection and permutation give equal imaginary
+derivatives at all noncentral slots, and the radial derivative
+fixes their real parts. Differentiation at the median duplicates
+its zero knot in the simplex average and multiplies by $\ii/n$.
+Condition on the sum of the original $n$ weights for the formula
+for $d$. Translation invariance at a zero gives the remaining
+imaginary derivatives.
+
+The error in this linearization is at most
+\[
+ \tfrac12 \E\Big(\sum_i(W_i-1/n)\delta_i\Big)^2
+       \le \frac{\|\delta\|_\infty\|\delta\|_1}{2n(n+1)}.
+\]
+For $r=r_*+\varepsilon$, the rational check gives $c,d>0$ and
+\[
+ r^2\left(\frac{(1+1/(n-1))^2}{c^2}+\frac1{d^2}\right)
+             <4n^2(n+1)^2 .
+\]
+Use the series at $B^+$ with additional errors
+$\varepsilon/(n-1)$ and $\varepsilon/n$, respectively,
+from differentiating the expectation. Cauchy--Schwarz
+therefore excludes any other zero with
+$\|\delta\|_\infty\le r$. This covers boxes within $r_*$
+of $B^+u^0$.
+
+\paragraph{Taylor tests on the other boxes.}
+For a box of center $v$ and coordinate radii $r_i$, put
+$S_2=\sum r_i^2$ and $r_{\max}=\max r_i$. Expand
+\[
+       e^{-\ii\bar w}F(v+w)
+            =\E\exp\left(\ii W\cdot v+\ii\sum_i(W_i-1/n)w_i\right)
+\]
+for $|w_i|\le r_i$. Write $f=F(v)$, and denote by $f_i,f_{ij}$
+the averages with the indicated coordinates duplicated once
+each, allowing a slot to be duplicated twice. The gradient
+and Hessian are
+\[
+ g_i=\frac{\ii}n(f_i-f),\qquad
+ h_{ij}=\frac{f_i+f_j-f}{n^2}
+              -\frac{(1+\mathbf 1_{i=j}) f_{ij}}{n(n+1)} .
+\]
+These follow by multiplying the simplex density by $W_i$
+and $W_iW_j$. Project onto one real direction. Subtract
+from the projection of $f$ the sum of absolute projected
+gradient components times $r_i$. For the remaining error
+use either of two charges.
+\begin{enumerate}
+ \item Use $S_2/(2n(n+1))$ times the length of the normal.
+ \item Charge half the sum of the absolute projected Hessian
+ entries times $r_ir_j$, and in addition the normal length times
+ \[
+    \frac{S_2}{6n(n+1)}
+       \sqrt{\frac{3S_2+24r_{\max}^2}{(n+2)(n+3)}}.
+ \]
+\end{enumerate}
+For the last bound put $w_i^\circ=w_i-\bar w$.
+The fourth moment of $W\cdot w^\circ$ is
+$\big(3(\sum (w_i^\circ)^2)^2+6\sum (w_i^\circ)^4\big)/(n)_4$
+by the simplex moment formula. Apply Cauchy--Schwarz to the
+second and fourth moments and use $|w_i^\circ|\le2r_{\max}$.
+Strict positivity after either test excludes a zero.
+
+\paragraph{Integer implementation.}
+The program \texttt{odd.cpp} uses coordinates in units of
+$2^{-30}$. The normal has components in units of $2^{-20}$
+and length checked to be at most $1+2^{-20}$. Floating point
+can suggest a normal, an upper square root or a subdivision
+order. All the bounds and tests use integer arithmetic.
+For $N$ slots, the value at a center is
+\[
+    \sum_{d=0}^\infty \ii^d h_d(v)/(N)_d
+\]
+with $h_d$ complete homogeneous. Store $H_d=h_d/(N)_d$
+up to degree 96 in units of $2^{-68}$. Initially take
+$N=n$, $H_0=1$ and other entries zero. Inserting one of the
+original slots of value $s$ updates the array in increasing
+degree by $H_d\gets H_d+sH_{d-1}/(N+d-1)$. For an additional
+slot use
+\[
+    H'_0=1,\qquad H'_d=(NH_d+sH'_{d-1})/(N+d)
+\]
+and increase $N$ by one. These identities follow by multiplying
+the generating function by $(1-sz)^{-1}$.
+
+Each division costs less than one unit. An error introduced
+at degree $d$ propagates in absolute sum by at most $e^{13}$.
+Indeed in unnormalized coordinates it contributes at higher
+degree $d+j$ at most the error times the old rising factorial
+$(N)_d$ and the degree-$j$ complete homogeneous polynomial
+of the remaining slots including the current one, with all
+magnitudes replaced by 13. Here $N$ is the size at the time
+of the error, including any extra slot just added. There are
+at most $N_f$ such remaining slots for final size $N_f$, so
+division by $(N_f)_{d+j}$ bounds the multiplier by $13^j/j!$.
+The series tail has modulus at most $13^{97}/97!$ by Taylor's
+integral remainder for the exponential at a real argument.
+Projection and final truncation to units $2^{-40}$ therefore
+cost at most
+\[
+       2(19\cdot96 e^{13}2^{-68}+13^{97}/97!)+2^{-40}
+          <8\cdot2^{-40}.
+\]
+At common scale $n^2(n+1)$ the gradient and Hessian charges
+include respectively $16n(n+1)$ and $8(5n+3)$ such storage
+units. All charges round up. The intermediate signed
+128-bit products fit, using $|H_d|\le13^d/d!$ before
+roundoff, $n\le17$, at most two extra slots and
+$r_i\le13/2$. The replay includes signed overflow checking.
+
+\paragraph{Coverage.}
+Start with the two intervals $[-B^+,0],[0,B^+]$.
+By reflection the median may be taken nonnegative, so assign
+one to $m$ knots to the left interval and the rest to the
+right. Keep equal knots together, assigning any tie at a
+shared endpoint to a single incident interval. Discard a
+box when the first and last occupied intervals cannot contain
+opposites with magnitude at least $B^+-1$. Apply the local
+test or the Taylor tests. If neither succeeds, split a bin
+of maximal squared radius times multiplicity and take every
+allocation to its halves with at most $k_*$ occupied bins.
+Every possible minimizing list remains represented in at least
+one child, since equal knots can again stay together.
+The program checks exact bisection and reports no unresolved
+boxes. In each order precisely one box uses the local test.
+This completes the proof of Theorem~\ref{main}.
+
+\paragraph{Replay.}
+The script \texttt{sh one-outlier/replay-odd.sh} runs all
+three checks. It uses Python 3.10 or later with
+\texttt{python-flint} (tested with 0.9.0), GCC with
+\texttt{\_\_int128} and 64-bit Linux. For a subset of the
+kernel range, \texttt{odd\_kernel.py} takes the inclusive
+first and last $m$ as arguments.
+
+\section{Which lists cancel the most before a zero?}\label{sec:which}
+We now minimize $|F(Tu)|$ throughout the cube $[-1,1]^n$,
+without requiring that the two endpoints occur. We prove a
+sharp comparison in even order and a change of minimizer in
+odd order. In particular the first zero by itself does not
+predict the worst conditioning at all smaller apertures.
+
+\begin{theorem}\label{minima}
+In even order $n=2m$, for $0<T\le a_m$ the unique minimizing
+list up to permutation is $((-1)^m,1^m)$, with minimum $H_m(T)$.
+
+In odd order $n=2m+1$ put
+\[
+       U_m(T)=\sqrt{H_m(T)^2+H_m'(T)^2}.
+\]
+For every $m$ there is exactly one $s_m\in(0,b_m)$ with
+$U_m(s_m)=J_m^*(s_m)$. We have
+\[
+     a_m<s_m<b_m,\qquad b_m-s_m\longrightarrow
+                                      \frac{\sqrt3-1}{2}.
+\]
+For all sufficiently large $m$ the minimum on $0<T\le b_m$
+is $\min(U_m(T),J_m^*(T))$. The only minimizing lists up to
+permutation and reflection are
+\[
+ \begin{array}{ll}
+   ((-1)^m,1^{m+1}) & 0<T\le s_m,\\
+   ((-1)^m,0,1^m) & s_m\le T\le b_m .
+ \end{array}
+\]
+Both minimize at $s_m$.
+\end{theorem}
+
+\subsection{A sharp radial comparison}
+For arbitrary $n$ set $p=n/2$ and
+$H(t)={}_0F_1(p+1/2;-t^2/4)$. For $0\le t<j_{p-1/2,1}$
+we have
+\begin{equation}\label{radial}
+                |F(tu)|\ge H(t).
+\end{equation}
+In fact the ratio is nondecreasing and is strictly increasing
+unless all $|u_j|=1$ and $\sum u_j=0$.
+
+To see this, take $g(t)=t^p F(tu)$ in \eqref{physical},
+rescaling by the constant $(n-1)!$, and put $v(t)=t^pH(t)$.
+The latter is the positive solution of the homogeneous equation
+on the indicated interval. Integration by parts in the two
+equations gives
+\[
+ \Re(\overline{g(t)}g'(t))-\frac{v'(t)}{v(t)}|g(t)|^2
+  =\int_0^t v^2 |(g/v)'|^2\dd s+
+       \sum_j(1-u_j^2)\Re\langle g,K_{u_j}g\rangle_{(0,t)} .
+\]
+All terms on the right are nonnegative. If they vanish, then
+$g=v$ up to $t$ and all the knots are endpoints by
+\eqref{realenergy}. The equation then forces zero sum.
+Divide by $v(t)^2$ to get half the derivative of the squared
+ratio, which starts at one. This proves \eqref{radial} and the
+even result short of the first zero. Use Theorem~\ref{main}
+at equality.
+
+\subsection{Ordering every endpoint split}
+Here is a stronger comparison for the endpoint class, valid
+at any $T>0$.
+\begin{proposition}\label{imbalance}
+Among lists with $|u_j|=1$ the modulus $|F(Tu)|$ is strictly
+increasing in $|\sum u_j|$.
+\end{proposition}
+\begin{proof}
+Regard $S=\sum u_j$ as a free complex parameter in
+\[
+    g''+(1-p(p-1)/t^2)g=\ii Sg/t,\qquad
+    g(t)\sim t^p \quad(t\downarrow0).
+\]
+For fixed $T$ the function $g(T)$ is entire in $S$ of order
+at most $1/2$. Indeed for $y=t^{-p}g$ use
+\[
+ y(t)=1+\int_0^t s^{-2p}
+            \int_0^s r^{2p-1}(\ii S-r)y(r)\dd r\dd s .
+\]
+Absolute iteration on $[0,T]$ gives the majorant
+$\sum_{k\ge0}((|S|+T)T)^k/(k!(2p)_k)\le
+\exp(2\sqrt{(|S|+T)T})$. The function is nonconstant by
+positive iteration for $\ii S>T$ tending to infinity.
+A zero gives Dirichlet conditions at both ends, so integration
+against $\bar g$ forces $\ii S$ real. Hadamard factorization
+now expresses the modulus for real $S$ as a positive constant
+times $|S|^d$ and factors $\sqrt{1+S^2/\lambda^2}$ for the
+nonzero roots $\ii\lambda$, with $d$ the multiplicity at zero.
+At least one factor varies, proving strictness.
+\end{proof}
+
+\subsection{The crossing of the two odd candidates}
+For the most balanced odd endpoint split the beta density
+of $2X-1$ is the symmetric one multiplied by $1+(2X-1)$,
+up to reflection. The corresponding transform is
+$H_m-\ii H_m'$. This proves the formula for $U_m$.
+Put $h=H_m/U_m$, $R_*=J_m^*/U_m$. The equations for the
+two transforms give
+\[
+   (\log U_m)'=-\frac{2m}T(1-h^2),\qquad
+   R_*'=\frac{2m}T h(1-hR_*) .
+\]
+On $(0,a_m)$ the function $h$ decreases strictly from one
+to zero. Indeed $-H_m'/H_m$ is positive and increasing by the
+Bessel product. This also follows by factoring $H_m$ in $T^2$,
+since the Dirichlet equation forces its zeros in that variable
+to be positive and the order is at most $1/2$.
+Now $1/h-R_*$ starts at zero and solves
+\[
+   (1/h-R_*)'+(2m/T)h^2(1/h-R_*)=(1/h)'>0 .
+\]
+Thus $R_*$ increases strictly from one up to $a_m$.
+On $(a_m,b_m)$ we have $h<0$ by the first-lobe comparison
+(and by $H_1=\sin T/T$ if $m=1$), so $R_*$ decreases strictly
+to zero. This proves existence and uniqueness of the crossing.
+The remaining assertions of Theorem~\ref{minima} follow in
+Section~10.
+
+\section{Conditioning uniformly in the order}\label{sec:uniform}
+The extra cancellation at a first zero has a scale that is
+exponentially small in the order. We give two-sided bounds
+also when the list or the aperture is far from extremal.
+Write $A=a_m$ in even order and $A=b_m$ in odd order. Keep
+$p=n/2$ and put $\rho=(p/2)^{1/3}$. Denote by $-\alpha_0$
+the largest zero of the Airy function $\operatorname{Ai}$.
+Here $u^0$ is the sorted equality list of Theorem~\ref{main}.
+For this and the next section define
+\begin{align*}
+ c(u)&=\frac{1-u^2}{1+u^2},& d(u)&=\frac{2u}{1+u^2},&
+ C&=\sum c(u_j),& D&=\sum d(u_j),\\
+ L&=A-T+\|u-u^0\|_1,&
+ \mathcal D_*&=A-T+C+\frac{|D|^{3/2}}{\sqrt p},&
+ C_0&=n\bmod 2 .
+\end{align*}
+Take $u$ in sorted order. In particular $c^2+d^2=1$
+and $C_0$ is $C$ at equality. Introduce the scale
+\begin{equation}\label{edgeunit}
+       S_n=\frac{(n-1)!\, e^A\operatorname{Ai}'(-\alpha_0)}
+                           {2^p A^{n-1}\rho^2} .
+\end{equation}
+It satisfies $\lim n^{-1}\log S_n=(\log2-1)/2$ by
+$A=p+\alpha_0\rho+o(\rho)$ from \cite[Section 3]{exceptional}
+and Stirling's formula.
+
+\begin{theorem}\label{uniform}
+There are absolute constants $a,b>0$ such that for every
+$n\ge4$, $0\le T\le A$, $u_j\in[-1,1]$,
+\[
+       a S_n L\, e^{a\mathcal D_*}
+          \ \le\ |F(Tu)|\ \le\
+       b S_n L\, e^{b\mathcal D_*}.
+\]
+For $n\to\infty$ and $L=o(\rho)$ there is the relative formula
+\begin{equation}\label{relative}
+ \frac{|F(Tu)|}{S_n}
+  =(1+o(1))e^{A-T}\prod_j\sqrt{1+c(u_j)}
+         \left|A-T+\tfrac12(C-C_0+\ii D)\right|.
+\end{equation}
+In particular the radial derivative at the reference zero has
+modulus $(1+o(1))\,2^{C_0/2} S_n$.
+\end{theorem}
+The assertion at $L=0$ in \eqref{relative} means exact zero.
+Both exponential bounds allow different absolute constants.
+For example an imbalance of order $n^{1/3}$ has order-one cost
+in the exponent at the first aperture.
+
+\subsection{Three estimates from the contour integral}
+We give the details needed to apply the estimates of
+\cite[Section 10]{fifth} and \cite[Section 3]{exceptional}.
+For $T>0$ write
+\[
+ Y(z)=\prod_j(z-\ii u_j),\qquad
+ \Phi(z)=Tz-\log Y(z),\qquad
+ f(T)=\frac{T^{n-1}}{(n-1)!}F(Tu)
+       =\int_{\Re z=a,\ a>0}\frac{e^{Tz}}{Y(z)}\frac{\dd z}{2\pi\ii} ,
+\]
+where the contour is any upward vertical line in the indicated
+half-plane. Use the limits of $T/p$ and the empirical measures
+of the knots along arbitrary convergent subsequences.
+
+\paragraph{A nondegenerate saddle.}
+Suppose $T/p\to\tau<1$, or $\tau=1$ and the limiting law
+$\nu$ differs from the balanced endpoint law. Let $s=T/n$
+and $w$ solve $n^{-1}\sum_j(w-\ii s u_j)^{-1}=1$ on the
+branch from $w=1$ at $s=0$. The saddle estimate of
+\cite[Section 10]{fifth}, with $[-1,1]$ in place of $[0,1]$,
+gives
+\begin{equation}\label{bulklog}
+ \frac1n\log|F(Tu)|=\Re w-1-
+       \frac1n\sum_j\log|w-\ii s u_j|+o(1).
+\end{equation}
+Indeed set $z=w'/s$ on the vertical line through $w$ in
+the $w'$ variable and use Stirling's formula.
+The saddle has $\Re w\ge s$ and minimizes the mean logarithm
+on that vertical line. These properties follow from the
+unique stationary point argument there, with the strict
+saddle persisting at $\tau=1$ for $\nu$ as specified.
+
+We will also need first and second derivatives in one knot.
+For $s>0$ in this regime they satisfy, uniformly in $j$,
+\begin{equation}\label{bulkgrad}
+ \begin{split}
+ \partial_j\log|F|&=\Re\frac{\ii s}{w-\ii s u_j}+o(s^2),\\
+ \partial_j^2\log|F|&=\Re\frac{-s^2}{(w-\ii s u_j)^2}+o(s^2).
+ \end{split}
+\end{equation}
+Differentiate the original integral at its current contour.
+The inserted factors are $\ii s/(w'-\ii s u_j)$ and
+$-2s^2/(w'-\ii s u_j)^2$. After the indicated powers of $s$
+are removed they are uniformly bounded, and the Gaussian
+estimate replaces them by their saddle values with $o(1)$
+error. Subtract the square of the first logarithmic derivative
+before taking real parts in the second formula. At $s\to0$
+one extra power is needed in the first formula. The same
+relative saddle estimate is uniform on a fixed complex disk
+about zero, with all poles separated from the contours, by
+the analytic version in \cite[Section 10]{fifth}. After
+division by $s$, the error vanishes at zero since
+$\partial_j\log F=\ii s+O(s^2)$ there. Cauchy's estimate
+gives the extra power.
+
+\paragraph{The turning point.}
+Now let $T/p\to1$ with the laws tending to the balanced
+endpoint law. Set
+\[
+  E=p-T+(C+\ii D)/2,\qquad
+  G=\frac{\rho^2 e^{-T}Y(1) f(T)}{\operatorname{Ai}'(-\alpha_0)}.
+\]
+In this regime the exact identity
+\begin{equation}\label{modulus}
+ \frac{|F(Tu)|}{S_n}
+   =e^{T-A}(A/T)^{n-1} \prod_j\sqrt{1+c(u_j)}\, |G|
+\end{equation}
+has first two factors with product
+$\exp((1+o(1))(A-T))$. If $E/\rho$ stays bounded then
+\[
+ G=\frac{\rho}{\operatorname{Ai}'(-\alpha_0)}
+              \big(\operatorname{Ai}(E/\rho)+o(1)\big)
+\]
+by \cite[Lemma 3.2]{exceptional}. At the only possible limiting
+zero, $E/\rho\to-\alpha_0$, one has $L=o(\rho)$ since
+\begin{equation}\label{distance2}
+ \|u-u^0\|_1\asymp |C-C_0|+|D|,\qquad C-C_0\ge-|D|.
+\end{equation}
+These estimates follow from rounding to signs as in
+\cite[Section 3]{exceptional}. In odd order if $C\to1,D\to0$,
+one $c(u_j)$ must tend to one since
+$1-|D|\le\sum(1-|d(u_j)|)\le\sum c(u_j)^2\le C$.
+The remaining signs balance and the other $c$ values sum to
+$o(1)$. The central knot then has magnitude
+$O(|D|+(\sum_{\rm other}c)^2)$, giving the stated distance
+estimate also in this case.
+
+For $L=o(\rho)$ the derivative argument of
+\cite[Lemma 3.3]{exceptional} gives
+\begin{equation}\label{localG}
+   G=G_0+o(L),\qquad
+   G_0=A-T+(C-C_0+\ii D)/2,\qquad |G_0|\asymp L .
+\end{equation}
+In addition the first and second partial derivatives in
+individual knots differ from those of $G_0$ by $o(1)$,
+uniformly in both indices. In fact on $z=1+v/\rho$ the
+factor inserted in the normalized integrand by a knot
+derivative is
+\[
+    \ii\left(\frac1{z-\ii u_j}-\frac1{1-\ii u_j}\right)
+     =\frac{-\ii v}{\rho(1-\ii u_j)^2}
+                  +O(|v|^2/\rho^2).
+\]
+Two insertions cost $O(|v|^2/\rho^2)$. When the indices
+coincide, differentiate the factor once more, giving the
+derivative of the displayed leading term with the same
+order of error. The Gaussian majorant in
+\cite[Lemma 3.2]{exceptional} allows all these polynomial
+factors. The first moment gives
+$\partial_j G=\ii/(1-\ii u_j)^2+o(1)=\partial_j G_0+o(1)$
+and $\partial_T G=-1+o(1)$. Integrating from the exact
+reference zero gives \eqref{localG}. This also explains
+why its error is relative to the displacement.
+For $L=o(\rho)$,
+\[
+ (n-1)\log(A/T)+T-A=(A-T)+O\big((\rho/p)(A-T)\big),
+\]
+so \eqref{relative} and the radial derivative assertion follow.
+
+
+\paragraph{Leaving the turning point.}
+For the same limiting law and $T/p\to1$, now let
+$M=|E|/\rho\to\infty$. Put $w_*=(2E/p)^{1/2}$ with
+positive real part. The second contour in the proof of
+\cite[Lemma 3.2]{exceptional} gives a saddle
+$z_*=1+w_*(1+o(1))$ with $\Phi''(z_*)\sim p w_*$ and
+\[
+ |G|\asymp\frac{\rho^2}{\sqrt{p|w_*|}}
+                   \exp\big(\Re(\Phi(z_*)-\Phi(1))\big).
+\]
+Use $\Phi'(1)=-E$, $\Phi''(1)=O(C+|D|)=O(|E|)$ and
+$\Phi'''(1)=p+O(|E|)$, with fixed higher derivatives $O(p)$
+near one. Thus
+\begin{equation}\label{farG}
+ \log|G|=\log(\rho M^{-1/4})-\tfrac23\Re(Ew_*)
+                 +o(M^{3/2})+O(1),\qquad |Ew_*|=M^{3/2}.
+\end{equation}
+In both this case and the bounded $E/\rho$ case with a
+nonzero limiting Airy value we also have
+\[
+ \partial_j\log|F|=\Re\frac{\ii}{1-\ii u_j}+o(1),\qquad
+ \partial_j^2\log|F|=\Re\frac{-1}{(1-\ii u_j)^2}+o(1).
+\]
+Indeed the unnormalized integrand insertions are now
+$\ii/(z-\ii u_j)$ and $-2/(z-\ii u_j)^2$. The normalized
+Gaussian or Airy integral has nonzero leading factor and the
+insertions can be replaced by their values at one.
+
+\subsection{Proof of Theorem~\ref{uniform}}
+For each fixed order use Theorem~\ref{main} and compactness
+away from $L=0$. Near zero displacement the real part of
+the first variation is a positive multiple of $A-T$ plus
+a positive multiple of the total inward change of the endpoint
+knots. This follows by the radial derivative and the equal
+partial derivatives within each block. In odd order the
+midpoint adds only an imaginary variation, with nonzero
+coefficient by the positive integral for $d$ in Section~7.
+The imaginary contributions from the endpoints are bounded
+by a constant times their total change. These observations
+give comparability to $L$ near equality for each $n\ge4$.
+
+For uniformity consider arbitrary subsequences as $n\to\infty$,
+taking further limits as necessary. In the regime of
+\eqref{bulklog}, both $L$ and $\mathcal D_*$ are comparable
+to $n$ along the sequence. When $\tau=0$ the right side of
+\eqref{bulklog} tends to zero, also valid at $T=0$.
+For $\tau>0$ put $a'=\Re w/s\ge1$. By vertical minimality
+we may bound the mean logarithm above by taking $\Im w=0$
+and then replacing all $u_j^2$ by one. Consequently
+\[
+ \liminf \frac1n\log|F|
+ \ \ge\ \log(2/\tau)-1+
+       \min_{a'\ge1}\left(\frac{\tau a'}2
+                     -\frac12\log(1+(a')^2)\right).
+\]
+The minimum occurs at $a'=(1+\sqrt{1-\tau^2})/\tau$.
+The full right side decreases strictly for $0<\tau<1$ to
+$(\log2-1)/2$ at one. If $\tau=1$ in this regime, the
+inequality is strict. Indeed equality would require the limiting
+law to be on the endpoints and the vertical minimum to occur
+at zero imaginary part. Stationarity then forces equal masses.
+Thus $\log(|F|/(S_n L))$ is bounded above and below by positive
+constant multiples of $n$ along each such sequence, using
+$|F|\le1$ for the upper bound.
+
+In the remaining regimes $L\asymp A-T+|C-C_0|+|D|$.
+For bounded $E/\rho$ one has $|G|\asymp L$ by
+\eqref{localG} or the nonzero limiting Airy value. Here
+$|D|^{3/2}/\sqrt p$ is bounded, and the product in
+\eqref{modulus} has logarithm between $(\log 2)C/2$ and $C/2$.
+This proves the two estimates in that regime.
+
+For $M\to\infty$ as in \eqref{farG}, $L\asymp|E|$ and
+$M^{3/2}=o(|E|)$. If $A-T+C$ has positive limiting ratio
+to $|E|$, then $\mathcal D_*\asymp A-T+C$ and the first
+factors in \eqref{modulus} dominate the $O(M^{3/2})$ and
+$O(\log M)$ terms in $\log(|G|/L)$. If the ratio tends
+to zero, then $|\arg E|\to\pi/2$ and
+$\Re(Ew_*)\sim-M^{3/2}/\sqrt2$. Now
+$\mathcal D_*\asymp A-T+C+M^{3/2}$, and all three
+contributions have the required sign and size.
+
+These subsequence bounds give absolute constants. Explicitly,
+if a uniform pair of bounds failed, one could choose a
+violating sequence for $a=1/k,b=k$ as $k\to\infty$.
+No subsequence of any of the types just considered could
+then satisfy even one fixed pair of bounds.
+\hfill$\square$
+
+\section{All minimizing lists in large odd orders}\label{sec:switch}
+We complete the proof of Theorem~\ref{minima}. For odd
+$n\to\infty$, fix any sequence $0<T\le A=b_m$. A sequence of
+minimizers containing an interior knot is possible only for
+$L=O(1)$, after passing to subsequences. Here is the
+localization argument.
+
+In the regime of \eqref{bulkgrad}, a stationary interior
+coordinate $u_j$ requires $\Im w/s-u_j=o(1)$ since the
+first real part there is
+\[
+       \frac{s^2(\Im w/s-u_j)}{|w-\ii s u_j|^2}.
+\]
+The second derivative is then negative, excluding a minimum.
+The derivative estimates after \eqref{farG} give the same
+conclusion when $T/p\to1$ with balanced limiting law and
+$|E|/\rho\to\infty$, or with a nonzero limiting Airy value.
+In the remaining case $L=o(\rho)$, the logarithm of the modulus
+in \eqref{modulus} depends on each knot through
+\[
+           -\tfrac12\log(1+u_j^2)+\log|G|
+\]
+up to a constant. If $L\to\infty$, the first and second knot
+derivatives of $\log|G|$ tend to zero by \eqref{localG} and
+the derivative estimates there. Again an interior stationary
+knot tends to zero and its second derivative test fails.
+This proves localization. A zero itself is covered by
+Theorem~\ref{main}.
+
+\paragraph{The limiting minimization.}
+We can now take limits with $A-T\to\delta\ge0$ bounded, and
+$C,D$ converging to finite values. Put $t=2\delta-1$.
+For fixed $n,T$ it suffices to minimize
+\[
+      \mathcal H=4\prod_j(1+c(u_j))\,|G|^2.
+\]
+By \eqref{localG}, on bounded $L$ this differs by $o(1)$
+from
+\[
+      \prod_j(1+c(u_j))\big((t+C)^2+D^2\big).
+\]
+The approximation also holds in the first and second partial
+derivatives in individual knots, uniformly in the indices.
+This follows by the product rule since $\sum c(u_j)$ is
+bounded and each factor is at least one.
+
+When $C\le1$, odd parity gives
+\[
+       |D|\ge1-\sum_j(1-|d(u_j)|)\ge\sqrt{1-C^2}.
+\]
+For the last inequality use superadditivity of the convex
+function $x\mapsto1-\sqrt{1-x^2}$ on nonnegative arguments
+of sum at most one. Also $\prod(1+c(u_j))\ge1+C$.
+The limiting objective is therefore bounded below on
+$0\le C\le1$ by
+\[
+       P_t(C)=(1+C)(t^2+1+2tC).
+\]
+For $t<0$ this polynomial is strictly concave, and for
+$t\ge0$ it increases strictly. For $C\ge1$ the bound
+$(1+C)(t+C)^2$ increases strictly to the right of one.
+The two endpoint values $P_t(0)=t^2+1$, $P_t(1)=2(t+1)^2$
+are realized by the two candidate lists in the limit.
+They agree for $t\ge-1$ only at $t=\sqrt3-2$, giving the
+claimed limit for $b_m-s_m$ by the unique crossing in
+Section~8. In detail, take any two fixed positive $\delta$
+values on either side of $(\sqrt3-1)/2$. The evaluations
+at $T=b_m-\delta$ order the two lists oppositely for large
+$m$, trapping $b_m-s_m$.
+
+\paragraph{From limiting to exact knots.}
+A minimizing sequence in this regime must consequently
+satisfy one of the following alternatives after passage
+to a subsequence.
+\begin{enumerate}
+\item $C\to0$, $|D|\to1$ and $t\ge\sqrt3-2$.
+   Every knot is near a sign. Use $c_j=c(u_j)$ as the inward
+   coordinate, with $d(u_j)=\pm\sqrt{1-c_j^2}$. This is a
+   smooth change of variables with bounded derivatives in
+   these neighborhoods. For each $j$, the partial derivative
+   of $\mathcal H$ in $c_j$, divided by $\prod_i(1+c_i)$,
+   tends uniformly to
+   \[
+                     t^2+1+2t=(t+1)^2>0 .
+   \]
+   Thus all knots are exactly endpoints. The imbalance is one.
+\item $C\to1$, $D\to0$ and $-1\le t\le\sqrt3-2$.
+   By \eqref{distance2} the central knot $v$ tends to zero,
+   and the other knots approach balanced signs with
+   $s=\sum_{j\ne m+1}c_j\to0$. Use $c_j$ for the latter
+   coordinates. At these configurations, and throughout
+   segments to the reference list, the second derivative
+   of $\mathcal H$ in $v$ tends to
+   \[
+             -4P_t'(1)=-4(t^2+6t+1)>0 .
+   \]
+   Indeed with the other knots fixed at balanced endpoints
+   the limiting expression is $P_t(c(v))$, and $c''(0)=-4$.
+
+   For $t>-1$ the inward derivatives in the other knots
+   divided by $\prod(1+c_i)$ tend uniformly to
+   $(t+1)^2+2(t+1)>0$. Thus $s=0$, and reflection symmetry
+   with the strict second derivative gives $v=0$.
+
+   For $t=-1$ consider the straight segment in the coordinates
+   $(v,(c_j)_{j\ne m+1})$ from zero to the given list.
+   Its initial derivative is nonnegative. The $v$ derivative
+   vanishes by symmetry. At the reference knots $G$ is real
+   nonnegative since $Y(1)>0$ there and $J_m^*(T)\ge0$.
+   The real parts of its $c_j$ derivatives tend to $1/2$,
+   and the product factor has positive inward derivatives.
+   Along the entire segment the second derivative in its
+   parameter on $[0,1]$ is
+   \[
+                   4s^2+16v^2+o\big((s+|v|)^2\big).
+   \]
+   Indeed the limiting quadratic form at zero comes from
+   $2(s^2+4v^2)$. Its second derivative gives the displayed
+   terms, and the uniform error on Hessian entries costs
+   $o(1)$ times the squared $\ell^1$ norm of the direction.
+   Strict increase along any nonconstant such segment
+   excludes all other minimizers.
+\end{enumerate}
+If extraneous minimizers existed in arbitrarily large odd
+orders, endpoint lists would already be excluded by
+Proposition~\ref{imbalance}. Localization and the two cases
+just proved would then exclude every remaining sequence.
+This proves Theorem~\ref{minima}.
+\hfill$\square$
+
+\paragraph{Beyond the first zero.}
+The endpoint ordering in Proposition~\ref{imbalance} has no
+aperture restriction. The radial comparison in
+\eqref{radial} uses a positive homogeneous solution and ends
+at its first zero. It remains to determine whether the two
+odd candidates in Theorem~\ref{minima} exhaust the minimizers
+also in every small order. A different question is how to
+compare simultaneous changes of the two spectra when both
+have more than two distinct knots. The energy in Section~2
+uses the constant numerator of the Laplace transform of the
+fundamental solution. Prescribing general time knots introduces
+a polynomial numerator, whose signed terms are given in
+\cite[Section 20]{fifth}.
+
+\begin{thebibliography}{9}
+\bibitem{fifth} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/2396e14b81a73cabbc44e090ef7a04cd0dce6909/research/dynamical-recovery/the-fifth-singular-sample.tex}{The fifth and sixth singular samples}, Sections 1, 4, 7, 10, 19 and 20.
+\bibitem{seven} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/bbb509f915edde6b72ac48376650198feacb2118/research/dynamical-recovery/the-seventh-singular-sample.tex}{The seventh singular sample}, Theorem 2.1.
+\bibitem{exceptional} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/7d97ac3c4b8d40a40dbe22edaa00e3240358c29e/research/dynamical-recovery/exceptional-fourier-knots.tex}{A sharp aperture for exceptional Fourier knots}, Section 3.
+\end{thebibliography}
+\end{document}

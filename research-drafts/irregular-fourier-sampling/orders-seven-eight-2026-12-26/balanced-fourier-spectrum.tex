@@ -1,0 +1,2100 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,d}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\op}{\operatorname{op}}
+\setlength{\emergencystretch}{2em}
+\title{Critical length for a balanced Fourier spectrum\\[3pt]
+\large Endpoint selection, higher real zero counts and unbalanced splits}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the critical length conjecture of Carnicer, Mainar and
+Pe\~na. The shortest interval containing $2m$ real zeros, counted
+with multiplicity, of a nonzero solution of
+$(\partial_t^2+1)^m g=0$ has length $j_{m-1/2,1}$.
+At equality one endpoint carries $2m-1$ zeros and the other
+carries one. A positive quadratic form forces the knots to
+the endpoints. The zeros there exhaust the degree of a phase
+derivative. The regular and meromorphic solutions of the
+resulting second order equation constrain the same real
+coefficient, one by integration against a positive weight,
+the other by a complex rotation of a finite spin matrix.
+The last comparison uses only polynomial signs and a bound
+on the first Bessel zero. We also give a sharp weighted
+Fourier inequality and a quantitative estimate at equality.
+For two lists supported on two points each, singular apertures
+exist precisely when one split is balanced and the other has
+odd multiplicities. All nonzero complex zeros are simple and
+transcendental. For the higher zero counts we reduce the
+minimum to finitely many phase configurations and determine
+it explicitly for the first three multiplicities and for
+each fixed multiplicity and all sufficiently large counts.
+For $m\ge2$ the odd spectrum with balanced endpoints and a
+midpoint has the sharp single-outlier length and unique equality.
+The split $m+1,m$ has strictly larger critical length.
+\end{abstract}
+
+\section{A balanced endpoint spectrum in every order}
+\label{bal:mainsec}
+Let $m\ge1$ and
+\[
+ \mathcal V_m=\{e^{\ii t}P(t)+e^{-\ii t}Q(t):
+                   \deg P,\deg Q<m\},\qquad
+ a_m=j_{m-1/2,1},
+\]
+where $j_{\nu,1}$ is the first positive zero of $J_\nu$.
+Count zeros with their multiplicities. Prescribing $2m$ real
+zeros of a nonzero member of $\mathcal V_m$ is equivalent to
+singularity of the confluent Fourier matrix at those times
+against the frequencies $(-1^m,1^m)$, where powers on knots
+denote multiplicities. The product of diameters for a time
+interval of length $T$ is $2T$.
+
+\begin{theorem}\label{bal:all}
+The least length of an interval containing $2m$ zeros of a
+nonzero member of $\mathcal V_m$ is $a_m$. Up to translation
+and reflection the prescribed list at equality is
+$(0^{2m-1},a_m)$. The kernel at this list has dimension one.
+\end{theorem}
+
+The theorem gives the critical length of the real span of
+$t^k\sin t,t^k\cos t$ for $0\le k<m$, conjectured in \cite{cmp}.
+Real and complex coefficients give the same length by taking
+real or imaginary parts. Kounchev and Render \cite{kr} treat
+the three-row Hankel condition. Earlier comparisons
+\cite[Sections 9 and 12]{fifth} treat the first four competing
+odd multiplicities. The argument here covers all multiplicities
+together and is independent of those comparisons.
+The first step is a positive quadratic form that decides where
+the zeros can lie. At the resulting two endpoints the degree of
+a phase derivative is exhausted. This produces a second order
+equation with one undetermined real coefficient. Its regular
+solution and its meromorphic solutions give opposite bounds
+on that same coefficient.
+
+\subsection{A quadratic form selects the endpoints}
+For a monic polynomial $X$ of degree $2m$ with real roots define
+on $H^m_0(-1,1)$
+\[
+ F(t)=\int_{-1}^1 e^{\ii tu}G(u)\dd u,\qquad
+ \mathcal Q_X(G)=\int_{\mathbb R} X(t)|F(t)|^2\dd t .
+\]
+Use zero extension for $G$. Let $A_m$ be the least length that
+permits the prescribed zeros in the theorem. It is positive
+and attained. Indeed translate the first knot to zero, normalize
+the coefficients of $g$ in a fixed basis, and take limits, using
+divided differences for coincident zeros. A zero of order $2m$
+of one solution is impossible by uniqueness. Finiteness also
+follows from $\sin t\in\mathcal V_m$. In fact $A_m\le a_m$,
+since the solution proportional to
+$t^{m-1/2}J_{m-1/2}(t)$ on the positive axis has a zero of
+order $2m-1$ at zero. Indeed $f_l=t^{l-1/2}J_{l-1/2}(t)$
+has that order with $m$ replaced by $l$ by its power series.
+For $l\ge2$, $f_l'/t=f_{l-1}$ and
+$(\partial_t^2+1)f_l=(2l-2)f_{l-1}$ by the Bessel equation.
+Start with $f_1$ proportional to $\sin t$.
+
+\begin{lemma}\label{bal:form}
+Multiplication $F\mapsto XF$ identifies the kernel of the
+sesquilinear form associated to $\mathcal Q_X$ with the
+solutions in $\mathcal V_m$ having the prescribed roots of $X$.
+For roots in $[0,A_m]$ this form is nonnegative. It is strictly
+positive on nonzero vectors unless the list consists of odd
+multiplicities at both endpoints.
+\end{lemma}
+\begin{proof}
+A kernel vector satisfies $X(\ii\partial_u)G=0$ on $(-1,1)$
+by testing smooth compactly supported functions and using
+Parseval. Such a solution of the constant coefficient equation
+is smooth up to both ends. Its zero extension has
+$X(\ii\partial_u)G$ supported at the two ends, with delta
+derivatives only through order $m-1$ as all boundary jets
+of $G$ below order $m$ vanish. Fourier transformation gives
+$XF\in\mathcal V_m$. Conversely, for a solution $g$ with the
+prescribed zeros, $F=g/X$ is entire and
+\[
+ |F(z)|=O\big((1+|z|)^{-m-1}e^{|\Im z|}\big).
+\]
+The inverse Fourier transform is supported in $[-1,1]$ by
+closing the contour in the appropriate half plane for $|u|>1$.
+It belongs to $H^m(\mathbb R)$ since $t^mF\in L^2$, and
+hence restricts to $H^m_0(-1,1)$. The pairing of $XF=g$
+with any test transform vanishes by its endpoint jet conditions
+on the inverse transform. Both constructions are linear and
+inverse to one another.
+
+Use the Hilbert norm $\|G^{(m)}\|_2$. The operator of
+$\mathcal Q_X/(2\pi)$ is identity plus compact self-adjoint.
+Indeed in each lower power of $t$ split the derivatives
+between the two factors with orders at most $m$, at least
+one order strictly lower, and use compact Sobolev embedding.
+Scaling all roots from zero to their final positions gives a
+norm-continuous path starting at identity. No zero eigenvalue
+is possible while the diameter is less than $A_m$. Thus
+the form is positive definite there and nonnegative through
+diameter $A_m$.
+
+For fixed $G$ the form is separately affine in the roots.
+Interpolate each root between $0$ and $A_m$. If any root is
+interior, at least one vertex with even endpoint counts has
+strictly positive interpolation weight. At that vertex
+$X(t)\ge0$ on the whole real line, with strict positivity
+outside a finite set. All the other vertices give nonnegative
+forms. This proves the claim.
+\end{proof}
+
+\section{The two endpoint poles}
+Write $T=A_m$. By Lemma~\ref{bal:form} we can take
+\[
+ X(t)=t^{2p+1}(t-T)^{2q+1},\qquad p\ge q\ge0,\quad p+q=m-1 .
+\]
+Here $q$ counts pairs of copies and the aperture is $2T$.
+Choose a real nonzero null function
+$g=\Re(e^{\ii t}P(t))$ on the real axis, possible by conjugation.
+Write $P^\#(z)=\overline{P(\bar z)}$ and put
+\[
+ W=PP^\#+\frac{P'P^\#-P(P^\#)'}{2\ii}.
+\]
+The degree of $W$ is twice that of $P$. At an endpoint where
+$g$ has order $l$ and $P$ has order $j$, the order of $W$
+is at least $l+j-1$. Indeed if $l>j$, divide out the real
+factor of degree $j$ at this point. For the remaining nonzero
+wave the derivative of its phase vanishes to order $l-j-1$,
+and restoring the factor multiplies $W$ by its square.
+If $l\le j$, the order is at least $2j$ by the same factorization.
+The prescribed orders already require $2m-2$ degrees.
+It follows that $P$ has degree $m-1$, is nonzero at both ends,
+and all prescribed orders are exact. In particular the real
+kernel has dimension one by cancellation of a first nonzero jet,
+and the complex kernel has the same dimension by conjugation.
+
+Normalize the leading coefficient of $P$ to modulus one and put
+$R=t^p(t-T)^q$. Then
+\[
+ W=R^2,\qquad (t+\arg P)'=R^2/|P|^2 .
+\]
+There are no other real zeros of $P$ and no interior zeros
+of $g$. An interior zero would allow moving one prescribed
+copy there, contrary to Lemma~\ref{bal:form}. Therefore the
+phase increases by exactly $\pi$ between endpoints.
+
+Set $w=e^{\ii t}P/R$. We have
+$w'w^\#-w(w^\#)'=2\ii$ as meromorphic functions, so
+\[
+ V=1+w''/w=1+(w^\#)''/w^\#
+\]
+is a real rational function. It has no poles away from
+$0,T$ since $w,w^\#$ cannot vanish together there.
+The principal terms of order two follow from the pole orders
+of $w$. At infinity $V=O(t^{-2})$ because $P/R$ tends to a
+nonzero constant. Hence for one real number $C$,
+\begin{equation}\label{bal:sturm}
+ V=\frac{p(p+1)}{t^2}+\frac{q(q+1)}{(T-t)^2}
+       +\frac C{t(T-t)},\qquad
+ -\psi''+V\psi=\psi,\qquad \psi=g/R .
+\end{equation}
+The sign of $\psi$ is constant in $(0,T)$ and the endpoint
+orders are $p+1,q+1$. For $q=0$, the pole at $T$ is absent,
+so $C=0$ and the regular solution is proportional to
+$\sqrt{t}\,J_{m-1/2}(t)$. This gives precisely $T=a_m$.
+
+\paragraph{Reality of the remaining zeros.}
+In fact every zero of $g$ is real. If $F=g/X$ had a nonreal
+zero $\zeta$, the functions $F_\lambda=(t-\lambda)F/(t-\zeta)$
+would be admissible transforms by the same contour and decay
+estimates as in Lemma~\ref{bal:form}. For fixed
+$\Re\lambda=\Re\zeta$, their form values are nonnegative even
+quadratics in $\Im\lambda$, vanishing at $\lambda=\zeta$.
+They must vanish identically. A vector on which a nonnegative
+form vanishes belongs to its kernel. This gives two independent
+kernel vectors, a contradiction.
+
+\subsection{The regular solution bounds the coefficient}
+For $a\ge b>0$ define
+\[
+ \mathcal B(a,b;T)=\min_{x>0}
+      \left\{\frac{a^2}{x}+b^2 x-\frac{T^2 x}{(1+x)^2}\right\}.
+\]
+Its unique minimizing $x$ satisfies $x\ge1$. Indeed compare
+$x$ with $1/x$ and then use the stationary equation
+\begin{equation}\label{bal:stat}
+ b^2x^2=a^2-\frac{T^2 x^2(x-1)}{(x+1)^3}
+\end{equation}
+whose right side strictly decreases on $[1,\infty)$. When
+$a=b$ the minimum is at one by the same equation and symmetry.
+
+\begin{lemma}\label{bal:lower}
+With the parameters of \eqref{bal:sturm},
+\[
+                      -C\ge\mathcal B(p+1,q+1;T).
+\]
+\end{lemma}
+\begin{proof}
+Write $A=p+1$, $B=q+1$. Choose the sign so $f(z)=(g/X)(Tz)$
+is positive on $[0,1]$, including the removable endpoint values.
+Equation \eqref{bal:sturm} becomes
+\[
+ \mathcal L f=H f,\qquad H=C+2AB,\qquad
+ \mathcal L=z(1-z)\partial_z^2+
+      2[A-(A+B)z]\partial_z+T^2 z(1-z).
+\]
+The operator is symmetric for smooth functions in weight
+$z^{2A-1}(1-z)^{2B-1}$ by integration by parts. Test against
+$e^{\lambda z}$, $\lambda$ real. Then $H$ is a positive
+weighted average of
+\[
+ G(z,\lambda)=(T^2+\lambda^2)z(1-z)
+                  +2\lambda[A-(A+B)z].
+\]
+Minimizing pointwise in $\lambda$ gives a smooth function
+on $(0,1)$ tending to $-\infty$ at both ends. At a maximum
+of this function, fix its minimizing $\lambda$. Then $G$
+is stationary in $z$ there and concave in $z$, so its maximum
+for that fixed $\lambda$ equals the maximum of the pointwise
+minimum. This bounds $H$ above. Subtract $2AB$ and put
+$x=z/(1-z)$ to obtain the assertion.
+\end{proof}
+
+\section{The meromorphic solutions and a spin rotation}
+Suppose now $q\ge1$. Expand the rational part of $w$ in
+the basis
+\[
+ r=\frac{t}{t-T},\qquad P/R=\sum_{k=-p}^q c_k r^k .
+\]
+These powers are independent and multiplying by $R$ gives
+polynomials of degree at most $m-1$, so the expansion exists.
+Set outside coefficients to zero. Substituting in
+$-w''+Vw=w$ gives
+\begin{align}
+ (C-2k^2-2\ii Tk)c_k
+  &= [q(q+1)-k(k-1)]c_{k-1}\notag\\
+  &\quad+[p(p+1)-k(k+1)]c_{k+1} .\label{bal:tridiag}
+\end{align}
+Indeed $r'/r=-T/[t(t-T)]$ and $t(t-T)(r^k)''/r^k$
+equals $k^2(r+1/r-2)+k(r-1/r)$.
+The equations on $-q\le k\le q$ form a closed block as
+the coefficient of $c_{-q-1}$ vanishes. Also $c_q\ne0$ by
+$P(T)\ne0$. Consequently $C$ is a real eigenvalue of this
+block.
+
+Use the orthonormal basis $e_k$, $-q\le k\le q$, and write
+\[
+ Ke_k=k e_k,\qquad J_+e_k=\sqrt{(q-k)(q+k+1)}e_{k+1},
+ \qquad J_-=J_+^*,
+\]
+where $J_+e_q=0$. Put
+\[
+ X_1=(J_++J_-)/2,\quad Y_1=(J_+-J_-)/(2\ii),\qquad
+ a=p+1/2,\quad b=\sqrt{q(q+1)}.
+\]
+Direct multiplication gives
+\[
+ [Y_1,K]=\ii X_1,\quad [Y_1,X_1]=-\ii K,\quad
+ [K,X_1]=\ii Y_1,\quad K^2+X_1^2+Y_1^2=b^2 I .
+\]
+The block in \eqref{bal:tridiag} has the same diagonal
+and products of opposite neighboring entries as
+\begin{align*}
+ M&=2K^2+2\ii TK+J_+(p-K)+J_-(p+K)\\
+  &=2K^2+2\ii TK+2aX_1-\ii(Y_1K+KY_1).
+\end{align*}
+Since all these off-diagonal entries are nonzero, matching
+one entry at a time along the upper diagonal gives a diagonal
+similarity between the two matrices.
+
+Conjugate $M$ by $e^{\gamma Y_1}$ with $\gamma\ge0$ real,
+writing $c=\cosh\gamma$, $s=\sinh\gamma$.
+The commutators take $K$ to $cK+\ii sX_1$ and $X_1$ to
+$cX_1-\ii sK$. The Hermitian part of the transformed matrix is
+\begin{equation}\label{bal:spin}
+ 2c^2K^2-2s^2X_1^2+2(ac-Ts)X_1+s(Y_1X_1+X_1Y_1).
+\end{equation}
+Its expectation in a unit eigenvector for $C$ equals $C$.
+
+\begin{lemma}\label{bal:rotate}
+Let $x$ minimize $\mathcal B(a,b;T)$.
+If $Tx\le a(1+x)$ then $-C\le\mathcal B(a,b;T)$.
+Otherwise $d=T-a>0$, $2d^3/T>b^2$, and
+\[
+             -C\le \frac{a q^2}{d}-\frac{a q}{T+a}.
+\]
+\end{lemma}
+\begin{proof}
+In the first case take
+$\tanh\gamma=Tx^2/[a(1+x)^2]$, which is strictly below
+one and gives $ac-Ts\ge0$. For the unit eigenvector $v$
+put $U=\|X_1v\|$, so $\|Y_1v\|\le\sqrt{b^2-U^2}$.
+Cauchy--Schwarz in \eqref{bal:spin} gives
+\[
+ -C\le\max_{0\le U\le b}
+ 2\left(s^2 U^2+sU\sqrt{b^2-U^2}+(ac-Ts)U\right).
+\]
+The bracket is concave in $U^2$. The maximum is attained at
+\[
+ U=\frac{a}{cx},\qquad V_1=\sqrt{b^2-U^2}=\frac{T}{(1+x)^2}.
+\]
+The identity for $V_1$ is \eqref{bal:stat}. To check
+stationarity use $T=2sU+V_1+a s/c$ and $sU^2=V_1 a/c$ in
+$2s^2 U+s(V_1-U^2/V_1)+ac-Ts=0$. The displayed maximum is
+$2a^2/x-2T^2x^2/(1+x)^3$, exactly $\mathcal B(a,b;T)$
+by \eqref{bal:stat}.
+
+In the other case $d>a/x$. As $x\ge1$, \eqref{bal:stat} gives
+\[
+ b^2\le\frac{2(a/x)^2}{x+1}
+       =\frac{2(a/x)^3}{a+a/x}<\frac{2d^3}{T}.
+\]
+Take $\tanh\gamma=a/T$ to remove the linear term in
+\eqref{bal:spin}. In its negative, the real quadratic form
+in $X_1,Y_1$ has eigenvalues $\mu=s(c+s)=a/d$ and
+$-\lambda=-s(c-s)=-a/(T+a)$. A real rotation of $X_1,Y_1$
+diagonalizes that form, with the mixed term read as the
+symmetric product. Each rotated component has norm $q$
+by unitary conjugation with $e^{\ii\theta K}$ and the
+quarter turn about $Y_1$ taking $K$ to $X_1$ up to sign.
+As $2c^2\ge\lambda$, the negative of \eqref{bal:spin} is
+bounded above by
+$(\mu+\lambda)q^2 I-\lambda b^2 I$, proving the claim.
+\end{proof}
+
+The first case already contradicts Lemma~\ref{bal:lower},
+since $a<p+1$, $b<q+1$ give
+$\mathcal B(a,b;T)<\mathcal B(p+1,q+1;T)$ by testing at
+the minimizer of the latter. We now compare the two bounds
+in the other case.
+
+\section{Exclusion by a quartic discriminant}
+\label{bal:quartic}
+Throughout this section $p\ge q\ge1$ are integers,
+$a=p+1/2$, $A=p+1$, $B=q+1$, $\nu=a+q=m-1/2$.
+For $T>a$ set
+\[
+ d=T-a,\qquad D(T)=\frac{a q^2}{d}-\frac{a q}{T+a}.
+\]
+This upper bound for $-C$ in the second case of
+Lemma~\ref{bal:rotate} is positive and decreasing. Let $T_*>a$
+be the unique solution of $2(T_*-a)^3/T_*=q(q+1)$.
+The second case requires $T>T_*$. For $x>0$ consider
+\[
+ E(T,x)=A^2/x+B^2 x-T^2x/(1+x)^2-D(T).
+\]
+It is strictly concave in $T$ at each $x$, since
+$D''(T)=2a q^2/d^3-2a q/(T+a)^3>0$.
+
+At $T_*$ we have $d\le a$ since $q(q+1)\le a^2$.
+The minimizing $x$ for $\mathcal B(a,b;T_*)$, $b=\sqrt{q(q+1)}$,
+is $a/d$ by \eqref{bal:stat}. Hence
+\[
+ \mathcal B(A,B;T_*)>\mathcal B(a,b;T_*)
+           =a b^2/d>D(T_*).
+\]
+Thus $E(T_*,x)>0$ for every $x>0$. It remains to test the
+other end of a suitable interval of $T$.
+
+\subsection{A single sign test}
+Clear the $x$ denominators in $E$ to get
+\[
+ P(x)=(A^2+B^2 x^2-D(T)x)(1+x)^2-T^2 x^2.
+\]
+It has two distinct negative real roots since
+$P(-1)<0<P(0)$ and its leading coefficient is positive.
+If its discriminant is negative, its other two roots are
+nonreal. Then $P(x)>0$ for $x>0$.
+For coefficients $r_4,\ldots,r_0$ in descending order put
+\begin{align*}
+ I&=12r_4r_0-3r_3r_1+r_2^2,\\
+ J&=72r_4r_2r_0+9r_3r_2r_1-27r_4r_1^2-27r_3^2r_0-2r_2^3.
+\end{align*}
+The sign test is $J^2-4I^3>0$, since this is $-27$ times
+the discriminant. It is unchanged by multiplying $P$ by
+a positive scalar.
+
+Write $t=\nu^{1/3}$. The bound of Qu and Wong \cite{quwong} gives
+\begin{equation}\label{bal:qw}
+ a_m=j_{\nu,1}<T_1=t^3+1.856t+1.034/t .
+\end{equation}
+Indeed the two coefficients in their upper bound are
+$b_1=2^{-1/3}|\xi_1|$ and $3b_1^2/10$ where
+$\xi_1=-2.3381074105\ldots$ is the first negative zero of
+$\operatorname{Ai}$ \cite[Table 9.9.1]{airyzeros}.
+All decimals in the sign checks are exact rationals.
+
+\begin{lemma}\label{bal:large}
+For $\nu\ge 11/2$, if $T_1>T_*$, the quartic at $T_1$ has
+negative discriminant.
+\end{lemma}
+\begin{proof}
+Here is the full polynomial calculation. Use
+$U=t^3/2-1/4$, $S=t^3/2-6t$. The allowed range is
+$1\le q\le U$ by $p\ge q$. For $7/4\le t\le6$ test the
+whole range. For $t\ge6$ divide it at $6,7,S$, using
+integrality of $q$ between six and seven. On the middle
+range $[7,S]$ we get instead
+\[
+                    T_1q(q+1)-2(T_1-a)^3>0,
+\]
+which rules out $T_1>T_*$. The following table records the
+expansions, with $u,v\ge0$ and $t=n/r$. Endpoints at infinity
+in the parameter $u$ are included by the top coefficient in $u$.
+\[
+\begin{array}{cccccr}
+\toprule
+ (n,r)&(1+u)q&\text{positive expression}
+        &\deg_v&\deg_u&\#\text{ positive}\\
+\midrule
+ (7+24v,4+4v)&1+Uu&J^2-4I^3&96&24&2425\\
+ (6+v,1)&1+6u&J^2-4I^3&72&24&1825\\
+ (6+v,1)&S+7u&T_1q(q+1)-2d^3&12&3&41\\
+ (6+v,1)&S+Uu&J^2-4I^3&93&24&2350\\
+\bottomrule
+\end{array}
+\]
+Each expansion has no negative coefficients, with positive
+constant and positive coefficient at $v^0u^{\deg_u}$.
+For reproducibility, to expand the table multiply all lengths
+including the unit by $h=500nr^3(1+u)$. Thus the scaled
+$\nu,T_1$ are $500n^4(1+u)$ and
+$(500n^4+928n^2r^2+517r^4)(1+u)$.
+Use the scaled variables in the third row, with $q+1$ replaced
+by $q+h$. In the other rows, still writing the scaled lengths
+as $a,A,B,T_1,d,q$, put
+\[
+ M=d(2a+d),\quad N=a q\{q(2a+d)-hd\},\quad
+ r_0=A^2 M,\quad r_4=B^2 M .
+\]
+Set $r_1=2r_0-N$, $r_3=2r_4-N$,
+$r_2=r_0+r_4-T_1^2M-2N$. These are the coefficients
+after clearing the positive common denominator.
+Substitution in $I,J$ gives the indicated integer expansions.
+The accompanying \texttt{balanced\_check.py} evaluates
+these products directly. The ranges cover all $t$ since
+$(7/4)^3<11/2$. This proves the lemma.
+\end{proof}
+
+\subsection{Four small pairs}
+\begin{proof}[Proof of Theorem~\ref{bal:all}]
+The only remaining case of Lemma~\ref{bal:rotate} requires
+$T_*<T\le a_m$. For $\nu\ge11/2$, Lemma~\ref{bal:large}
+and concavity between $T_*$ and $T_1$ give
+$E(T,x)>0$ for every $x>0$. Evaluate this at the minimizer
+defining $\mathcal B(A,B;T)$ to obtain
+\[
+             -C\ge\mathcal B(A,B;T)>D(T)\ge-C,
+\]
+a contradiction.
+
+For $\nu<11/2$ the following four rows suffice. Each has
+$T_*<T_0$ and $a_m<T_1<\widehat T$ by \eqref{bal:qw},
+and the sign test $J^2-4I^3>0$ holds at $T_0$.
+Concavity again excludes $T\le T_0$. For $T\ge T_0$ use the
+positive test polynomial $h$ displayed by its Bernstein
+coefficients in degree three on the last row and four elsewhere.
+\[
+\begin{array}{cccccl}
+\toprule
+ p&q&T_0&\widehat T&D(T_0)& h\\
+\midrule
+ 1&1&5.5&5.8&9/56 &(125,141,200,142,130)\\
+ 2&1&6.75&7 &200/629 &(77,100,100,61,47)\\
+ 2&2&8&8.2 &310/231 &(78,50,100,49,67)\\
+ 3&1&8&8.2 &98/207 &(94,100,47,21)\\
+\bottomrule
+\end{array}
+\]
+Write $\mathcal L_T$ for the operator of Lemma~\ref{bal:lower}.
+All degree-eight Bernstein coefficients of
+\[
+            \big(2AB-D(T_0)-\mathcal L_{\widehat T}\big)h
+\]
+are greater than $2/5$. In row order their minima are
+$5/2$, $7321/5032$, $506722/202125$ and $74602/181125$.
+These rational substitutions are also in
+\texttt{balanced\_check.py}. For example the coefficient
+of index $k$ on elevating $\binom ni z^i(1-z)^{n-i}$ to
+degree eight is $\binom ni\binom{8-n}{k-i}/\binom8k$.
+Since $T\le\widehat T$ the strict inequality persists for
+$\mathcal L_T$. Integrating against the positive $f$ and
+the weight in Lemma~\ref{bal:lower} gives
+$C+2AB<2AB-D(T_0)$, again contradicting $-C\le D(T)$.
+This eliminates every $q\ge1$. The case $q=0$ in
+\eqref{bal:sturm} proves the theorem.
+\end{proof}
+
+\section{Stability and two consequences}
+For $X$ with ordered roots $x$ in $[0,a_m]$ let
+$\mathcal E$ consist of the permutations of $(0^{2m-1},a_m)$
+and their reflections in the interval midpoint. Let
+$\mathcal K_X$ be the operator of $\mathcal Q_X/(2\pi)$ in
+the norm $\|G^{(m)}\|_2$ used above.
+\begin{corollary}\label{bal:gap}
+Uniformly in the knots,
+\[
+             \inf\operatorname{spec}\mathcal K_X
+                    \asymp_m \dist_{\ell^1}(x,\mathcal E).
+\]
+\end{corollary}
+\begin{proof}
+Every vertex outside $\mathcal E$ has strictly positive
+spectral lower bound by Theorem~\ref{bal:all} and compact
+perturbation of identity. Multilinear interpolation thus
+bounds the left side below by a constant times the probability
+of landing outside $\mathcal E$ when each root is independently
+rounded to an endpoint with its mean preserved. This probability
+is positive away from $\mathcal E$ by Lemma~\ref{bal:form}
+and its interpolation argument. Near a particular vertex in
+$\mathcal E$, changing exactly one coordinate gives an even
+split, so the probability is at least a constant times the
+sum of the change probabilities. This sum is the distance
+divided by $a_m$. Compactness supplies the bound elsewhere.
+The reverse bound follows by testing on a normalized kernel
+vector of the nearest vertex and using the Lipschitz dependence
+of the form on the roots.
+\end{proof}
+
+\begin{corollary}\label{bal:weighted}
+Let $F$ be the transform of a nonzero $G\in H_0^m(-1,1)$,
+$c=a_m/2$, $b\in\mathbb R$, and let $P$ be monic of degree
+$m-1$ with all roots in $[b-c,b+c]$. Then
+\[
+              \|(t-b)PF\|_2\ge c\|PF\|_2 .
+\]
+Equality holds precisely when all roots of $P$ are at the same
+endpoint and $F$ belongs to the corresponding one-dimensional
+kernel, with either choice when $m=1$.
+\end{corollary}
+\begin{proof}
+Translate the knots, which modulates the transform's inverse.
+Apply Lemma~\ref{bal:form} and Theorem~\ref{bal:all} to
+$X=((t-b)^2-c^2)P^2$. The kernel transforms are $g/X$ from
+that lemma.
+\end{proof}
+
+\begin{corollary}\label{bal:odd}
+Let $m\ge2$. For frequencies with multiplicities $m$ and
+$m-1$ at the two ends of $[-1,1]$, any singular list of
+$2m-1$ real times, with arbitrary ties, has diameter strictly
+greater than $a_m$. At least three time locations have odd
+multiplicity.
+\end{corollary}
+\begin{proof}
+Write the null solution as $g=e^{\ii t}P+e^{-\ii t}Q$ with
+$\deg P\le m-1$, $\deg Q\le m-2$, reflecting if needed.
+At each time knot the two waves agree up to sign to the
+prescribed order. Hence $PP^\#-QQ^\#$ vanishes to all the
+prescribed orders. Its degree is at most $2m-2$, so it
+vanishes identically and $\deg P\le m-2$ as well.
+For every real $c$ the function $(t-c)g$ belongs to
+$\mathcal V_m$, with the original $2m-1$ zeros and the
+additional zero $c$. Choosing $c$ in the interior proves the
+strict inequality by Theorem~\ref{bal:all}. If only one
+location had odd multiplicity, choosing it for $c$ would
+give all even multiplicities. The associated form would
+then be strictly positive on nonzero vectors at every
+diameter, impossible by the kernel identity of
+Lemma~\ref{bal:form}. The number of odd multiplicities
+is odd, proving the last assertion.
+\end{proof}
+
+\section{Two endpoint spectra without a balanced split}
+\label{unequal:sec}
+One can also settle the two endpoint problem when both lists
+are unbalanced. In that case the conclusion holds at every
+positive aperture. The distinction between even and odd orders
+appears in the powers of a polynomial, before any comparison of
+Bessel zeros.
+
+\begin{theorem}\label{unequal:all}
+Suppose each list consists of two distinct locations with
+positive multiplicities. If neither list has two equal
+multiplicities, the confluent Fourier matrix is nonsingular
+at every positive aperture.
+\end{theorem}
+
+Together with Theorem~\ref{bal:all}, this classifies the first
+zeros in the whole two endpoint family. In particular there are
+no such zeros in any odd order. The proof will use the
+Hermite--Lindemann theorem that $e^z$ is transcendental for
+nonzero algebraic $z$.
+
+\begin{proof}
+By exchanging and reflecting the lists put the smallest of
+the four multiplicities last on the first side. Normalize
+the locations to $0,1$ on both sides and write the lists as
+\[
+ (0^{n-r},1^r),\qquad (0^M,1^m),\qquad
+ M=r+\beta,\quad m=r+\alpha,\quad 0\le\alpha<\beta .
+\]
+Here $M+m=n$ and the kernel is $e^{zxy}$ with $z$ nonzero
+and purely imaginary. We keep the value $w=e^z$ as a second
+variable. For $z,w\ne0$ the interpolation equations are
+\begin{equation}\label{unequal:interp}
+ \begin{split}
+ Q(u)&\equiv e^{zu}P(u)\pmod{u^M},\\
+ Q(u)&\equiv w e^{z(u-1)}P(u)\pmod{(u-1)^m},
+ \end{split}
+ \qquad \deg P<r,\quad \deg Q<n-r.
+\end{equation}
+Congruences mean equality of the corresponding jets. At
+$w=e^z$ a nontrivial solution is precisely a dependence
+of the first list of rows, using the polynomial factors
+from the repeated rows.
+
+\paragraph{A polynomial in two variables.}
+Put $Y(u)=u^M(u-1)^m$. For polynomials $h$ define
+\[
+ \ell(h)=\operatorname*{res}_{u=0}
+       \frac{e^{zu}h(u)}{Y(u)}
+    +w\operatorname*{res}_{u=1}
+       \frac{e^{z(u-1)}h(u)}{Y(u)} .
+\]
+This is the coefficient in degree $n-1$ of the
+Hermite remainder of the two weighted jets of $h$, by summing
+residues of the remainder divided by $Y$. Thus for a given
+nonzero $P$ a $Q$ as in \eqref{unequal:interp} exists exactly
+when $\ell(u^kP)=0$ for $0\le k<r$. Indeed each successive
+multiplication by $u$ tests the next coefficient once the higher
+ones vanish. Consequently the polynomial
+\[
+ D(z,w)=\det\big(\ell(u^{i+j})\big)_{0\le i,j<r}
+       =\sum_{j=0}^r P_j(z)w^j
+\]
+has rational coefficients and detects the required dependence.
+
+\paragraph{Degrees and leading coefficients.}
+Write $m_0=M$, $m_1=m$, and
+\[
+ f_\xi(z)=\operatorname*{res}_{u=\xi}\frac{e^{z(u-\xi)}}{Y(u)}
+       \quad(\xi=0,1).
+\]
+Its degree is $m_\xi-1$ and its leading coefficient has modulus
+$1/(m_\xi-1)!$. Use the rectangular matrix
+$V_{i,(\xi,h)}=\binom ih \xi^{i-h}$ for $0\le i,h<r$ and
+$\xi=0,1$, with entries zero for $h>i$ and $0^0=1$.
+The moment matrix is
+\[
+ V\,\operatorname{diag}(B_0,w B_1)\,V^{\mathsf T},
+ \qquad (B_\xi)_{hk}= f_\xi^{(h+k)}(z).
+\]
+This follows by expanding each monomial about $\xi$.
+In the double Cauchy--Binet expansion of the coefficient of
+$w^j$, the two minors must select $k_0=r-j$ indices at zero
+and $k_1=j$ at one on each side of the middle matrix.
+The degree at an endpoint is bounded by $k_\xi(m_\xi-1)$ minus
+the sum of its selected row and column indices. The maximum
+requires indices $0,\ldots,k_\xi-1$ on both sides. The resulting
+minor of $V$ has determinant one, by taking the first $k_0$
+coordinate columns and then the binomial coefficients at one.
+For the leading coefficient of the $B_\xi$ minor, factor the
+successive falling factorials of $m_\xi-1$ from the rows. What
+remains, apart from the powers of the leading coefficient of
+$f_\xi$, is a Vandermonde on $m_\xi-1,\ldots,m_\xi-k_\xi$.
+In particular the leading terms are nonzero and
+\begin{align}
+ E_j:=\deg P_j&=(r-j)(M-r+j)+j(m-j),\notag\\
+ C_j:=|\operatorname{lc}P_j|
+     &=\prod_{h=0}^{r-j-1}\frac{h!}{(M-1-h)!}
+       \prod_{h=0}^{j-1}\frac{h!}{(m-1-h)!} .\label{unequal:lc}
+\end{align}
+
+\paragraph{No common roots at large parameter.}
+For a purely imaginary $z$ and $w=e^z$, conjugation
+would give a common root of $D(z,w)$ and
+$w^r D(-z,1/w)$. Their resultant in $w$ is a nonzero
+polynomial in $z$. To see this, specialize $z$ to large
+positive real values. The $r$ roots of the first polynomial
+can be labeled so their moduli are asymptotic to
+\[
+ \frac{C_{j-1}}{C_j}z^{d_j},\qquad
+ d_j=E_{j-1}-E_j=4j-2-2r+\beta-\alpha,
+       \quad 1\le j\le r .
+\]
+Indeed substitute $w=z^{d_j}v$ and divide by the highest
+power of $z$. Since the $d_j$ strictly increase, only terms
+$j-1,j$ survive. They give a simple nonzero root of the
+limiting polynomial in $v$. These $r$ distinct scales account
+for all roots. For the reciprocal polynomial the same formulas
+hold with $\alpha,\beta$ exchanged, since reversing the
+coefficient order exchanges the two ends in \eqref{unequal:lc}
+and replacing $z$ by $-z$ preserves leading moduli.
+
+If $\beta-\alpha$ is odd, the two sets of powers are disjoint.
+If $\beta-\alpha=2\delta$ is even, equality of powers requires
+index $j$ in the first list and $j+\delta$ in the second.
+At those indices the ratio of the two leading moduli is
+\[
+ \prod_{h=0}^{\delta-1}
+  \frac{r-j-h}{r-j+\alpha+\delta-h}
+  \frac{j+h}{j+\alpha+\delta+h}<1 .
+\]
+In fact the first leading modulus is
+$(r-j)!(r-j+\alpha)!/[(j-1)!(j-1+\beta)!]$.
+Thus even the matching powers separate. This proves the
+nonvanishing of the resultant and forces any purely imaginary
+parameter giving a singular matrix to be algebraic.
+
+\paragraph{No exceptional vertical factor.}
+It remains to exclude the possibility that the entire polynomial
+$D(z,\cdot)$ vanishes for a particular nonzero algebraic $z$.
+We prove that for every fixed complex $z\ne0$ only finitely
+many $w\ne0$ satisfy \eqref{unequal:interp} nontrivially.
+For such a solution put $U=e^{zu}P$ and $V_0=Q$.
+Neither polynomial factor is zero. The polynomial
+\[
+ e^{-zu}(U'V_0-UV_0')=(P'+zP)Q-PQ'
+\]
+is nonzero, has degree at most $n-2$, and vanishes at zero
+and one to orders at least $M-1,m-1$, respectively, by
+subtracting the corresponding multiple of $U$ from $V_0$.
+Hence it is a nonzero multiple of $u^{M-1}(u-1)^{m-1}$.
+Both degrees in \eqref{unequal:interp} are maximal and $P,Q$
+have no common root. Indeed any common root outside the two
+ends is impossible, and a common factor of order $j>0$ at an
+end with prescribed order $l$ raises the lower bound there
+to at least $l+j-1$ by factoring it out of both functions.
+The congruences now show both polynomials are nonzero at
+both ends.
+
+Put $N=n-r-1$. The Wronskian identity implies that $U,V_0$
+satisfy one equation
+\begin{align*}
+ u(u-1)y''-&[zu(u-1)+(M-1)(u-1)+(m-1)u]y'\\
+            &\hspace{35mm}+[zNu+c]y=0
+\end{align*}
+for some constant $c$. Indeed the coefficient of $y'$ after
+division by $u(u-1)$ is minus the logarithmic derivative of
+the Wronskian. The remaining coefficient, computed from $Q$
+or from $U$, is rational and cannot have a pole away from
+the endpoints since the two functions do not vanish together.
+At the endpoints it has at most simple poles by nonvanishing
+of $Q$ there and at infinity it is $zN/u+O(u^{-2})$.
+This proves the equation.
+
+The operator before adding $c$ preserves the polynomials of
+degree at most $N$. On $u^k$ the coefficient of $u^{k+1}$
+is $z(N-k)$, nonzero for $k<N$. There are therefore finitely
+many choices of $c$ and each gives at most one monic $Q$,
+since two such eigenvectors would give one of lower degree.
+For fixed $Q$ the Wronskian determines $P$ up to a scalar.
+Indeed the linear map $P\mapsto(P'+zP)Q-PQ'$ is injective,
+since $e^{zu}P/Q$ cannot be constant for nonzero $P$.
+The first congruence fixes the relative scale of $P,Q$ and
+the second fixes $w$. This proves the finiteness assertion.
+
+Thus the algebraic $z\ne0$ would give a nonzero polynomial in
+$w$ with algebraic coefficients vanishing at $e^z$. This
+contradicts Hermite--Lindemann and completes the proof.
+\end{proof}
+
+
+\begin{corollary}\label{unequal:simple}
+For two lists supported on two points each, every nonzero
+complex zero of the confluent determinant as a function of $z$
+is simple and transcendental. Positive real apertures giving
+singularity exist precisely when one split is balanced and
+the other has odd multiplicities. In that case there are
+infinitely many. If the smaller multiplicity of the other
+split is $r$ and
+\[
+                  d=\tfrac12\big(r(n-r)+1\big),
+\]
+the large positive singular apertures are given by
+\[
+                q=(d+1)\pi+2k\pi+O(1/k)
+                      \qquad (k\to+\infty),
+\]
+one per indicated center. Every positive singular aperture
+of these two-point lists is a strict local minimum in the
+normalized shape variables and is approached by zeros with
+both lists distinct.
+\end{corollary}
+
+\begin{proof}
+The argument ruling out an exceptional vertical factor did
+not use $\alpha<\beta$, conjugation or reality of the aperture.
+Thus at every nonzero algebraic $z$, the polynomial $D(z,\cdot)$
+is nonzero with algebraic coefficients. Its value at $e^z$
+is nonzero by Hermite--Lindemann.
+
+At a zero, the same Wronskian argument forces the prescribed
+orders to be exact and the two polynomial degrees maximal.
+In particular the kernel is one-dimensional by cancellation
+of leading terms. The transposed relation likewise uses both
+highest jets. To differentiate, move the second knot of
+multiplicity $m$ in the variable $u$, holding the first fixed.
+Only the derivative of the last jet contributes to the
+determinant derivative as all preceding derivatives duplicate
+a column. This last derivative pairs nontrivially with the
+null relation by the exact order of vanishing. Its cofactor
+vector is nonzero by corank one and the transposed highest
+jet condition. The derivative therefore does not vanish.
+Moving the knot to $1+h$ amounts to replacing $z$ by $(1+h)z$
+up to nonzero analytic row and column factors. This proves
+simplicity in $z$.
+
+By Theorem~\ref{unequal:all} only the balanced case remains
+on the imaginary axis. Then $\alpha=\beta$, $m=M=n/2$.
+An even $r$ gives a nonnegative knot polynomial everywhere
+on the line, so Lemma~\ref{bal:form} excludes all zeros on
+that axis except possibly zero itself. Let $r$ be odd. Up
+to a fixed nonzero real scalar the centered normalized volume
+at $q>0$ is
+\[
+       (\ii q)^{-r(n-r)} e^{-\ii qr/2} D(\ii q,e^{\ii q}).
+\]
+Indeed taking the successive jets on the first side supplies
+powers of $z$ totaling $\binom n2-r(n-r)$. Eliminating the
+first $n-r$ monomials in the second Hermite remainder leaves
+the last $r$ coefficients of each of $u^i e^{zu}$, $0\le i<r$.
+Their conversion to the residue tests has triangular form
+after reversal with ones on the diagonal. The remaining
+power and phase are the two-Vandermonde normalization and
+centering. This volume is real by reflection of the balanced
+list.
+
+Now the two highest degrees $E_j$ in \eqref{unequal:lc} both
+equal $r(n-r)-d$, at $j=(r\pm1)/2$. Their coefficients are
+real and nonzero. After multiplying the volume by $q^d$
+these terms give a nonzero real multiple of
+$\cos((q-d\pi)/2)$, since reality forces conjugate
+coefficients of the two opposite exponentials. All other
+terms and their first derivatives are $O(1/q)$. This proves
+the asserted enumeration by the simple crossings of cosine.
+Finally, at any such crossing the equal copies at an endpoint
+have equal partial derivatives of the normalized volume.
+To first order one may replace their velocities by their mean.
+This makes the whole motion a translation and a dilation on
+each side. With endpoints fixed, every nonzero inward motion
+reduces the product of the mean spans to first order by at least
+a fixed multiple of the sum of the displacements. The simple
+aperture derivative therefore forces an aperture increase at
+nearby distinct shapes giving zero. Keeping the balanced list
+symmetric while resolving all ties gives a real zero branch by
+the implicit function theorem, as in \cite[Section 8]{fifth}.
+\end{proof}
+
+\section{Higher zero spans of balanced endpoint solutions}
+\label{bal:higher}
+The same space controls some unbalanced spectra. We therefore
+ask how long an interval must be to contain \emph{more} zeros
+than the dimension. Write $j_{\nu,j}$ for the $j$th positive
+zero of $J_\nu$.
+For $m,j\ge1$ let $A_{m,j}$ be the least diameter of
+$2m-1+j$ real zeros of one nonzero member of
+$\mathcal V_m$, counted with multiplicity. Thus
+$A_{m,1}=a_m$. The half-integer Bessel solution gives
+$A_{m,j}\le j_{m-1/2,j}$. For $j\ge2$ one also has
+$A_{m,j}>a_{m+j-1}$. Indeed multiply a least-diameter
+solution by a polynomial with $j-1$ roots strictly
+inside its interval. The resulting $2(m+j-1)$ zeros
+of a member of $\mathcal V_{m+j-1}$ include interior
+zeros, excluding equality in Theorem~\ref{bal:all}.
+
+\subsection{A discrete test from a high order zero}
+One can bound later zeros without first finding a minimizing
+configuration. We give the full signed moment identity because
+it also constrains the possible interior knots of a minimizer.
+
+\begin{proposition}\label{bal:prescribed}
+Let $1\le h<m$, $r=m-h$, and suppose a nonzero $g\in\mathcal V_m$
+vanishes at least $2h-1$ times at zero. Write $f=f_h$ for the
+Bessel solution of Section~1. Then uniquely
+\[
+             g=A f+tB f',\qquad
+             \deg A\le r,\quad \deg B<r .
+\]
+If $2r+j$ positive zeros, $j\ge1$, have monic polynomial $S$,
+then
+\begin{equation}\label{bal:residues}
+ \sum_{b=\pm j_{h-1/2,k},\ k\ge1}
+       D(b)\frac{(g/S)(b)}{f'(b)}=0
+              \qquad(\deg D\le r+j-2).
+\end{equation}
+The sum converges absolutely, with removable values of $g/S$
+understood. The largest prescribed positive zero is
+\emph{strictly} greater than $j_{h-1/2,j}$.
+\end{proposition}
+
+\begin{proof}
+All $2r+1$ displayed basis functions belong to $\mathcal V_m$
+and vanish to the specified order. Evaluation at the infinitely
+many simple positive zeros of $f$ forces $B=0$ in any linear
+dependence and then $A=0$. Uniqueness of initial data gives
+the dimension $2r+1$.
+
+To see that the nonzero zeros of $f$ are real, a zero $z$
+gives the Dirichlet solution $u(s)=f(zs)/(zs)^{h-1}$
+on $[0,1]$ of $-u''+h(h-1)u/s^2=z^2u$, regular at zero.
+Integration against $\bar u$ gives $z^2>0$. The zeros are
+simple by uniqueness away from zero. Integrate $Dg/(Sf)$ on
+squares with sides parallel to the axes and half-widths
+tending to infinity, chosen midway between successive zeros
+of $\sin(t-(h-1)\pi/2)$ on the positive axis. Indeed the
+half-integer formula, or the recurrence in Section~1, gives
+\[
+ f(t)=c_h t^{h-1}
+ \left(\sin(t-(h-1)\pi/2)+O_h(e^{|\Im t|}/|t|)\right),
+         \qquad c_h\ne0,
+\]
+with the analogous differentiated formula. Hence $f'/f$ is
+bounded on these boundaries and the integrand is $O(|t|^{-2})$.
+It is regular at zero. The residues give \eqref{bal:residues}.
+Outside finitely many terms they are $bB(b)D(b)/S(b)=O(b^{-2})$,
+and successive positive zeros have spacing at least $\pi$
+by the same scalar equation and the Dirichlet inequality.
+
+Suppose all prescribed zeros are at most $j_{h-1/2,j}$.
+If $B=0$, the number of positive zeros through that point
+is at most $r+j<2r+j$. Otherwise take
+\[
+             D(t)=B^\#(t)\prod_{k=1}^{j-1}(t-j_{h-1/2,k}).
+\]
+At a shared zero of $S$ and $f$ we have $B(b)=0$, so that
+summand vanishes. At every other $b$ the summand is
+\[
+             \frac{b|B(b)|^2}{S(b)}
+                    \prod_{k=1}^{j-1}(b-j_{h-1/2,k}).
+\]
+The first $j-1$ positive poles have been removed. The remaining
+terms are nonnegative on both half-lines by degree parity and
+are positive for all large $|b|$. This contradicts the identity.
+\end{proof}
+
+\subsection{Saturating the phase polynomial}
+
+\begin{theorem}\label{bal:higher-structure}
+Fix $m,j\ge2$, put $n=2m$ and $s=j-1$, and among the
+least-diameter lists of $n+s$ zeros choose one with
+greatest total number of endpoint copies. The null
+function can be chosen in
+$E_m=\{\Re(e^{\ii t}P(t)):\deg P\le m-1\}$.
+It has either $s$ or $s+1$ prescribed interior locations.
+In the first case all prescribed orders are exact.
+In the second case there is one additional zero order
+at one interior location. The actual orders at all
+prescribed locations are odd in both cases. If these
+orders are $2d_a+1$, put
+$R(t)=\prod_a(t-a)^{d_a}$. With $P$ taken monic and
+with a constant phase allowed in the real projection,
+\[
+ \deg R=m-1,\qquad
+ W(P):=PP^\#+\frac{P'P^\#-P(P^\#)'}{2\ii}=R^2.
+\]
+All roots of $P$ have imaginary part at most $-1$, and
+the unwrapped phase $\theta(t)=t+\arg P(t)$ is strictly
+increasing, with $0\le\theta'\le1$.
+\end{theorem}
+
+\begin{proof}
+A real projection gives a nonzero null function.
+Attainment follows by normalizing coefficients in $E_m$
+and applying continuity of divided differences on the
+closed ordered knot simplex. Diameter zero is impossible
+by uniqueness for its differential equation.
+
+Let $X$ be the monic polynomial of degree $n+s$ with
+the prescribed roots, and $g=\Re(e^{\ii t}P)$ a real
+null function. At a zero of $g$ of actual order $l$
+where $P$ has order $u$, the phase polynomial $W(P)$
+has order at least $l+u-1$, by the factorization in
+Section~2. Since its degree is at most $n-2$, there
+must be at least $s$ interior locations. The Hermite
+evaluation matrix has rank exactly $n-1$. If its rank
+were smaller, one could delete an interior copy and
+add one at an endpoint, preserving rank deficiency and
+contradicting the maximal endpoint count.
+
+Write $[F]_X$ for Hermite remainder modulo $X$, and
+$\rho_X(F)$ for its coefficient of $t^{n+s-1}$. The
+polynomial $B=-\ii[e^{\ii t}P]_X$ is real, and the
+$s+1$ left relations are
+\[
+ F\longmapsto\rho_X(t^k BF),\qquad 0\le k\le s .
+\]
+Indeed $Be^{-\ii t}$ and $Be^{\ii t}$ reduce to
+$-\ii P$ and $\ii P^\#$, respectively. Multiplying
+these by a polynomial of degree at most $m-1$ and
+by $t^k$ gives degree at most $n+s-2$. To check
+independence, the pairing $\rho_X(UV)$ is nondegenerate
+in the quotient, by taking a monomial complementary
+to the degree of any nonzero remainder $U$. Vanishing
+of a linear combination would force $p P$ to vanish
+in the quotient for some nonzero polynomial $p$ of
+degree at most $s$. This is excluded by its degree.
+
+Each interior location satisfies $B(a)\ne0$.
+Otherwise every left relation has coefficient zero
+on its highest jet row, by the residue formula for
+$\rho_X(t^k BF)$. One can delete this independent
+row and add an endpoint row while preserving rank
+deficiency. This again contradicts endpoint maximality.
+
+Put $H=g/X$. Locally at rank $n-1$, an invertible
+minor reduces rank deficiency to a real system of
+$s+1$ equations in the root coordinates. The derivative
+in one copy at $a$ is, up to one fixed change of
+target basis,
+\[
+ B(a)H(a)(1,a,\ldots,a^s).
+\]
+For this formula use the monomial remainder matrix,
+which is analytic even at collisions. For the fixed
+null function its derivative is $-[\dot XH]_X$ with
+$\dot X=-X/(t-a)$, and the left rows act by residues.
+Any variation of the eliminated kernel coefficients
+is in the image and hence is killed by the left rows.
+Consequently $s+1$ distinct interior locations with
+exact prescribed orders would furnish independent
+derivatives by the Vandermonde determinant, allowing
+an endpoint to move inward by the implicit function
+theorem.
+
+If there are $k\ge s$ interior locations, at least
+$k-s$ extra zero orders occur there. Their contribution
+with the prescribed orders to the degree of $W(P)$ is
+at least $(n+s+k-s)-(k+2)=n-2$. Thus equality holds.
+Exactly $s$ interior locations and both endpoints
+have exact orders. Each other prescribed location
+has exactly one additional zero order, and $P$ is
+nonzero at all prescribed locations. If $k\ge s+2$,
+choose a new list from these actual zeros, omitting two
+copies at one of the locations with an extra order
+and one copy at each of $k-s-2$ others with an extra
+order. The total endpoint count remains maximal. At
+least $s+1$ interior locations in the new list have
+exact prescribed orders, which is impossible.
+
+The actual number of copies at the prescribed
+locations is $n+k$. If any order is even, parity
+allows at most $k$ odd orders among the $k+2$
+locations. Dropping one copy at every odd location
+and, if needed, further pairs leaves $n$ copies of
+all even multiplicities. The positive quadratic
+form of Lemma~\ref{bal:form} forbids this at every
+diameter. Thus all actual orders are odd and
+$\sum_a d_a=m-1$. Degree saturation gives $W(P)=R^2$
+after normalizing the leading coefficient. A real root
+of $P$ would be a root of $W(P)$, contrary to
+$P(a)\ne0$ at every prescribed location.
+
+To locate the other roots, consider the polynomial
+kernel of degree at most $m-2$ in each variable
+\[
+ L(z,\bar w)=
+ \frac{P(z)P^\#(\bar w)-P^\#(z)P(\bar w)}
+      {-\ii(z-\bar w)}.
+\]
+Take jets through order $d_a-1$ at each prescribed $a$
+in both variables. The identity between the two waves
+at $a$ makes this matrix equal to the corresponding
+matrix for
+\[
+ P(z)\overline{P(w)}\int_0^2 e^{\ii s(z-\bar w)}\dd s.
+\]
+The same constant phase occurs at every location
+and cancels, and division at a diagonal location uses
+at most one extra derivative. The matrix is a positive
+definite Gram matrix by independence of the exponential
+jets. Multiplication by $P$ is invertible on these
+jets. Their number is $m-1$, so they form a basis for
+the polynomial dual. Therefore $L(z,\bar z)>0$.
+An upper-half-plane root of $P$ would give
+$L(z,\bar z)=-|P^\#(z)|^2/(2\Im z)\le0$ and is excluded.
+If the roots of $P$ are $x_h-\ii y_h$ with $y_h>0$, then
+\[
+ \theta'=\frac{R^2}{|P|^2}
+    =1-\sum_h\frac{y_h}{(t-x_h)^2+y_h^2}.
+\]
+Thus $0\le\theta'\le1$, with strict increase of the
+phase, and evaluating the sum at $x_h$ gives $y_h\ge1$.
+\end{proof}
+
+\subsection{A stable inverse and global phase coordinates}
+Call a polynomial stable here if its roots have strictly
+negative imaginary part. We first invert the operation $W$,
+then use this inverse to prescribe phases at all stationary
+locations simultaneously.
+
+\begin{lemma}\label{bal:higher-unique}
+For every monic nonnegative real polynomial \(V\) of
+degree \(2r\) there is a unique monic \(P\) of degree
+\(r\) with no roots in the closed upper half-plane and
+\(W(P)=V\). Its roots have imaginary part at most \(-1\).
+In particular this applies to \(V=R^2\) for any monic
+real-rooted \(R\) of degree \(r\).
+\end{lemma}
+
+\begin{proof}
+For two such polynomials write $u+\ii v=\log(P_1/P_2)$
+on the upper half-plane with limit zero at infinity.
+On the boundary,
+\[
+ v'=V|P_2|^{-2}(e^{-2u}-1).
+\]
+At a positive maximum of $u$ the inward normal
+derivative is negative by the harmonic maximum principle
+and boundary point lemma. The Cauchy--Riemann equation
+would give $v'>0$, contrary to the boundary identity.
+A negative minimum is excluded in the same way.
+If $u$ vanishes identically then so does $v$.
+The same argument shows that the real differential
+of the map $P\mapsto W(P)$ has no kernel at a stable
+$P$ with $W(P)\ge0$. Indeed write $u+\ii v=\dot P/P$,
+so $\dot W=0$ gives $v'=-2W(P)|P|^{-2}u$.
+
+For \(V=t^{2r}\) there is a solution from the Bessel
+extremizer of Theorem~\ref{bal:all}, with stability
+by the polynomial kernel argument above applied at
+its order-\((2r+1)\) zero. Interpolate linearly from
+\(t^{2r}\) to \(V\) in the nonnegative monic polynomials.
+Existence is open along this path by the invertible
+real differential. It is also closed. The coefficients
+of $P$ remain bounded. After dividing any unbounded
+sequence by its coefficient norm, a subsequence would
+converge to a nonzero polynomial $P_0$ with
+$W(P_0)=0$, impossible by its leading coefficient.
+The phase formula in the previous proof keeps the
+roots at distance at least one below the real line,
+so stability is preserved at limits. This proves
+existence and uniqueness for the whole path.
+\end{proof}
+
+\begin{lemma}\label{bal:phase-coordinate}
+Fix positive stationary orders \(d_1,\ldots,d_e\).
+For \(a_1<\cdots<a_e\), with \(R=\prod_i(t-a_i)^{d_i}\)
+and \(P\) as in Lemma~\ref{bal:higher-unique}, the map
+from the \(e-1\) positive successive gaps of the \(a_i\)
+to the \(e-1\) positive successive gaps of \(\theta(a_i)\)
+is a global real analytic diffeomorphism.
+\end{lemma}
+
+\begin{proof}
+Real analytic dependence follows from the invertible
+coefficient differential in Lemma~\ref{bal:higher-unique}.
+Suppose a variation of the locations preserves all
+relative phases to first order, so that every phase at
+a stationary location has the same first variation
+\(\beta\). Put \(u+\ii v=\dot P/P-\ii\beta\); because
+\(\theta'(a_i)=0\), one has \(v(a_i)=0\). Differentiating
+\(\theta'=R^2/|P|^2\) gives
+\[
+ v'=2R\dot R/|P|^2-2\theta'u.
+\]
+The right side vanishes to order at least \(2d_i-1\)
+at \(a_i\), and so \(v\) vanishes there to order at
+least \(2d_i\). Its numerator over \(|P|^2\) is a real
+polynomial of degree at most \(2\deg R\). Hence
+\(v=cR^2/|P|^2=c\theta'\) for a real constant \(c\).
+The bounded analytic function
+\(\dot P/P-\ii\beta-c(\ii+P'/P)\) on the upper half-plane
+has real boundary values and a purely imaginary limit
+at infinity. The maximum principle for its imaginary
+part shows that it vanishes. In particular \(\dot P=cP'\),
+and differentiating \(W(P)=R^2\) gives \(\dot R=cR'\).
+All locations thus have the same velocity \(-c\). This
+proves invertibility on gap coordinates.
+
+Writing \(r=\deg R\), each phase gap is at most the
+corresponding location gap and at least that gap minus
+\(r\pi\), since the total integral of \(1-\theta'\)
+on the line is \(r\pi\). These inequalities make the
+local diffeomorphism proper. Its image is open and
+closed in the positive orthant. A proper local
+diffeomorphism onto the orthant is a covering, and
+the orthant is simply connected while the domain is
+connected. This proves global invertibility.
+\end{proof}
+
+\subsection{A finite minimum for every order and count}
+For an ordered partition $d_1+\cdots+d_e=m-1$ into positive
+integers, place $a_1=0<a_2<\cdots<a_e$. Form
+$R=\prod_i(t-a_i)^{d_i}$ and find the unique $P$
+from Lemma~\ref{bal:higher-unique}. Keep this placement
+if
+\[
+  \theta(a_{i+1})-\theta(a_i)=\pi k_i,qquad
+  k_i\in\{1,2,\ldots\}.
+\]
+There is exactly one placement for each set of
+these integer gaps by Lemma~\ref{bal:phase-coordinate}.
+Let $K=\sum_i k_i$ (zero for one location), and for
+nonnegative integers $u,v$ let $L_u,R_v$ be the unique
+real points where the phases are $\theta(a_1)-u\pi$
+and $\theta(a_e)+v\pi$, respectively. The exact
+$A_{m,j}$ is the minimum of $R_v-L_u$ over these
+placements and $u+v=\max(j-K,0)$. One may impose
+$K+u+v\le\lfloor j_{m-1/2,j}/\pi\rfloor$ and
+$a_e\le j_{m-1/2,j}$, so this is a finite minimum.
+Indeed the resulting real
+wave has all stationary points as zeros and
+$2m-1+K+u+v$ zeros on the interval. Conversely the
+extremizer in Theorem~\ref{bal:higher-structure} has
+all its stationary points in its interval. Any
+unnecessary simple endpoint can be removed. If neither
+endpoint is simple then $u=v=0$. The bounds on the
+integer choices and positions follow from $\theta'\le1$
+and the Bessel upper bound.
+
+\paragraph{Variation in stationary phases.}
+In the phase coordinates
+\(\lambda_i=\theta(a_i)\) of Lemma~\ref{bal:phase-coordinate},
+include the common translation coordinate. Put
+\(Y=|P|^2/R^2=1/\theta'\) and let \(Y_i\) be the
+principal part of \(Y\) at \(a_i\), so \(Y=1+\sum_iY_i\).
+Then
+\[
+ \partial_{\lambda_i}\theta(t)=\frac{Y_i(t)}{Y(t)},\qquad
+ \partial_{\lambda_i}Y=Y_iY'-Y_i'Y.
+\]
+Indeed a variation in the \(i\)th phase gives
+\(v=\Im(\dot P/P)\) with \(v(a_h)=\delta_{ih}\) and
+\(v-\delta_{ih}\) vanishing to order at least \(2d_h\)
+at \(a_h\). The numerator of \(v\) over \(|P|^2\)
+is the unique polynomial of degree at most \(2r-1\)
+with these Hermite data. The polynomial \(R^2Y_i\)
+has those data because it retains exactly one
+principal part of \(Y\). This proves the first
+identity, and differentiating \(1/Y=\theta'\)
+proves the second.
+
+At two simple endpoints held at fixed phase values,
+the variation of the interval length is therefore
+\[
+      \partial_{\lambda_i}(t_+-t_-)
+          =Y_i(t_-)-Y_i(t_+).
+\]
+The individual principal parts need not have fixed
+signs on the exterior intervals. For example take
+\(R=t^2-d^2\) and \(P=t^2+\ii\alpha t-x\) with
+\(2<\alpha<3\) and \(x>d^2\) as in the two-stationary
+calculation. Then
+\[
+ Y-1=\frac{\alpha(t^2+x)}{(t^2-d^2)^2},\qquad
+ Y_{\rm right}(t)=
+ \frac{\alpha(d^2+x)}{4d^2(t-d)^2}
+ +\frac{\alpha(d^2-x)}{4d^3(t-d)}.
+\]
+In particular \(Y_{\rm right}(t)<0\) for sufficiently
+large \(t>d\), although \(Y\ge1\) on the real line.
+
+\subsection{All spans for the first three multiplicities}
+\begin{corollary}\label{bal:higher-small}
+For $m=1,2,3$ and every $j\ge1$ one has
+$A_{m,j}=j_{m-1/2,j}$. For $m=2,3$ the least-diameter
+list with greatest total endpoint count is a zero of
+order $2m-1$ at one end followed by the first $j$
+positive Bessel zeros, up to translation and
+reflection.
+\end{corollary}
+
+\begin{proof}
+The sinusoidal case $m=1$ and the first-span case
+$j=1$ are immediate from the definition and
+Theorem~\ref{bal:all}. For a single stationary location
+in the extremizer, translate it to zero. The real
+solution is the Bessel solution by its order-$2m-1$
+zero and ODE uniqueness. For $m=2,3$ its monic
+polynomial is respectively $t+\ii$ and
+$t^2+3\ii t-3$ by direct substitution in $W(P)=R^2$
+and Lemma~\ref{bal:higher-unique}. For positive $t$
+the phase derivatives are
+\[
+ \frac{t^2}{t^2+1},\qquad
+ \frac{t^4}{t^4+3t^2+9}.
+\]
+They strictly increase. The phase advance from zero
+is thus strictly superadditive on the positive axis.
+If two positive numbers of zero levels are taken
+on opposite sides of zero, the sum of their extreme
+Bessel distances strictly exceeds the single-sided
+Bessel distance for the same total number of levels.
+Thus a single stationary location gives exactly the
+asserted value and equality list.
+
+Only $m=3$ can have two stationary locations. Translate
+them to $-d,d$, so $R=t^2-d^2$. By uniqueness the
+polynomial is invariant under $P(t)\mapsto P^\#(-t)$,
+hence $P=t^2+\ii\alpha t-x$ with real $\alpha,x$.
+The coefficient identities for $W(P)=R^2$ are
+\[
+  u=x-d^2=\alpha(\alpha-1)/2,qquad
+  x(x-\alpha)=d^4,\qquad
+  d^2=\frac{\alpha(\alpha-1)(3-\alpha)}{4(\alpha-2)}.
+\]
+Here stability implies $\alpha>0,x>0$, so $x>d^2$,
+and $u/\alpha=(d^2+u)/(2d^2+u)\in(1/2,1)$ gives
+$2<\alpha<3$. The two stationary locations are both
+triple zeros, so their gap $L=2d$ is at least
+$a_3>5$. The latter strict bound follows directly
+from the one-location phase advance
+$5-\pi+\arctan(15/22)<\pi$ at five.
+The last displayed expression for $d^2$ decreases
+in $\alpha\in(2,3)$. Its logarithmic derivative is
+$1/\alpha+1/(\alpha-1)-1/(3-\alpha)-1/(\alpha-2)<0$.
+Since its value at $\alpha=2.1$ is below $25/4$,
+$c=(\alpha-1)/2<0.55$.
+
+Write $k\pi$ for the phase advance from $-d$ to $d$.
+Its value is
+\[
+ k\pi=L-2\arctan(d/c)=L-\pi+2\arctan(2c/L).
+\]
+At the same length $L$ the single-cluster phase is
+$L-\pi+\arctan(3L/(L^2-3))$, which is larger because
+the tangent of $2\arctan(2c/L)$ is
+$4cL/(L^2-4c^2)<3L/(L^2-3)$ and both angles
+are in $(0,\pi/2)$. If $k\ge j$, this already gives
+$L>j_{5/2,j}$.
+
+If $k<j$, some outer phase gap must be used and its
+length is at least $\pi$. The roots of $P$ are
+$\pm(d+\epsilon)-\ii\alpha/2$, with
+$0<\epsilon<0.75/(2d)<0.15$. This follows from
+$x-\alpha^2/4=d^2+\alpha(\alpha-2)/4$. On the
+outer unit interval adjacent to the corresponding
+stationary location, the Lorentzian contribution
+of the nearby root to $1-\theta'$ is at least $4/13$.
+On the next unit interval it is at least $4/25$.
+Indeed the horizontal distances from the root are
+at most one and two, while $1<\alpha/2<1.5$.
+Meanwhile the phase deficit in the central gap is
+$L-k\pi=\pi-2\arctan(c/d)>\pi-0.44$. Since
+$4/13+4/25>0.44$, the entire interval has phase
+deficit greater than $\pi$. Its length is therefore
+greater than $j\pi+\pi>j_{5/2,j}$, by the
+single-cluster phase formula. Two stationary
+locations cannot minimize.
+\end{proof}
+
+\subsection{All sufficiently high zero counts at a fixed multiplicity}
+\begin{theorem}\label{bal:eventual-higher-spans}
+For each fixed \(m\ge1\), the exact identity
+\[
+                 A_{m,j}=j_{m-1/2,j}
+\]
+holds for all sufficiently large \(j\). For
+an endpoint-maximal minimizing list in these orders,
+the order-\((2m-1)\) zero is at one endpoint and
+the other \(j\) copies are the first \(j\) Bessel
+zeros on one side.
+\end{theorem}
+
+\begin{proof}
+For $m=1$ use the sine directly. Put \(r=m-1>0\). For a stationary amplitude \(P\)
+with \(W(P)=R^2\), write
+\[
+ Y_{\rm loss}(t)=1-\theta'(t)
+                =1-\exp\bigl(-2\log|P(t)/R(t)|\bigr).
+\]
+Its total integral is \(r\pi\). If all roots of \(R\)
+lie in \([a,\infty)\), then
+\[
+              \int_a^\infty Y_{\rm loss}(t)\dd t\ge r\pi/2,
+\]
+strictly if any root exceeds \(a\). To see this, let
+\(h(z)=\log|P(z)/R(z)|\) on the upper half-plane.
+It is harmonic, tends to zero at infinity, and
+its inward normal derivative on the real boundary
+away from the stationary locations is
+\(\partial_y h=1-e^{-2h}\). Reflect in the line
+\(\Re z=a\) and consider
+\(u(x,y)=h(x+\ii y)-h(2a-x+\ii y)\) on \(x>a,y>0\).
+This is zero on the vertical edge, including at
+the corner even if \(R(a)=0\) because the logarithms
+there cancel. It diverges positively at any pole on
+the open horizontal edge. A negative minimum would
+lie at a regular horizontal boundary point, where
+the inward normal derivative would be positive by
+the boundary point lemma. The increasing function
+\(1-e^{-2h}\) instead gives a negative derivative.
+Thus \(u\ge0\), and if there is a pole strictly to
+the right then \(u>0\) on the regular horizontal
+edge by the same boundary lemma. This proves the
+integral assertion. There is an analogous estimate
+on the left of the last stationary location.
+
+We also use the following splitting of a stable
+amplitude when its stationary locations separate.
+Suppose the roots of \(R\), counted with their fixed
+multiplicities, form groups with bounded internal
+positions relative to centers \(c_b\), with
+\(|c_b-c_d|\to\infty\) for distinct groups. Pass to
+limits of the internal configurations, and write
+\(R(t)=\prod_b R_b(t-c_b)\) with \(\deg R_b=r_b\).
+Then \(P\) factors as \(\prod_b P_b(t-c_b)\), where
+each \(P_b\) tends coefficientwise to the stable
+amplitude of the limiting \(R_b\).
+
+For this splitting, impose the \(2r_b\) polynomial
+jets of \(W(P)-R^2\) at \(c_b\), dividing this
+block by
+\(\prod_{d\ne b}(c_b-c_d)^{2r_d}\), and take the
+monic coefficients of the \(P_b\) as variables.
+The resulting system is real analytic in the
+local coefficients and the signed inverse gaps
+\((c_b-c_d)^{-1}\). At zero inverse gaps the
+blocks are precisely the independent equations
+\(W(P_b)=R_b^2\). Their differentials are invertible
+by Lemma~\ref{bal:higher-unique}. The implicit function
+theorem therefore gives the factorization in a
+neighborhood of each limiting group configuration.
+The equations do imply the full polynomial identity,
+since the jets impose \(2r\) roots on a polynomial
+of degree at most \(2r-1\). Stability persists near
+the limit, and uniqueness identifies this with the
+given \(P\).
+
+Now take any sequence \(j\to\infty\) and corresponding
+endpoint-maximal minimizing lists from
+Theorem~\ref{bal:higher-structure}, on \([0,T]\).
+Their phase advance is an integer \(J\pi\) with
+\(J\ge j\), so
+\[
+ \int_0^T Y_{\rm loss}(t)\dd t
+      \le j_{m-1/2,j}-j\pi\longrightarrow r\pi/2 .
+\]
+The last limit follows either from the half-integer
+Bessel formula or from the phase of its monic
+stationary amplitude with \(R=t^r\).
+There are at most \(r\) stationary locations.
+Along a subsequence group them by bounded separation,
+and pass to the shifted limits in each group. The
+distinct locations in a group stay separated by at
+least \(\pi\) since they are distinct zeros. By
+splitting \(P\) as just proved, the phase deficit
+is the sum of the integrals of the Lorentzian terms
+for each group. Their limits are given by the
+arctangent integrals. For a group diverging from
+both endpoints the limit is its full mass \(r_b\pi\).
+For a group at bounded distance from one endpoint
+it is at least \(r_b\pi/2\), by the reflection
+inequality. Equality there is possible only when
+the whole limiting group is one stationary location
+coincident with that endpoint. If the endpoint and
+the nearest stationary location were distinct,
+they would be separated by at least \(\pi\), so
+limiting coincidence implies actual coincidence
+along the subsequence. Consequently for all
+sufficiently large \(j\) every endpoint-maximal
+minimizer has all stationary locations at the two
+endpoints. One occupied endpoint gives the asserted
+Bessel configuration.
+
+It remains to exclude two occupied endpoints for
+large \(j\). Fix their positive orders \(d_1+d_2=r\).
+In the factorization with \(c_1=0,c_2=T\), the local
+amplitudes satisfy
+\[
+ P_b=P_{d_b}+O(T^{-2}),
+\]
+where \(P_d\) is the monic one-location amplitude,
+with coefficient of \(t^{d-1}\) equal to
+\(\ii\gamma_d\), \(\gamma_d=d(d+1)/2\).
+This coefficient follows by substituting
+\(e^{\ii t}P_d/t^d\) in the equation with potential
+\(d(d+1)/t^2\) from Section~2. For the stated error,
+in each normalized jet block the first-order term
+from the remote squared amplitude is
+\(2d_{\rm remote}t/(c_b-c_{\rm remote})\), the same
+as for the remote squared root polynomial because
+\(\Re(\ii\gamma_{d_{\rm remote}})=0\). The first-order
+term from its logarithmic derivative in the phase
+is real and contributes zero. Thus at the
+one-location amplitudes the first-order variation
+of every block vanishes, and the invertible block
+differential gives the \(O(T^{-2})\) error.
+
+The argument of a one-location amplitude at zero is
+\(d\pi/2\) on the branch obtained by summing the
+arguments of its linear factors. Indeed the
+reflection of its roots about the imaginary axis
+preserves the amplitude by uniqueness. At positive
+infinity the argument is
+\(\gamma_d/t+O(t^{-2})\). The reflected formula holds
+at negative infinity. It follows that the phase
+deficit of the two-endpoint configuration is
+\[
+ T-J\pi
+   =r\pi/2-(\gamma_{d_1}+\gamma_{d_2})/T+O(T^{-2}).
+\]
+For the Bessel competitor the corresponding deficit
+is \(r\pi/2-\gamma_r/j_{m-1/2,j}+O(j^{-2})\).
+The minimizing property first forces \(J=j\) for
+large \(j\). Then both lengths are \(j\pi+O(1)\).
+The identity \(\gamma_r-\gamma_{d_1}-\gamma_{d_2}
+=d_1d_2>0\) shows that the two-endpoint length
+exceeds the Bessel competitor for large \(j\).
+The finitely many splittings have uniform eventual
+exclusion, which completes the proof.
+\end{proof}
+
+\section{The split with one extra frequency}
+\label{bal:extra}
+In the notation of \cite[Section 4]{fifth} write
+\[
+ H_m(z)=\mathbb E e^{\ii z(2U-1)},\quad U\sim {\rm Beta}(m,m),
+ \qquad
+ J_m^*(z)=2m\int_0^1 v^{2m-1}H_m(vz)\dd v .
+\]
+Thus $a_m$ is the first positive zero of $H_m$, and $b_m$
+is the first positive zero of $J_m^*$. For $m\ge2$,
+$a_{m+1}<b_m<a_m+\pi$. At diameter $b_m$ the opposite
+pairing of $2m$ coincident times and one outlier against
+$m$ copies of each endpoint frequency and a midpoint gives
+a singular matrix. We now exclude a competing pairing.
+
+\begin{theorem}\label{bal:near-odd}
+For $m\ge2$, no singular knot list of $2m+1$ real
+times for the frequency spectrum $(-1^{m+1},1^m)$
+has diameter at most $b_m$, the first positive zero
+of $J_m^*$. The minimum diameter in this split is $A_{m,2}$.
+\end{theorem}
+
+\begin{lemma}\label{bal:extended}
+Let $m\ge4$ and let $p\ge q\ge1$ with $p+q=m$.
+For $0\le T\le b_m$ the form of Lemma~\ref{bal:form}
+on $H_0^{m+1}(-1,1)$ is strictly positive for
+$X(t)=t^{2p+1}(t-T)^{2q+1}$.
+\end{lemma}
+
+\begin{proof}
+If a first singular $T>0$ occurs for this fixed split,
+the form there is nonnegative by continuity from $T=0$
+and the compact-perturbation argument of
+Lemma~\ref{bal:form}. Let $F=g/X$ be a nonzero real
+kernel transform. We write the form on the transform side. Suppose $F(c)=0$ for $0<c<T$. Then
+$U=F/(t-c)$ is also an admissible transform by the
+contour and decay estimates in that lemma. Write
+$\mathcal Q_X(U,V)$ for the associated form. The identity
+$t(t-T)=(t-c)^2+(2c-T)(t-c)+c(c-T)$ gives
+\[
+  0<\int_{\mathbb R} X(t)t(t-T)|U(t)|^2\dd t
+    =\mathcal Q_X(F)+(2c-T)\mathcal Q_X(F,U)
+       +c(c-T)\mathcal Q_X(U)\le0 .
+\]
+Here $X(t)t(t-T)\ge0$, and both terms involving the
+kernel vector vanish. Thus $F$ has constant sign on
+$(0,T)$. The phase polynomial argument and meromorphic
+equation of Section~2 apply to this fixed split. At both
+endpoints the prescribed orders are exact, since their
+contribution exhausts the phase polynomial degree. In
+particular the positive Jacobi test of
+Lemma~\ref{bal:lower} and the rotated matrix bound of
+Lemma~\ref{bal:rotate} apply.
+
+Use the notation of Section~\ref{bal:quartic} with
+$\nu=m+1/2$ and $t=\nu^{1/3}$. For $m\ge11$ take the
+extended upper bound
+\[
+        T_1=t^3+1.856t+1.5/t.
+\]
+Indeed put $a_*=a_{m+1}$, $v(x)=x^{m+1}H_{m+1}(x)$,
+and $D_*=-v'(a_*)$. The argument by convexity followed
+by concavity in \cite[Section 4]{fifth} gives
+$v(x)\le D_*(a_*-x)$ for $0\le x\le a_*$. On its
+next lobe the sine comparison gives
+$v(a_*+s)\le-D_*\sin s$ for $0\le s\le\pi$.
+The identity in \cite[Section 4]{fifth} for $J_m^*$ in
+terms of $H_{m+1}$ gives the equation defining $b_m$,
+after multiplication by a positive factor,
+\[
+ v(z)+z^{-1}\int_0^z (x/z)^{m-2}v(x)\dd x=0 .
+\]
+For $a_*\le z\le a_*+\pi$ the integral term is at
+most $D_*a_*/[m(m-1)]$, by the upper bound through
+$a_*$ and the negative lobe. From \eqref{bal:qw},
+$a_* /(m-1)<7/4$ for $m\ge11$. Each of
+$\nu/(m-1)$, $t/(m-1)$, and $1/(t(m-1))$ decreases,
+and $2.25<t<2.26$ at eleven. Since
+$\sin(2/m)>7/(4m)$, substituting $z=a_*+2/m$ proves
+$b_m<a_*+2/m$. Also $2t/m$ decreases and its value
+at eleven is less than $0.466$, so $b_m<T_1$.
+
+At $T_1$ use the polynomial calculation of
+Lemma~\ref{bal:large}. Its four substitutions with
+this upper bound have the same degrees and numbers of
+positive coefficients as in that lemma. In the first
+row replace $(7+24v,4+4v)$ by $(9+24v,4+4v)$ and
+replace $517$ by $750$ in the scaled upper bound
+in all four rows. The four expanded polynomials have
+no negative coefficients and have positive constant
+and top $u$ coefficients at $v=0$. The first row
+covers $9/4\le t\le6$ and the other three cover
+$t\ge6$. These exact substitutions are evaluated in
+\texttt{balanced\_check.py}.
+Thus either $T_1\le T_*$ or $E(T_1,x)>0$ for every
+$x>0$. The concavity argument of
+Section~\ref{bal:quartic}, with positivity at $T_*$,
+rules out a first singular $T\le b_m$.
+
+For $m=4,\ldots,10$ take the respective upper bounds
+$\widehat T=8.43,9.55,10.67,11.80,12.91,14.02,15.13$.
+For each, $J_m^*(\widehat T)<0$ follows from the
+first 71 terms of its series and the next-term bound
+on the alternating tail. At $\widehat T$ the quartic
+test succeeds except for the following six rows.
+\[
+\begin{array}{ccccc}
+ m&q&T_0&\text{elevated degree}&
+       \text{Bernstein coefficients of }h\\
+ 4&1&8.21&12&(181,268,310,147,95)\\
+ 4&2&8.17&12&(15,18,33,18,15)\\
+ 5&1&9.44&11&(29,47,16,8)\\
+ 5&2&9.49&19&(210,403,267,120)\\
+ 6&1&10.65&18&(76,19,5)\\
+ 6&3&10.64&19&(1573,3427,3427,1573)
+\end{array}
+\]
+On each row $T_0>T_*$ and the quartic test succeeds
+at $T_0$. The displayed test polynomial gives strictly
+positive Bernstein coefficients for
+$(2AB-D(T_0)-\mathcal L_{\widehat T})h$ in the
+displayed elevated degree. For $T\le\widehat T$,
+the same pointwise inequality persists. Integrating
+against the positive $f$ and weight of
+Lemma~\ref{bal:lower} shows that $-C>D(T_0)$. For
+$T\ge T_0$ this contradicts $-C\le D(T)$, and
+$T\le T_0$ is excluded by the quartic argument.
+The same script verifies all finite tests with rational
+arithmetic. This excludes the first kernel in every
+case and proves strict positivity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{bal:near-odd}]
+After reflecting the spectrum, write a null function
+as $e^{\ii t}P+e^{-\ii t}Q$ with
+$\deg P\le m$ and $\deg Q\le m-1$. The real modulus
+polynomial $PP^\#-QQ^\#$ inherits all $2m+1$ prescribed
+zeros and has degree at most $2m$, so it vanishes.
+Thus $\deg P\le m-1$, and a nonzero real or imaginary
+part gives a null function in $E_m$. Conversely this
+real space is contained in the two-frequency complex
+span.
+
+For $m=2,3$, Corollary~\ref{bal:higher-small} gives the
+diameter $j_{m-1/2,2}>a_m+\pi>b_m$. The first strict
+inequality follows from $\theta'<1$ for the
+single-stationary-location Bessel solutions.
+Assume $m\ge4$. By Theorem~\ref{bal:higher-structure}
+take the least-diameter singular list in $E_m$ with
+greatest total endpoint multiplicity. A simple endpoint
+would leave $2m$ prescribed zeros after removal and a
+gap of at least $\pi$, so the diameter would be at
+least $a_m+\pi>b_m$. Otherwise both endpoint orders
+are odd and at least three.
+
+Let $X$ be its monic knot polynomial and choose the
+left endpoint as zero. The function $tg$ lies in
+$\mathcal V_{m+1}$ and prescribes all the roots of
+$Y=tX$, so $g/X$ is a kernel transform for
+$\mathcal Q_Y$. But if the diameter is $T\le b_m$,
+multiaffine interpolation of the interior knots of $Y$
+to $0,T$ writes $\mathcal Q_Y$ as a convex combination
+of strictly positive forms. At each vertex both endpoint
+counts are at least three. Even counts give a positive
+weight polynomial, and odd counts are covered by
+Lemma~\ref{bal:extended}, up to reflection. This
+contradicts the nonzero kernel transform.
+\end{proof}
+
+\section{Larger imbalances and the modulus difference}
+The next tests apply to prescribed real times for any
+two-frequency spectrum. They distinguish reduction to a
+balanced space from the case left by the leading degrees.
+The notation $E_q$ denotes the real subspace of
+$\mathcal V_q$ used in Section~\ref{bal:higher}.
+
+\begin{proposition}\label{bal:defect}
+Let \(p\ge q\ge1\). Suppose a nonzero two-frequency
+solution \(g=e^{\ii t}P+e^{-\ii t}Q\), with
+\(\deg P<p\), \(\deg Q<q\), has \(p+q\) prescribed
+real zeros with monic polynomial \(X\).
+Then
+\[
+ PP^\#-QQ^\#=XS,\qquad
+  S=0\quad\text{or}\quad \deg S\le p-q-2.
+\]
+If \(S=0\) then the same knot list belongs to a
+nonzero real solution in \(E_q\). This necessarily
+occurs when \(2\max(\deg P,\deg Q)<p+q\). In
+particular, when \(p-q\ge1\), losing at least
+\(\lfloor(p-q)/2\rfloor\) of the top degree slots
+of \(P\) suffices. Such a list has diameter
+strictly greater than \(a_p\) if \(p>q\).
+
+If \(p-q=2\) and \(S\ne0\), then \(S\) is a positive
+constant, all prescribed orders of \(g\) are exact,
+and \(P,Q\) are nonzero at the prescribed locations.
+These are all of its real zeros.
+If in addition all prescribed orders are even, \(P\)
+has all roots strictly in the lower half-plane.
+\end{proposition}
+
+\begin{proof}
+At a real zero, the equality \(P=-e^{-2\ii t}Q\)
+holds to the prescribed order, so \(PP^\#-QQ^\#\)
+vanishes to the same order there. This proves the
+divisibility and degree assertion. If it vanishes
+identically then \(\deg P=\deg Q<q\). A nonzero real
+projection gives the claimed solution. The bound on
+the lost degree slots makes both doubled degrees
+strictly less than \(p+q\). For \(p>q\), multiplying a
+real solution in \(E_q\) by a polynomial of degree
+\(p-q\) with roots inside the interval yields a
+member of \(E_p\) with \(2p\) prescribed copies.
+The strict bound follows from the balanced equality
+classification.
+
+If \(p-q=2\) and \(S\ne0\), then \(\deg P=p-1\)
+and \(S=\kappa>0\) is the leading coefficient of
+\(PP^\#\). The modulus difference can be written,
+with \(g_0=e^{-\ii t}g\), as
+\[
+ PP^\#-QQ^\#=P^\# g_0+P g_0^\#-g_0g_0^\# .
+\]
+It would have an additional zero order if either
+\(g_0\) had an additional order or \(P\) vanished at
+a prescribed location. Thus all orders are exact and
+both polynomial amplitudes are nonzero there.
+In fact after writing \(g_0=XH\), the same identity
+gives \(P^\#H+PH^\#-XHH^\#=\kappa\) on the real
+axis. It excludes every real root of \(H\).
+
+For even orders put \(X=R^2\), so that
+\(\deg R=\deg P=p-1\). The polynomial kernel
+\[
+ L(z,\bar w)=
+  \frac{P(z)P^\#(\bar w)-Q(z)Q^\#(\bar w)
+         -\kappa R(z)R(\bar w)}
+       {-\ii(z-\bar w)}
+\]
+has degree at most \(p-2\) in each variable. Take
+jets through order one less than the order of \(R\)
+at every location. The jet matrix is equal to that of
+\[
+      P(z)\overline{P(w)}\int_0^2 e^{\ii s(z-\bar w)}\dd s .
+\]
+Indeed \(Q/P=-e^{2\ii t}\) to twice the order of \(R\)
+and the \(R(z)R(\bar w)\) term does not contribute
+to the indicated jets, even after division on the
+diagonal. As in Theorem~\ref{bal:higher-structure}
+this is a positive definite Gram matrix on a
+polynomial jet basis. At an upper-half-plane zero
+of \(P\) the diagonal value would be
+\(-(|Q(z)|^2+\kappa|R(z)|^2)/(2\Im z)\le0\).
+There are no real roots of \(P\) because
+\(|P|^2=|Q|^2+\kappa R^2\), and \(P\) is nonzero
+at the roots of \(R\). This proves the assertion.
+\end{proof}
+
+\paragraph{A necessary first-variation identity.}
+Assume \(p>q\) and that for this fixed spectrum a
+least-diameter singular time list has interior
+locations. Select one maximizing the total number
+of endpoint copies, and normalize its interval
+to \([0,T]\). Then its Hermite matrix has complex
+corank one by the deletion and replacement of a
+highest interior jet. After modulation let
+\(g_0=P+e^{-2\ii t}Q=XH\). The left relation is
+\(F\mapsto\rho_X(QF)\), where \(\rho_X\) takes the
+top coefficient of the Hermite remainder: products
+of \(Q\) with a majority-basis polynomial and of
+\(e^{-2\ii t}Q\equiv-P\pmod{X}\) with a
+minority-basis polynomial have degree at most
+\(p+q-2\). This left relation is nonzero by
+nondegeneracy of the residue pairing. By endpoint
+maximality \(Q(a)\ne0\) at each interior location,
+since otherwise its highest jet is independent
+and deletion and endpoint replacement preserve
+rank deficiency.
+
+The complex derivative in one copy of \(a\) is
+\(Q(a)H(a)\), up to a common nonzero complex
+factor, by the same remainder differentiation as in
+Theorem~\ref{bal:higher-structure}. The derivatives
+of the interior copies span a real subspace of
+dimension at most one, since otherwise moving the
+outer endpoint inward and adjusting two interior
+copies preserves singularity by the implicit
+function theorem. Thus for some real \(\phi\) and
+\(c\),
+\[
+ \Im\!\left(e^{-\ii\phi}
+          (P'Q-PQ'+2\ii PQ)\right)
+             = c\,\frac{X(t)}{t(t-T)}
+       \qquad (t\in\mathbb R).
+\]
+Indeed the polynomial Wronskian divided by \(X\)
+has at most simple poles at the prescribed roots,
+with residues \(\ell_a Q(a)H(a)\), where
+\(\ell_a\) is the prescribed order. This follows
+from \(P'Q-PQ'+2\ii PQ
+=Qg_0'-(Q'-2\ii Q)g_0\). The chosen imaginary
+part cancels all interior residues, and its decay
+at infinity is \(O(t^{-2})\), giving the displayed
+identity.
+
+\subsection{A divided form and its second variation.}
+Fix a frequency spectrum \((-1^q,1^p)\) with \(p>q\).
+At a least-diameter singular time list with a
+maximal endpoint count, suppose there is an interior
+location. As in the first-variation argument its
+complex corank is one. For its monic polynomial \(X\)
+of degree \(n=p+q\) the Hankel form
+\[
+        M_X(A,B)=\rho_X(e^{-2\ii t}AB),
+          \qquad \deg A,\deg B<q
+\]
+has corank one. Indeed the equations with
+\(A=1,t,\ldots,t^{q-1}\) in order are equivalent
+to vanishing of the top \(q\) coefficients of
+\([e^{-2\ii t}B]_X\), by reducing \(t^k[e^{-2\ii t}B]_X\)
+successively. Elimination of the remaining
+polynomial produces the same null relation
+\(g_0=P+e^{-2\ii t}Q=XH\).
+
+Choose a basis of the polynomial form comprising
+\(Q\) and a complementary space on which its block
+\(C\) is invertible. In this basis a local scalar
+rank equation is the Schur complement \(\Delta\)
+of \(C\). At the selected list let \(F=QH\).
+For individual real root velocities \(v_i\) at the
+copies \(x_i\), the first and second derivatives are
+\begin{align*}
+ \dot\Delta[v]&=\sum_i F(x_i)v_i,\\
+ \ddot\Delta[v,v]&=
+  \sum_{i,j}[x_i,x_j]F\,v_iv_j+\sum_i F'(x_i)v_i^2
+      -2B(v)^{\mathsf T} C^{-1}B(v),\\
+ B(v)_k&=\sum_i A_k(x_i)H(x_i)v_i ,
+\end{align*}
+where \(A_k\) are complementary basis polynomials
+and a divided difference at coincident arguments
+means a derivative.
+
+For the formulas differentiate \(1/X\) on a fixed
+contour surrounding the roots. Its first logarithmic
+derivative is \(\sum_i v_i/(t-x_i)\), and its second
+derivative divided by \(1/X\) is the square of this
+sum plus \(\sum_i v_i^2/(t-x_i)^2\).
+In each differentiated entry containing \(Q\),
+replace \(e^{-2\ii t}Q\) by \(XH-P\). The term
+with \(P\) has zero contour integral because it is
+a rational function decaying at least as \(t^{-2}\),
+with all its poles inside the contour. The remaining
+residues give the displayed derivatives of the form.
+The first derivative of the Schur correction is
+zero since its off-diagonal block vanishes at the
+base point, and the second gives the last term.
+
+Suppose the aperture derivative is transverse to the
+line of the interior derivatives, and that this
+line is nonzero. Choose a unit complex number \(\eta\)
+so \(\eta F(a)\) is real for all interior locations
+\(a\), and choose its sign so that
+\(\Im(\eta\partial_T\Delta)>0\). For a tangent interior
+velocity \(v\), namely \(\sum_i\eta F(x_i)v_i=0\)
+with the endpoints held fixed to first order, solve
+\(\Delta=0\) by allowing all copies of the right endpoint together and one
+active interior copy to adjust. The implicit function
+theorem gives \(T'(0)=0\) and
+\[
+       T''(0)=-\frac{\Im(\eta\ddot\Delta[v,v])}
+                       {\Im(\eta\partial_T\Delta)}\ge0 .
+\]
+Set \(b_a=\Im(\eta F'(a))\) and \(V_a=\sum_{x_i=a}v_i\).
+The imaginary part of the direct Hessian terms is
+\[
+       \sum_{a\ {\rm interior}} b_a
+                    \left(V_a^2+\sum_{x_i=a}v_i^2\right).
+\]
+The off-diagonal divided differences between distinct
+locations have real rotated values. The remaining
+Schur term has at most \(q-1\) positive and \(q-1\)
+negative directions as a real quadratic form. The
+real or imaginary part of a complex symmetric
+quadratic form in \(q-1\) complex variables has
+these bounds by congruence to a sum of complex
+squares.
+
+Consequently at most \(q\) interior copies have
+\(b_a>0\), and each such copy is at a simple location.
+Indeed the real tangency equation loses at most one
+positive direction, while the Schur term can cancel
+at most \(q-1\). At a repeated location the direction
+splitting two copies oppositely kills the Schur
+term and the tangency equation, and would leave
+a positive value if \(b_a>0\).
+
+\section{Balanced endpoint frequencies with a midpoint}
+\label{bal:midpoint}
+The odd reference spectrum itself admits the full analogue of
+Theorem~\ref{bal:all}. Here the midpoint disappears after one
+differentiation. The resulting zero count leaves one interior
+knot free to move between the endpoints.
+
+\begin{theorem}\label{bal:oddreference}
+Fix $m\ge2$ and the frequency list $(-1^m,0,1^m)$.
+The least diameter of $2m+1$ singular time knots is $b_m$.
+Up to reflection and translation the unique minimizing list is
+$(0^{2m},b_m)$. Its kernel has dimension one.
+\end{theorem}
+
+\begin{proof}
+Take $n=2m+1$ and
+\[
+ f(t)=t^{2m}J_m^*(t),\qquad
+ W_k(t)=\det(f^{(i+j)}(t))_{0\le i,j<k}.
+\]
+The function $f$ is the fundamental solution times $(2m)!$,
+by the simplex formula in \cite[Section 4]{fifth}. Its first
+positive zero $b_m$ is simple. The endpoint Wronskian lemma
+\cite[Lemma 1.2]{exc} reduces the lower bound and equality to
+nonvanishing of $W_k$ on $(0,b_m]$ for $2\le k\le m$.
+Indeed $W_k$ tests $n-k$ copies at zero and $k$ at $t$, and
+reflection deals with $n-k$. The two-exception theorem
+\cite[Theorem 2.1]{exc} handles $k=2$. The kernel at the
+stated list is spanned by $f$ by the first $2m$ conditions.
+
+\paragraph{Rounding one Rolle zero.}
+Suppose $3\le k\le m$ and $W_k(T)=0$, $0<T\le b_m$.
+Choose a nonzero real null function $g$. Then $h=g'\in E_m$
+is nonzero with orders at least $n-k-1,k-1$ at the two
+endpoints, and at least one interior zero $c$ by Rolle's theorem.
+In particular $T>a_m$ by Theorem~\ref{bal:all}, including
+its equality statement. The polynomial
+\[
+                 X=t^{n-k-1}(t-T)^{k-1}(t-c)
+\]
+gives a nonzero kernel transform $h/X$ by Lemma~\ref{bal:form}.
+The form for $X$ is a convex combination of those for $c=0,T$.
+One vertex has even multiplicities and is strictly positive.
+The other has odd multiplicities $2p+1,2q+1$, with
+\[
+       q=\lfloor(k-1)/2\rfloor,\qquad p=m-1-q\ge q\ge1 .
+\]
+Thus it suffices to prove strict positivity up to $b_m$
+for this fixed odd split.
+
+\paragraph{Orders $m\ge344$.}
+Put $\nu=m-1/2$, $t=\nu^{1/3}$ in the scalar test and take
+$T_1=\nu+2t+1.5/t$. Indeed $b_m<a_{m+1}+2/m$ by the proof
+of Lemma~\ref{bal:extended}, so \eqref{bal:qw} and concavity
+of the cube root give
+\[
+ b_m<\nu+1+1.856t+\frac{1.856}{3t^2}
+                               +\frac{1.034}t+\frac2m<T_1 .
+\]
+The last inequality holds at $t=7$ with $m=344$ and the
+margin increases for $t\ge7$.
+At a first singularity of the form for this fixed split the
+argument of Lemma~\ref{bal:extended} excludes every interior
+zero of the kernel transform. The same Jacobi and spin
+comparisons therefore apply. Use the last three rows in
+Lemma~\ref{bal:large}, replacing $(6+v,1)$ by $(7+v,1)$
+and the scaled $928n^2r^2+517r^4$ by $1000n^2r^2+750r^4$.
+The expansions have no negative coefficients, the same degrees,
+positive coefficients at $v=0$ in the constant and highest
+powers of $u$, and respectively $1825,41,2350$ positive
+coefficients. As before this excludes the first singularity
+through $T_1$. The exact tests are in
+\texttt{midpoint\_check.py}.
+
+\paragraph{Orders $3\le m\le343$.}
+First apply the same test separately at a rational upper
+bound for $b_m$ for each split. Use the inequality
+$2(T_1-a)^3\le T_1q(q+1)$ or the quartic discriminant at that
+bound, with $a=p+1/2$. For $m\ge11$ one can first use
+\eqref{bal:qw} and $b_m<a_{m+1}+2/m$. For the remaining
+orders and splits take a strictly negative value of $J_m^*$
+as the upper bound, and whenever the test still fails check
+$W_k$ directly on $[\underline a_m,\overline b_m]$.
+The two rational bounds for this interval use sign tests and
+bisection. The lower bracket for $a_m$ starts at $m-1$, before
+the turning point of $y=t^mH_m$, $y''+(1-m(m-1)/t^2)y=0$.
+The solution is positive and increasing up to that point
+by convexity, and successive positive zeros are more than
+$\pi$ apart by Sturm comparison. Thus the sign search with
+step $1/4$ cannot miss the first one.
+
+Here is the certificate for the remaining Wronskians. Put
+\[
+ d=k(n-k),\qquad
+ C_{m,k}=(-1)^{k(k-1)/2}
+    \prod_{j=0}^{k-1}\frac{(2m)!}{(2m-j)!}\,j!,\qquad
+ D(t)=\frac{W_k(t)}{C_{m,k}t^d}.
+\]
+By the quotient formula of \cite[Section 10]{fifth}, $D$
+is the normalized orbital integral for the frequency matrix
+$Y=\operatorname{diag}(-1^m,0,1^m)$ and a rank $k$ projection
+$\Pi$ multiplied by $t$. Indeed the $n-k$ conditions at zero
+leave the first $k$ derivatives of $f$ starting at order zero.
+The cross terms in the time Vandermonde give $t^d$, and the
+determinant for the monomial $t^{2m}$ gives the displayed
+constant by the Vandermonde of its falling exponents.
+Thus, for a Haar unitary $U$,
+\[
+ D(t)=\mathbb E e^{\ii t\operatorname{tr}(\Pi UYU^*)},
+      \qquad |D(x+\ii y)|\le e^{k|y|}\qquad(x,y\in\mathbb R).
+\]
+This uses only $-I\le Y\le I$.
+
+At a rational center $x>0$ compute the derivative matrix by
+Taylor recurrence from
+\[
+ f'=2m t^{2m-1}H_m,\qquad H_m'=-tH_{m+1}/(2m+1),\qquad
+                 t f'''-(2m-2)f''+t f'=0 .
+\]
+Evaluate $H_m={}_0F_1(;m+1/2;-t^2/4)$ and
+$J_m^*={}_1F_2(m;m+1/2,m+1;-t^2/4)$ by ball arithmetic.
+Multiply the matrix series at $x+z$ on the left by the
+inverse of its value at $x$. The constant term becomes the
+identity, so truncated elimination gives $W_k(x+z)/W_k(x)$
+with unit constant pivots. Multiply by $(1+z/x)^{-d}$ to get
+$D(x+z)/D(x)=\sum c_jz^j$. At interval radius $\delta$
+the sufficient test is
+\[
+       \sum_{j=1}^M |c_j|\delta^j+
+          \frac{e^{k\rho}}{|D(x)|}
+          \frac{(\delta/\rho)^{M+1}}{1-\delta/\rho}<1,
+                \qquad \rho=(M+1)/k>\delta,
+\]
+by Cauchy's coefficient bound on the complex circle.
+The same script checks all brackets and comparisons, then
+certifies the remaining $223$ Wronskians on a total of
+$1784$ intervals by subdivision and this test. The largest
+size is $23$. This finishes the Wronskian exclusion.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{cmp} J.~M.~Carnicer, E.~Mainar and J.~M.~Pe\~na,
+\href{https://doi.org/10.1007/s13398-022-01365-8}{Spherical Bessel functions and critical lengths}.
+\bibitem{kr} O.~Kounchev and H.~Render,
+\href{https://arxiv.org/abs/2505.09964}{On the critical length conjecture for spherical Bessel functions in CAGD}.
+
+\bibitem{quwong}
+C.~K.~Qu and R.~Wong,
+\emph{\textquotedblleft Best possible\textquotedblright\ upper
+and lower bounds for the zeros of the Bessel function $J_\nu(x)$},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{351} (1999), 2833--2859.
+\href{https://doi.org/10.1090/S0002-9947-99-02165-0}{doi:10.1090/S0002-9947-99-02165-0}.
+
+\bibitem{airyzeros}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/9.9.T1}{Table 9.9.1, zeros of $\operatorname{Ai}$
+and $\operatorname{Ai}'$}.
+
+\bibitem{fifth} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/2396e14b81a73cabbc44e090ef7a04cd0dce6909/research/dynamical-recovery/the-fifth-singular-sample.tex}{The fifth and sixth singular samples}, Sections 4, 8--10 and 12.
+\bibitem{exc} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/c9a99ad8df0a052b832c3f8ad323f65717a15917/research/dynamical-recovery/exceptional-fourier-knots.tex}{A sharp aperture for exceptional Fourier knots}, Sections 1 and 2.
+\end{thebibliography}
+\end{document}

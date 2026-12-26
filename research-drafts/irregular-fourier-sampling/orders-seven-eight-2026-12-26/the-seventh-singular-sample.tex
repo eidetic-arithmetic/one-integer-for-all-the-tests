@@ -1,0 +1,428 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\title{The seventh singular sample\\[3pt]
+\large A sharp Fourier threshold with a certificate using integer arithmetic}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the first singular aperture for a Fourier matrix
+of order seven with arbitrary real knots. The infimum is
+$14.62884039193284\ldots$ and is unattained on distinct lists.
+After division by both Vandermondes the only first zero has
+a single outlier against three copies of each endpoint and a
+midpoint, up to symmetries. We prove the global exclusion by
+interpolation with explicit errors and local separating lines
+in the complex plane. We also determine the exact degree of
+power sums for recovery of the seventh singular value through
+the threshold.
+\end{abstract}
+
+\section{Aperture and the continuous volume}
+For two lists of real times and frequencies form the matrix
+$(e^{\ii a_j b_k})$. Its aperture is
+$q=\operatorname{diam}(a)\operatorname{diam}(b)$.
+Write $Q_n$ for the infimum over singular matrices of order
+$n$ with each list distinct. Rescale each list separately to
+have extrema zero and one, obtaining $x,y$. Allow repeated
+knots in this compact space. For $N=\binom n2$,
+$K_n=\prod_{j=0}^{n-1}j!$ and Vandermonde $\Delta$ put
+\begin{align*}
+ F_n(x,y;q)
+ &=\mathbb E\exp(\ii q T),\qquad
+ T=\tr(\diag(x-\bar x)U\diag(y-\bar y)U^*),\\
+ &=\frac{K_n e^{-\ii q(\sum x_i)(\sum y_j)/n}
+          \det(e^{\ii qx_i y_j})}
+        {(\ii q)^N\Delta(x)\Delta(y)}.
+\end{align*}
+Here $U$ is Haar unitary and the bars denote arithmetic
+means. The second line is the orbital integral formula
+\cite[formula (12)]{orb}. The first gives the values at ties
+by continuity. Equivalently take successive derivatives within
+each repeated block, divide by their factorials and omit the
+zero differences. Let $C_n$ be the first positive $q$ at
+which this continuous volume can vanish. We always have
+$C_n\le Q_n$.
+
+The one-outlier candidates in \cite[Section 4]{fifth}
+are $P_{2m}=2a_m$ and $P_{2m+1}=2b_m$. Here $a_m=j_{m-1/2,1}$
+is the first positive zero of the Bessel function $J_{m-1/2}$,
+and $a_m,b_m$ are the first positive zeros of
+\[
+ H_m(z)=\mathbb E e^{\ii z(2W-1)},\quad
+ W\sim{\rm Beta}(m,m),\qquad
+ J_m^*(z)=2m\int_0^1 r^{2m-1}H_m(rz)\dd r,
+\]
+respectively. The first list is $(0^{n-1},1)$, with superscripts
+denoting multiplicity. In the second list use $m$ copies of
+each endpoint and, for odd $n$, one copy of $1/2$.
+Grouping the coordinates of a uniform simplex vector gives
+the two displayed transforms at $z=q/2$. For $m\ge2$
+both first zeros are simple, and $a_{m+1}<b_m<a_m+\pi$
+by \cite[Theorem 4.1]{fifth}.
+
+Orders through six have $C_n=Q_n=P_n$ by \cite{first,fifth}.
+At seven the proof must control a complex quantity on ten
+free knot coordinates and the aperture. A single lower bound
+on the real part need not see a displacement of the middle
+knot to first order. We keep both components, allowing the
+direction of the test to vary from one box to another.
+
+
+\section{Order seven}\label{sec:order-seven}
+
+Let \(P_7=2b_3\), where \(b_3\) is the first positive root of
+\[
+ J_3^*(z)=90\frac{(z^2-8)\cos z-5z\sin z+8}{z^6}.
+\]
+The formula follows by integrating \(6t^5H_3(t)\) as in \cite[Section 4]{fifth}.
+The root is simple and lies between \(a_3\) and \(a_3+\pi\).
+There is only one zero there since the derivative of
+\(z^6J_3^*(z)\) is \(6z^5H_3(z)\) and consecutive positive
+zeros of \(H_3\) are separated by more than \(\pi\)
+by Sturm comparison of \(v''+(1-6/z^2)v=0\) with \(v''+v=0\)
+for \(v=z^3H_3\). We have \(3\pi/2<a_3<2\pi\) by
+the signs of \((3-z^2)\sin z-3z\cos z\) at the endpoints
+and \(a_3>\pi\) by comparison with order \(1/2\).
+The script \texttt{seven\_bounds.py} brackets \(P_7\) between consecutive
+rationals with denominator \(10^{84}\). In particular
+\(P_7=14.628840391932841424\ldots\).
+
+\begin{theorem}\label{thm:order-seven}
+For normalized lists of length seven, including confluent lists, and
+\(0\le q\le P_7\), the normalized Fourier volume \(F_7(x,y;q)\)
+vanishes exactly at \(q=P_7\) on the orbit \(\mathcal E_7\) of
+\[
+ x_*=(0^6,1),\qquad y_*=(0^3,1/2,1^3)
+\]
+under permutations, reflection and exchange. Consequently \(Q_7=P_7\)
+and every pair of distinct lists has full rank through \(P_7\).
+On this closed range,
+\[
+ |F_7(x,y;q)|\asymp P_7-q+
+ \operatorname{dist}_{\ell^1}\bigl((x,y),\mathcal E_7\bigr).
+\]
+\end{theorem}
+
+\begin{proof}
+The bound of \cite[Theorem 1.2]{first} gives nonvanishing
+through \(q=9\). We describe a finite check for the two remaining
+ranges \([9,12]\) and \([12,P_7]\). The upper bound and equality at
+the specified pair follow from \cite[Section 4]{fifth}. For example, the distinct
+lists
+\[
+ (0,h,2h,3h,4h,5h,1),\qquad
+ (0,h,2h,\tfrac12,1-2h,1-h,1)
+\]
+give a zero at \(q(h)=P_7+\tfrac92P_7h+O(h^2)\) for small \(h>0\).
+The second list preserves reflection symmetry. The mean velocities
+in the endpoint groups change the first and second ranges to first
+order by \(-5h/2\) and \(-2h\), respectively. The simple zero and
+the equal derivatives at each repeated knot give the expansion
+by the real analytic implicit function theorem. Thus every
+sufficiently close aperture above \(P_7\) occurs.
+
+\paragraph{Interpolation and the analytic error.}
+Split every free knot coordinate into halves. On each half and
+on each aperture interval use the seven nodes
+\(U=(0,1,4,8,12,15,16)/16\) in fractional position. Denote the
+three interpolation groups by \(I_x,I_y,I_q\) and put
+\(G=I_qI_xI_yF_7\). Permutation, reflection and exchange reduce the
+shape boxes to \(0\le u\le w\le2\), where \(u,w\) count the free
+coordinates in the upper halves. Reflecting either list conjugates
+the volume.
+
+For \(B_j(v)=\binom6j v^j(1-v)^{6-j}\) put
+\(b(v)=1-B_0(v)-B_6(v)\). The interpolation norm is bounded by
+\(L=2.11\) and the absolute nodal product by \(0.00092b(v)\).
+The rational checks in \texttt{seven\_bounds.py} use Bernstein
+coefficients on each interval \([j/32,(j+1)/32]\), where the
+cardinal polynomials have fixed signs.
+
+In the orbital integral the coefficient \(A\) of an individual
+free knot is a centered simplex average of the opposite list.
+It satisfies \(|A|\le6/7\) and
+\(\mathbb E|A|^7<0.000105\). Indeed the sixth and eighth moments
+are convex in the opposite list. At a vertex of weight \(k\)
+they are centered moments of \(\operatorname{Beta}(k,7-k)\).
+The rational check bounds them by \(0.000246,0.0000448\),
+respectively, for \(k=1,2,3\), and reflection covers the remaining
+vertices. For the orbital trace \(T\), the Hilbert--Schmidt bound
+and the covariance calculation of \cite[Section 3]{rectangle} give
+\[
+ |T|\le12/7,\qquad \mathbb E T^2\le3/49.
+\]
+
+Let \(q_+\) and \(h_q\) denote the upper aperture and aperture
+width of a box. Put \(c=0.00092/7!\) and
+\(\epsilon=c(3q_+/7)^7\). Conditional on the opposite knots and
+the unitary the integrand factors across the five free knots.
+An interpolated factor has modulus at most \(1+\epsilon\).
+Telescope the five factors before averaging. The one-side
+error is at most
+\[
+ c(q_+/2)^7(0.000105)(1+\epsilon)^4
+ \sum_{j=1}^5 b(v_j).
+\]
+Average the two orders of shape interpolation and apply \(I_q\).
+This multiplies the coefficient for each shape coordinate by
+\(L(1+L^5)/2\). The remaining aperture error is at most
+\(c h_q^7(12/7)^5(3/49)b(v_q)\).
+Thus in the tensor basis
+\[
+ |F_7-G|\le\sum_\alpha B_\alpha
+ \bigl(c_{\mathrm{shape}}s(\alpha)+c_{\mathrm{aperture}}t(\alpha)\bigr),
+\]
+where \(s\) counts interior shape labels and \(t\) indicates
+an interior aperture label. The rationally checked choices are
+\[
+\begin{array}{c|cc}
+ &[9,12]&[12,P_7]\\ \hline
+ c_{\mathrm{shape}}&0.000261&0.00128\\
+ c_{\mathrm{aperture}}&0.000363&0.000145.
+\end{array}
+\]
+The analytic error vanishes at the corners. Here the one-dimensional
+remainder bound applies in complex modulus by projecting onto
+the direction of the error before using the real formula.
+
+\paragraph{Node calculation.}
+Shift both knot lists by \(1/2\), so their entries \(a,b\) lie in
+\([-1/2,1/2]\). Let \(p,r\) count the preceding copies of \(a,b\)
+in their blocks. The scaled entry of the confluent matrix is
+\[
+ E_{p,r}(a,b)=\frac{e^{iqab}}{15^{p+r}}
+ \sum_{j=0}^{\min(p,r)}
+ \frac{(iq)^{p+r-j}a^{r-j}b^{p-j}}{j!(p-j)!(r-j)!}.
+\]
+Its modulus is at most one. If \(p+r>0\), dropping factorials and
+using \(q\le15\) bounds its summand amplitudes in sum by
+\(2^{-(p+r)}/(1-4/15)<1\).
+All knots in the grid are integer multiples of \(1/32\).
+A shape with sum of repetition indices \(s\) and product \(D_0\)
+of unequal integer differences has factor \(32^{21-s}15^s/D_0\).
+Every factor is less than \(2^{69}\), by the rational shape check.
+The multiplier for the computed determinant is
+\[
+ -i\,e^{-iq(\sum a)(\sum b)/7}\frac{24883200}{q^{21}}
+ \frac{32^{21-s_x}15^{s_x}}{D_{0,x}}
+ \frac{32^{21-s_y}15^{s_y}}{D_{0,y}}.
+\]
+The positive normalization has size less than \(2^{138}\).
+
+The aperture approximation uses the lower rational bracket for
+\(P_7\) and truncates the resulting grid to units of \(2^{-512}\).
+The resulting change to the volume is less than
+\(2(10^{-84}+2^{-512})\).
+The integer phase calculation truncates the real phase argument
+to those units. Its modulus is below 14. Summing the Taylor
+polynomial through degree 200 in fixed-point arithmetic gives
+error at most
+\[
+ (1+200e^{14})2^{-512}+14^{201}/201!<2^{-483}.
+\]
+The extra mixed-term divisions cost less than \(6\cdot2^{-512}\)
+per component. Including this cost, each entry before conversion
+to units of \(2^{-320}\) has component error less than \(2^{-480}\).
+
+\paragraph{Arithmetic audit.}
+The program truncates entries, centering phase and three
+positive factors to multiples of \(\eta=2^{-320}\), with
+errors below \(2\eta\) per component. All subsequent acceptance
+tests use integers. At each step choose the pivot with the
+largest absolute real or imaginary component in the current
+column, say \(m\). For \(m>0\), the exact complex row
+multiplier has components of modulus at most 2. Its denominator
+is at least \(m^2\), and both summands in each numerator
+component are bounded by \(m^2\).
+
+The program truncates the two components of this ratio towards
+zero to units of \(\eta\), then truncates each component of
+its product with a pivot row entry to the same units before
+subtraction. Relative to the exact row operation the change is
+bounded by \((1+2M_j)\eta\) per component, with \(M_j\)
+the largest component modulus at step \(j\). The eliminated
+column below the pivot is zero in both calculations. We have
+\(M_j\le 2\cdot6^j\) by induction, starting at \(j=0\).
+Each inverse row operation has norm at most 5 for the maximum
+component norm, and each permutation has norm one. Pull each
+local residual back through the inverse operations up to and
+including the step that produced it. This gives an exact
+triangularization of a perturbed input, with total component
+change bounded by
+\[
+ \delta=\left(2+\sum_{j=0}^5 5^{j+1}\cdot5\cdot6^j\right)\eta
+        < 2^{-289}.
+\]
+If an entire pivot column in the trailing matrix is zero, the
+same argument makes the perturbed determinant zero.
+
+The determinant changes by at most
+\(5040\cdot7\cdot2^7\delta<2^{23}\delta\), by telescoping the
+products in its permutation formula. Each perturbed entry
+has modulus below 2 and each difference below \(2\delta\).
+The product of the seven pivots, the centering phase and the
+three positive factors is computed exactly at scale
+\(\eta^{-11}\), including a correction for the sign and
+\(-i\). The product of the three positive factors has modulus
+at most \(2^{138}\) and its change is at most \(2^{140}\eta\)
+since the shape factors are below \(2^{69}\) and the aperture
+factor below one. The perturbed determinant has modulus below
+\(2^{13}\), since its unperturbed modulus is at most \(5040\).
+Including the aperture approximation, the normalized error is
+less than \(2^{-120}\). Final truncation to units of \(1/S\),
+where \(S=2^{94}\), gives component error below \(2/S\).
+
+
+The inverse Bernstein collocation rows have absolute row sum
+below 47. Converting along eleven axes with exact signed
+128-bit accumulators, then truncating each output to the
+same integer units, incurs component error below
+\[
+ \frac{2\cdot47^{11}+\sum_{j=0}^{10}47^j}{S}<10^{-9}.
+\]
+The program checks that the intermediate output components have modulus
+at most \(2S\). The exact coefficient is symmetric within
+each class of coordinates with a common half interval and
+conversion status. The error estimate applies to whichever
+rounded representative is used for that coefficient.
+After converting the storage units to \(2^{-50}\), the total
+complex error allowance per coefficient is \(10^{-8}\).
+
+\paragraph{Separating lines and subdivision.}
+Each cell carries the complex center polynomial and a bound on
+its coefficient errors, together with scalar Bernstein polynomials
+bounding the analytic error. The program accepts a cell if one
+real linear functional has strictly positive projected margin
+at every coefficient, after subtracting the scalar upper
+error times the length of its normal. The verification of
+each chosen functional uses exact integer operations and an
+integer upper bound on the length. At the exceptional corner
+use the exact value zero and omit the strict test. All scalar
+error charges vanish there, and every restriction or interpolation
+preserves that endpoint value.
+
+When necessary, halve an interval. The restricted polynomial
+is interpolated in degree four if its old degree was six,
+and in degree three if the old degree was four. In degree
+three use exact subdivision. Write \(H\) for this fit, \(R\)
+for the same-degree restriction and \(E\) for degree elevation.
+The endpoint rows of \(R-EH\) vanish. Divide each other row
+by the corresponding elevated coefficient of \(1-B_0-B_e\)
+in degree \(e\). These rows bound the reduction error,
+charged to the interior labels of the new axis. The norm
+of \(H\) on coefficients is below \(1.1\), and the norm of
+the scaled residual rows below \(1/2\). The rational matrices
+are generated by \texttt{seven\_subdivisions.py}. The same
+operations on each scalar remainder yield an upper polynomial,
+using the maximum signed residual as the interior charge.
+For the center polynomial, sum the absolute components of
+each residual and add two units for truncation and the old
+coefficient allowance for input uncertainty. The latter
+suffices by the row norm bound. In the fit the new allowance
+is the old one multiplied by \(1.1\) (by one for exact
+subdivision), rounded up and increased by two units.
+Scalar bounds are rounded upwards. The exact numerator sums
+use signed 128-bit integers. For instance the base conversion
+is bounded by \(2S\cdot47\cdot727650\) and the subdivision
+uses at most seven products of signed 32- and 64-bit factors.
+
+For a symmetric group of coordinates in one interval, take
+each possible count of coordinates in its upper half.
+The exact axis maps commute and preserve each new symmetry
+class. We keep sorted labels within those classes and take
+the componentwise maximum of the scalar error bounds within
+each class to retain a common allowance.
+
+In the upper range the six initial boxes, in order
+\((u,w)=(0,0),(0,1),(1,1),(0,2),(1,2),(2,2)\), give
+\(1,1,21,1,1,9\) accepted cells. The smallest accepted margin
+is \(8559794811/2^{50}\). The lower range has six accepted cells, one per initial box,
+and minimum margin \(12420967172835/2^{50}\). The single
+omitted coefficient is the indicated equality pair.
+Its initial box needs no subdivision. In an
+accepted cell, the sum of the Bernstein weights of the other
+coefficients is positive away from its exceptional corners.
+This proves the exclusion. The local
+comparison in \cite[Section 4]{fifth} and compactness then give the
+two-sided bound.
+\end{proof}
+
+\paragraph{Replay.}
+On 64-bit Linux, \texttt{sh replay-seven.sh} checks the
+rational bounds and compiles \texttt{seven.cpp} with GMP
+and OpenMP. The node data are generated in a fresh temporary
+directory and use about 2~GB. The \texttt{lower} and
+\texttt{upper} arguments run one aperture range each.
+
+\section{The first jump in the moment count}\label{sec:budget}
+Recall the data of \cite{moments}. For an arbitrary rectangular
+Fourier matrix with distinct lists, each length at least $j$,
+we know both lengths, both pairs of endpoints and the power
+sums through degree $D$ on each side. At fixed $j,q$ we
+seek constant-factor estimates, uniform in the lengths and
+spacings, for the singular value $\sigma_j$, the product
+$M_j=\prod_{k\le j}\sigma_k$ or the Hilbert--Schmidt norm
+$V_j$ of the $j$th exterior power. A zero must be recognized
+exactly.
+
+\begin{proposition}\label{jump}
+Suppose $j\ge4$, $C_j=P_j$, and every minimizing pair belongs
+to $\mathcal E_j$, the orbit of the one-outlier configuration
+of Section~1. For each of the three quantities the minimum
+degree is $2j-2$ on $0<q<P_j$ and $2j$ on
+$P_j\le q<P_j+\epsilon_j$ for some $\epsilon_j>0$.
+In particular the budget at index seven jumps from twelve
+to fourteen at $P_7$.
+\end{proposition}
+\begin{proof}
+By \cite[Theorem 1.1]{moments} the answer is twice the maximum
+number of real zeros on $[0,1]$, with multiplicity, of a nonzero
+function in the span of $j$ frequency slots from $[0,q]$.
+Slots at $\omega$ of multiplicity $k$ contribute the functions
+$t^\ell e^{\ii\omega t}$ for $0\le\ell<k$. The maximum starts
+at $j-1$, first reaches at least $j$ at $C_j$, and is
+right-continuous by compactness.
+
+If there were $j+1$ zeros at $P_j$, take any $j$ of them.
+They give a singular confluent matrix with the same fixed
+frequency slots. Neither list can have zero diameter since the
+Wronskian at a point is nonsingular and a polynomial of degree
+below $j$ cannot have $j$ zeros. Both lists must span their
+whole intervals by minimality. With the frequency list fixed,
+the count of zeros at zero in these $j$ slots is therefore
+either fixed at $\lfloor j/2\rfloor$ or restricted to
+$\{1,j-1\}$. The two types of frequency list are disjoint
+for $j\ge4$. But deleting the leftmost or the rightmost of
+the $j+1$ zeros gives two such counts differing by one.
+This is impossible.
+\end{proof}
+
+
+\begin{thebibliography}{9}
+\bibitem{first} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/07521ed108143a574c746ab4587740297c7067e9/research/dynamical-recovery/the-first-singular-sample.tex}{The first singular sample}, 24 December 2026.
+\bibitem{fifth} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/2396e14b81a73cabbc44e090ef7a04cd0dce6909/research/dynamical-recovery/the-fifth-singular-sample.tex}{The fifth and sixth singular samples}, Sections 1--22.
+\bibitem{rectangle} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/2396e14b81a73cabbc44e090ef7a04cd0dce6909/research/dynamical-recovery/fourier.md}{The singular spectrum of an irregular Fourier rectangle}, 13 December 2026.
+\bibitem{moments} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/b22b105307c7dbc797d564b0e34a6568a4235b3d/research/dynamical-recovery/real-zeros-and-fourier-recovery.tex}{Real zeros and the cost of Fourier recovery}, Theorem 1.1.
+\bibitem{orb} G.~Olshanski,
+\href{https://arxiv.org/abs/1302.7116}{Projections of orbital measures,
+Gelfand--Tsetlin polytopes, and splines}, formula (12).
+\end{thebibliography}
+\end{document}

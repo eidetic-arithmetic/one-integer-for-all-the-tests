@@ -1,0 +1,573 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1.02in,vmargin=.975in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{ink}{HTML}{153750}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\papertitle}[3]{%
+\hypersetup{pdftitle={#1},pdfauthor={Jason Gray mathematics programme}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}FINITE INFORMATION}
+\fancyhead[R]{\small\sffamily\color{ink}#2}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}FINITE INFORMATION\hfill #3}\par
+\medskip
+\noindent{\LARGE\bfseries\color{ink}#1}\par
+\smallskip\noindent{\large Jason Gray mathematics programme}\par
+\bigskip}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.1em}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\cst}{\mathcal D}
+\newcommand{\sinf}{s_{\infty}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\papertitle{The leading cost of a long delay}{Long delays}{SUFFICIENT RECORDS}
+
+\noindent\textbf{Abstract.}
+Every mark adds a vector from a fixed finite alphabet. The
+sender must decide each public label $r$ marks before releasing
+it. We prove that the minimum private memory for exact sums has
+a leading constant at every lattice rank. After multiplication
+by the volume of a lattice cell, the constant depends only on
+the convex hull of the increments. Two public labels attain
+the same leading constant as unrestricted finite branching.
+We give effective bounds converging to this constant, and
+extend it to a continuous affine invariant up to volume scaling
+on all convex bodies. The proof counts the possible partial
+sums during transmission, charging the rounding error only once
+per block.
+
+\heading{What changes with the delay?}
+
+Let $A$ be a nonempty finite alphabet of vectors with differences
+generating a lattice $L$ of rank $p\ge1$. Use the affine span
+of $A$ with a fixed volume element.
+Write $P=\conv A$ and $\covol L$ for the volume of a fundamental
+cell. We can translate $A$ so that $0\in A$ and use a basis of
+$L$ to work in $\Z^p$. The known translation costs nothing at
+a known date.
+
+At each date the sender sees one mark from $A$, emits one of
+$K$ public labels and retains a private state. The date and
+the emitted string are free. At each possible stopping date
+the public string and the disclosed private state must recover
+the sum of the marks exactly. The label at date $t$ must be
+fixed by date $(t-r)_+$, with the first $r$ labels predetermined.
+Write $s_r(A,K)$ for the least private state count and
+\[
+             s_r(A,\infty)=\inf_{2\le K<\infty}s_r(A,K).
+\]
+This is an integer minimum. By \cite[Theorems 1.1 and 2.1]{advance}
+the same values hold for randomized states or quantum dimension
+even if only the joint support of each public prefix is required
+to be fixed by the indicated date.
+
+\begin{theorem}[Shape and leading constant]\label{main}
+In each dimension $p$ there is a positive continuous functional
+$\cst(P)$ of full-dimensional compact convex bodies, monotone
+under inclusion and satisfying
+\[
+        \cst(TP+b)=|\det T|\,\cst(P)
+                         \qquad(T\text{ invertible}).
+\]
+For every fixed $A$ and every $2\le K\le\infty$,
+\begin{equation}\label{leading}
+  s_r(A,K)=\frac{\cst(P)}{\covol L}\,r^p
+                         +O_A(r^{p-1})\qquad(r\to\infty)
+\end{equation}
+uniformly in $K$. For $P$ a rational polytope, $\cst(P)$ is
+computable to arbitrary absolute accuracy, in rational volume
+coordinates. It satisfies
+\begin{equation}\label{universal}
+            \cst(P)\ge e^p\vol(P).
+\end{equation}
+On a segment $\cst(P)=4\vol(P)$.
+\end{theorem}
+
+The assertion is pointwise in the alphabet. In particular the
+number of interior marked lattice points can change the first
+finite tests. For example on $\{0,1,3\}$ and $\{0,1,2,3\}$
+with four labels the delay-one values are three and four, while
+the leading constants are both twelve. Using $\{0,3\}$ leaves
+the segment unchanged but triples the lattice spacing. The
+leading constant drops to four.
+
+\begin{theorem}[Certificates from one delay]\label{cert}
+In lattice coordinates let $c(A)$ denote the common coefficient
+in \eqref{leading}. There is an explicit integer $m\ge1$
+depending only on $A$ such that, for all $n>m$,
+\begin{equation}\label{bracket}
+ \frac{s_n(A,\infty)}{(n+p)^p}
+      \ \le\ c(A)\ \le\
+ \frac{s_n(A,\infty)}{(n-m)^p}.
+\end{equation}
+In particular the supremum of the left side over $n\ge1$
+equals the infimum of the upper bounds. For a simplex with
+only its vertices marked one may take $m=p$.
+\end{theorem}
+
+\heading{Two ways to group a record}
+
+We recall the exact tree calculation from \cite[Corollary 3.1]{advance}.
+Write $jA$ for the sumset of $j$ marks, with $0A=\{0\}$.
+A virtual letter is chosen at each observation and published
+$r$ steps afterwards. The initial dummy letters are omitted
+from the notation. At each virtual prefix $u$ let $F_u$ be
+a set of possible sums. Use all trees with
+\[
+   F_\varnothing=\{0\},\qquad F_u+A=\bigcup_{i=1}^K F_{ui}.
+\]
+Children may overlap and empty children may be discarded. For
+$r\ge1$ the least possible supremum of
+\begin{equation}\label{charge}
+              C_r(u)=\sum_{|w|=r-1}|F_{uw}+A|
+\end{equation}
+over the nodes is $s_r(A,K)$. Put $C_0(u)=|F_u|$.
+Indeed at date $|u|+r$ the public prefix is $u$ in virtual
+notation, the earlier pending string is $w$ and the current
+sum lies in $F_{uw}+A$. The next virtual label is a function
+of this pair and $u$. The charge at any node is nondecreasing
+in the remaining depth, since the children cover the expansion
+and a nonempty alphabet never decreases size on addition.
+It dominates $|F_u+rA|$.
+
+One consequence is a finite test for $s_r(A,\infty)$. At
+every node $F_u+A$ has at most $s_r$ points under that cap.
+Choose one child per point and discard unused edges, restricting
+the following reachable sets. All charges can only decrease.
+Thus to test a bound $S$ one may use at most $\max(2,S)$ labels.
+The terminating algorithm of \cite[Theorem 5.1]{advance} applies.
+The inputs here are the explicit integer coordinates, and the
+test concerns all lengths.
+
+\begin{lemma}[Grouping observations]\label{group}
+Suppose a translated copy of an alphabet $B$ lies in $hA$.
+For $j,h\ge1$,
+\[
+              s_j(B,\infty)\le s_{jh}(A,\infty).
+\]
+\end{lemma}
+\begin{proof}
+Choose a representative word of length $h$ for each translated
+letter. Simulate the original encoder on these words. Group
+the $h$ emitted labels into a single label. Its last component
+is fixed at the end of the input block $j$ blocks earlier.
+The same memory at block boundaries suffices, and the checker
+subtracts the known translation.
+\end{proof}
+
+\begin{lemma}[Grouping transmitted labels]\label{pack}
+If $S=s_n(A,\infty)$ and $K^l |(n-l)A|\ge S$ for some $l\ge1$ with
+$2l<n$, then
+\[
+                     s_{n-2l}(A,K)\le S .
+\]
+\end{lemma}
+\begin{proof}
+Use a tree at charge bound $S$ and fix a deterministic routing
+of each input at every node, so the sets now consist of actual
+reachable sums. From any node there are at most $S/|(n-l)A|$ nonempty
+descendants at depth $l$. Each contributes at least $|(n-l)A|$
+to the charge, by covering the $(n-l)$-step expansion of a point. Encode each
+possible path of $l$ virtual labels by a distinct word of
+length $l$ over $[K]$, with the codebook known at its starting
+node. Produce the new virtual stream in consecutive blocks,
+using one fixed dummy block first and sending each encoded
+block during the following input block. This is a causal
+assignment of new virtual strings to the original input words.
+Take its actual sets of possible sums. An implementation of
+the assignment with small internal memory is unnecessary at
+this step. The tree theorem will recompile it.
+
+At a new virtual prefix of length $t$ the old prefix of length
+$m=(t-2l)_+$ is determined by completed codewords. Put $j=n-2l$.
+Every new continuation of length $j-1$ uses a disjoint group
+of old nodes at depth $t+j-1$ below this old prefix, because
+the old strings determine the new ones. Its expansion size
+is at most the sum of their expansion sizes. Thus the new
+charge is at most $C_{t+j-m}$ at the old prefix. This is at
+most $S$ since $t+j-m\le n$.
+\end{proof}
+
+\paragraph{Coarse bounds.}
+For each fixed $A$ we have $s_r(A,K)=O_A((r+1)^p)$ uniformly
+for $K\ge2$. To see this, keep running sums on the lattice
+grid of side $r$ for $r\ge1$. In one block of $r$ marks the
+grid index of each coordinate changes by a bounded integer.
+During the block two blocks later transmit these changes using
+the binary alphabet, padding to $r$ slots. Each bit respects
+the delay. Store the pending changes (at most two vectors) and
+the current offset from the starting grid point of the block.
+This offset has $O_A(r)$ possibilities per coordinate.
+The checker reconstructs the starting grid point from the public
+and pending changes. This works for $r$ large enough to encode
+the changes, and monotonicity covers smaller $r$.
+There is also a lower bound of order $r^p$ just from the first
+$r$ marks, by restricting to $p+1$ affinely independent marks.
+
+Consequently Lemma~\ref{pack} gives for $r\ge2$
+\begin{equation}\label{alphabet}
+       s_r(A,\infty)\le s_r(A,K)
+                      \le s_{r+O_A(1)}(A,\infty).
+\end{equation}
+Indeed $|(n-l)A|$ is at least $\binom{n-l+p}p$ using
+$p+1$ affinely independent marks. Thus $S/|(n-l)A|$ is
+bounded independently of $l$ when $2l<n$. Take a sufficiently
+large fixed $l$ and $n=r+2l$. In a limit comparison, either
+inequality must still respect the delay. An unrestricted
+branching factor need not be a free resource at any given
+finite date.
+
+\heading{The lower bound from residue classes}
+
+For a positive integer $g$ we distinguish the dilate
+$g\cdot B=\{gb:b\in B\}$ from the sumset $gB$.
+Use $s_r$ without the last argument for $s_r(\,\cdot\,,\infty)$.
+
+\begin{lemma}[Separate cosets]\label{residues}
+Let $A,B$ be finite alphabets in a common vector space, both
+containing zero, and let $L_B$ be the lattice of $B$.
+Assume $g\cdot B\subseteq gA$ and that $tA$ meets $m$ distinct
+cosets modulo $g\cdot L_B$. Then
+\begin{equation}\label{lift}
+                   s_{gj+t}(A)\ge m\,s_j(B)
+                                             \qquad(j\ge1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use an actual deterministic virtual tree for $A$ at the
+specified delay. Replace each input $b$ by a length-$g$ word
+of sum $gb$ and group the virtual outputs in blocks of $g$.
+This gives a tree of $B$-sums $G_v$ with each prefix $v$
+corresponding to an old virtual prefix $u$ of length $g|v|$.
+There is an inclusion $g\cdot G_v\subseteq F_u$.
+
+Fix such a node and take all its descendants $vw$ with
+$|w|=j-1$. They correspond to distinct old descendants at depth
+$g(j-1)$. Under each such old node $u'$ the remaining charge is
+$C_{g+t}(u')$ and covers
+\[
+    F_{u'}+(g+t)A
+             \ \supseteq\ g\cdot (G_{vw}+B)+tA.
+\]
+Taking $m$ representatives gives disjoint translates within
+this last set. Their total size is $m|G_{vw}+B|$. Summing
+over the descendants gives $m C_j(v)\le C_{gj+t}(u)$, where
+the two charges are in the respective trees. This proves
+\eqref{lift}.
+\end{proof}
+
+Choose $p$ independent members of $A$ in lattice coordinates.
+For each $g$ coprime to the absolute determinant of these vectors,
+coefficients from $0$ to $g-1$ give every residue modulo
+$g\Z^p$. They cost at most $p(g-1)$ marks, and zeros pad them
+to that common length. Lemma~\ref{residues} with $B=A$ now gives
+\begin{equation}\label{dilate}
+            s_{g(j+p)}(A)\ge g^p s_j(A).
+\end{equation}
+
+For fixed $j$ we may take $g$ congruent to one modulo this
+determinant and as large as possible with $g(j+p)\le r$.
+Then $g/r\to1/(j+p)$. Therefore
+\[
+    \liminf_{r\to\infty} \frac{s_r(A)}{r^p}
+      \ \ge\ \sup_{j\ge1}\frac{s_j(A)}{(j+p)^p}
+      \ \ge\ \limsup_{r\to\infty} \frac{s_r(A)}{r^p}.
+\]
+This proves existence and the lower certificate in
+\eqref{bracket}. Write $c(A)>0$ for the limit. By
+\eqref{alphabet} the limit is unchanged for any $K\ge2$.
+
+\heading{An effective upper certificate}
+
+Keep lattice coordinates, with $0\in A$. For $h\ge1$ write
+\[
+           B_h=(hP+[-1,1]^p)\cap\Z^p ,
+\]
+where $hP$ for a convex body is its ordinary dilation.
+There are a fixed integer vector $b$ and an effectively
+computable $a\ge0$ for which
+\begin{equation}\label{conductor}
+                       b+B_h\subseteq (h+a)A
+                                       \qquad(h\ge1).
+\end{equation}
+Indeed write the $hP$ part as a combination of members
+of $A$ with nonnegative coefficients of sum $h$. Round each
+coefficient down. The remaining integer defect $z$ belongs to
+the box of radius $1+\sum_{x\in A}\|x\|_\infty$. For every
+integer point in that box find $z=z^+-z^-$ with both pieces
+nonnegative integer combinations of $A$, possible in our
+lattice. Take $b$ equal to the sum of all the $z^-$ and let
+$a$ bound the lengths of these representations of $b+z$.
+Adding zeros gives \eqref{conductor}. Thus no saturation
+hypothesis on the additive semigroup is needed.
+
+\begin{lemma}[Rounding with a fixed reserve]\label{rounding}
+One may take $m=p+1+a$ with $a$ from \eqref{conductor}.
+For every $n>m$, $g\ge1$ and $2\le K\le\infty$,
+\begin{equation}\label{round}
+                   s_{g(n-m)}(A,K)\le g^p s_n(A,K).
+\end{equation}
+For a simplex with its vertices as alphabet one may take $m=p$.
+\end{lemma}
+\begin{proof}
+An elementary identity will let us round the current sum
+without remembering how the last rounding was made
+\begin{equation}\label{carat}
+                      (p+1)P=A+pP .
+\end{equation}
+Indeed by Carath\'eodory's theorem each point on the left is
+a nonnegative combination of at most $p+1$ members of $A$
+with coefficients summing to $p+1$. Some coefficient is at
+least one. Subtract that member of $A$. The reverse inclusion
+is immediate.
+
+Use an ordinary virtual tree at delay $n$ and size $S=s_n(A,K)$.
+Group the actual stream into blocks of $g$ marks. At the end
+of each block choose one virtual label. Write $v$ for the
+virtual string already chosen and $x$ for the \emph{actual}
+integer sum. Maintain at every boundary the invariant
+\[
+                              x/g\in F_v+pP ,
+\]
+true at the start. After another $g$ marks the new sum divided
+by $g$ belongs to $F_v+(p+1)P$. By \eqref{carat} and the tree
+rule this is exactly the union of $F_{vi}+pP$ over the possible
+children. Choose one such child by a fixed rule. The point
+of $F_v$ witnessing the preceding membership is unnecessary.
+
+Put $q=n-m$. Release each virtual label at the end of the
+block $q$ blocks later, using dummy labels elsewhere. This
+respects the required delay $gq$. Split $v=uw$ into the
+released prefix $u$ and the remaining chosen letters $w$.
+After $j$ whole blocks $|w|=\min(j,q)$ is public.
+
+The private state need only encode $(w,x)$. Indeed in the
+next block, before the last mark, one has
+\[
+        x/g\in F_{uw}+(p+\theta)P,\qquad 0\le\theta<1 ,
+\]
+where $\theta$ is the fraction already read. This holds since
+$0\in A$. Thus $\lfloor x/g\rfloor\in F_{uw}+B_{p+1}$ by
+coordinatewise rounding. By \eqref{conductor} the number of
+possible pairs at this public history is bounded by
+\[
+      g^p\sum_{|w|=\min(j,q)}|F_{uw}+mA|
+         \ \le\ g^p C_{\min(j,q)+m}(u)\ \le\ g^p S .
+\]
+Here the $g^p$ choices are the residue vector. The first
+inequality groups the descendants by $w$, since a charge of
+depth $m$ covers the entire $m$-step expansion. At the last
+mark update the sum, choose the new label by \eqref{carat}
+and release the one due. The new pair satisfies the count
+at the next boundary. This covers every intermediate date.
+
+For simplex vertices choose lattice coordinates so
+$A=\{0,e_1,\ldots,e_p\}$. Every coordinate of a point of
+$(p+\theta)P$ is nonnegative and their sum is less than
+$p+1$. Its coordinatewise floor belongs to $pA$. The same
+count therefore works with $m=p$.
+\end{proof}
+
+Use $K=\infty$, fix $n$ and take $g\to\infty$ in
+\eqref{round}. This proves the upper certificate in
+\eqref{bracket}. The ratio between the two bounds tends to
+one with relative error $O_A(1/n)$. Together with
+\eqref{alphabet} and the finite decision algorithm this proves
+Theorem~\ref{cert} and the rate in \eqref{leading}, with
+coefficient $c(A)$ at this stage.
+
+\heading{Removing the choice of lattice}
+
+First work in fixed rational coordinates in dimension $p$,
+and allow any full-dimensional finite rational alphabets.
+Let $L_A,L_B$ be their difference lattices and suppose that
+$\conv B\subseteq\conv A$. For a sufficiently divisible fixed
+integer $g$, every $gb$, $b\in B$, is a sum of $g$ members
+of $A$, since rational barycentric coordinates are available.
+In particular $g\cdot L_B\subseteq L_A$. If the two alphabets
+lack a common zero, translate them separately by marked points.
+In these coordinates the simulated block for $b$ has a known
+fixed extra translation relative to the dilated translated
+$b$. The argument of Lemma~\ref{residues} still works. More
+explicitly, at virtual depth $j$ add $j$ times that extra
+translation to the dilated $B$-sums when including them in the
+old sets. Translation changes no cardinalities or differences.
+
+With the translated $A$ containing zero, some $tA$ meets all
+\[
+                [L_A:g\cdot L_B]
+                   =g^p\,\frac{\covol L_B}{\covol L_A}
+\]
+residue classes. Indeed the marks generate the finite quotient
+even using only nonnegative combinations. Pad with zeros.
+Apply \eqref{lift}, send $j$ to infinity with $t,g$ fixed and
+obtain
+\[
+               c(A)\covol L_A\ \ge\ c(B)\covol L_B .
+\]
+Equality of convex hulls allows both comparisons. Define
+$\cst(P)=c(A)\covol L_A$ for every rational polytope with
+$P=\conv A$. Monotonicity follows, and the transformation law
+for rational affine isomorphisms holds because the additive
+game is unchanged under such an isomorphism at fixed dates,
+while lattice volumes transform by absolute determinant.
+
+This functional has a unique continuous extension to all convex
+bodies with interior, in Hausdorff distance. Indeed translate
+a rational interior point to zero. Approximate from inside by
+rational polytopes containing a fixed ball about zero. If the
+Hausdorff error is $\epsilon$ and the ball has radius $a_0$,
+dilation of each such polytope by any rational factor above
+$1+\epsilon/a_0$ contains the body. This follows by comparing
+support functions. Such approximations exist by taking finite
+nets of interior rational points, with an initial polytope
+containing a small ball. The rational upper and lower values
+thus squeeze to a common limit independent of choices, giving
+monotonicity. The same comparison with the ball proves continuity
+near each body. Rational affine maps and rational polytopes
+approximate arbitrary ones, so the transformation law holds
+in full. Taking a lattice basis proves \eqref{leading} for
+the original alphabets. In dimension one use \cite[Theorem 3.2]{advance}
+on $\{0,1\}$ and the transformation law.
+
+\heading{Comparison by volume}
+
+We prove \eqref{universal} in lattice coordinates. For a
+nonempty finite $F\subset\Z^p$ and $h>a$ there is an expansion
+bound
+\begin{equation}\label{BM}
+     |F+hA|^{1/p}\ge |F|^{1/p}+(h-a)\vol(P)^{1/p}.
+\end{equation}
+Indeed
+\[
+  F+[0,1)^p+(h-a)P
+                \ \subseteq\ F+hA-b+[0,1)^p
+\]
+by taking the floor of a point of $[0,1)^p+(h-a)P$ and applying
+\eqref{conductor}. The unit cells are disjoint. Apply the
+Brunn--Minkowski inequality to the sum on the left.
+
+Take an optimal tree for the alphabet $hA$ at delay $j\ge2$
+and let $M$ be its largest node size. Put $z=M^{1/p}$ and
+$l=(h-a)\vol(P)^{1/p}$. By \eqref{BM} every nonempty node
+expands in size by a factor at least $(1+l/z)^p$.
+
+At a largest node apply this at $j$ successive levels, counting
+the last expansion without a split. By Lemma~\ref{group},
+\[
+ s_{jh}(A)^{1/p}\ge s_j(hA)^{1/p}\ge
+         z(1+l/z)^j
+          \ge l\,j\left(\frac{j}{j-1}\right)^{j-1}.
+\]
+The minimum in $z>0$ occurs at $z=(j-1)l$. Divide by $jh$,
+let $h\to\infty$ for fixed $j$ and then let $j\to\infty$.
+This gives \eqref{universal}, first for rational polytopes
+and then by continuity.
+
+\paragraph{Products.}
+Independent coding gives
+\begin{equation}\label{product}
+                      \cst(P\times Q)\le\cst(P)\cst(Q).
+\end{equation}
+For product alphabets run both programs, pairing their labels
+and private states. Use the unrestricted alphabet convention
+and the product of the two difference lattices, then apply
+continuity. In particular a parallelotope has cost at most
+$4^p$ times its volume. The inequality can already be strict
+for two segments, as shown next.
+
+\begin{theorem}[Offsetting the splits]\label{box}
+For every parallelotope $P$ of dimension $p$,
+\begin{equation}\label{boxeq}
+    \frac{\cst(P)}{\vol(P)}
+       \le \min_{q=1,2,\ldots}
+                   \frac{2^{q+1}}{q^p}\frac{(2p-1)!}{(p-1)!}.
+\end{equation}
+The right side is $O((4\log2)^p)$. For a square it is at most
+$32/3$, strictly less than the product $16$ for two intervals.
+\end{theorem}
+\begin{proof}
+Use $A=\{0,1\}^p$ and take $b$ a multiple of $p$. In one
+coordinate use the interval tree with phases $0\le j<b$ and
+size $b+j$. At a step expand by one and advance the phase by
+one. When the expanded size is $2b$ split the interval into
+two consecutive intervals of size $b$ and return to phase
+zero. All nodes at a given depth have the same phase. Ignore
+the restriction to the actual initial singleton for this
+upper bound. One may start with any such interval containing
+zero and restrict all later sets to the points reachable
+from zero by the indicated choices.
+
+From phase $j$ the charge at depth $r$ is
+\[
+                 2^k(b+j+r-kb),\qquad
+                      k=\left\lfloor\frac{j+r}{b}\right\rfloor .
+\]
+One can include a split on the last expansion since it does
+not change the total number of points. This expression is
+nondecreasing in $j$ through $j=b$, including the split points.
+Run $p$ such trees in parallel with starting phases
+$0,b/p,\ldots,(p-1)b/p$. The charge is the product of the
+individual charges by Cartesian factorization. At each date
+the ordered phases are $u+(i-1)b/p$, $1\le i\le p$, for
+$0\le u<b/p$. Thus we may bound them by $ib/p$.
+
+Take $r=qb/p$. For the upper endpoints $ib/p$ the sum of
+the split counts is $\sum_{i=1}^p\lfloor(i+q)/p\rfloor=q+1$,
+and the remainders of $i+q$ modulo $p$ occur once each. Hence
+the product is at most
+\[
+               2^{q+1}(b/p)^p\prod_{i=0}^{p-1}(p+i).
+\]
+Divide by $r^p$ and let $b$ tend to infinity for fixed $q$.
+This proves \eqref{boxeq} by affine covariance. For the
+asymptotic bound take $q$ nearest to $p/\log2$ and apply
+Stirling's formula. For $p=2$ use $q=3$.
+\end{proof}
+
+For any convex body an enclosing parallelotope gives an upper
+bound by monotonicity. A useful general question is whether a
+fixed-dimensional volume ratio is minimized by a particular
+body. Every invertible affine image gives the same ratio.
+The gap between \eqref{universal} and \eqref{boxeq} for the
+square remains open.
+
+\paragraph{Computations and choices of coordinates.}
+
+The companion \texttt{long\_delays.py} checks the counting
+rules on finite lattice sets, the one-dimensional brackets
+against the exact formula, and the staggered product construction.
+Finite checks do not establish the limit. The effective
+algorithm for a rational polytope may use its vertices as
+marks, computing a basis for the difference lattice by integer
+normal form. The all-horizon tree decision in
+\cite[Section 5]{advance} can be expensive even for small
+alphabets. No polynomial-time guarantee is asserted.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{advance} Jason Gray mathematics programme,
+\emph{How early must a sender choose the labels?},
+\texttt{labels-in-advance.tex}, especially Sections 2--5.
+\end{thebibliography}
+\end{document}

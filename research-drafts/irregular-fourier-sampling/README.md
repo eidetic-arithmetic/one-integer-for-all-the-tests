@@ -108,3 +108,7 @@ The first four scripts are finite integer certificates used in the written proof
 ## Continuations dated 25–26 December 2026
 
 [New research-draft guide](continuations-2026-12-26/README.md): exact real-zero characterization of moment recovery (so **ten moments suffice for the fifth singular value at its endpoint**), linear-aperture conditioning and sharp intermediate moment overhead, and a proof manuscript of the balanced-spectrum critical length conjecture for every even order, plus two-point support classification. The earlier statements that ten-moment sufficiency was open are superseded by this continuation. The unrestricted order-seven threshold and universal two-spectrum extremizer principle remain open.
+
+## New continuation — 26 December 2026 UTC
+
+[Orders seven and eight](orders-seven-eight-2026-12-26/README.md): exact unrestricted threshold drafts and their certificates, all-order single-outlier principle, odd midpoint, restricted order-nine/ten, exceptional clusters. **Earlier open-order-seven/eight statements are superseded; order nine onward unrestricted remains open.**

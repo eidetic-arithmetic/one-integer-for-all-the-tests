@@ -1,0 +1,857 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{ink}{HTML}{153750}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\papertitle}[3]{%
+\hypersetup{pdftitle={#1},pdfauthor={Jason Gray mathematics programme}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}FINITE INFORMATION}
+\fancyhead[R]{\small\sffamily\color{ink}#2}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}FINITE INFORMATION\hfill #3}\par
+\medskip
+\noindent{\LARGE\bfseries\color{ink}#1}\par
+\smallskip\noindent{\large Jason Gray mathematics programme}\par
+\bigskip}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.1em}
+
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\cst}{\mathcal D}
+\newcommand{\spn}{\mathop{\rm span}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sr}{s_r(d,K)}
+\begin{document}
+\papertitle{Many marks and few public labels}{Many marks}{STREAMING HISTOGRAMS}
+
+\noindent\textbf{Abstract.}
+A sender sees a stream on $d$ marks. It publishes one of $K$
+labels after each mark and must recover the histogram from
+these labels and its last private state at any date.
+For a public bit the private cost is $4^{d+o(d)}$ states.
+We give one formula for the logarithm of the cost, uniform
+in both alphabet sizes and any advance commitment time for
+the labels. It gives the exact leading order whenever
+$K=o(d)$, even at delays growing arbitrarily quickly.
+The optimal rate changes at a computable point when the delay
+is proportional to $d$. We also bound the overhead of covering
+a simplex by translates, and show why the early labels at a
+node of greatest ambiguity must be nearly uniform yet largely
+predictable from the old sum alone.
+
+\heading{The price of preserving all counts}
+
+Use natural logarithms. The marks are $E=\{e_1,\ldots,e_d\}$,
+the unit vectors of $\Z^d$, with $d\ge2$. The input histogram
+is their sum. Use the notation
+\[
+   n=d-1,\qquad Q_j=jE,\qquad N(j)=|Q_j|=\binom{n+j}n ,
+                   \qquad Q_0=\{0\}.
+\]
+At each date the sender sees a mark, emits one of $K\ge2$
+labels and updates a private state. The date and all public
+labels are free. The sender can use private memory when choosing
+a label. At any stopping date the public record and the current
+private state must recover the histogram exactly, for every word.
+A delay $r\ge0$ means the label at date $i$ must be fixed by
+the first $(i-r)_+$ marks. Thus $r=0$ is unrestricted play.
+Let $\sr$ be the least number of private states for one program
+working at all lengths. Put $s=s_0(d,K)$. All statements about
+these minima hold also for randomized states and for quantum
+dimension when just the support of each public prefix is delayed,
+by \cite[Theorem 1.1]{advance}.
+
+\begin{theorem}[Uniform price]\label{price}
+Set
+\begin{equation}\label{objective}
+ A(q)=\frac{q\log q}{q-1}-\log(q-1),\qquad
+ F=\min_{1<q\le\min(K,d)}\{n A(q)+r\log q\}.
+\end{equation}
+At the minimizing $q$ put $u=n/(q-1)$, $m=\min(n,u)$.
+For all $d,K\ge2$ and every integer $r\ge0$,
+\begin{equation}\label{bounds}
+ F-O(\log d)\ \le\ \log\sr\ \le\
+ F+O\left((1+u/n)\log q\,\sqrt{m\log(2m)}\right)
+\end{equation}
+with absolute constants. In particular the upper error is
+always $O(\sqrt{d\log d})$. If $m\to\infty$ then
+$\log\sr=(1+o(1))F$. This includes every $K=o(d)$ and all
+delays.
+\end{theorem}
+
+\begin{corollary}[A change of rate]\label{rates}
+For fixed $K$ and $d\to\infty$,
+\begin{align}
+     \log s&=d A(K)+O_K(\sqrt{d\log d}), \label{fixed}\\
+     s_0(d,2)&=4^{d+o(d)} .
+\end{align}
+For $r/n\to\rho<\infty$ the limiting logarithmic price per
+mark is $A(q)+\rho\log q$. Here
+\[
+ q=K\quad\text{if}\quad \rho\le\frac{K\log K}{(K-1)^2},
+ \qquad
+ \frac{q\log q}{(q-1)^2}=\rho,\quad 1<q<K
+ \quad\text{otherwise}.
+\]
+If $r/n\to\infty$, then $\log\sr=n\log(r/n)+2n+o(n)$.
+\end{corollary}
+
+Indeed $A'(q)=-\log q/(q-1)^2$, and $q\log q/(q-1)^2$
+decreases strictly from infinity to zero on $(1,\infty)$,
+since $(q+1)\log q>q-1$. At a long delay $q-1\sim n/r$.
+Thus the effective rate $\log q$ used by the construction
+falls below the available rate $\log K$ when many labels
+must be fixed but still private.
+
+\paragraph{Statistical meaning.}
+For the family of all positive iid laws on $d$ marks, the
+full histogram is the minimal sufficient statistic. By
+\cite[Theorem 1.1]{before} $s$ is also the threshold for
+asymptotically preserving all bounded decisions with the
+final memory hidden. The same threshold gives a common
+simulator with vanishing relative loss on all nonnegative
+payoffs. The statistical limit here is in word length with
+$d,K$ fixed. The growing-alphabet bounds apply to these
+thresholds. They do not assert uniformity in the sample size.
+
+In the first-hit game of \cite[Section 6]{populations}, a
+word without rare marks requires its ordinary histogram.
+Otherwise only the type of its first rare mark is required.
+With $a$ possible rare types and ordinary reports of delay
+zero the exact price $s'$ satisfies
+\[
+ \max\{s,\ceil{(d+a)/K}\}\le s'\le s+\ceil{a/K}.
+\]
+Use the all-ordinary words and the first observation for the
+lower bounds. Give each rare type a distinct pair of a label
+and an extra state. Once reached, preserve that answer by
+repeating the last label and retaining the state. In particular
+$\log s'=\log\max(s,\ceil{a/K})+O(1)$ uniformly in $a$.
+
+\heading{The expansion forced at every descendant}
+
+Write $F_v$ for sets in an ordinary causal tree with
+\[
+   F_\varnothing=\{0\},\qquad
+                  F_v+E=\bigcup_{i=1}^K F_{vi}.
+\]
+These are possible sums after choosing a virtual label at each
+step, released $r$ steps later. By \cite[Corollary 3.1]{advance}
+$\sr$ is the least possible uniform bound on
+\begin{equation}\label{charge}
+       C_0(v)=|F_v|,\qquad
+       C_r(v)=\sum_{|w|=r-1}|F_{vw}+E|\quad(r\ge1).
+\end{equation}
+This counts each outstanding string separately even when its
+sum can also occur with another string. Empty nodes contribute
+zero. Within a finite bound there is a largest ordinary node
+size $M$. In particular $M\ge s$.
+
+\begin{lemma}[Upper shadow]\label{shadow}
+If $|U|\le N(H)$ for a set of nonnegative integer vectors of
+one degree, then
+\[
+                 |U+Q_j|\ge |U|\frac{N(H+j)}{N(H)}
+                           \qquad (j\ge0).
+\]
+For $0<|U|<N(H)$ and $j\ge1$ the inequality is strict.
+\end{lemma}
+\begin{proof}
+For $j=1$ use Macaulay's minimal growth theorem in the
+monomial ideal generated by $U$, with $d$ variables
+\cite[p.~2]{murai}. The first $|U|$ monomials in decreasing
+lexicographic order minimize the cardinality of the upper
+shadow. The degree can be made at least $H$ by multiplying by
+a monomial, which preserves the shadow size. At degree $D\ge H$
+the first $N(H)$ monomials are just $x_1^{D-H}$ times degree
+$H$. Removing the common power puts the segment inside $Q_H$.
+
+A uniform composition $X$ in $Q_H$ becomes uniform in
+$Q_{H+1}$ after adding $e_i$ with probability
+$(X_i+1)/(H+d)$. Each target receives probability
+$(H+1)/((H+d)N(H))$. Thus a subset occupies at least its
+original fraction of the layer after expansion. A nonempty
+proper subset gains strictly since unit transfers connect
+$Q_H$ and neighbors across its boundary have a common
+successor with positive incoming probabilities on both sides.
+
+Iterate the inequality. If at an intermediate stage the size
+exceeds the full corresponding layer, apply the estimate to a
+subset of exactly that layer size for the next step. This
+also preserves strictness for the asserted range.
+\end{proof}
+
+Take $H$ least with $N(H)\ge M$ and put
+\[
+           q_H=\frac{N(H+1)}{N(H)}=1+\frac n{H+1}.
+\]
+Every node expands by at least the factor $q_H$. At a largest
+one the expansion must fit $K$ children, so $q_H\le K$.
+Summing over all descendants, including the last unsplit
+expansion in \eqref{charge}, gives
+\begin{equation}\label{max}
+                \sup_v C_r(v)\ge M q_H^r,\qquad
+                          q_H\le\min(K,d).
+\end{equation}
+
+Uniformly for $a=H+1\ge1$, Stirling's formula gives
+\begin{equation}\label{Stirl}
+ \log N(a)
+  =(n+a)\log(n+a)-n\log n-a\log a+O(\log d)
+  =n A(1+n/a)+O(\log d).
+\end{equation}
+Indeed the square root prefactor costs at most $O(\log d)$
+even for arbitrarily large $a$. Since $N(H+1)\le d^2 M$,
+\eqref{max} proves the lower bound in Theorem~\ref{price}.
+For later use, the displayed entropy term as a function of
+real $a>0$ has derivative $\log(1+n/a)$, is concave, and is
+an upper bound for $\log N(a)$ at integers by the binomial
+theorem.
+
+\begin{proposition}[The full layer cannot be the answer]\label{strict}
+For $2\le K<d$ put $T=\ceil{n/(K-1)}-1$. Then $s>N(T)$.
+\end{proposition}
+\begin{proof}
+If a tree had $M\le N(T)$, Lemma~\ref{shadow} at a largest
+node would give $M=N(T)$ and $N(T+1)=K N(T)$, since the
+ratio is at least $K$. Every largest node $U$ has equality
+in the one-step shadow theorem. The $n$-th binomial
+representation of its size has a single term. By Gotzmann
+persistence \cite[p.~2]{murai} applied to the monomial ideal
+generated in that node's degree,
+\[
+                        |U+Q_j|=N(T+j)\qquad(j\ge0).
+\]
+
+Subtract the coordinatewise minimum from $U$ and denote the
+new degree by $D$. For each coordinate there is a generator
+zero there. A composition of $D+j$ with at most one coordinate
+below $D$ therefore dominates some generator. The missing
+compositions have at least two specified small coordinates,
+so there are $O_U((1+j)^{d-3})$ of them. Hence
+\[
+                N(D+j)-N(T+j)=O_U((1+j)^{d-3}).
+\]
+The degree $d-2$ coefficient forces $D=T$. Thus $U$ is a
+translate of $Q_T$.
+
+Each of its $K$ children must again have size $N(T)$, hence
+is also such a translate. Inside $Q_{T+1}$ a translate of
+$Q_T$ can cover at most one of the $d$ corners, since the
+distance between two corners exceeds its diameter. This
+contradicts $K<d$.
+\end{proof}
+
+\heading{How to cover all large histograms at once}
+
+Let $C_d(h,b)$ be the minimum number of shifts $z\in Q_b$
+for which $z+Q_h$ cover $Q_{h+b}$, with $h\ge0$, $b\ge1$.
+Equivalently every target dominates a selected shift
+coordinatewise. General integer translates of $Q_h$ cannot
+improve this. A useful shift has sum $b$, and one can replace
+it by any vector in $Q_b$ dominated by its positive part.
+
+\begin{lemma}[Random chunks]\label{chunk}
+With $M_t=N(h+t)$, $0\le t\le b$, there is a distribution
+on $Q_b$ such that every $y\in Q_{h+b}$ dominates the sampled
+shift with probability at least
+\begin{equation}\label{chunkbound}
+      \max\left\{\frac1d,\frac1{1+\max_i y_i}\right\}
+                                      \frac{M_0}{M_b}.
+\end{equation}
+In particular
+\[
+     C_d(h,b)\le \ceil{d(1+\log M_b) M_b/M_0}.
+\]
+\end{lemma}
+\begin{proof}
+Starting with remaining weight $t=b$, choose one coordinate
+uniformly and independently a chunk $j$ according to
+\[
+   p_j=\frac{d M_{t-j}}{(h+t)M_t}\quad(1\le j<t),
+          \qquad p_t=\frac{(h+d)M_0}{(h+t)M_t}.
+\]
+Put $j$ units in the chosen coordinate and continue independently
+at $t-j$ until zero. The probabilities sum to one since
+$d\sum_{i=0}^{t-1}M_i=(h+t)M_t-hM_0$.
+
+Fix the prefactor $\alpha$ in \eqref{chunkbound} for the
+original target. It remains admissible at all smaller targets
+met by subtraction. Inductively the success probability at
+remaining weight $t$ is at least $\alpha M_0/M_t$, true at
+zero. For the current target $y$ of weight $h+t$, each choice
+of coordinate $i$ and $j\le y_i$, $j<t$, contributes at least
+$\alpha M_0/((h+t)M_t)$ including the choice probabilities.
+For $y_i\ge t$ the terminal chunk contributes
+$(h+d)M_0/(d(h+t)M_t)$. This pays for the remaining $y_i-t+1$
+units since
+\[
+       \alpha(y_i-t+1)\le (h+d)/d .
+\]
+For the first prefactor use $y_i-t+1\le h+1$, for the second
+use $y_i$ at most the original maximum. Thus summing over
+coordinates pays for all $h+t$ units. Independent repetition
+and the union bound give the covering number.
+\end{proof}
+
+The next lemma keeps the overhead small both when almost one
+label per mark is available and when the effective rate is
+arbitrarily close to zero.
+
+\begin{lemma}[A uniform cover]\label{uniform}
+For every real $1<q\le d$, let $u=n/(q-1)$, $m=\min(n,u)$.
+There are integers $h,b$ with
+\begin{align}
+ u\le h&\le u+O(1+u/n), \label{header}\\
+ 1\le b&\le O\big((1+u/n)\sqrt{m\log(2m)}\big),\qquad
+ C_d(h,b)\le q^b . \label{length}
+\end{align}
+The constants are absolute.
+\end{lemma}
+\begin{proof}
+First suppose $n,u\le 10m^2$. Take $h=\ceil u$ and
+$b=\ceil{C u\sqrt{\log(2m)/m}}$. For fixed $C$ and
+sufficiently large $m$, $h+b\le2u$. Write
+\[
+           L(x)=\log(1+n/x),\quad L(u)=\log q .
+\]
+On $[u,2u]$,
+$-L'(x)=n/(x(x+n))\ge m/(6u^2)$. Therefore
+\[
+   b\log q-\log\frac{N(h+b)}{N(h)}
+         =\sum_{j=1}^b(L(u)-L(h+j))
+         \ge \frac{mb^2}{12u^2}
+         \ge \frac{C^2}{12}\log(2m).
+\]
+As $d$ and $\log N(h+b)$ are polynomially bounded in $m$,
+this pays for the prefactor and ceiling in Lemma~\ref{chunk}
+when $C$ is a sufficiently large absolute constant. In the
+remaining bounded range of $m$ both $d,u$ are bounded and
+$q$ is bounded away from one. All $N(b)$ shifts fit for a
+sufficiently large constant $b$ there. This proves the desired
+bound in the first case since $u/m\le 1+u/n$.
+
+\paragraph{Many coordinates, small reserve.}
+If $n>10u^2$, partition the marks into $d'=\ceil{d/l}$
+groups of size at most $l=\floor{n/(4u^2)}$. Use
+$q'=q/l$ and $n'=d'-1=\floor{n/l}$.
+Then $1<q'\le d'$ and
+\[
+  4u^2-1\le n'\le 8u^2,\qquad
+   u\le u'=\frac{n'l}{q-l}\le u+1 .
+\]
+Indeed $n-(l-1)\le n'l\le n$ and $u\ge1$. For the upper
+bound use $(l-1)/(q-1)\le1/(4u)$. The first case yields a
+cover for these groups at the desired $h,b$ with at most
+$(q')^b$ names. Lift each selected shift to all shifts of
+individual marks with those group totals. There are at most
+$l^b$ lifts. If the target group counts dominate the shift,
+one lift takes available individual marks in every group.
+Thus $q^b$ names suffice irrespective of the original dimension.
+
+\paragraph{Very large reserve.}
+If $u>10n^2$, put $g=\floor{u/n^2}$, $u'=u/g$,
+$q'=1+n/u'$. Then $n^2\le u'\le 2n^2$ and the first case
+applies in the original dimension. Use its $h',b'$ and set
+\[
+             h=g h'+d(g-1),\qquad b=g b'.
+\]
+After dividing a target by $g$ and rounding down in each
+coordinate the resulting weight is at least $h'+b'$.
+Take any subvector of that weight and find a dominated shift.
+Multiplying the shift back by $g$ gives a valid choice. The
+number of names fits because $q'=1+g(q-1)\le q^g$.
+The extra reserve $h-u$ is $O(gd)=O(u/n)$ and
+$b=O((u/n)\sqrt{n\log(2n)})$. The three cases exhaust
+the possibilities.
+\end{proof}
+
+\heading{Counting the memory during transmission}
+
+Use any cover by $C\le q^b$ shifts as above. Assign each
+shift a distinct length-$b$ name over the actual $K$ labels.
+Start with an arbitrary pending shift $z$ and reserve histogram
+$x\in Q_h$, setting the public translation to $-z-x$.
+In a block of $b$ arrivals, emit the pending name one digit
+at a time and add the marks to $x$. On completion, add $z$
+to the public translation. The new buffer of weight $h+b$
+dominates another selected shift $z'$. Make $z'$ the next
+pending shift and subtract it from the buffer. The actual sum
+is always the public translation plus the pending shift plus
+the buffer.
+
+With no delay, at phase $0\le i<b$ after $i$ labels of the
+name have been sent, only the unsent suffix and a buffer of
+weight $h+i$ are needed. The public prefix of the name
+restores its other digits. With consecutive names indexed in
+base $K$ starting at zero this costs at most
+\begin{equation}\label{phases}
+             \min(C,K^{b-i})N(h+i).
+\end{equation}
+This is sharper than charging a full name and full buffer
+simultaneously.
+
+For arbitrary delay run the preceding procedure virtually and
+queue its last $r$ labels. Release them with exactly that
+delay after a fixed startup. Even retaining the full current
+name costs at most $q^b$ choices. The queue is a substring
+in known alignment of at most $\ceil{r/b}+1$ complete names.
+This remains true at startup if the shorter queue is used.
+Thus
+\begin{equation}\label{queue}
+                     \sr\le N(h+b)q^{r+3b}.
+\end{equation}
+The checker decodes the queued digits before applying the usual
+readout. The sender itself can work without reading back the
+public labels by storing the full current name and using the
+clock.
+
+Take the minimizing $q$ in \eqref{objective} and apply
+Lemma~\ref{uniform}. Concavity in \eqref{Stirl} gives
+\[
+            \log N(h+b)\le n A(q)+(h+b-u)\log q .
+\]
+Substituting in \eqref{queue} proves the upper estimate in
+\eqref{bounds}. If $u\ge n$ then $(1+u/n)\log q\le2$.
+If $u\le n$ then $\sqrt{u/n}\log(1+n/u)$ is bounded.
+This proves the claimed absolute error bound. For the relative
+error use
+\[
+        F\ge n A(q)=n\log(1+u/n)+u\log q .
+\]
+When $u\le n$, $F\ge u\log q$, while for $u\ge n$ it is
+at least $n\log2$. In both cases the upper error divided by
+$F$ is $O(\sqrt{\log(2m)/m})$. The lower error is negligible
+too when $m\to\infty$, using
+$\log d\le\log u+\log q$ for $1\le u\le n$.
+This proves Theorem~\ref{price}.
+
+\begin{corollary}[The delay constant of a simplex]\label{simplex}
+For any $n$-dimensional simplex $P$, the affine functional
+of \cite[Theorem 1.1]{delays} satisfies
+\[
+          e^n\le\frac{\cst(P)}{\vol(P)}
+                        \le \exp(n+O(\sqrt{n\log(2n)})).
+\]
+\end{corollary}
+\begin{proof}
+Use the vertices of the standard simplex in lattice coordinates,
+with volume $1/n!$. Its sum at a public date is equivalent to
+a full histogram by supplying the omitted count. The quoted
+theorem gives the lower bound and the limit
+$\cst(P)=\lim_{r\to\infty}s_r(n+1,2)/r^n$. For each fixed
+$n$, $F-n\log r\to2n-n\log n$. The uniform upper error
+passes through this limit. Multiply by $n!$, apply Stirling's
+formula and use affine covariance.
+\end{proof}
+
+\heading{What is one more date worth?}
+
+\begin{proposition}[Short delays]\label{short}
+Let $H_s$ be least with $N(H_s)\ge s$. Then
+\begin{equation}\label{single}
+             \frac{N(H_s+r)}{N(H_s)}
+                        \le\frac{\sr}{s}\le K^r.
+\end{equation}
+For fixed $K$ and $r=o(d)$ one has
+\begin{equation}\label{precise}
+     \log(\sr/s)=r\log K+O_K(r\sqrt{(\log d)/d}).
+\end{equation}
+Thus $\sr/s=(1+o(1))K^r$ uniformly for
+$r=o(\sqrt{d/\log d})$. Also for $K/d$ bounded above and
+bounded away from zero and $r$ fixed, $\sr/s$ has order $d^r$.
+\end{proposition}
+\begin{proof}
+Store the ordinary state and its last $r$ virtual labels.
+Conversely every tree has a node with at least $s$ sums.
+Its charge covers the full $r$-step expansion of any $s$ of
+them. Apply Lemma~\ref{shadow} to get \eqref{single}.
+For the last assertion, $H_s$ is bounded by the polynomial
+upper bounds of \cite[Theorem 5.1]{linear} since
+$((t+1)!)^{-1/(t+1)}\to0$. Thus \eqref{single} suffices.
+
+For \eqref{precise} take an optimizing tree of largest size
+$M$ and associated $H\ge H_s$ as in \eqref{max}. By
+\eqref{single}, $\log M\le\log\sr=O_K(d)$, hence $H=O_K(d)$
+by $N(H-1)\ge(1+(H-1)/n)^n$ when $H\ge1$.
+By \eqref{max} for delay zero,
+$H_s\ge n/(K-1)-1$. Comparing \eqref{fixed} with
+\eqref{Stirl}, and using successive ratios bounded away from
+one in this range, gives
+\[
+        H_s=n/(K-1)+O_K(\sqrt{d\log d}).
+\]
+Write $q_j=1+n/(j+1)$. If $H>H_s$, then
+\[
+                M>N(H-1)\ge s\prod_{j=H_s}^{H-2}q_j .
+\]
+On this whole range $\log q_j\ge c_K>0$ and
+$\log q_j-\log q_{j+1}=O_K(1/d)$. As $r=o(d)$ each factor
+in the product pays for one decrease of $q_j^r$, except for
+the one step unaccounted for by the product. Thus
+$M q_H^r\ge s q_{H_s+1}^r$ for all sufficiently large $d$,
+also when $H=H_s$. Use \eqref{max} and the formula for $H_s$.
+\end{proof}
+
+An advance of just one date therefore has a real price, even
+though the next labels of an efficient program can often be
+predicted from old information. Section~\ref{rigid} makes this
+distinction precise.
+
+\heading{What the block construction pays}
+
+Fix $K\ge2$ and let $d\to\infty$. Write
+$h_0=d/(K-1)$, $\kappa=(K-1)^2/K$.
+The next bounds distinguish the full simplex cover problem
+from the unrestricted sender.
+
+\begin{theorem}[Excess in a full simplex cover]\label{excess}
+Let $T_*$ be the least $h+b$ with $b\ge1$ and
+$C_d(h,b)\le K^b$. Then
+\[
+  \frac{1}{\sqrt\kappa}\ \le\
+    \liminf\frac{T_*-h_0}{\sqrt{d\log d}}
+    \ \le\ \limsup\frac{T_*-h_0}{\sqrt{d\log d}}
+    \ \le\ \sqrt{\frac2\kappa}.
+\]
+For the logarithm of the least maximum in \eqref{phases},
+subtract $\log N(\floor{h_0})$ and divide by
+$\sqrt{d\log d}$. Its lower and upper limits have the same
+bounds multiplied by $\log K$. The upper bound applies also
+to arbitrary senders. The lower bound requires the full
+buffer and the translate cover.
+\end{theorem}
+\begin{proof}
+For any integer $a\ge0$ we first prove
+\begin{equation}\label{alter}
+     C_d(h,b)\ge\frac{a+1}{1+(h+a)/d}
+                            \frac{N(h+b+a)}{N(h+a)}.
+\end{equation}
+Draw $Y$ uniformly on $Q_{h+b+a}$. Each chosen shift $z$ is
+dominated with probability $N(h+a)/N(h+b+a)$. Conditional
+on domination the residual is uniform on $Q_{h+a}$.
+For each dominated shift choose a coordinate with $z_i>0$
+by a rule depending only on $z$ and reduce $Y_i$ to $z_i-1$.
+The conditional mean reduction is $1+(h+a)/d$.
+Take the coordinatewise minimum over all the separate reductions
+and $Y$. No shift remains dominated. The total reduction must
+be at least $a+1$ since otherwise a subvector of weight
+$h+b$ would avoid the cover. Taking expectations proves
+\eqref{alter}.
+
+Put $T=h+b$ and $L(x)=\log(1+n/x)$. The volume ratio and
+convexity give
+\[
+  b\log K\ge\log N(T)-\log N(T-b)
+                   \ge b L(T-(b-1)/2).
+\]
+Thus $T-(b-1)/2\ge n/(K-1)$. For the lower bound we may
+assume $T\le h_0+O_K(\sqrt{d\log d})$, so $b=O_K(\sqrt{d\log d})$.
+Take $a=\floor{\sqrt{d/\log d}}$ in \eqref{alter}. Uniformly
+on the summation range,
+\[
+ L(x)=\log K-\kappa(x-h_0)/d
+                 +O_K(1/d+(x-h_0)^2/d^2).
+\]
+Summation gives
+\[
+   \frac{\kappa b}{d}(T-h_0-b/2)
+                      \ge\tfrac12\log d-O_K(\log\log d)
+\]
+since $ab/d=O_K(1)$. Now $b(T-h_0-b/2)\le(T-h_0)^2/2$,
+giving the lower constant.
+
+For the upper constant take $h=\ceil{h_0}$,
+$b=\ceil{c\sqrt{d\log d}}$ with $c>\sqrt{2/\kappa}$.
+Improve Lemma~\ref{chunk} by first covering just those targets
+whose coordinates are all below $B=\ceil{C_K\log d}$. For
+$1\le t\le b$ this requires at most
+$O_K(d B)N(h+t)/N(h)$ shifts of weight $t$, by
+\eqref{chunkbound} and the union bound.
+For the other targets use $B e_i$ plus the shifts for weight
+$t-B$ if $t\ge B$, and $t e_i$ otherwise. Set $C_d(h,0)=1$.
+The normalized count $R_t=C_d(h,t)N(h)/N(h+t)$ therefore
+satisfies
+\[
+ R_t\le O_K(d\log d)+\frac{d N(h+t-B)}{N(h+t)}R_{t-B}
+                      \quad(t\ge B).
+\]
+The coefficient is at most $1/2$ for sufficiently large $C_K$,
+since each successive ratio tends uniformly to $1/K$ in the
+reverse direction. For $t<B$ we already have $O_K(d\log d)$.
+It follows that $R_b=O_K(d\log d)$. By the same expansion of
+$L$,
+\[
+ b\log K-\log(N(h+b)/N(h))
+                  =(\kappa c^2/2+o(1))\log d .
+\]
+This pays for $R_b$.
+
+Finally the last phase in \eqref{phases} costs at least
+$N(T-1)$ in this full allocation. For the upper construction
+the maximum is at most $K^bN(h)$ since every successive ratio
+after $h$ is at most $K$. Summing $L$ near $h_0$ proves the
+last statement. The full allocation includes slots for every
+buffer, independently of which ones a particular program visits.
+\end{proof}
+
+\heading{The source of nearly optimal labels}\label{rigid}
+
+Consider a sender of delay zero. At a public node take the
+actual set of possible sums $F$, chosen of maximum size $M$.
+Under this node write $F_v$ for the reachable sums after
+the additional labels $v$. More than one private history for
+a sum is allowed. For randomized senders take all positive
+probability paths. The same conclusions hold for classical
+transcripts of quantum instruments with exact final readout.
+Only reachability and the common size bound are used.
+
+For $j\ge1$ put
+\[
+     R_j=\min_{\varnothing\ne U\subseteq F}
+                      \frac{|U+Q_j|}{|U|},\qquad
+     \delta_j=1-\frac{R_j}{K^j}.
+\]
+Then $0\le\delta_j<1$ since all $K^j$ descendant sets have
+size at most $M$ and cover $F+Q_j$. Let $D_j$ be the set of
+sums in at least two of them. Counting excess multiplicity gives
+\begin{equation}\label{dup}
+        |D_j|\le\sum_{|v|=j}|F_v|-|F+Q_j|
+                                      \le K^j M\delta_j.
+\end{equation}
+
+For an input word $x$ and $f\in F$, let $L_x(f)$ consist of
+the possible next label strings at $f$ on reading $x$.
+Write $[x]$ for its histogram.
+
+\begin{theorem}[Fixed continuations]\label{fixedwords}
+Give $f$ the uniform law on $F$. For any two fixed words
+$x,x'$ of length $t$,
+\begin{equation}\label{predict}
+ \Pr\{|L_x(f)\cup L_{x'}(f)|>1\}
+               \le\frac{2K^t\delta_{2t}}{1-\delta_t}.
+\end{equation}
+For any selection from $L_x(f)$, even randomized, the label
+law is within $(\delta_t+K^t\delta_{2t})/(1-\delta_t)$ in
+total variation of the uniform law on $[K]^t$.
+\end{theorem}
+\begin{proof}
+Let $U$ be the exceptional set in \eqref{predict}. At $f\in U$
+append any word of histogram $z\in Q_t$ with any possible
+labels. They differ from a witness in $L_x(f)$ or $L_{x'}(f)$.
+Append the witness input to that path and the word of sum
+$z$ to the witness. The two final histograms agree by
+commutativity and the first $t$ labels differ. Thus
+\[
+        U+Q_t\subseteq (D_{2t}-[x])\cup(D_{2t}-[x']).
+\]
+Use \eqref{dup} and the definition of $R_t$.
+
+For a set of label strings $P\subseteq[K]^t$ put
+$U_P=\{f:L_x(f)\cap P\ne\varnothing\}$. The same interchange
+gives
+\[
+          U_P+Q_t\subseteq\bigcup_{v\in P} F_v
+                                         \ \cup\ (D_{2t}-[x]).
+\]
+Indeed either the new labels belong to $P$ or they conflict
+with the chosen witness for $x$. Hence
+$\Pr(U_P)\le(|P|/K^t+K^t\delta_{2t})/(1-\delta_t)$.
+Taking the supremum of the excess over $P$ proves the claim.
+\end{proof}
+
+Choosing any one reference word and a label string for it at
+each $f$ gives a predictor from $f$ alone. The bound applies
+to each fixed continuation and to independent random ones.
+Exceptional sums may depend on the continuation. The uniform
+law on possible sums is an accounting device, independent of
+the data law for any later statistical application.
+
+\begin{proposition}[Permutations and substitutions]\label{subs}
+There is a joint law of $f$ uniform on $F$ and a length-$j$
+continuation $X$ such that any choice of its labels is within
+$\delta_j$ of uniform in total variation. For each fixed
+$z\in Q_t$, except with probability at most
+\[
+                       K^t\delta_{j+t}/(1-\delta_j),
+\]
+all length-$j$ words drawn without replacement from the
+combined multiset $[X]+z$, in every order and from every
+possible past of sum $f$, give the same label string.
+\end{proposition}
+\begin{proof}
+In the bipartite graph from $F$ to $F+Q_j$ given by addition,
+split one unit at each source among endpoints of capacity
+$1/R_j$. Every source subset has at least its size in total
+neighbor capacity, so the finite max-flow criterion gives
+such a split. Divide by $M$, choosing any realizing word on
+each edge. Then each endpoint $Y=f+[X]$ has probability at
+most $1/(M R_j)$. Any label string has probability at most
+$1/R_j$ since its endpoint set has size at most $M$. Thus
+the overlap with the uniform law is at least $R_j/K^j$.
+
+All the words in the assertion can be completed to the same
+sum $Y+z$. Disagreement therefore forces $Y+z\in D_{j+t}$.
+Use the endpoint cap and \eqref{dup}.
+\end{proof}
+
+\paragraph{Size of the errors.}
+For fixed $K$ let $a=1+(\log M-\log N(\floor{h_0}))_+$.
+If $a=o(d)$ then $H=\min\{j:N(j)\ge M\}=h_0+O_K(a)$.
+Indeed $q_H\le K$, and the successive ratios stay bounded
+away from one for at least a fixed multiple of $d$ dates
+after $h_0$. Thus for $j=o(d)$,
+\begin{equation}\label{smallerror}
+     \delta_j\le1-\frac{N(H+j)}{K^j N(H)}
+                           =O_K(j(a+j)/d)
+\end{equation}
+by Lemma~\ref{shadow} and the successive log ratios.
+An optimal sender has $a=O_K(\sqrt{d\log d})$. For every
+fixed $\epsilon>0$ the errors in Theorem~\ref{fixedwords}
+vanish uniformly through $t\le(1/2-\epsilon)\log_K d$.
+In Proposition~\ref{subs}, for one prescribed additional mark,
+the error vanishes for $j=o(\sqrt{d/\log d})$.
+
+Conversely suppose two prescribed marks can give distinct
+labels at a fixed positive fraction of the sums at a largest
+node. Then $\log M\ge d A(K)+\Omega_K(d)$, with the implicit
+constant also depending on that fraction. Otherwise along a
+subsequence $a=o(d)$, contrary to \eqref{predict} and
+\eqref{smallerror} at $t=1$. The same penalty follows if at a
+positive fraction of sums, selecting one history and possible
+label per mark, no label gets more than $(1-\epsilon)d$ marks.
+Average over two independent uniform marks to find such a
+pair. These estimates show how differently exact commitment
+and typical prediction interact with private memory.
+
+\heading{How much public capacity can be used elsewhere?}
+
+Fix a real $1<L\le K$. For a deterministic sender write $B_j$
+for the number of public transcripts of length $j$ attained
+on all words. Constrain its use of the public record by
+\[
+                         \limsup_{j\to\infty}B_j^{1/j}\le L .
+\]
+For a second interpretation let the sender have read-only
+access to a separate infinite binary message. The histogram
+checker must still work with no message information, and from
+the public labels alone a reader must recover at least
+$Rj-o(j)$ nats of the message prefix by date $j$, uniformly
+over marks and messages. Here a bit counts as $\log 2$ nats.
+The delay constrains dependence on marks as before. Access to
+the message itself is free.
+
+\begin{theorem}[Sharing a record]\label{share}
+Under the transcript constraint, Theorem~\ref{price} holds
+with $\min(K,d)$ replaced in \eqref{objective} by $\min(L,d)$.
+The same bounds hold for the second problem at rate
+$R=\log(K/L)$, with absolute constants. No finite memory
+allows $L=1$ in either formulation.
+\end{theorem}
+\begin{proof}
+For a sender with a separate message fix that message, obtaining
+an ordinary virtual tree. Let $M$ be the maximum node size
+over all these trees, or simply over the one tree without a
+message, and use the corresponding $H$ of \eqref{max}.
+Under a finite private cap the maximum exists. For $j>r$ the
+public transcripts correspond to the virtual nodes at depth
+$j-r$. The sum of node sizes there is at least $q_H^{j-r}$
+by expansion from the root, so each tree needs at least
+$q_H^{j-r}/M$ distinct public transcripts. The transcript
+constraint gives $q_H\le L$. In the message problem distinct
+recovered prefixes require disjoint transcript sets. Choose
+one full message per prefix and sum the same lower bound over
+them. There are at least $\exp(Rj-o(j))$ prefixes and at most
+$K^j$ public strings. Thus again $q_H\le L$, ruling out
+$L=1$. Apply \eqref{max} in a tree attaining the maximum.
+
+Conversely the block construction has transcript growth at
+most $q$, since each block has at most $q^b$ names. It
+therefore attains the claimed upper estimate with the new
+minimizer. For the message problem arrange $2C\le q^b$
+where $C$ is the number of names. Lemma~\ref{uniform} allows
+this extra factor two for the same orders. Increase the
+constant paying for the polynomial prefactor, use $2N(b)$
+in the bounded case and carry the same factor through the
+two reductions.
+
+Encode each name together with $\ceil{bR/\log 2}$ fresh bits
+in a length-$b$ word over $[K]$. The number of pairs is at
+most $2C e^{bR}\le K^b$. Transmit with the same delay. Only
+the input names of unfinished blocks need private storage.
+There are at most $\ceil{r/b}+2$ such blocks in known positions,
+including the current virtual name. When a digit is due the
+sender can reread that block's message bits. The checker uses
+all completely published blocks for their shifts, takes the
+remaining whole names from the state and adds the buffer.
+The memory bound \eqref{queue} still holds, and startup and
+the last incomplete block cost a bounded number of message
+bits for fixed parameters.
+\end{proof}
+
+In particular at fixed $K$ and $r/n\to\rho<\infty$, if
+$q$ is the limiting minimizer in Corollary~\ref{rates}, then
+$\log(K/q)$ nats per step is exactly the largest fixed
+additional rate preserving the leading exponent. Any higher
+rate excludes the unique minimizer. This is a worst-case
+guarantee. It does not require a probability model for either
+the extra message or the marks.
+
+\heading{Reproducible finite checks}
+
+The companion \texttt{online\_memory.py} constructs covers and
+implements the sender, public update and exact readout. It
+checks transitions from every abstract buffer and name in small
+cases. The inclusion--exclusion version of the greedy routine
+uses the number of multiples of each coordinatewise maximum of
+shifts. Coordinates with identical columns among the shifts
+already selected can be permuted freely. The exhaustive search
+is separate. The script also tests upper shadows, the chunk
+law and the alteration inequality by exact arithmetic.
+
+An open problem is to determine the second-order term in the
+logarithm for an unrestricted sender with a public bit. The
+full-buffer penalty in Theorem~\ref{excess} concerns only one
+way of storing the remaining uncertainty.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{before} Jason Gray mathematics programme,
+\emph{Before the question is known},
+\texttt{before-the-question.tex}, Sections 1 and 5.
+\bibitem{populations} Jason Gray mathematics programme,
+\emph{How many populations reveal a lost decision?},
+\texttt{how-many-populations.tex}, Section 6.
+\bibitem{advance} Jason Gray mathematics programme,
+\emph{How early must a sender choose the labels?},
+\texttt{labels-in-advance.tex}, Sections 1--3.
+\bibitem{delays} Jason Gray mathematics programme,
+\emph{The leading cost of a long delay},
+\texttt{long-delays.tex}, Sections 1 and 6.
+\bibitem{linear} Jason Gray mathematics programme,
+\emph{When does linear memory suffice?},
+\texttt{linear-memory.tex}, Section 5.
+\bibitem{murai} Satoshi Murai,
+\emph{Gotzmann monomial ideals},
+\href{https://arxiv.org/abs/math/0504528}{arXiv:math/0504528},
+p.~2, minimal growth, persistence and lexsegment sets.
+\end{thebibliography}
+\end{document}

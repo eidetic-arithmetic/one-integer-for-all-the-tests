@@ -1,0 +1,435 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{ink}{HTML}{153750}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\papertitle}[3]{%
+\hypersetup{pdftitle={#1},pdfauthor={Jason Gray mathematics programme}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}FINITE INFORMATION}
+\fancyhead[R]{\small\sffamily\color{ink}#2}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}FINITE INFORMATION\hfill #3}\par
+\medskip
+\noindent{\LARGE\bfseries\color{ink}#1}\par
+\smallskip\noindent{\large Jason Gray mathematics programme}\par
+\bigskip}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.1em}
+
+\newcommand{\wt}{w}
+\newcommand{\cost}{\Phi}
+\newcommand{\rhoD}{\rho_d}
+\newcommand{\const}{2/\pi}
+\newcommand{\set}[1]{\{#1\}}
+\begin{document}
+\papertitle{When does linear memory suffice?}{Linear memory}{STREAMING HISTOGRAMS}
+
+\noindent\textbf{Abstract.}
+After each mark the sender emits a public label and retains a
+private state. At any stopping date the labels and the last state
+must give the entire histogram. As the number $d$ of marks grows,
+there is a threshold at $2/\pi$ for the ratio of labels to marks.
+Above it linear memory suffices. Below it even slightly
+subquadratic memory fails. We give quantitative bounds on both
+sides. The proof optimizes the cost of a family of histograms
+that have one unreported mark. For an arbitrary family, a graph
+count bounds how much the overlap of several such families can
+save. We also give upper thresholds for larger polynomial budgets
+from sums in sliding windows.
+
+\heading{A transition in the size of the record}
+
+A mark adds one of $E=\{e_1,\ldots,e_d\}$, the standard basis
+vectors in $\Z^d$. Write $Q_t=tE$ for the sumset of $t$ marks,
+with $Q_0=\{0\}$. The sender has $K$ public labels and private
+memory of size $S$. At each date the new label and new memory
+can use the mark, previous memory, date and entire public past.
+One program must work on every word, with an exact histogram
+readout from the public record and private state whenever the
+stream stops. Write $s(d,K)$ for the minimum $S$. It is finite
+for $K\ge2$ by \cite[Section 5]{before}. The same minimum holds
+for randomized memory and quantum dimension under the conventions
+in \cite[Theorem 1.1]{advance}.
+
+\begin{theorem}[Linear memory]\label{main}
+Let $d,K\ge2$ and write
+\[
+   \rhoD=\frac{1}{2\sin(\pi/(4d+2))}=\frac{2d+1}{\pi}+O(d^{-1}).
+\]
+Then
+\begin{align}
+ s(d,K)&\ge \frac{(\rhoD-K)_+^2}{4\pi^2}, \label{low}\\
+ s(d,K)&\le \frac{dK}{K-\rhoD}\qquad(K>\rhoD). \label{high}
+\end{align}
+Thus for every fixed $\epsilon>0$, $K/d\ge2/\pi+\epsilon$
+gives $O_\epsilon(d)$ states and $K/d\le2/\pi-\epsilon$ forces
+$\Omega_\epsilon(d^2)$ states. For a limiting ratio strictly
+between $2/\pi$ and one the order is exactly linear.
+\end{theorem}
+
+The earlier exact formula \cite[Theorem 5.1]{before} for $d>K$
+is $s\ge2(d-K)+1$, with equality precisely when $K\ge2(d-K)+1$.
+This gives the last lower bound and locates the threshold for
+\emph{equality} near $2/3$. In particular linear order extends
+strictly below that threshold. Theorem~\ref{main} leaves the
+critical window open. Its conclusion also applies to the private
+memory threshold for uniform statistical simulation on the
+open iid simplex, by \cite[Theorem 1.1]{before}. That equivalence
+is for each fixed alphabet and the limit of a long sample.
+It provides no uniform sample size as $d$ varies.
+
+At a public history let $F$ be the set of possible current
+histograms. The sender problem is exactly to build a tree from
+$\{0\}$ whose nonempty nodes satisfy
+\begin{equation}\label{tree}
+        |F|\le S,\qquad F+E=F_1\cup\cdots\cup F_K
+\end{equation}
+with $F_i$ the children. Indeed distinct sums need different
+states. Conversely the sender need only index the current sum
+in its public set and choose one covering child for each updated
+sum. An upper bound may use supersets at any step and restrict
+afterwards to actual sums. This also permits arbitrary known
+translations and auxiliary sets of signed integer vectors.
+
+\heading{The price of one unreported mark}
+
+A \emph{star} is a subset of $b+E$ for any $b\in\Z^d$.
+Its members have one mark left unspecified. Set
+\[
+    \beta=\frac{\pi}{2d+1},\qquad
+    w(s)=\frac{\sin(\beta s)}{\sin\beta},\qquad 0\le s\le d.
+\]
+This function is increasing and concave, $w(1)=1$ and
+$w(d)=\rhoD$. In particular, for integer $s$,
+\begin{equation}\label{compare}
+       \frac{2}{\pi}s\le\frac{\rhoD}{d}s\le w(s)\le s .
+\end{equation}
+
+\begin{lemma}[One star]\label{opt}
+Let $S=b+\{e_i:i\in I\}$ be a star of size $s$.
+Partition $S+E$ into stars in any way. The smallest possible
+sum of the weights of the pieces is $\rhoD w(s)$.
+\end{lemma}
+\begin{proof}
+Translate by $-b$ and put $I$ first in the order of the marks.
+The points are edges including loops, given by unordered pairs
+meeting $I$. A star with at least two such points must use a
+common endpoint. Indeed its center, after translation, has
+coordinate sum one. Any negative coordinate would force the
+only possible added unit. Singletons may also use either
+endpoint. Merge pieces with the same endpoint, which by
+concavity can only decrease cost.
+
+Assign each pair to its earlier endpoint. This gives loads
+$d,d-1,\ldots,d-s+1$ and zeros. These loads majorize every
+other assignment. Indeed any $k\le s$ endpoints can receive
+at most $kd-\binom{k}{2}$ edges, by counting all incident
+edges of the full graph. For $k>s$ use the total. By concavity
+the displayed loads give the smallest sum of weights. Since
+$(d+\tfrac12)\beta=\pi/2$,
+\[
+     \sum_{i=0}^{s-1} w(d-i)
+      =\frac{1}{\sin\beta}\sum_{i=0}^{s-1}\cos((i+\tfrac12)\beta)
+      =\rhoD w(s).
+\]
+\end{proof}
+
+\paragraph{The upper bound.}
+Maintain a cover by stars of total weight at most
+$B=K\rhoD/(K-\rhoD)$. The initial singleton fits. Apply
+Lemma~\ref{opt} separately to all the stars, obtaining a list
+of total weight at most $\rhoD B$. Give the next piece to
+a child of minimum current load. Each child's load just
+before its last addition is at most $\rhoD B/K$. The last
+piece weighs at most $\rhoD$. Thus the new loads are at most
+$\rhoD B/K+\rhoD=B$. Inside a child retain the union. Overlap
+does no harm. By \eqref{compare} each union has at most
+$dB/\rhoD$ points, proving \eqref{high}.
+
+\paragraph{The issue in the converse.}
+A sender can mix pieces from different stars. It can even
+arrange for the same point to occur in many expansions.
+We allow both freedoms. Define
+\[
+          \Phi(F)=\min_{F=\dot\bigcup T}
+                        \sum_T w(|T|),
+\]
+where the pieces $T$ are stars. This cost is monotone under
+inclusion by restriction, and lies between $(2/\pi)|F|$
+and $|F|$. We prove
+\begin{equation}\label{key}
+    \Phi(F+E)\ge\rhoD\Phi(F)-4|F|^{3/2}
+\end{equation}
+for every finite set $F$ at one coordinate sum. This is useful
+when the size is small compared with $d^2$.
+
+\heading{How often can two sums acquire a common successor?}
+
+Write $m=|F|\ge1$, $h=\lfloor\sqrt m\rfloor$. Repeatedly take
+a star of more than $h$ points, removing \emph{all} remaining
+points in its translate of $E$. Obtain disjoint stars
+$S_1,\ldots,S_k$ with distinct centers $b_1,\ldots,b_k$ and
+a remainder $R$ with no star of size above $h$. Put
+$s_i=|S_i|$. Then $k\le\sqrt m$. In particular
+\begin{equation}\label{partition}
+                    \Phi(F)\le\sum_i w(s_i)+|R|.
+\end{equation}
+
+\begin{lemma}[Counting coincidences]\label{edges}
+With this choice of $R$,
+\[
+               d|R|-|R+E|\le2\sqrt m\,|R|.
+\]
+\end{lemma}
+\begin{proof}
+For every $y\in R+E$ put its predecessors $R\cap(y-E)$ in any
+order and join consecutive ones by an undirected edge. Two
+distinct points have at most one common successor, by uniqueness
+of a nonzero difference of two unit vectors. Thus the graph on
+$R$ is simple and its number of edges $l$ is exactly
+$d|R|-|R+E|$. At a fixed $y$ each vertex receives at most two
+edges. This last feature is why we used paths.
+
+Count ordered walks of length two including returns. At a
+middle vertex $x$ each neighbor is of the form $x+e_i-e_j$.
+After choosing the first neighbor, there are at most two choices
+of the second with the same $i$, by the path at $x+e_i$.
+There are at most $h$ with the same $j$, by the star at
+$x-e_j$. Otherwise the endpoints differ by a vector of
+$\ell^1$ norm four. For any such ordered endpoints there are
+at most four possible middle points. The first step of a
+shortest walk uses one of at most two required positive
+increments and one of at most two required negative ones.
+
+With $a=|R|>0$, Cauchy--Schwarz gives
+\[
+       \frac{4l^2}a\le\sum_x\deg(x)^2
+                    \le 2l(h+2)+4a^2\le6l\sqrt m+4ma .
+\]
+This implies the claimed bound. For $a=0$ it is immediate.
+\end{proof}
+
+\heading{What is lost by mixing the stars?}
+
+Write $U_i=S_i+E\subseteq b_i+Q_2$. We first dispose of
+intersections. Two translates $b_i+E,b_j+E$, $i\ne j$, have
+at most one common point. Two translates $b_i+Q_2,b_j+Q_2$
+intersect either in at most one point or in $c+E$, where $c$
+is the common point of $b_i+E,b_j+E$. Indeed take the
+coordinatewise maximum of the two origins and count the number
+of units still to be added. If $c\in b_i+E$ and $c\notin S_i$,
+then $c+E$ contains just $s_i$ points of $U_i$, by the edge
+description in Lemma~\ref{opt}. The disjointness of the $S_i$
+therefore gives $|U_i\cap U_j|\le s_i+s_j$.
+
+Assign each $c$ in the union of all $b_i+E$ to one owner $i$
+with $c\in b_i+E$. Give priority to the index with $c\in S_i$
+if there is one. Perform the following deletions.
+\begin{enumerate}
+\item Delete repetitions among the $U_i$, keeping each point
+once. This costs at most $k\sum_i s_i$ points in total.
+\item From each $U_i$ also remove its points of $c+E$ whenever
+$c\in b_i+E$ belongs to a different owner. There are at most
+$k-1$ such centers for each $i$. This costs at most another
+$k\sum_i s_i$ points.
+\item From $R+E$ delete every point in any $b_i+Q_2$.
+Every $f\in R$ lies outside every $b_i+E$. Thus $f-b_i$ has
+sum one and a negative coordinate, so at most one element of
+$f+E$ can lie in $b_i+Q_2$. The cost is at most $k|R|$.
+\end{enumerate}
+Call the disjoint survivors $V_i$ and $V_0$ respectively,
+with $V_0$ from the remainder. Lemma~\ref{edges} yields
+\begin{equation}\label{deletions}
+   \sum_i |U_i\setminus V_i|+d|R|-|V_0|
+                     \le3m^{3/2}.
+\end{equation}
+
+Take a least-cost star partition of the survivors. Consider
+one piece $T\subseteq c+E$ of size $t$. Keep as its main part
+the points from its owner's $V_i$ if $c$ has an owner, and
+otherwise the points from $V_0$. If $c$ has an owner it meets
+no $V_0$, by deletion 3. In either case, for any other $V_i$
+we have either deleted the intersection or $c\notin b_i+E$,
+which allows at most one point. Thus at most $k$ points are
+outside the main part.
+
+Split off these $a\le k$ points as singletons. This increases
+the price by at most
+\begin{equation}\label{exception}
+  w(t-a)+a-w(t)\le a(1-\cos(\beta t))
+                     \le k\,t/d .
+\end{equation}
+Indeed $w'(x)\ge\cos(\beta t)$ on $[0,t]$ and
+$1-\cos(\beta t)\le 1-\cos(\pi t/(2d))\le t/d$ by convexity
+on the quarter circle. Summing over all pieces
+costs at most $km$ since there are at most $dm$ points.
+Every new piece is now contained in a single $V_i$ or $V_0$.
+
+Complete the partitions of the $V_i$ to partitions of $U_i$
+with singletons. Each completed partition has cost at least
+$\rhoD w(s_i)$ by Lemma~\ref{opt}. For $V_0$ use the lower
+bound $\rhoD |V_0|/d$ from \eqref{compare}. Monotonicity,
+\eqref{deletions} and \eqref{exception} give
+\[
+ \Phi(F+E)\ge\rhoD\left(\sum_i w(s_i)+|R|\right)-4m^{3/2}.
+\]
+This proves \eqref{key} by \eqref{partition}.
+
+\paragraph{Completing the converse.}
+In a tree \eqref{tree} of finite width $S$ take a node
+maximizing $\Phi$. A maximum exists since there are only
+finitely many lists of piece sizes at this width. With
+$m=|F|$, monotonicity and subadditivity under union give
+\[
+ K\Phi(F)\ge\sum_{i=1}^K\Phi(F_i)\ge\Phi(F+E)
+                      \ge\rhoD\Phi(F)-4m^{3/2}.
+\]
+Since $\Phi(F)\ge 2m/\pi$, we obtain $\rhoD-K\le2\pi\sqrt S$.
+This proves \eqref{low}.
+
+\heading{Keeping several marks unreported}
+
+Here is a hierarchy of sufficient conditions. For $t\ge1$
+use a matrix $A_{d,t}$ indexed by lists
+$z=(z_1,\ldots,z_t)$ of nonnegative integers of sum at most
+$d-1$. There is a unit entry from $z$ to $(z_2,\ldots,z_t,i)$
+whenever $\sum z_j+i\le d-1$. All other entries are zero.
+Write $\lambda_{d,t}$ for its spectral radius. In particular
+$\lambda_{d,1}=\rhoD$ by the positive eigenvector
+$z\mapsto w(d-z_1)$ in Lemma~\ref{opt}.
+
+\begin{theorem}[A sliding window]\label{window}
+If $K>\lambda_{d,t}$ then
+\begin{equation}\label{poly}
+             s(d,K)\le 4^t\lambda_{d,t}^{\,t}
+                        \frac K{K-\lambda_{d,t}}.
+\end{equation}
+There are computable numbers $\gamma_t$ with
+\begin{equation}\label{brackets}
+     \frac{\lambda_{d,t}}{d+t}\le \gamma_t
+        \le\frac{\lambda_{d,t}}{d},\qquad
+     \gamma_t\le ((t+1)!)^{-1/(t+1)} .
+\end{equation}
+In particular $\gamma_1=2/\pi$ and
+$0.47955<\gamma_2<0.48196$. For a limiting ratio $K/d$ strictly
+between $\gamma_2$ and $\gamma_1$ the exact order of memory
+is quadratic.
+\end{theorem}
+
+\begin{proof}
+Fix an ordering of the marks, allowed to vary with the piece
+of the cover. For a state $z$ write
+\[
+      a_j=d-\sum_{\nu=j}^t z_\nu \quad(1\le j\le t),
+                   \qquad a_{t+1}=d .
+\]
+A piece is a translate of the histograms of $t$ marks whose
+sorted indices $x_1\le\cdots\le x_t$ obey $x_j\le a_j$.
+A singleton fits by translation. On adding one mark the sorted
+indices $y_1,\ldots,y_{t+1}$ obey $y_j\le a_j$, since an
+insertion cannot increase an order statistic. This condition
+is also sufficient, by removing the largest mark.
+
+Group by $y_1=i+1$, $0\le i<a_1$. Transfer that mark into
+the translation. Cycle the first $i$ positions of the ordering
+to the end. The remaining sorted indices become $y_{j+1}-i$
+with caps $a_{j+1}-i$, exactly the piece at the indicated
+successor of $z$. This gives one piece for each outgoing edge.
+
+Put $\lambda=\lambda_{d,t}$. From every state one can reach
+the all-zero state by $t$ zeros, then any state by writing
+its coordinates. The zero state has a loop. Let $v$ be the
+positive right Perron vector normalized to have value one at
+zero. It is nonincreasing in each coordinate, by applying the
+matrix repeatedly to the all-ones vector and taking the
+normalized limit. Every legal continuation at a larger state
+is legal at a smaller one, with a coordinatewise smaller or
+equal successor. Thus $0<v(z)\le1$.
+
+Let $N(z)$ denote the cardinality of the piece. It equals
+the number of legal paths $i_1,\ldots,i_t$ of length $t$
+from $z$, via $x_j=1+\sum_{\nu=1}^j i_\nu$. Indeed each step
+gives exactly the cap on that partial sum. The end state is
+the path itself. If $\sum z_j\le(d-1)/2$, take every such path
+from zero and halve its coordinates, rounding down. Each
+image path is legal from $z$, has at most $2^t$ preimages
+and has end weight at least the original one. Applying
+$A_{d,t}^t v=\lambda^t v$ gives $v(z)\ge2^{-t}$. From
+an arbitrary $z$, halve all paths from $z$ itself. There are
+at least $2^{-t}N(z)$ images, each with end weight at least
+$2^{-t}$. Hence $N(z)\le4^t\lambda^t v(z)$. Packing by $v$
+as in the proof of \eqref{high}, the invariant weight cap
+is $K/(K-\lambda)$ since each piece has weight at most one.
+This proves \eqref{poly}.
+
+For $n\ge1$ let $V_n$ be the volume of nonnegative real
+strings of length $n$ with sum at most one in every interval
+of at most $t+1$ consecutive positions. The volumes are
+submultiplicative by restriction, and at least $(t+1)^{-n}$.
+Thus $\gamma_t=\lim_n V_n^{1/n}=\inf_n V_n^{1/n}$ exists.
+Taking $n=t+1$ gives the factorial bound.
+
+Let $H_n$ count paths from zero of length $n$. Equivalently
+these are nonnegative integer strings under the same constraints
+with bound $d-1$. Rounding down after multiplying a real string
+by $d$ gives a legal path off a null set. Conversely the unit
+box above each path, scaled by $1/(d+t)$, satisfies the real
+constraint. Thus
+\[
+              H_n/(d+t)^n\le V_n\le H_n/d^n .
+\]
+Since $H_n^{1/n}\to\lambda_{d,t}$ this proves \eqref{brackets}
+and effective convergence. For $t=2$ take $d=400$, start
+with $u_{ij}=1$ for $i+j<d$ and repeat $30$ times the update
+\[
+             (Au)_{ij}=\sum_{k=0}^{d-1-i-j}u_{jk}.
+\]
+The ratios $(Au)_{ij}/u_{ij}$ at the end lie strictly between
+$0.47955(d+2)$ and $0.48196d$ by integer comparisons in the
+companion calculation. The positive vector bounds the spectral
+radius between these same two numbers. Applying
+Theorem~\ref{main} finishes the proof.
+\end{proof}
+
+\paragraph{Beyond one retained mark.}
+The upper thresholds $\gamma_t$ come from always releasing
+the first eligible index in a cyclic order. The sequel
+\emph{Every polynomial budget for a histogram}
+(\texttt{polynomial-memory.tex}, Sections 1, 6 and 10)
+determines the sharp thresholds by finite games and shows that
+the cyclic rule loses for every $t\ge2$. The critical window
+for linear memory remains open.
+
+\paragraph{Exact checks.}
+The companion \texttt{linear\_memory.py} checks the assignment
+costs, packing rule and sparse counts. The calculation
+\texttt{histogram\_windows.py} checks the moving order on
+finite sets and carries out the spectral comparison above.
+The large-alphabet bounds use the proofs for arbitrary $d$.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{before} Jason Gray mathematics programme,
+\emph{Before the question is known},
+\texttt{before-the-question.tex}, Sections 1 and 5.
+\bibitem{advance} Jason Gray mathematics programme,
+\emph{How early must a sender choose the labels?},
+\texttt{labels-in-advance.tex}, Sections 1--3.
+\end{thebibliography}
+\end{document}

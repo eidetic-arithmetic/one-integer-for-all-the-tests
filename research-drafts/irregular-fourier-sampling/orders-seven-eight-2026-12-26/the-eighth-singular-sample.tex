@@ -1,0 +1,448 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\title{The eighth singular sample\\[3pt]
+\large Mixed interpolation errors for a complex Fourier determinant}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The sharp aperture threshold for irregular Fourier matrices
+of order eight is $2j_{7/2,1}=13.975864001001039918\ldots$.
+It is strictly smaller than the threshold at seven. At equality
+the only zero of the normalized determinant pairs seven coincident
+knots and an outlier with two groups of four. We prove this
+by bounding mixed interpolation errors with moments of the entries
+of a random bilinear form. This gives a certificate with one
+separating line on each of ten boxes, including the box that
+contains the zero.
+\end{abstract}
+
+\section{Aperture and the continuous volume}
+For two lists of real times and frequencies form the matrix
+$(e^{\ii a_j b_k})$. Its aperture is
+$q=\operatorname{diam}(a)\operatorname{diam}(b)$.
+Write $Q_n$ for the infimum over singular matrices of order
+$n$ with each list distinct. Rescale each list separately to
+have extrema zero and one, obtaining $x,y$. Allow repeated
+knots in this compact space. For $N=\binom n2$,
+$K_n=\prod_{j=0}^{n-1}j!$ and Vandermonde $\Delta$ put
+\begin{align*}
+ F_n(x,y;q)
+ &=\mathbb E\exp(\ii q T),\qquad
+ T=\tr(\diag(x-\bar x)U\diag(y-\bar y)U^*),\\
+ &=\frac{K_n e^{-\ii q(\sum x_i)(\sum y_j)/n}
+          \det(e^{\ii qx_i y_j})}
+        {(\ii q)^N\Delta(x)\Delta(y)}.
+\end{align*}
+Here $U$ is Haar unitary and the bars denote arithmetic
+means. The second line is the orbital integral formula
+\cite[formula (12)]{orb}. The first gives the values at ties
+by continuity. Equivalently take successive derivatives within
+each repeated block, divide by their factorials and omit the
+zero differences. Let $C_n$ be the first positive $q$ at
+which this continuous volume can vanish. We always have
+$C_n\le Q_n$.
+
+The one-outlier candidates in \cite[Section 4]{fifth}
+are $P_{2m}=2a_m$ and $P_{2m+1}=2b_m$. Here $a_m=j_{m-1/2,1}$
+is the first positive zero of the Bessel function $J_{m-1/2}$,
+and $a_m,b_m$ are the first positive zeros of
+\[
+ H_m(z)=\mathbb E e^{\ii z(2W-1)},\quad
+ W\sim{\rm Beta}(m,m),\qquad
+ J_m^*(z)=2m\int_0^1 r^{2m-1}H_m(rz)\dd r,
+\]
+respectively. The first list is $(0^{n-1},1)$, with superscripts
+denoting multiplicity. In the second list use $m$ copies of
+each endpoint and, for odd $n$, one copy of $1/2$.
+Grouping the coordinates of a uniform simplex vector gives
+the two displayed transforms at $z=q/2$. For $m\ge2$
+both first zeros are simple, and $a_{m+1}<b_m<a_m+\pi$
+by \cite[Theorem 4.1]{fifth}.
+
+We know $C_n=Q_n=P_n$ through order seven
+\cite{first,fifth,seventh}. This leaves a particular obstacle at
+eight. The number of free knots increases to twelve, and a
+successive interpolation error estimate may contain the
+eleventh power of a Lebesgue constant. We retain the mixed
+derivatives between the time and frequency sides. This keeps
+the errors small enough to use degree five in every shape
+variable.
+
+\section{The eighth threshold}\label{sec:order-eight}
+
+Let \(P_8=2a_4=2j_{7/2,1}=13.975864001001039918\ldots\).
+For \(z>0\) the transform in the symmetric rank-one family is
+\[
+ H_4(z)=105\,\frac{(15-6z^2)\sin z+(z^3-15z)\cos z}{z^7}.
+\]
+The script \texttt{order-eight/eight\_bounds.py} brackets \(P_8\)
+between consecutive rationals with denominator \(10^{84}\).
+The first root occurs in this bracket. In fact \(H_4=-7H_3'/z\).
+Since \((z^6H_3')'=-z^6H_3\), the function \(H_3\)
+decreases up to \(a_3\). It is negative
+between \(a_3\) and \(a_3+\pi\) by the comparison in \cite[Section 2]{seventh}.
+On the latter interval, \(z^6H_3'\) increases, so the indicated
+bracket supplies the first zero of \(H_4\).
+
+\begin{theorem}\label{thm:order-eight}
+For normalized lists of length eight, including confluent
+lists, and \(0\le q\le P_8\), the normalized volume \(F_8\)
+vanishes exactly at \(q=P_8\) on the orbit \(\mathcal E_8\) of
+\[
+ x_*=(0^7,1),\qquad y_*=(0^4,1^4)
+\]
+under permutations, reflection and exchange. Consequently
+\(C_8=Q_8=P_8\) and every pair of distinct lists has full rank
+through \(P_8\). Write \(\delta_8\) for the \(\ell^1\) distance of
+\((x,y)\) to this orbit. On the entire closed range,
+\[
+ 0.00097\big(1-e^{-6(P_8-q)/5-10\delta_8}\big)
+ \ \le\ |F_8(x,y;q)|\ \le\ 2(P_8-q)+14\delta_8 .
+\]
+\end{theorem}
+
+\begin{proof}
+The pair gives a zero by Section~1. Splitting knots while
+keeping the second list symmetric gives distinct pairs with
+\(q(h)=P_8+6P_8h+O(h^2)\) when
+\[
+ x_h=(0,h,2h,3h,4h,5h,6h,1),\qquad
+ y_h=(0,h,2h,3h,1-3h,1-2h,1-h,1).
+\]
+Equal derivatives at each repeated knot let us use the mean
+endpoint velocities. These shorten the two ranges by \(3h\)
+each to first order. The second list makes the volume real, so the branch follows
+by simplicity and the real implicit function theorem.
+
+To exclude earlier zeros it is enough to cover \(9\le q\le P_8\),
+by \cite[Theorem 1.2]{first}.
+There are six free shape coordinates on each side. Place each
+in a half-interval and use the degree-five nodes
+\((0,1,8,16,23,24)/24\). Symmetry reduces the shapes to ten
+boxes, indexed by \(0\le u\le w\le3\), the numbers of free
+knots in the upper half-interval. Reflecting one list
+conjugates $F_8$ and exchanging the lists preserves it.
+For the aperture use
+the degree-six nodes \((0,1,4,8,12,15,16)/16\) on the entire
+remaining interval.
+
+Write $I_q$ for aperture interpolation and $I$ for the product
+of shape interpolations. We use
+\[
+    F_8-I_q I F_8=(1-I_q)F_8+I_q(1-I)F_8.
+\]
+Thus in the shape error we can estimate the norm of $I_q$
+once, with the function and its errors otherwise tested
+only at the aperture nodes.
+
+\paragraph{Mixed interpolation remainders.}
+
+In general let \(F(x,y;q)=\mathbb E\exp(iqT)\), where \(T=x^tCy\) is a
+random bilinear form. Suppose all the variables
+\(A_i=(Cy)_i\), \(B_j=(C^tx)_j\), and \(C_{ij}\) have
+\(m\)-th absolute moment (for each needed \(m\)) at most \(M_m\) throughout the box.
+Use \(L_x,L_y\) for upper bounds on the one-coordinate interpolation norms on either side. Put \(r=d+1\), where \(d\) is the knot interpolation degree.
+
+Write \(J_i=1-I_i\) for the remainder operator in a coordinate.
+The divided-difference integral expresses \(J_i\) as the signed
+nodal product times an average of the derivative of order \(r\),
+divided by \(r!\). This formula can be iterated in independent
+coordinates. Suppose the absolute nodal product, in fractional
+position \(v\), is at most \(c\,b(v)\), and all coordinate
+intervals have width at most \(w\). For \(a\) remainders in
+\(x\) and \(b\) in \(y\), the mixed remainder has absolute
+value at most \(D_{a,b}\) times the product of the corresponding
+\(b(v_i)\), where
+\[
+ D_{a,b}=
+ \left(\frac{cw^r}{r!}\right)^{a+b}
+ \sum_{j=0}^{r\min(a,b)}
+ {ra\choose j}{rb\choose j}j!\,q^{r(a+b)-j}
+ M_{r(a+b)-j}.
+\]
+To see the derivative formula, label the \(ra\) and \(rb\)
+derivatives. A surviving summand pairs some \(x\) derivatives
+with \(y\) derivatives, since all derivatives of \(T\) of
+order three or above vanish. A pair contributes \(C_{ij}\),
+and a singleton contributes \(A_i\) or \(B_j\).
+Each of the resulting \(r(a+b)-j\) factors has that absolute
+moment bounded by \(M_{r(a+b)-j}\). H\"older's inequality gives
+the factor \(M_{r(a+b)-j}\) for the product.
+
+The full inclusion--exclusion expansion can be truncated
+before using the derivative estimate. For a fixed coordinate
+order and \(k\ge1\),
+\[
+ 1-\prod_i I_i
+ =\sum_{1\le |S|<k}(-1)^{|S|+1}\prod_{i\in S}J_i
+ +(-1)^{k+1}\sum_{|S|=k}
+       \left(\prod_{i\in S}J_i\right)\left(\prod_{j>\max S}I_j\right).
+\]
+Expanding each product on the right proves the identity
+because every subset of size at least \(k\) has a unique
+set of \(k\) least elements. Put each list in a contiguous
+block. Average over the two block orders and over the
+permutations within each block. If \(s\) coordinates are
+selected from a block of size \(m\), the averaged norm bound
+of its trailing interpolation factors is
+\[
+ \lambda_m(s,L)=\frac{1}{\binom ms}
+   \sum_{\ell=s}^{m}\binom{\ell-1}{s-1}L^{m-\ell}.
+\]
+For the order-\(k\) term with both \(a,b>0\), multiply
+\(D_{a,b}\) by the mean of the two trailing factors
+\(\lambda_{m_x}(a,L_x)\) and \(\lambda_{m_y}(b,L_y)\).
+When all selected coordinates are in the first list, use
+\(\lambda_{m_x}(a,L_x)(1+L_y^{m_y})/2\), and transpose when
+all are in the second. Define the resulting nonnegative
+coefficients \(C_{a,b}\). Thus the error is bounded by
+\[
+ \sum_{1\le a+b\le k} C_{a,b}
+     e_a\bigl(b(v^x_1),\ldots,b(v^x_{m_x})\bigr)
+     e_b\bigl(b(v^y_1),\ldots,b(v^y_{m_y})\bigr).
+\]
+Here \(e_a\) denotes the elementary symmetric polynomial.
+When \(b(v)=1-B_0(v)-B_d(v)\) with \(B_j(v)=\binom dj v^j(1-v)^{d-j}\), the coefficient at a tensor
+label having \(s_x,s_y\) interior labels is just
+\(\sum C_{a,b}\binom{s_x}{a}\binom{s_y}{b}\). This costs
+zero at corners and requires only univariate remainder
+polynomials to preserve the bound under subsequent
+subdivision.
+
+For the unitary orbital integral, \(C_{ij}=|U_{ij}|^2-1/n\).
+The absolute moments of all the indicated variables are
+bounded by the maximum centered absolute moment of
+\(\operatorname{Beta}(k,n-k)\), \(1\le k\le \lfloor n/2\rfloor\).
+Indeed the moment of any simplex average is convex in
+the opposite list, so test only its vertices. The case of
+\(C_{ij}\) is included by taking a single outlier.
+
+For order eight with six free coordinates on each side,
+use \(r=6\), \(w=1/2\), \(k=5\), and the degree-five nodes
+\((0,1,8,16,23,24)/24\). The rational check on the 96 equal subintervals verifies
+\(c=0.00194\) and \(L=3.21\). Specifically, take Bernstein coefficients of
+\(c\,b\) plus or minus the nodal product, and of \(L\)
+minus the sum of absolute cardinal polynomials, whose signs
+are fixed on each subinterval. The same test with 32
+subintervals gives $c_q=0.00092$, $L_q=2.11$ at degree six
+for the aperture nodes \cite[Section 2]{seventh}.
+After applying degree-six
+aperture interpolation, the largest shape charge is below
+\(0.003788\) for \(q\le14\). The sums \(s_x,s_y\) near corners cost much
+less. In particular a single interior label in either shape
+costs at most \(0.000122\) for \(q\le14\).
+
+\paragraph{Aperture accuracy from orbital moments.}
+The even moments of \(T\) are separately convex in the two
+lists, so each maximum is attained on two endpoint lists.
+Center each list by its mean, writing $x^\circ,y^\circ$.
+Expansion of the orbital determinant in distinct powers
+and division by both Vandermondes gives the Schur formula
+\[
+ \mathbb E T^{2j}=(2j)!\sum_{\lambda\vdash 2j,\ \ell(\lambda)\le n}
+   \frac{s_\lambda(x^\circ)s_\lambda(y^\circ)}
+        {\prod_{(i,k)\in\lambda}(n+k-i)}
+\]
+with maxima \(244/63063\) and \(47/27027\) in degrees
+six and eight in order eight. Both occur for two balanced
+endpoint lists. The computation uses the complete homogeneous
+polynomials followed by the Jacobi--Trudi determinant, and
+\texttt{orbital\_moments.py} computes the values over all
+endpoint splits. Therefore
+\(\mathbb E|T|^7<0.0026\) by Cauchy--Schwarz. With degree-six
+aperture interpolation this costs less than
+\[
+ 0.00092\cdot5^7\cdot0.0026/7!<0.000038
+\]
+at an interior aperture label. One aperture interval
+\([9,P_8]\) suffices.
+
+\paragraph{Integer arithmetic at a node.}
+Shift each knot by $-1/2$, obtaining $a,b\in[-1/2,1/2]$.
+Let $p,r$ count preceding copies within their blocks.
+As in \cite[Section 2]{seventh} we use the confluent entries
+\[
+ E_{p,r}(a,b)=\frac{e^{iqab}}{15^{p+r}}
+ \sum_{j=0}^{\min(p,r)}
+ \frac{(iq)^{p+r-j}a^{r-j}b^{p-j}}{j!(p-j)!(r-j)!}.
+\]
+Their moduli are at most one. For $p+r>0$ the sum of the
+term amplitudes is at most $2^{-p-r}/(1-4/15)<1$.
+The knot grid has denominator 48. If $s$ is the sum of the
+repetition indices in a shape and $D_0$ the product of its
+unequal integer differences, put
+$R=48^{28-s}15^s/D_0$. The rational check gives $R<2^{103}$
+for all shapes on this grid. The determinant multiplier is
+\[
+ e^{-iq(\sum a)(\sum b)/8}\, R_x R_y\,
+ \frac{125411328000}{q^{28}}.
+\]
+The last factor is below $2^{-51}$, so the multiplier has
+modulus below $2^{155}$.
+
+In the node calculation use the lower rational bracket at
+$P_8$ and truncate the aperture to units of $2^{-640}$.
+By $|T|\le2$ this changes $F_8$ by less than
+$2(10^{-84}+2^{-640})$. The phase arguments have modulus
+at most 16, including the centering phase since
+$|\sum a|,|\sum b|\le3$. Truncate the arguments to the same
+units. The fixed-point Taylor recurrence through degree 250
+has error at most
+\[
+ (1+250e^{16})2^{-640}+16^{251}/251!<2^{-608}.
+\]
+Each recurrence step costs one unit, as the two successive
+positive integer divisions towards zero combine into one.
+The propagation factor from any such step is at most $e^{16}$.
+There are at most seven further divisions per entry component
+in the displayed sum. Thus after truncating entries, phase and
+three positive factors to units $\eta=2^{-320}$, all component
+errors are below $2\eta$.
+
+Eliminate by choosing a pivot containing the largest absolute
+real or imaginary component in the current column. The exact
+complex row multipliers have components of modulus at most 2,
+by dividing each of the two numerator products by the squared
+modulus of the pivot. Truncate these multipliers and then their
+products with pivot entries to units $\eta$. At stage $j$ the
+largest component modulus $M_j$ is at most $2\cdot6^j$, starting
+with $j=0$. Relative to eliminating the current column exactly,
+each new component error is at most $(1+2M_j)\eta$.
+The eliminated entries are exactly zero. The inverse of the
+simultaneous exact elimination step has norm at most 5 for
+the maximum component norm. As in \cite[Section 2]{seventh},
+pulling each step error back through all the preceding steps
+and its own gives the exact determinant of a perturbed matrix,
+with component changes at most
+\[
+ \delta=\left(2+\sum_{j=0}^{6}5^{j+1}\cdot5\cdot6^j\right)\eta
+    <2^{35}\eta.
+\]
+An all-zero pivot column in the trailing block gives zero for
+this perturbed determinant, so no lower pivot bound is needed.
+
+The determinant changes by at most
+$8!\cdot8\cdot2^8\delta<2^{27}\delta$, by telescoping each
+product of entries with moduli below two. Its perturbed
+modulus is below $2^{16}$. Truncation of the three positive
+factors changes their product by less than $2^{207}\eta$.
+The pivot product including its sign, the phase and these
+three factors is computed exactly at scale $\eta^{-12}$.
+Consequently the normalized error before storage is at most
+\[
+ 2(10^{-84}+2^{-640})+2^{155+27}\delta
+ +2^{16}\bigl(2\cdot2^{207}\eta+4\cdot2^{155}\eta\bigr)
+ <2^{-95}.
+\]
+Final truncation costs at most one unit of $1/S$ per component,
+where $S=2^{94}$.
+
+\paragraph{Bernstein coefficients and fixed separating lines.}
+The integer node calculation supplies each complex component
+in units of \(1/S\) with error less than \(2/S\).
+The inverse collocation matrices have absolute row sum
+less than 47 on the aperture axis and less than 28 on a
+shape axis. Converting first in the aperture and then in the
+twelve shape variables gives component error less than
+\[
+ \frac{95\cdot28^{12}+\sum_{j=0}^{11}28^j}{S}<1.2\cdot10^{-9}.
+\]
+The program charges \(10^{-8}\) to the complex coefficient
+error. The intermediate components have modulus at most \(2S\),
+which the program checks.
+
+The exact coefficient at each intermediate stage is unchanged
+by permutations within a common half interval and common
+conversion status. The error bound holds by induction for any
+such rounded representative. For example, in the aperture
+conversion the numerator is at most
+$2S\cdot47\cdot727650$, which fits in a signed 128-bit
+accumulator. The shape conversion has the smaller bound
+$2S\cdot28\cdot177100$. The final integer projection has
+absolute terms below $2^{121}$.
+
+Use the linear functional with normal \((2^{24},d)\) on each box.
+For \((u,w)=(0,1),(1,1),(0,2),(1,2)\), take \(d\) equal
+to \(-3865487,-10671943,-6895163,-3238749\), respectively.
+Take \(d=0\) on the six other boxes. At each Bernstein
+label, the program checks that the integer projection
+exceeds the calculated analytic and coefficient errors
+times the ceiling of the length of the normal. All charges
+are rounded up to multiples of $2^{-50}$. At the corner
+$(x_*,y_*;P_8)$ of the $(0,3)$ box the true coefficient
+is zero and both analytic error polynomials vanish. This
+is the sole omitted coefficient.
+
+All ten boxes pass. Over 278,218,276 labels including the
+omission, the smallest recorded positive margin after division
+by the length bound and rounding down is
+$1094722940091/2^{50}$. Thus $|F_8|$ is at least $0.00097$
+times the sum of the Bernstein weights at the tested labels.
+This sum is one outside the exceptional box. Inside it the
+untested weight is
+\[
+ \left(\frac{q-9}{P_8-9}\right)^6
+ \prod_{\ell=1}^{12}(1-2d_\ell)^5
+ \le \exp\left(-\frac65(P_8-q)-10\delta_8\right),
+\]
+where $d_\ell$ are the distances of the free coordinates to
+the exceptional corner. We used $P_8-9<5$ and
+$\sum d_\ell\ge\delta_8$. On $0\le q\le9$ the real part
+is at least $1/100$ by \cite[Theorem 1.2]{first}.
+For the upper bound move from a nearest equality pair.
+In the orbital integral $|T|\le2$ and all single-coordinate
+derivatives of $T$ have modulus at most one.
+\end{proof}
+
+\paragraph{Replay.}
+Run \texttt{sh order-eight/replay-eight.sh} with Python 3.10
+or later, GCC, OpenMP and GMP on 64-bit Linux. The script
+checks the rational estimates, then generates the integer
+arrays for 4032 shape representatives on seven aperture layers
+in a fresh temporary directory (about 1.8~GB). Finally
+\texttt{eight-certificate.cpp} verifies the ten boxes.
+
+\begin{corollary}\label{cor:moment}
+For distinct rectangular Fourier lists of lengths at least eight,
+given both lengths and the endpoints on each side, the least
+degree of consecutive power sums on each side that suffices
+for uniform constant-factor recovery of $\sigma_8$ is fourteen
+for $0<q<P_8$. It is sixteen on $P_8\le q<P_8+\epsilon$
+for some $\epsilon>0$. The same answers hold for the product of the
+first eight singular values and for the Hilbert--Schmidt norm of
+the eighth exterior power.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:order-eight} supplies both hypotheses of
+\cite[Proposition 3.1]{seventh}, which uses the real zero count
+of \cite[Theorem 1.1]{moments}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{first} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/07521ed108143a574c746ab4587740297c7067e9/research/dynamical-recovery/the-first-singular-sample.tex}{The first singular sample}, 24 December 2026.
+\bibitem{fifth} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/2396e14b81a73cabbc44e090ef7a04cd0dce6909/research/dynamical-recovery/the-fifth-singular-sample.tex}{The fifth and sixth singular samples}, Sections 1--22.
+\bibitem{seventh} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/bbb509f915edde6b72ac48376650198feacb2118/research/dynamical-recovery/the-seventh-singular-sample.tex}{The seventh singular sample}, Sections 2--3.
+\bibitem{moments} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/b22b105307c7dbc797d564b0e34a6568a4235b3d/research/dynamical-recovery/real-zeros-and-fourier-recovery.tex}{Real zeros and the cost of Fourier recovery}, Theorem 1.1.
+\bibitem{orb} G.~Olshanski,
+\href{https://arxiv.org/abs/1302.7116}{Projections of orbital measures,
+Gelfand--Tsetlin polytopes, and splines}, formula (12).
+\end{thebibliography}
+\end{document}

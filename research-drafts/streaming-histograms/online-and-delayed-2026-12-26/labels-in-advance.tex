@@ -1,0 +1,687 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{ink}{HTML}{153750}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\papertitle}[3]{%
+\hypersetup{pdftitle={#1},pdfauthor={Jason Gray mathematics programme}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}FINITE INFORMATION}
+\fancyhead[R]{\small\sffamily\color{ink}#2}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}FINITE INFORMATION\hfill #3}\par
+\medskip
+\noindent{\LARGE\bfseries\color{ink}#1}\par
+\smallskip\noindent{\large Jason Gray mathematics programme}\par
+\bigskip}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.1em}
+\newcommand{\A}{\mathcal A}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{tr}}
+\begin{document}
+\papertitle{How early must a sender choose the labels?}{Labels in advance}{SUFFICIENT RECORDS}
+
+\noindent\textbf{Abstract.}
+A stream adds one of finitely many increments at each step.
+The sender emits a public label and keeps private memory.
+The current sum must be recoverable when the memory is disclosed.
+Suppose the label at a given date must be chosen several
+observations in advance. We give the exact memory cost on
+every horizon and a terminating test for infinite play. Even
+a quantum sender required to delay only the \emph{support}
+of the public transcript pays the full deterministic cost.
+The proof takes the first possible transcript and uses a
+triangular matrix of future tests. On an integer alphabet
+of lattice diameter $D$, every sufficiently long delay $r$
+costs exactly $4D(r-1)$ states. The same method applies
+to variable schedules, for which the exact number of outstanding
+labels can change at every date.
+
+\heading{A schedule for public information}
+
+Let $A$ be a nonempty finite subset of $\Z^p$. At each date
+$j=1,\ldots,T$ a mark $a_j\in A$ arrives. Let
+$y_j=a_1+\cdots+a_j$. A sender sees each mark as it arrives,
+emits one public label from $[K]=\{1,\ldots,K\}$, and updates
+private memory. The date, the schedule and all previously
+emitted labels are free. All persistent private information
+counts. The checker receives the public labels and the final
+private memory, and must recover $y_T$ with zero error for
+every input. In infinite play any date may be the last, with
+a single program for all stopping dates.
+
+Fix a nondecreasing integer schedule $c_i$ with $0\le c_i\le i$.
+For a deterministic sender the record through date $i$ must be
+fixed by the first $c_i$ inputs. Thus $c_i=i$ is ordinary play.
+The delay-$r$ schedule is $c_i=(i-r)_+$, so the first $r$
+labels are fixed in advance.
+
+More generally let $f$ be \emph{any} function of a full input
+word of length $T$ over a finite nonempty alphabet. At date $j$
+write $y_j$ for the class of its prefix under the relation
+\[
+       v\sim_j v'\quad\Longleftrightarrow\quad
+            f(vz)=f(v'z)\ \text{for all } |z|=T-j .
+\]
+Thus $y_j$ is the remaining function. It has a well-defined
+successor $D_{j+1}(y_j,a)$ for each mark $a$. Equal-length
+prefixes have the same remaining sum function exactly when
+their sums agree. We may also require a readout at every date.
+Then include all earlier stopping opportunities from $j$ onward
+in the comparison. In particular a single common continuation
+can separate any specified pair of distinct classes. It may
+depend on the pair.
+
+\paragraph{The more permissive sender.}
+A quantum sender uses a density matrix of order at most $S$
+and a quantum instrument for each date, public history and
+input. Each emitted label has a completely positive operation,
+and the sum preserves trace. The checker may measure the final
+memory. The classical randomized version uses probability
+vectors of length at most $S$. There is no further private
+register, preshared entanglement or side information. Public
+randomness, if used, is known and fixed before applying the
+conditions below. It can be fixed to one successful value for
+all the countably many requirements.
+
+Impose only this delay condition. The \emph{set} of public
+strings of length $i$ with positive probability depends only on
+the first $c_i$ marks. The probabilities themselves may depend
+on every mark so far. This is weaker than requiring the entire
+distribution to be delayed, or committing the actual random
+labels in advance.
+
+\begin{theorem}[No saving from delayed supports]\label{derand}
+At every finite horizon for every function and schedule, the
+least deterministic state count equals the least randomized
+state count and the least quantum dimension under the support
+condition. An optimal program works with the remaining function
+and the outstanding earlier choices of labels. The exact
+count is the tree minimum in Theorem~\ref{tree}.
+\end{theorem}
+
+The statement also holds for infinite play, when the output
+required at each possible stopping date is a specified function
+of the prefix. The optimum then equals the supremum of the
+optima for finite horizons with all intermediate readouts.
+Indeed each finite horizon gives a lower bound. A fixed
+deterministic size bound at all horizons gives an infinite
+program by finite branching of transition tables, since all
+output ranges at a given date are finite. For sums one can
+drop the intermediate readouts in the finite tests since a
+single fixed suffix preserves every difference of sums.
+
+\heading{The exact cost of pending labels}
+
+Take $T<\infty$. Define
+\[
+        k_j=\max(\{i:1\le i\le T,\ c_i\le j\}\cup\{0\})
+                 \quad(0\le j\le T).
+\]
+Thus $k_j\ge j$. There are $k_j$ labels to be chosen by the
+first $j$ marks, of which $j$ have been made public. At level
+$j$ use nodes $v\in[K]^{k_j}$ and give each a set $F^j_v$
+of possible remaining functions at that level. Empty nodes are
+allowed. Use a singleton containing the initial function at
+one node at level zero, all others empty. Require
+\begin{equation}\label{cover}
+    \bigcup_{v:\ v\text{ extends }v'} F^j_v
+             =D_j(F^{j-1}_{v'},A)
+                      \qquad (|v'|=k_{j-1}),
+\end{equation}
+where $A$ now denotes the input alphabet and $D_j(B,A)$ all
+successors from $B$. A word extends itself. Overlaps are allowed.
+
+For $1\le j\le T$ put $\ell_j=\max(j,k_{j-1})$ and, for
+$|z|=\ell_j$, put
+\[
+             G^j_z=\bigcup_{v:\ v\text{ extends }z} F^j_v .
+\]
+For a public string $u$ of length $j$ define its charge
+\begin{equation}\label{count}
+          C(j,u)=\sum_{w\in[K]^{\ell_j-j}} |G^j_{uw}| .
+\end{equation}
+The sum counts previously fixed but unreleased choices $w$.
+It does not charge further choices first due \emph{at} date
+$j$. When $\ell_j>j$ we have $G^j_{uw}=D_j(F^{j-1}_{uw},A)$
+by \eqref{cover}.
+
+\begin{theorem}[Tree minimum]\label{tree}
+The common optimum of Theorem~\ref{derand} is
+\[
+              \min_{\{F\}}\ \max\big(\{1\}\cup
+                         \{C(j,u):1\le j\le T,\ |u|=j\}\big)
+\]
+over the trees satisfying \eqref{cover} with the stated start.
+In particular this is an exact finite test using just the
+successor tables.
+\end{theorem}
+\begin{proof}
+\emph{Implementation.}
+At public $u$ store the pair $(w,y)$ counted in \eqref{count}.
+Complete $uw$ to a fixed extension $v$ of length $k_j$ with
+$y\in F^j_v$, breaking ties in advance. Thus this full string
+is determined by the first $j$ marks even though the private
+state stores only $w$ and $y$ at that public node. At the
+initial node its completion is prescribed.
+
+On the next mark compute $y'=D_{j+1}(y,a)$. If $k_j\ge j+1$,
+publish the next already determined label of $v$. Retain its
+remaining suffix and $y'$. This pair is counted at the new node
+by \eqref{cover}. If $k_j=j$, choose an extension at level $j+1$
+containing $y'$, publish its next label and retain the empty
+suffix and $y'$. The new pair is again counted, since
+$\ell_{j+1}=j+1$.
+
+All following completions respect the labels fixed strictly
+earlier. Each required readout is a function of $y$. The
+public node specifies how to index the private states, so
+the maximum charge suffices.
+
+\emph{First supported record.}
+Now take any quantum sender satisfying the support condition.
+For each input word choose the lexicographically first possible
+public string of length $T$. Its prefix at every earlier length
+is the first supported prefix at that length. Indeed a positive
+prefix always has a positive extension for any fixed remaining
+input, by trace preservation in sum. Thus the first $k_j$
+chosen labels depend only on the first $j$ marks. Take the
+actual sets of remaining functions for these choices as $F^j_v$.
+They obey \eqref{cover} since all input continuations are legal.
+
+Fix $j,u$. For each pair $(w,y)$ counted at this node select
+an input prefix realizing that pair. Under the quantum sender
+condition its state only on the emitted $u$, which has positive
+probability, to obtain a density $\rho_{w,y}$ at this date.
+
+\emph{Different functions.}
+States belonging to distinct $y,y'$ have orthogonal supports.
+Follow a fixed continuation and stop at a date separating those
+functions. The event of reporting the correct value for $y$
+defines an effect $0\le H\le I$ on the current memory, with the
+future public record included in the measurement. It reads one
+on the first state and zero on the second. Their supports lie
+in its eigenspaces for one and zero. This argument allows a
+different continuation for every pair.
+
+\emph{Different strings for the same function.}
+Fix $y$ and order its possible $w$ increasingly. Use any fixed
+input continuation through $\ell_j$. The event of emitting the
+next string $w$ gives an effect $H_w$. It has positive reading
+on $\rho_{w,y}$ and zero reading on every $\rho_{w',y}$ with
+$w'>w$. Indeed the first supported public string through
+$\ell_j$ was fixed by the present input prefix, regardless
+of the continuation.
+
+For each $w$ pick a vector from the corresponding support on
+which $H_w^{1/2}$ is nonzero. These vectors are linearly
+independent. Applying the square root for the first nonzero
+coefficient of a putative relation kills all later vectors.
+The supports for different functions were orthogonal, so the
+dimension is at least \eqref{count}. Classical randomized
+senders embed on diagonal matrices. This proves both theorems.
+\end{proof}
+
+The distinction between cardinality and dimension in this
+argument matters. A triangular matrix of trace readings alone
+bounds the number of independent \emph{matrices} by $S^2$.
+Positive effects that vanish on a state annihilate its entire
+support, giving the stronger bound $S$.
+
+A list of deadlines $c_i$ for whole public prefixes may even
+be nonmonotone. Replacing each by $\min_{l\ge i}c_l$ does not
+change the condition, since the supported prefixes are exactly
+the projections of longer supports. In contrast a restriction
+on each individual label's marginal can be much weaker.
+For instance, two successive fair labels may have a prescribed
+parity depending on the first mark. Their joint support reveals
+that mark.
+
+\heading{Fixed delay and an infinite stream}
+
+For a schedule of constant delay $r$ write $s_r(A,K)$ for
+the optimum with sums at every date. Write $F_u$ for the sums
+after $|u|$ marks that choose a string $u$ of \emph{virtual}
+labels, with a virtual label chosen after each mark and made
+public $r$ marks later. The first $r$ public labels are
+deterministic. An ordinary tree means
+\begin{equation}\label{simple}
+             F_\varnothing=\{0\},\qquad
+             F_u+A=\bigcup_{i=1}^K F_{ui}.
+\end{equation}
+Only the virtual labels occur in these subscripts.
+
+\begin{corollary}[Exact charge]\label{fixed}
+The number $s_r(A,K)$ equals the minimum over ordinary trees
+of the supremum over all nodes $u$ of
+\begin{equation}\label{delay}
+             C_r(u)=
+ \begin{cases}
+             |F_u|,&r=0,\\
+             \displaystyle\sum_{|w|=r-1}|F_{uw}+A|,&r\ge1 .
+ \end{cases}
+\end{equation}
+This includes the value infinity. In particular, writing
+$s=s_0(A,K)$ and $rA$ for the sumset of $r$ copies of $A$,
+\[
+   \min_{|F|=s}|F+rA|\ \le\ s_r(A,K)\ \le\ K^r s
+                                      \quad(s<\infty).
+\]
+Here the minimum can be restricted to $F$ contained in some
+common layer $jA$, and $0A=\{0\}$.
+\end{corollary}
+\begin{proof}
+For $r\ge1$ at date $|u|+r$ the previously chosen virtual
+labels still pending form a string $w$ of length $r-1$.
+Apply \eqref{count} to obtain \eqref{delay}. At earlier startup
+dates $1\le j<r$ the charge is
+$\sum_{|w|=j-1}|F_w+A|$, nondecreasing in $j$ by \eqref{simple}
+and $|B+A|\ge |B|$. Thus the root charge covers startup.
+For necessity in infinite play one may take the first supported
+prefixes directly, since later choices never change earlier
+ones. The finite implementation works indefinitely. The case
+$r=0$ uses no outstanding letters.
+
+At least one $F_u$ has size at least $s$. The union counted in
+\eqref{delay} contains $F_u+rA$, giving the lower bound by
+taking a subset of size $s$. For the upper bound run any optimal
+ordinary encoder, retaining its state and a queue of $r$ virtual
+labels. The queue and the public past reconstruct the whole
+virtual record. A shorter startup queue is known by date.
+\end{proof}
+
+\begin{theorem}[The least possible cost at a given alphabet size]\label{line}
+Let $d=|A|\ge2$, $D=d-1$ and $K\ge2$. For every delay,
+\begin{equation}\label{linevalue}
+        s_r(A,K)\ \ge\
+         \begin{cases}
+             \lceil D/(K-1)\rceil,&r=0,\\
+             D+\lceil D/(K-1)\rceil,&r=1,\\
+             4D(r-1),&r\ge2 .
+         \end{cases}
+\end{equation}
+An arithmetic progression attains every bound. For $r\ge2$
+only progressions attain equality. The same uniqueness holds
+for $r=1$ when $K<d$. For $r=1$ and $K\ge d$ all sets attain
+the bound.
+\end{theorem}
+
+Thus two public labels already attain the full benefit of
+arbitrarily many labels for a progression once the delay is at
+least two. Even knowing the current sum does not always recover
+the labels due next. This is why $4D(r-1)$ can exceed the
+number of outcomes of the last $r$ marks by a factor approaching
+four.
+
+\begin{proof}
+For any nonempty finite $F$, in a translation-invariant total
+order, follow an increasing grid path through the addition table.
+This gives $|F+A|\ge |F|+D$. If $|F|\ge2$ and equality holds,
+every such path lists the same ordered sums. Comparing paths
+that turn in opposite orders on one adjacent square gives equality
+of the two intermediate sums. Thus all successive differences
+in $F$ and $A$ coincide, proving the progression assertion.
+
+Take an ordinary tree with bounded charge and put
+$M=\max_u |F_u|$, finite by \eqref{delay}. A largest node
+must satisfy $M+D\le KM$. For $r=1$ its charge is at least
+$M+D$. This gives the first two bounds and the claimed
+uniqueness when $r=1$, $K<d$. Intervals of length
+$\lceil D/(K-1)\rceil$ in progression coordinates suffice for
+both bounds. Split their expansion into at most $K$ such
+intervals or subsets thereof. Singleton nodes work for $K\ge d$.
+
+\paragraph{A forced split.}
+Let $r\ge2$. At a nonempty node of size $x$, for every
+$h\ge1$ the charge with $h$ outstanding steps satisfies
+\begin{equation}\label{split}
+            C_h\ge x+hD,\qquad
+            C_h\ge 2x+2hD-M-D .
+\end{equation}
+Indeed the sum of descendant sizes increases at each step by
+at least $D$ per nonempty node, also for the last unsplit
+expansion in \eqref{delay}. Once a split occurs at least two
+nodes remain. A split is forced within
+$\lfloor(M-x)/D\rfloor+1$ steps since otherwise a single child
+would exceed $M$. Thus one gains at least
+$D(h-1-\lfloor(M-x)/D\rfloor)_+$ over the first bound.
+This proves the second.
+
+At a largest node there are $k\ge2$ nonempty children of sizes
+$x_i$ with $\sum x_i\ge M+D$. Their charges $C_{r-1}$ sum to
+$C_r$ at the node. If $M\ge(2r-3)D$, the first bound gives
+\[
+         C_r\ge M+D+2(r-1)D\ge4(r-1)D .
+\]
+If $M\le(2r-3)D$, the second gives
+\[
+      C_r\ge 2(M+D)+k((2r-3)D-M)\ge4(r-1)D .
+\]
+In either case equality requires $\sum x_i=M+D$ and $k=2$
+(using the first inequality at the common endpoint). Thus
+$M\ge D$ and $|F+A|=M+D$ at a largest node. This forces a
+progression when $D\ge2$. Two increments always form one.
+
+\paragraph{Two intervals.}
+For $A=\{0,\ldots,D\}$ take interval sizes from $(r-1)D$ to
+$M=(2r-3)D$ in steps of $D$. Below $M$ keep the whole
+expanded interval as a single child. At $M$ split it into two
+consecutive intervals of size $(r-1)D$ each. Start with an
+interval of this latter size containing zero, restricting every
+node to the actual sums reached from zero. This restriction
+only decreases charges. Along a branch the splits are exactly
+$r-1$ steps apart. Among the first $r-1$ transitions used by
+$C_r$ there is at most one split per path. The total charge
+is at most $M+D+2(r-1)D=4(r-1)D$. A known translation and
+change of unit at each date give the same construction on any
+progression in the group.
+\end{proof}
+
+\heading{Long delays on a line ignore all gaps}
+
+The cardinality bound in Theorem~\ref{line} is sharp at fixed
+alphabet size. We can also solve every fixed integer alphabet
+at sufficiently long delays.
+
+\begin{theorem}[Eventual exact width]\label{gaps}
+Let $A\subset\Z$ be finite with at least two elements.
+Write
+\[
+          D=\frac{\max A-\min A}{\gcd\{a-b:a,b\in A\}} .
+\]
+For every $K\ge2$ and $r\ge 50D^2+2$,
+\[
+                       s_r(A,K)=4D(r-1).
+\]
+This holds as well on any translate of a cyclic subgroup of
+a torsion-free abelian group, in coordinates of a generator.
+\end{theorem}
+
+\begin{proof}
+Normalize to $\min A=0$, $\max A=D$, $\gcd A=1$.
+The upper bound follows by allowing all intermediate increments.
+Put $B=D^2$, $C=BD$. Every finite $F\subset\Z$ of size $x\ge B$
+satisfies
+\begin{equation}\label{expand}
+                          |F+A|\ge x+D.
+\end{equation}
+If every residue modulo $D$ occurs, adding $\{0,D\}$ gains at
+least one in each residue. Otherwise take a residue of maximum
+size, at least $D$, and a simple path to an empty residue by
+adding elements of $A$ modulo $D$. Such a path exists by the
+gcd condition. In each successive residue we gain at least the
+previous size minus the current size, since the predecessor is
+translated into that residue. The gains telescope to at least
+$D$. For every nonempty set the increase is at least one.
+Consequently for $h\ge0$
+\[
+      |F+hA|\ge x+hD-C\qquad(x\ge1),
+\]
+since after at most $B$ steps \eqref{expand} always applies.
+For $x\ge B$ the loss $C$ is unnecessary.
+
+Take any ordinary tree with all $C_r$ at most $4(r-1)D$ and
+let $M$ be the maximum node size. We have $M\ge B$. Indeed the residue
+argument gives an increase of at least $\min(D,x/D)$ at
+every nonempty node. If $M<B$, every step multiplies the
+sum of sizes by at least $1+1/D$, including the last
+expansion in the charge. At the root this would give
+\[
+  4(r-1)D\ge(1+1/D)^r\ge\binom r3/D^3,
+\]
+contrary to $r(r-2)>24D^4$.
+
+\paragraph{Three bounds with a fixed loss.}
+At any nonempty node of size $x$, put $z=x+hD$ for $h\ge1$.
+We claim
+\begin{align}
+    C_h&\ge z-C,\notag\\
+    C_h&\ge 2z-M-4C-D,\label{coarse}\\
+    C_h&\ge 4z-4M-12C-4D .\notag
+\end{align}
+The first bound follows by covering $F+hA$. If the first $h-1$
+steps have no split, $z-D-C\le M$, and the other two follow.
+Otherwise let $s$ be the step of the first split, $1\le s<h$.
+The parent at that split has size at most $M$, so
+$sD\le M-x+C+D$. The children have sizes $x_i$ summing to at
+least $x+sD-C$. Apply the first bound at two of them and count
+at least $x_i$ at the others. This gives
+\[
+             C_h\ge x+sD-C+2((h-s)D-C)
+                        \ge 2z-M-4C-D .
+\]
+For the third bound put $a=2(h-s)D-M-4C-D$. If $a\ge0$,
+use the second bound on all children to get
+\[
+             C_h\ge 2(x+sD-C)+2a\ge4z-4M-12C-4D .
+\]
+If $a<0$, then $2z-3M\le6C+3D$, so the second bound already
+suffices.
+
+\paragraph{No small exception at a nearly full split.}
+Every split from a node of size at least $M-2C$ has at least
+two children of size at least $B$. To see this, each nonempty
+child contributes at least $(r-1)D-C$ to the charge at the
+parent, so there are at most four. The sum of their sizes is at
+least the size of the parent.
+If at most one child has size at least $B$, some child has
+size at least $M-2C-4B$. The third bound in \eqref{coarse}
+applied at that child with $h=r-1$ gives a contribution
+of at least
+\[
+              4(r-1)D-20C-16B-4D .
+\]
+A second child adds at least $(r-1)D-C$. This exceeds the cap
+in total since $(r-1)D>21C+16B+4D$. The assertion follows.
+
+\paragraph{Removing the fixed loss.}
+If $x\ge B$, the second bound improves to
+\begin{equation}\label{restore}
+                      C_h\ge 2(x+hD)-M-D .
+\end{equation}
+With no split in $h-1$ steps this follows from
+$x+(h-1)D\le M$ and $C_h\ge x+hD$. Otherwise the first split
+at step $s$ has parent size $y\ge x+(s-1)D$ and total child
+size at least $x+sD$. If $y\le M-2C$, apply the first bound
+of \eqref{coarse} at two children and use
+$sD\le M-2C-x+D$. This gives \eqref{restore}. When $y>M-2C$,
+two large children give the first bound without any loss,
+and $sD\le M-x+D$ suffices.
+
+Return to a largest node. It splits and the total child size
+is at least $M+D$. At least two children are large. Using
+\eqref{restore} at two such children gives at least
+$2x_i+(2r-3)D-M$ from each. Every other child contributes at
+least $2x_i$ if it is small, by the first bound of \eqref{coarse}.
+If $M\le(2r-3)D$ the other large children also give $2x_i$
+or more by \eqref{restore}. Thus the charge is at least
+$2(M+D)+2((2r-3)D-M)=4(r-1)D$ in this case.
+For $M\ge(2r-3)D$ the lossless first bound at two large
+children alone, counting the others at their sizes, gives
+$M+D+2(r-1)D\ge4(r-1)D$. This proves equality.
+\end{proof}
+
+\heading{Deciding whether a fixed memory suffices}
+
+The delay condition introduces a finite set of colors on the
+positions used in the difference-equation test of
+\cite[Section 4]{before}. We give details to keep the quantifier
+on the next mark explicit.
+
+\begin{theorem}\label{decide}
+Given a finite additive presentation $A\subset\Z^p$, $K,S$
+and $r$, one can decide whether $s_r(A,K)\le S$. A positive
+answer yields an effective infinite deterministic strategy.
+A negative answer yields a finite obstructing horizon.
+\end{theorem}
+\begin{proof}
+For $r=0$ use \cite[Section 4]{before}. Suppose $r\ge1$.
+A position after startup is a pair $(w,x)$ where
+$w\in[K]^{r-1}$ and $x$ is a possible sum. A public node is a
+set of at most $S$ positions. At each position choose a label
+$a$ before the next mark. Write $wa=bw'$ with $b$ its first
+symbol. At public child $b$ one must include
+\begin{equation}\label{color}
+           (w',x+z)\qquad\text{for every } z\in A .
+\end{equation}
+
+In particular $a$ cannot vary with $z$. These moves are
+necessary and sufficient by Theorem~\ref{tree}. The pairs
+from an ordinary tree admit these moves by completing the
+pending string using the current sum. Conversely the moves
+select a virtual label after each mark and release it at the
+required time. Through startup send fixed labels, starting with
+the pairs $(\varnothing,z)$ for $z\in A$ after one mark.
+Before the first $r$ marks have arrived, append $a$ to the
+current shorter string without dropping a symbol, and include
+all increments in a single next set. This is a finite search
+of depth at most $r-1$ after the first mark, enforcing the
+same size bound.
+
+To solve the remaining game allow up to $S$ ordered positions,
+including repetitions and the empty configuration. For each
+fixed color list, start with all their sum coordinates free.
+Iterate the predecessor operation for \eqref{color}. Enumerate
+the finite choices symbolically, including the next colors and
+lengths at all children and a destination index for each required
+pair. Require the chosen children to be in the preceding family.
+Repetitions may be assigned the same move, and allowing separate
+moves for duplicates causes no problem since one can discard
+all but one move at a repeated position. Unused positions in
+a child do no harm by downward closure.
+
+For each color list the resulting family at every iteration
+is a finite union of solution sets of
+$x_i-x_j=v$ for constant $v\in\Z^p$. This follows by
+substitution of \eqref{color}, finite disjunction and projection.
+Projection eliminates a connected component of equations by
+adding differences on paths, rejecting any inconsistent cycle.
+A consistent component with surviving variables has one free
+translation. Thus intersecting a nonempty solution set with
+one more equation either does nothing, empties it or reduces
+the number of free translations. A descending chain of finite
+unions stabilizes by induction on this number. At the first
+proper inclusion inside a solution set, apply induction to each
+of the finitely many smaller intersections.
+
+There are only finitely many color lists. Equality at a step is
+decidable since a solution set over $\Z^p$ with $p>0$ cannot
+be covered by finitely many proper subflats. Choose the
+translations successively, avoiding the finitely many forbidden
+differences. For $p=0$ there is a single possible sum.
+Consequently iteration reaches a detectable fixed point.
+
+An admissible startup reaching that family wins forever by
+iterating witness choices, which can be computed from the
+current public tuple. The private index gives its actual
+position. Otherwise the number of failed iterations supplies
+a finite obstruction in the game with pending strings. Allow
+$r$ extra dates at the end so that every string used by this
+obstruction must be released. Theorem~\ref{tree} then gives a
+finite obstruction in the original model as well.
+\end{proof}
+
+In particular the infinite state threshold is computable for
+$K\ge2$. There is some finite winning size. Indeed the possible
+sums of $b$ inputs are at most polynomial in $b$ by counting
+the multisets. Choose $b$ so they fit in $K^b$ names and send
+each block sum during the next block while accumulating another.
+Then use the extra queue of Corollary~\ref{fixed}. With $K=1$
+two distinct increments give unboundedly many sums.
+
+\heading{Finite calculations}
+
+For a constant delay $r>0$ and horizon $T$, only
+$L=(T-r)_+$ virtual labels are ever sent. Take a tree
+\eqref{simple} stopped at level $L$. At date $t\ge1$ the public
+virtual prefix $u$ has length $j=(t-r)_+$ and the last level
+chosen strictly before that date is $p=\min(t-1,L)$.
+Thus \eqref{count} becomes
+\begin{equation}\label{finite}
+        \sum_{\substack{v\text{ extends }u\\ |v|=p}}
+                                      |F_v+(t-p)A|.
+\end{equation}
+
+For histograms the companion \texttt{delayed\_records.py}
+uses \eqref{finite} to solve small finite problems. It suffices
+to enumerate partitions. Assign each point of an expansion to
+one of its covering children and propagate the restrictions.
+Every node can only shrink and so can every charge. In a
+subtree retain the nondominated vectors of contributions to the
+still open ancestor charges. Contributions add across children,
+so discarding dominated vectors is exact. The startup maximum
+is already tested by the root at $t=\min(r,T)$ when $r>0$,
+by successive coverage. When $T\le r$ no virtual label helps.
+
+\paragraph{An independent test for progressions.}
+For $A=\{0,\ldots,D\}$ one may restrict all sets to intervals.
+Indeed, when a source node has size $x$, the child capacities
+sum to at least $x+D$. Starting from a singleton, partition
+each expansion into intervals fitting the indicated capacities.
+This only decreases node sizes and every shadow in \eqref{finite},
+since an interval of size $x'$ has $h$-step expansion $x'+hD$,
+the minimum for that size.
+
+For a trial bound $S$ and $r\ge1$, take at a terminal virtual
+node of size $x$ the profile $P_j=x+jD$ for $1\le j\le r$.
+For earlier nodes put $P_1=x+D$, $P_j=\sum_i P_{j-1}^{(i)}$
+for $j\ge2$, using child profiles for a partition of $x+D$.
+Reject if $P_r>S$, and retain the nondominated vectors of
+the other coordinates for each $x$. These are exactly the costs
+in \eqref{finite} seen from ancestors at different distances.
+For $T\ge r$ start at the terminal profiles, apply this operation
+$T-r$ times and test $x=1$. The same test at all iterations
+decides infinite feasibility since only finitely many profiles
+can occur below the cap and iteration is deterministic.
+
+The script \texttt{delayed\_line.py} implements this test,
+including the terminal cases, and checks the residue argument on
+small primitive alphabets. These computations use integers.
+The comparison with quantum memory is proved in Section 2,
+independently of the finite search.
+
+\heading{Further questions}
+
+For full histograms, the sum lives in a lattice of rank $d-1$
+at each fixed date. At fixed $d$ and large $r$, the order of the
+cost is $r^{d-1}$. The lower bound counts the sums of the first
+$r$ marks. For the upper bound group the inputs into blocks of
+length $r$ and describe each completed block in one later block,
+leaving one full intervening block for the delay. A direct queue
+of several exact histograms would lose powers of $r$. Instead
+partition the current cumulative sum into grid cells of side
+$r$ in the first $d-1$ coordinates. At successive block ends
+each cell index increases by zero or one per coordinate. Describe
+only these changes using a fixed number of labels per block
+when $K\ge2$ and $r$ is large. The private state holds the
+current offsets from the most recent block's starting cell
+(each below $2r$) and at most two pending cell changes.
+The checker adds the public changes, and the date restores the
+final coordinate.
+What is the leading constant? More generally how does the shape
+of the convex hull enter when the difference lattice has rank
+greater than one?
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{before} Jason Gray mathematics programme,
+\emph{Before the question is known},
+\texttt{before-the-question.tex}, Sections 1, 2, 4 and 5.
+\end{thebibliography}
+\end{document}

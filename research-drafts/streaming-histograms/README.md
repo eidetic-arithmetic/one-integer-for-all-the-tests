@@ -83,3 +83,7 @@ Exact source files and provenance are listed in [SOURCE-BLOBS.tsv](SOURCE-BLOBS.
 ## Waiting-time refinement
 
 [Exact waiting time after one early mark](waiting-time/README.md) · [Updated paper (PDF)](waiting-time/one-future-question.pdf) · [TeX](waiting-time/one-future-question.tex). Theorem 3.2 now proves $S_d(1)=\lfloor(d-1)/2\rfloor$ for all $d\ge2$, resolving the earlier even-alphabet gap by treating the four middle letters jointly. For $t\ge2$, the general gap between $(d-1)(t-1)$ and $\min((d-1)t-1,d(t-1))$ remains open. The renewed exact-source checker passed 14,898 strict first-cut cases in addition to the earlier 462 prior pairs, 728 ordered suffix checks, 46,215 finite lists and 26,300 seeded draws. No generic uniform binary asymptotic gap or full independent proof/Lean claim. Earlier edition and checker files above are unchanged.
+
+## New continuation — 26 December 2026 UTC
+
+[Online and delayed record costs](online-and-delayed-2026-12-26/README.md): sharp linear threshold, finite deletion-game polynomial classes, pending labels, and the shape/lattice constant. Waiting-time drafts are unchanged.

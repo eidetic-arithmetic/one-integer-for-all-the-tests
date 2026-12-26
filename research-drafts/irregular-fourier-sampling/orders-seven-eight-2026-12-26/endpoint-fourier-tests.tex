@@ -1,0 +1,590 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\title{Endpoint and reflection tests in irregular Fourier sampling\\[3pt]
+\large Sharp apertures in orders nine and ten}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In orders nine and ten the first singular aperture is the
+single-outlier value if either spectrum has just two locations
+or either spectrum is symmetric. The opposite spectrum is
+arbitrary in both assertions. We classify equality, give a
+uniform conditioning bound through the first zero and prove
+an exact representation of the general volume as an average
+of endpoint ratios on interlacing arrays of reciprocal times. A transfer criterion measures phase variation by the
+integrated absolute deviations of successive Wronskian phase
+velocities from a median.
+\end{abstract}
+
+\section{The two classes}
+
+For two lists of real times and frequencies form the matrix
+$(e^{\ii a_j b_k})$. Its aperture is
+$q=\operatorname{diam}(a)\operatorname{diam}(b)$.
+Write $Q_n$ for the infimum over singular matrices of order
+$n$ with each list distinct. Rescale each list separately to
+have extrema zero and one, obtaining $x,y$. Allow repeated
+knots in this compact space. For $N=\binom n2$,
+$K_n=\prod_{j=0}^{n-1}j!$ and Vandermonde $\Delta$ put
+\begin{align*}
+ F_n(x,y;q)
+ &=\mathbb E\exp(\ii q T),\qquad
+ T=\tr(\diag(x-\bar x)U\diag(y-\bar y)U^*),\\
+ &=\frac{K_n e^{-\ii q(\sum x_i)(\sum y_j)/n}
+          \det(e^{\ii qx_i y_j})}
+        {(\ii q)^N\Delta(x)\Delta(y)}.
+\end{align*}
+Here $U$ is Haar unitary and the bars denote arithmetic
+means. The second line is the orbital integral formula
+\cite[formula (12)]{orb}. The first gives the values at ties
+by continuity. Equivalently take successive derivatives within
+each repeated block, divide by their factorials and omit the
+zero differences. Let $C_n$ be the first positive $q$ at
+which this continuous volume can vanish. We always have
+$C_n\le Q_n$.
+
+The one-outlier candidates in \cite[Section 4]{fifth}
+are $P_{2m}=2a_m$ and $P_{2m+1}=2b_m$. Here $a_m=j_{m-1/2,1}$
+is the first positive zero of the Bessel function $J_{m-1/2}$,
+and $a_m,b_m$ are the first positive zeros of
+\[
+ H_m(z)=\mathbb E e^{\ii z(2W-1)},\quad
+ W\sim{\rm Beta}(m,m),\qquad
+ J_m^*(z)=2m\int_0^1 r^{2m-1}H_m(rz)\dd r,
+\]
+respectively. The first list is $(0^{n-1},1)$, with superscripts
+denoting multiplicity. In the second list use $m$ copies of
+each endpoint and, for odd $n$, one copy of $1/2$.
+Grouping the coordinates of a uniform simplex vector gives
+the two displayed transforms at $z=q/2$. For $m\ge2$
+both first zeros are simple, and $a_{m+1}<b_m<a_m+\pi$
+by \cite[Theorem 4.1]{fifth}.
+
+Write $\mathcal O_n$ for the orbit of this pair under the
+permutations of each list, reflection in either midpoint and
+exchange of lists. Use $\delta=\dist((x,y),\mathcal O_n)$ in
+the Euclidean norm.
+
+\begin{theorem}\label{thm:both}
+Let $n\in\{9,10\}$. Suppose at least one of the following holds.
+\begin{enumerate}
+\item One list is supported on $\{0,1\}$.
+\item One list is invariant as a multiset under $t\mapsto1-t$.
+\end{enumerate}
+On $0\le q\le P_n$ the only zeros of $F_n$ occur at $P_n$
+on $\mathcal O_n$. The values are
+\[
+ P_9=16.842954106954576240665\ldots,\qquad
+ P_{10}=16.365122905142485403426\ldots .
+\]
+The same assertion holds on a fixed neighborhood of the union
+of the two classes, with
+\begin{equation}\label{bound}
+     |F_n(x,y;q)|\asymp P_n-q+\delta .
+\end{equation}
+For the second class the infimum with both lists distinct is
+also $P_n$ and is unattained.
+\end{theorem}
+
+These conclusions cover all endpoint splits including the
+imbalanced ones. They leave open the unrestricted values
+of $C_n$ and $Q_n$. In particular a competing zero at or
+below $P_n$ must be separated from \emph{both} classes.
+
+\subsection{Endpoint determinants}
+Write $u_j=y_j-1/2$ and $\rho(h)=[u_1,\ldots,u_n]h$ for
+the Hermite divided difference, including the derivative values
+at coincident knots. Define
+\[
+ f(t)=i^{1-n}\rho(e^{itu}),\qquad
+ W_k(t)=\det(f^{(a+b)}(t))_{0\le a,b<k}.
+\]
+Then $f$ is the fundamental solution of
+$\prod_j(\partial_t-iu_j)f=0$ with leading term $t^{n-1}/(n-1)!$
+at the origin. The functions $f,\ldots,f^{(k-1)}$ form a basis
+after imposing a zero of order at least $n-k$ there, by their
+distinct orders. Thus $W_k$ tests for the remaining $k$ zeros
+at a single time. More precisely,
+\[
+ F_n(0^{n-k},1^k;y;q)=e^{-iqk\bar u}
+    \frac{(-1)^{\binom{k}{2}}K_n}{K_{n-k}K_k q^{k(n-k)}}W_k(q).
+\]
+To check the factors, the two confluent row groups give
+\(u^i\) and \(u^i e^{iqu}\), with row multipliers
+\((iq)^i/i!\) in each group. The indices run from zero
+to one less than each group size. The two-group Vandermonde
+factor is one. Dividing the column Vandermonde amounts to
+taking coefficient rows of the Hermite remainders in the
+monomial basis. The first group then eliminates the columns
+of degrees below \(n-k\). On the last \(k\) columns the
+functionals \(h\mapsto\rho(u^j h)\), \(0\le j<k\), are
+an antitriangular change with unit antidiagonal. The
+resulting matrix has entries \(\rho(u^{i+j}e^{iqu})\).
+Changing these to \(f^{(i+j)}\) supplies the factor
+\(i^{-k(n-k)}\) in the determinant of the new matrix of
+derivatives. Combining the powers of \(i\) gives the formula.
+The remaining exponential removes the midpoint-based phase
+so that the volume uses the mean-centered spectra.
+
+\subsection{Reduction and rigidity}
+We prove the endpoint assertion in Section~\ref{sec:cert}.
+To see how it implies the remaining assertions, suppose $y$
+is reflection-symmetric. Then $f$ is real. By the endpoint
+assertion, all initial Wronskians are nonzero in $(0,P_n)$,
+and at $P_n$ only $W_1,W_{n-1}$ can vanish, for the reference
+$y$. Indeed the exchanged configuration has nonsymmetric $y$.
+In the exceptional case $f(P_n)=0$ is simple by the simple
+first zero of the corresponding transform above.
+
+Now the real Wronskian criterion with its equality case
+\cite[Lemma 1.2]{exc} gives the second assertion. In brief,
+successive division by the leading function and differentiation
+exclude the required zeros by Rolle's theorem. At the first
+root replace $f$ by $f-\epsilon f'$ on the interval from the
+second distinct time to the last, for small positive $\epsilon$.
+This removes the first obstruction, keeping all Wronskians
+of size at least two unchanged. If both endpoints are simple,
+the last Wronskian can vanish on the right, but the first
+differentiation already places all required zeros strictly
+to its left.
+
+The local comparison in \cite[Section 4]{fifth} gives
+\eqref{bound} near the zeros even for unrestricted pairs.
+Elsewhere positivity of the modulus on a compact set gives
+the same comparison, and it persists on a neighborhood by
+continuity. Finally the distinct singular branch in that
+section preserves reflection symmetry of the second list
+and approaches the reference pair. Equality itself needs
+coincident knots.
+
+\section{An integer certificate for all endpoint splits}
+\label{sec:cert}
+The small-aperture bound in \cite[Theorem 1.2]{first} covers
+$0\le q\le9$. We certify the two remaining intervals
+$[9,13]$ and $[13,P_n]$ using degree-six interpolation at
+fractional positions
+\[
+             U=(0,1,4,8,12,15,16)/16 .
+\]
+For a fractional coordinate $v$ write
+$B_j(v)=\binom6j v^j(1-v)^{6-j}$ and
+$\omega(v)=\prod_{a\in U}(v-a)$. We use the bounds on
+the Lebesgue constant and the nodal product from
+\cite[Section 2]{seventh}, checked again in the replay,
+\[
+    \Lambda<2.11,\qquad
+    |\omega(v)|\le0.00092\,(1-B_0(v)-B_6(v)).
+\]
+The subtraction matters at equality. The entire remainder
+can be assigned to the interior Bernstein coefficients,
+preserving the exact zeros at the corners.
+
+\subsection{Interpolation and analytic errors}
+Reflection of the two-endpoint list reduces to
+\(1\le k\le\lfloor n/2\rfloor\). Split the opposite
+list into its two endpoint knots and the \(n-2\) free
+knots, and put each free knot in a half-interval. Reflection
+and permutation reduce the boxes to those with \(0\) through
+\(\lfloor(n-2)/2\rfloor\) free knots in the upper half.
+Use the degree-six rule on each
+half-interval and on each aperture interval.
+
+The interpolation error remains small because only one shape
+is free. Conditional on the unitary, the integrand factors as
+a product of exponentials in the free knots. A shape derivative
+of order seven has orbital factor \(B^7\), where
+\(B=W-k/n\) and \(W\) has beta law with parameters \(k,n-k\).
+Let \(M_7=\sqrt{\mathbb E B^6\,\mathbb E B^8}\). Write
+\(A=0.00092(q_{\max}/2)^7/7!\), with upper aperture bounds
+13 and either 17 or 16.4. Interpolating the shape factors
+separately incurs at most
+\[
+  2.11\,A M_7(1+A(1-k/n)^7)^{n-3}
+\]
+for each interior shape label, after the aperture interpolation
+norm. This follows by telescoping the product and using
+\(\lvert B\rvert\le1-k/n\) in every other factor. The aperture
+remainder uses the seventh absolute orbital moment. Bound
+it by the geometric mean of the bounds for moments six
+and eight, each maximized over the endpoint vertices in
+the free list. The rational check \texttt{endpoint\_bounds.py}
+rounds both error bounds upwards in units of \(10^{-6}\).
+At original interpolation labels the errors enter only
+at interior shape or aperture labels, respectively.
+
+Here the maximum over vertices follows from convexity in each
+knot of the even moments. They are computed with the Schur
+expansion of the orbital integral as in \cite[Section 2]{eighth}.
+Thus a bound for each interior aperture label is
+$0.00092\cdot 4^7\sqrt{\max\mathbb E T^6\,\max\mathbb E T^8}/7!$
+since both aperture intervals have length at most four.
+
+\subsection{Root enclosures and determinant arithmetic}
+The rational end nodes in the program have denominator
+\(10^{82}\). The companion check brackets the roots between
+the stored end nodes and the next rationals. At \(z=q/2\)
+the two numerators, apart from positive factors, are
+\begin{align*}
+ &(z^3-33z)\sin z+(9z^2-48)\cos z+48,\\
+ &(z^4-45z^2+105)\sin z+(10z^3-105z)\cos z.
+\end{align*}
+Both brackets in \(z\) lie between \(a_4\) and \(a_4+\pi\).
+For \(b_4\) the uniqueness on that interval is the comparison
+in \cite[Theorem 4.1]{fifth}. For \(a_5\) use \(H_5=-9H_4'/z\). The derivative
+of \(H_4\) is negative through \(a_4\), and \(z^8H_4'\) is
+strictly increasing between \(a_4\) and \(a_4+\pi\) since
+\(H_4\) is negative there. This proves that the second
+bracket encloses the first root as well.
+The companion check uses the sine and cosine series through
+indices $100$ and the first omitted terms.
+
+The confluent derivative in the \(u\) divided difference
+of \(u^s e^{iqu}\) is
+\[
+ \frac1{r!}D_u^r\bigl(u^s e^{iqu}\bigr)
+ =e^{iqu}\sum_{j=0}^{\min(r,s)}
+       \binom{s}{j}u^{s-j}\frac{(iq)^{r-j}}{(r-j)!}.
+\]
+Thus one table of divided differences, for \(0\le s\le2k-2\),
+supplies all the small Hankel determinants at the same node.
+
+At each node use the integer time parameter at scale
+\(2^{640}\) and phases through Taylor degree 250. The phase
+arguments have modulus below nine. Including rounded argument
+and coefficient recurrence, the phase error is at most
+\((1+250e^9)2^{-640}+9^{251}/251!<2^{-618}\).
+Frequency nodes have denominator 128.
+Calculate the derivative table and divided differences
+at scale \(2^{512}\). There are at most nine terms, each
+truncated by one unit. A divided-difference step either
+uses a confluent entry or subtracts two entries and
+divides by a nonzero knot difference of modulus at
+least \(1/128\). This increases the previous error by
+a factor at most 256 before its one truncation.
+The derivatives of \(u^s e^{iqu}\), after division by
+the derivative factorial, have modulus at most
+\(2^8 17^9<2^{45}\), and the divided differences
+have the same bound by their integral representation.
+The component error before the small determinant is
+less than \(2^{-430}\). The determinant perturbation
+has amplification at most \(5!\cdot5\cdot2^{185}\).
+The normalization multiplier is below \(K_{10}<2^{71}\).
+The root bracket and the time rounding move the aperture
+by less than \(10^{-82}+2^{-640}\), and \(\lvert\partial_q F_n\rvert
+\le n/4\) by the orbital integral.
+
+The exact node calculation uses the small Hankel
+determinants. It retains the two components at precision
+\(2^{512}\) through the divided differences and evaluates the
+size-at-most-five determinants by fraction-free elimination
+in the Gaussian integers. The program checks exact divisibility.
+The centering factor is formed by multiplying up to five
+copies of the phase at \(-q\bar u\), each with the phase
+precision \(2^{640}\) and between-product truncation.
+Its absolute error is less than \(2^{-612}\).
+In the determinant error estimate double the
+component error to pass to complex modulus.
+Also, the absolute value of the
+unscaled approximate determinant is less than \(5!2^{230}\).
+Consequently the centering error and final truncation still
+give component node error below two units at storage scale
+\(2^{88}\).
+
+\subsection{Subdivisions and separating directions}
+Convert all axes by the rational inverse Bernstein collocation
+matrix, whose maximum absolute row sum is below $47$. This
+takes at most nine steps. Store sorted representatives within
+each group of interchangeable axes. When one axis is converted
+it leaves its group and joins the converted group. Each entry
+is obtained by summing over all seven possibilities in that
+axis, sorting for lookup. If a group of $a$ axes is bisected,
+test every count $0,\ldots,a$ in the left half, retaining
+permutation symmetry separately in each half.
+
+All restrictions use
+nonnegative dyadic Bernstein averaging matrices with row
+sums one. Thus each restriction adds at most one unit of
+component rounding error. The aperture error restricts by
+the same matrix and is rounded upwards. For a restricted
+shape axis use the exact nodal polynomial on the subinterval.
+If \(p_i\) are the absolute values of its degree-seven
+Bernstein coefficients, take the degree-six envelope with
+interior coefficients \(\max(p_i,p_{i+1})\) and endpoint
+coefficients \(p_0,p_7\), increasing the first and last interior
+coefficients to at least \((7p_1-p_0)/6\) and \((7p_6-p_7)/6\).
+Degree elevation then majorizes all \(p_i\). Multiplying by
+the original shape charge divided by 0.00092 gives the
+local error bound. The verification uses depth at most
+16 with at most eight restrictions per level. The accumulated
+coefficient error in complex modulus is at most
+\[
+ 2\cdot 2^{-88}\left(2\cdot47^9+\sum_{j=0}^8 47^j+128\right)
+     <10^{-9}.
+\]
+Integer arithmetic uses GMP for determinants and the local
+envelopes. Signed 128-bit sums suffice for conversion and
+separation. The converted components are checked against
+$2\cdot2^{88}$ after each stage, the integer conversion row
+sums are below $47\cdot727650$, and projection components
+have modulus at most $2^{20}$.
+
+On each accepted box the program
+verifies a separating projection against the sum of this
+rounding allowance and the analytic charges. The projection
+vector is integral and its Euclidean norm is rounded upwards
+to an integer. The search for a direction affects only which
+integer vector is tested.
+
+The only omitted coefficients are original interpolation
+corners at the exact top aperture on the equality orbit.
+These are the single-outlier row list against the symmetric
+extremal spectrum and, in order ten, also the exchanged pair.
+At an omitted corner the exact interpolant and the analytic
+error vanish. All other accepted coefficients are strictly
+positive after projection and charges. Except at an omitted
+corner itself, some positive coefficient has nonzero tensor
+Bernstein weight. The replay in \texttt{endpoints.cpp} gives
+the following counts and lower bounds, with numerators
+rounded down.
+\[
+\begin{array}{c|c|r|r}
+n&\text{aperture interval}&\text{accepted boxes}&2^{52}\text{ margin}\\\hline
+9 &[9,13]&16&24339907456042\\
+9 &[13,P_9]&93&42639023065\\
+10&[9,13]&25&21411464241238\\
+10&[13,P_{10}]&25&530448169949
+\end{array}
+\]
+Together with the small-aperture bound this proves the endpoint
+assertion and completes Theorem~\ref{thm:both}. From this paper's
+directory run
+\begin{center}
+\texttt{sh endpoint-tests/replay-endpoints.sh}
+\end{center}
+with Python 3.10 or later, GCC with OpenMP and 64-bit GMP.
+A line marked unresolved at an intermediate node requests
+subdivision. The last line of each interval reports zero
+unresolved initial boxes.
+
+\section{A phase comparison using complex Wronskians}
+
+\begin{proposition}
+Take \(d\) smooth complex-valued functions \(g_0,\ldots,g_{d-1}\)
+on an interval \([\delta,T]\). Suppose their initial Wronskians
+\(W_j=W(g_0,\ldots,g_{j-1})\) are nonzero there. Choose
+continuous real arguments \(a_j\) for \(W_j\), and put
+\(a_0=0\). Write \(c_j=a'_j-a'_{j-1}\), and for fixed \(s\)
+let \(c_{(1)}(s)\le\cdots\le c_{(d)}(s)\) be the reordered
+values. For a list of evaluation knots \(t_i\) let
+\(h(s)=\#\{i:t_i\ge s\}\). A sufficient condition for
+the confluent normalized evaluation determinant to be nonzero is
+\[
+ \int_\delta^T \left(
+       \sum_{j=d-h(s)+1}^d c_{(j)}(s)
+       - \sum_{j=1}^{h(s)} c_{(j)}(s)\right)\,\mathrm ds < \pi .
+\]
+In particular, a condition sufficient for every evaluation
+list is
+\[
+ \int_\delta^T \sum_{j=1}^d
+  \bigl|c_j(s)-\operatorname{med}_{\ell}c_\ell(s)\bigr|\,\mathrm ds<\pi .
+\]
+
+\end{proposition}
+\begin{proof}
+Divide the rows by \(g_0(t_i)\), then subtract
+adjacent rows. The first column is constant and removing it
+leaves differences of the other functions divided by \(g_0\).
+Express the differences as integrals of the derivatives over
+the adjacent intervals and repeat on these smaller evaluation
+determinants. The differentiated basis has initial Wronskians
+\(W_{j+1}/g_0^{j+1}\), by the product rule. Thus the result,
+after the factor \(\prod_i g_0(t_i)\), is the integral over
+interlacing rows of the product of the weights
+\[
+ w_j=\frac{W_{j+1}W_{j-1}}{W_j^2},\qquad W_0=1.
+\]
+The weight \(w_j\) occurs once at each knot of row \(j\),
+which has \(d-j\) knots. Its argument is \(a_{j+1}+a_{j-1}-2a_j\).
+
+Compare two interlacing arrays with the same outer row.
+For a given \(s\), write \(H_j\) for the number of knots at
+least \(s\) in row \(j\) of the first array, and \(\widetilde H_j\)
+for the second. Then \(H_0=\widetilde H_0=h\),
+\(H_d=\widetilde H_d=0\), and both differences
+\(r_j=H_{j-1}-H_j\) and \(\widetilde r_j=\widetilde H_{j-1}-\widetilde H_j\)
+belong to \(\{0,1\}\) by interlacing. Their sums are \(h\).
+Write the argument difference of the two products as a single
+integral using the counting functions. Summation by parts in
+the row index gives the integrand
+\[
+ \sum_{j=1}^{d-1}(H_j-\widetilde H_j)(c_{j+1}-c_j)
+  = \sum_{j=1}^d (r_j-\widetilde r_j)c_j.
+\]
+Its maximum is the sum of the \(h\) largest \(c_j\) minus
+the sum of the \(h\) smallest. Maximizing over \(h\) gives
+the sum of the absolute deviations from a median, as claimed.
+The first strict inequality puts the products in a common
+open half plane so their integral is nonzero. The same bound
+controls its modulus by a positive multiple of the interlacing
+region's volume, since every weight has positive minimum
+modulus on the closed interval. Dividing by the Vandermonde,
+which is proportional to that volume, and passing to the
+limit proves the confluent assertion. When the stated condition
+holds only for one evaluation list with ties, it also holds
+for neighboring distinct lists with a uniform strict margin
+by continuity of the integral of the counting functions.
+
+\end{proof}
+
+For the Fourier determinant, take \(g_j=f^{(j)}\) after
+imposing the multiplicity at the leftmost time. The centered
+two-endpoint volumes give the Wronskian arguments. Their
+centering phase adds the same constant to every \(c_j\),
+which cancels from the comparison. Thus any verified bounds
+on these smaller determinants and their aperture derivatives
+can be transferred to arbitrary remaining knots whenever the
+phase integral satisfies the displayed test.
+
+\subsection{A formula on reciprocal times}
+There is an exact normalization of the preceding integral that
+uses only the centered endpoint determinants. It will also
+describe the equality case of the phase test. Write
+\[
+ E_j(s)=F_n(0^{n-j},1^j;y;s),\qquad E_0=E_n=1,\qquad
+ R_j(s)=\frac{E_{j+1}(s)E_{j-1}(s)}{E_j(s)^2}.
+\]
+Fix $1\le d\le n$ and $0<t_1\le\cdots\le t_d$. Use physical
+times $(0^{n-d},t_1,\ldots,t_d)$ against $y$ and denote the
+centered volume by $\mathcal F$. Thus for any $q>0$ it is the
+orbital expectation at parameter $q$ with those times divided
+by $q$. This definition does not require the times to span
+$[0,q]$.
+
+For a decreasing row $z$ of length $d$, let $Z_0=z$ and let
+$Z_j$ have length $d-j$ and interlace $Z_{j-1}$ for $1\le j<d$.
+Use uniform probability on this array for distinct $z$, and
+its continuous limit for repeated entries. Equivalently the
+rows are the spectra of the successive leading principal
+corners of a Haar conjugate of $\diag(z)$, by the orbital
+projection formula \cite{orb}. In particular the law has
+connected support even at ties, being the continuous image
+of Haar probability on the unitary group.
+
+\begin{theorem}\label{recrip}
+Suppose $E_1,\ldots,E_d$ are nonzero on $[t_1,t_d]$.
+With $z_i=1/t_i$ one has
+\begin{equation}\label{gtidentity}
+ \mathcal F=
+ \prod_{i=1}^d E_1(t_i)\,
+ \mathbb E_z\prod_{j=1}^{d-1}\prod_{v\in Z_j}R_j(1/v).
+\end{equation}
+For $s\in[t_1,t_d]$ set
+\[
+ B_j(s)=\frac{E'_j(s)}{E_j(s)}-\frac{E'_{j-1}(s)}{E_{j-1}(s)},
+ \qquad h(s)=\#\{i:t_i\ge s\}.
+\]
+For a real list $b$ let $m_h(b)$ and $M_h(b)$ be the sums
+of its $h$ smallest and largest entries, respectively. Define
+\begin{align*}
+ L&=\log |E_d(t_1)|+
+    \int_{t_1}^{t_d}m_{h(s)}(\Re B(s))\dd s,\\
+ U&=\log |E_d(t_1)|+
+    \int_{t_1}^{t_d}M_{h(s)}(\Re B(s))\dd s,\\
+ \Omega&=\int_{t_1}^{t_d}
+     \big(M_{h(s)}(\Im B(s))-m_{h(s)}(\Im B(s))\big)\dd s .
+\end{align*}
+Then $|\mathcal F|\le e^U$, and if $\Omega\le\pi$,
+\[
+             |\mathcal F|>0,\qquad
+             |\mathcal F|\ge e^L\cos(\Omega/2).
+\]
+\end{theorem}
+
+\begin{proof}
+First assume distinct positive times. The confluent rows at
+zero reduce the volume to an evaluation determinant on
+$f,\ldots,f^{(d-1)}$ multiplied by a factor independent of
+the centered frequencies. Indeed the same antitriangular
+change used for the endpoint formula now takes the last $d$
+rows to $\rho(u^a e^{it_i u})$ for $0\le a<d$. Translating
+$u$ by $-\bar u$ simply replaces $f$ by
+$e^{-it\bar u}f(t)$ and removes the centering phase. Work
+with that centered fundamental solution.
+
+Normalize by the calculation with all centered frequencies
+zero, for which the orbital volume is one. Its fundamental
+solution is $t^{n-1}/(n-1)!$. The ratio of size-$j$ Wronskians
+is precisely $E_j(t)$ by the endpoint formula. Thus the
+leading factors in the two interlacing integrals have ratio
+$\prod_i E_1(t_i)$. For the polynomial solution the weight
+at level $j$ is $-j(n-j)/t^2$, also by the endpoint formula,
+and the ratio of weights is $R_j(t)$. Changing every integrated
+variable to its reciprocal reverses interlacing and cancels
+the factor $t^{-2}$ in absolute Jacobian. All constants,
+including signs and the volume of the array, cancel in the
+ratio. This proves \eqref{gtidentity}. The corner representation
+gives continuity by bounded convergence. The same calculation
+applies to $d=n$ with no conditions at zero.
+
+Choose continuous logarithms of the $E_j$ on the interval.
+In the logarithm of the entire product under the expectation,
+including the leading factors, the constant term evaluates to
+$\log E_d(t_1)$ by telescoping. For the remaining terms use
+the previous counting functions $H_j$ on the rows of reciprocal
+entries $1/v$. Summation by parts gives
+\[
+ \log E_d(t_1)+
+ \int_{t_1}^{t_d}\sum_{j=1}^d
+                 \big(H_{j-1}(s)-H_j(s)\big) B_j(s)\dd s .
+\]
+At each $s$ exactly $h(s)$ summands are selected. The bounds
+on modulus and phase follow immediately, and projection on
+the middle ray proves the lower estimate. Even for
+$\Omega=\pi$, a vanishing integral would require support on
+the two bounding rays, with both represented. The image of
+the connected support is connected and avoids zero. This
+excludes such an integral.
+\end{proof}
+
+This identity localizes the difficulty of passing from endpoint
+to general tests. The entire opposite list enters through
+$n-1$ functions of one real variable. A zero before the first
+endpoint obstruction requires more than a half turn of total
+phase spread. This must hold after either exchange or reflection
+of the spectra, and one can apply the test with different
+choices of origin. For example one can place the origin just
+outside the list and use $d=n$. The criterion is sufficient.
+A large phase range by itself gives no lower bound on
+cancellation.
+
+\begin{thebibliography}{9}
+\bibitem{first} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/07521ed108143a574c746ab4587740297c7067e9/research/dynamical-recovery/the-first-singular-sample.tex}{The first singular sample}, 24 December 2026.
+\bibitem{fifth} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/2396e14b81a73cabbc44e090ef7a04cd0dce6909/research/dynamical-recovery/the-fifth-singular-sample.tex}{The fifth and sixth singular samples}, Sections 1--22.
+\bibitem{seventh} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/bbb509f915edde6b72ac48376650198feacb2118/research/dynamical-recovery/the-seventh-singular-sample.tex}{The seventh singular sample}, Sections 2--3.
+\bibitem{eighth} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/46e4915cf91b7a1a785f11eaea949e38decccabc/research/dynamical-recovery/the-eighth-singular-sample.tex}{The eighth singular sample}, Section 2.
+\bibitem{exc} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/84ee1dabc26cf25e475ab88f731a0660166f1975/research/dynamical-recovery/exceptional-fourier-knots.tex}{A sharp aperture for exceptional Fourier knots}, Lemma 1.2.
+\bibitem{orb} G.~Olshanski,
+\href{https://arxiv.org/abs/1302.7116}{Projections of orbital measures,
+Gelfand--Tsetlin polytopes, and splines}, formula (12).
+\end{thebibliography}
+\end{document}
