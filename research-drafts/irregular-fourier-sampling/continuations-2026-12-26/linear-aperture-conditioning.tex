@@ -1,0 +1,946 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Z}{\mathcal Z}
+\setlength{\emergencystretch}{2em}
+\title{Conditioning at linear aperture\\[3pt]
+\large Adjacent Fourier determinants and coupled polynomial norms}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For irregular Fourier rectangles the ordinary monic norm
+prediction has logarithmic error $O_c(Q^2/j)$ through
+$Q\le cj$, for every $c<\sup_{r>0}r/(2\cosh(2r))$.
+We compare each normalized determinant with each one-row,
+one-column deletion by transporting a logarithmic derivative
+and applying the Schwarz lemma to their ratio.
+A second argument yields relative asymptotics throughout
+$Q=o(j)$, with no assumptions on gaps or limiting distributions.
+It replaces the two counting measures by weights determined
+together. Already a quadratic weight, using the variance on
+the opposite side, gives relative error tending to zero for
+$Q=o(j^{3/4})$. We also bound consecutive singular value
+ratios by $(Q/(4j))\exp(O(Q^2/j^2))$ at sufficiently small
+linear aperture. Given lengths, endpoints and power sums through
+$2j-2$, the worst logarithmic ambiguity in a single singular
+value is asymptotic to $Q^2/(8j)$ for $Q=o(j)$. When
+$Q/\sqrt j\to\infty$ and $Q/j\to0$, the sharp number of extra
+moments for a uniform factor is asymptotic to $3Q^2/(32j)$.
+\end{abstract}
+
+\section{The estimates}
+Let $\mu,\nu$ be positive measures on finite subsets of $[0,1]$,
+and $n$ the smaller support size. Denote the decreasing singular
+values of the weighted matrix by $\sigma_j$, where
+\[
+ A_{xy}=\sqrt{\mu\{x\}\nu\{y\}}\,e^{\ii Qxy},\qquad Q>0 .
+\]
+Counting measures recover arbitrary real lists after translating
+and normalizing separately, with $Q$ the product of diameters.
+Let $h_k(\mu)$ be the least $L^2(\mu)$ norm of a monic polynomial
+of degree $k$. Put
+\[
+ D_j=\frac{Q^{j-1}}{(j-1)!}h_{j-1}(\mu)h_{j-1}(\nu),\qquad
+ \alpha=\max_{r>0}\frac{r}{2\cosh(2r)}=0.165685\ldots .
+\]
+
+\begin{theorem}\label{main}
+For every $0<c<\alpha$, uniformly in $n\ge j$, the weights
+and the sites, if $j\ge J_c$ and $0<Q\le cj$, then
+\[
+                         |\log(\sigma_j/D_j)|\le C_c Q^2/j .
+\]
+For absolute $c_0>0$ and all sufficiently large $j<n$ with
+$0<Q\le c_0 j$,
+\[
+                \frac{\sigma_{j+1}}{\sigma_j}
+                    \le\frac{Q}{4j}\exp(C Q^2/j^2).
+\]
+\end{theorem}
+
+To describe the first correction, draw a subset $S$ of $j$
+sites with probability proportional to
+$\Delta(S)^2\prod_{x\in S}\mu\{x\}$, with $\Delta$ the
+Vandermonde. Let $a,v$ be the mean and variance of the
+probability measure $\E(j^{-1}\sum_{x\in S}\delta_x)$.
+Define $b,w$ from $\nu$ in the same way. These may be computed
+by summing the squares of the first $j$ orthonormal polynomials
+against the measure and dividing by $j$.
+
+\begin{theorem}\label{quad}
+For $j$ sufficiently large and $Q\le c_0 j$, put $\lambda=Q^2/j$.
+Then
+\begin{align*}
+ \sigma_j
+ &=\frac{Q^{j-1}}{(j-1)!}e^{\lambda vw}
+ h_{j-1}\big(e^{-\lambda w(x-a)^2}\mu\big)
+ h_{j-1}\big(e^{-\lambda v(y-b)^2}\nu\big)\\
+ &\hspace{25mm}\cdot\exp O\left(Q^2/j^2+Q^4/j^3\right).
+\end{align*}
+The error in the logarithm is $o(1)$ throughout $Q=o(j^{3/4})$.
+\end{theorem}
+
+The unweighted prediction alone can already fail to have
+relative error tending to zero for $Q$ a small fixed multiple
+of $\sqrt j$ \cite[Section 5]{growth}. Theorem~\ref{coupled}
+below gives the full reweighting with logarithmic error
+$O(Q^2/j^2)$, hence a relative equivalent throughout $Q=o(j)$.
+Both results apply when the two support sizes are very different.
+The low-index minors are allowed to vanish.
+
+\subsection{The quantities to be compared}
+For lists $x,y$ of length $l$ and complex $q$ set
+\[
+ F_l(x,y;q)=\E_U\exp(\ii q\tr(XUYU^*)),\qquad
+ X=\diag(x-\bar x),\quad Y=\diag(y-\bar y)
+\]
+with $U$ Haar unitary of order $l$ and $\bar x,\bar y$ the
+arithmetic means. Define
+\[
+ Z_l(\mu)=\sum_{|S|=l}\Delta(S)^2\prod_{x\in S}\mu\{x\}
+       =\prod_{r=0}^{l-1}h_r(\mu)^2,\quad K_l=\prod_{r=0}^{l-1} r!,
+ \qquad M_l=\prod_{i=1}^l \sigma_i .
+\]
+Take $S,T$ independently of size $l$ with laws proportional
+to the respective summands, setting $R_l=\E|F_l(S,T;Q)|^2$.
+Write $E_l$ for the $l$th elementary symmetric function of the
+squared singular values. The orbital integral formula and
+Cauchy--Binet give \cite[Section 2]{zeros}
+\begin{equation}\label{exact}
+ E_l= Q^{l(l-1)} Z_l(\mu)Z_l(\nu) R_l/K_l^2,\qquad
+ \frac{E_l}{E_{l-1}}=D_l^2 \frac{R_l}{R_{l-1}}
+\end{equation}
+when the denominators are positive. Empty quantities are one.
+A second useful elementary estimate from the same reference is
+\begin{equation}\label{bernoulli}
+ 1-O(\rho_l^2)\le M_l^2/E_l\le1,\qquad
+                 \rho_l^2=\frac{E_{l-1}E_{l+1}}{E_l^2},
+\end{equation}
+whenever $\rho_l$ is small, with equality $M_n^2=E_n$.
+It follows by conditioning independent Bernoulli variables of
+odds $\sigma_i^2\sqrt{E_{l-1}/E_{l+1}}$ on total $l$.
+A change from the most likely assignment then requires two
+unfavorable choices.
+
+\section{Comparison with every deletion}
+We first give a bound that needs no expansion in symmetric
+group characters. It also improves the complex disk in
+\cite[Theorem 18.1]{fifth} to the same radius as the real interval.
+
+\begin{lemma}\label{passive}
+For lists in $[0,1]^l$, including ties, $F_l$ is zero-free
+in $|q|<\alpha l$, and there
+\[
+                   |\partial_{x_i}\log F_l|\le C|q|
+\]
+with an absolute constant. The same holds on the other side.
+\end{lemma}
+\begin{proof}
+Use the group heat argument of \cite[Section 18]{fifth}.
+We record the estimates and the changes needed for complex $q$.
+Shift the two lists by $-1/2$ to Hermitian diagonal matrices
+$A,B$ of norms at most $1/2$. Write $f_t$ for the left unitary
+heat evolution of
+\[
+             f_0(Z)=\exp(\ii q\tr(A ZBZ^{-1})).
+\]
+The omitted centering term is constant in $Z$. Take
+$L_H f(Z)=\partial_s f(e^{sH}Z)|_{s=0}$, a skew-Hermitian
+orthonormal basis $H_i$ for $-\tr(H_iH_j)$, the Laplacian
+$\mathcal L=\sum_i L_{H_i}^2$, and
+$g=\sum_i (L_{H_i}\log f_t)H_i$ wherever defined.
+Let $g_H=(g+g^*)/2$ and
+$\mathcal T_r=\{Z:\|Z\|,\|Z^{-1}\|\le e^r\}$.
+
+Initially $g=-\ii[q ZBZ^{-1},A]$, so $g_H$ uses the Hermitian
+part of $q ZBZ^{-1}$ inside this commutator. For any unit vector
+$v$ on the tube,
+\[
+       |v^*ZBZ^{-1}v|\le\tfrac12\|Z^*v\|\,\|Z^{-1}v\|
+                           \le\tfrac12\cosh(2r).
+\]
+Indeed $D=ZZ^*$ has spectrum in $[e^{-2r},e^{2r}]$,
+so $D+D^{-1}\preceq2\cosh(2r)I$ and one uses the arithmetic
+mean of the two squares. Since $A$ has diameter at most one,
+the initial bound on $\|g_H\|$ is
+$m=|q|\cosh(2r)/2$ for \emph{all} arguments of $q$.
+
+Take a maximizing $r$ in the definition of $\alpha$ and choose
+$\eta>0$ with $4(m+\eta)<lr$. The tube argument in the cited
+proof gives nonvanishing on
+$\mathcal T_{R(t)}$ for
+$R(t)=r-4(m+\eta)(1-e^{-lt/2})/l$ and
+$\|g_H\|\le me^{-lt/2}$ there. In detail the identity used is
+\[
+ \partial_t g=\sum_i(L_{H_i}-\tfrac12\operatorname{ad}_{H_i})^2g
+                              +2L_g g-\tfrac l2g .
+\]
+The diffusion is by unitary translation and conjugation, and
+the backwards transport costs radius at most $2\|g_H\|$ per
+unit time. These maximum arguments require only the initial
+bound just proved and the finite bound $\|g(0)\|\le |q|e^{2r}/2$.
+The decay of $g$ makes the ratio of heat values at any two
+unitaries tend uniformly to one. Hence the preserved Haar
+average is nonzero.
+
+For the derivative take $v_t=(\partial_{x_i} f_t)/f_t$.
+The heat quotient equation is
+\[
+                        \partial_t v_t=\mathcal L v_t+2L_g v_t .
+\]
+Thus $\sup_{\mathcal T_{R(t)}}|v_t|$ never exceeds its initial
+bound $|q|\cosh(2r)/2$. Indeed at a maximum use a real supporting
+projection, subtract a small positive multiple of time and use
+$e^{2s g(t,Z)}Z\in\mathcal T_{R(t-s)}$ for small $s>0$.
+The supported time derivative minus twice its transport derivative
+would be strictly positive at any positive-time maximum, contrary
+to the nonpositive diffusion there. On the group both numerator
+and denominator tend to their Haar averages. Restoring the
+centering adds at most $|q|/2$ to the derivative bound.
+\end{proof}
+
+\begin{theorem}\label{adjacent}
+For $l\ge2$ delete one entry from each of $x,y$ in $[0,1]^l$, obtaining
+$x',y'$. For $0<c<\alpha$ and complex $|q|\le c(l-1)$,
+\[
+ \left|\log\frac{F_l(x,y;q)}{F_{l-1}(x',y';q)}\right|
+                   \le C_c |q|^2/l ,
+\]
+using the branch at zero. For real $Q$ in this range,
+\[
+ \log\frac{|F_l(x,y;Q)|^2}{|F_{l-1}(x',y';Q)|^2}
+    =-Q^2\big(\mathfrak v_l(x,y)-\mathfrak v_{l-1}(x',y')\big)
+                      +O_c(Q^4/l^3),
+\]
+where $\mathfrak v_l$ is $l^2/(l^2-1)$ times the product
+of the two empirical variances, with $\mathfrak v_1=0$.
+\end{theorem}
+\begin{proof}
+Condition on the Haar direction corresponding to the deleted
+$x_i$. Write $d$ for the quadratic form of $\diag(y)$ on
+that unit vector and $z$ for its compression eigenvalues on
+the orthogonal complement. Conditional Haar invariance gives
+\[
+ F_l(x,y;q)=\E\left[
+  e^{\ii q (x_i-\bar x')(d-\bar y)}F_{l-1}(x',z;q)\right].
+\]
+Indeed the remaining trace is $l\bar y-d$. Both $z$ and the
+sorted $y'$ interlace $y$, hence $\|z-y'\|_1\le1$ after sorting.
+Integrating Lemma~\ref{passive} along the segment between these
+lists shows that the analytic log ratio $H$ in the theorem
+satisfies
+\[
+            \Re H(q)\le (1+C)|q|\quad (|q|<\alpha(l-1)).
+\]
+This estimate used the triangle inequality only in the upper
+direction. The reverse comparison follows from analyticity.
+
+Put $R=\alpha(l-1)$, $M=(1+C)R$. Since the centered trace
+has mean zero, $H(0)=H'(0)=0$. Apply the Schwarz lemma twice
+to $H/(2M-H)$, bounded by one on this disk. This proves
+the first bound. The even part of $H$ restricts to $\Re H$
+on the real axis. Its quadratic coefficient is minus half the
+difference of trace variances, as given by the second moment
+formula in \cite[Section 3]{rectangle}. Cauchy's estimate on
+any intermediate circle gives the stated remainder.
+\end{proof}
+
+\subsection{From subsets to arbitrary rectangles}
+The size-$l$ and size-$(l-1)$ laws admit a coupling by inclusion,
+also with arbitrary positive weights. Orthogonalize the vectors
+$(x^i\sqrt{\mu\{x\}})_x$ in order. The probabilities are squared
+coordinates of their successive unit exterior products.
+Contracting the larger product by the last vector gives the
+smaller product up to sign. Projection on any family downstairs
+uses only coordinates of its upper neighbors. The contraction has
+norm at most one, so the family has mass at most the mass of its
+upper neighbors. This gives the coupling by finite max flow,
+as in \cite[Section 4]{growth}. Apply it independently on the
+two sides. Theorem~\ref{adjacent} yields
+\begin{equation}\label{crude}
+                 |\log (R_l/R_{l-1})|\le C_c Q^2/l
+                 \qquad(Q\le c(l-1)).
+\end{equation}
+In particular there is no need for a lower bound by an absolute
+constant on either average.
+
+\begin{proof}[First assertion of Theorem~\ref{main}]
+Take $c<c'<\alpha$. For $j$ large enough and $l\ge j-1$
+use \eqref{crude} with $c'$. The size-$n$ minors are nonzero.
+Writing $s_i=\sigma_i^2$ and $b_l=E_l/E_{l-1}$ gives
+\[
+ \big|\log(b_l/D_l^2)\big|\ll_c Q^2/l,\qquad
+ \rho_l^2=b_{l+1}/b_l
+     \le \left(\frac{Q}{4l}\right)^2 \exp(C_c Q^2/l)
+              \quad(l<n).
+\]
+Here $h_l/h_{l-1}\le1/2$ by multiplication by the coordinate
+minus $1/2$. If $Q^2/j\le\delta_c\log j$ with sufficiently small
+fixed $\delta_c$, the last expression is $O_c(Q^2/j^{3/2})$
+at $l=j-1,j$ when available. Applying \eqref{bernoulli}
+at these orders proves the claim.
+
+Otherwise a polynomial factor in $j$ is harmless. We have
+\[
+                   s_j/j\le b_j\le\sum_{i\ge j}s_i .
+\]
+For the first inequality extend each $(j-1)$-subset by any
+unused index among the first $j$. Each resulting product is
+counted at most $j$ times. For the second remove an index at
+least $j$ from each $j$-subset. Take $k=\lceil C_c'(j+Q^2)\rceil$
+with $C_c'$ sufficiently large. If $n\ge k$,
+\eqref{bernoulli} at $k$ gives $E_k\le2M_k^2$, so
+$\sum_{i\ge k}s_i\le2s_k$ by retaining just the products
+with the first $k-1$ indices. Hence $b_j\le(k+2)s_j$
+also when $n<k$. Now $\log(k+2)=O_c(\log j)=O_c(Q^2/j)$.
+This finishes the first assertion.
+\end{proof}
+
+\section{A common expansion at neighboring sizes}\label{expansion}
+Fix a large integer $j$, set $s=Q/j$, and allow
+$l\in\{j-2,j-1,j,j+1\}$ with $l\le n$.
+For a size-$l$ pair put
+\[
+ t=l/j,\quad u_d=j^{-1}\sum_{x\in S} x^d,\quad
+ v_d=j^{-1}\sum_{y\in T} y^d,\qquad 1\le d\le D .
+\]
+Here the common denominator is $j$. In this section $u,v$
+are moment vectors. Use
+$\|u\|_*=\sum_{d=1}^D2^{-d}|u_d|$ and the sum norm
+$|t|+\|u\|_*+\|v\|_*$ on triples.
+
+\begin{lemma}\label{exp}
+There exist absolute $a_0,c_0>0$ such that with
+$D=\lfloor a_0 j\rfloor$ and $0<s\le c_0$ one has
+\begin{equation}\label{phi}
+   \log |F_l(S,T;Q)|^2=j^2\Phi(t,u,v)+O(s^2).
+\end{equation}
+The same explicit function $\Phi=\Phi_{s,D}$ works for all
+four sizes. On the box $1/2\le t\le 3/2$, $u_d,v_d\in[0,2]$
+it and its first two derivatives are bounded by $Cs^2$ in
+the indicated norms, and in these same norms
+\begin{equation}\label{quadr}
+ \Phi(t,u,v)=-s^2
+ \left(\frac{u_2}t-\frac{u_1^2}{t^2}\right)
+ \left(\frac{v_2}t-\frac{v_1^2}{t^2}\right)+O(s^4).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We specify the coefficients to make the approximation usable
+without fitting unknown functions. For $d<l$ use the connected
+unitary expansion of \cite[Section 2]{growth}. A term consists
+of a permutation $\pi$ of $d$ labels and a word of $r$ transpositions
+whose larger entries are weakly increasing. Write $\tau$ for
+$\pi$ times this word. Require that $\pi$ and the transpositions
+together act transitively. Let $a,b$ be the cycle counts of
+$\pi,\tau$ and set $2g=2-a-b+r$. Define
+\[
+ C_{d,g}(U,V)=\frac1{d!}\sum (-1)^r
+            \prod_{\gamma\in\operatorname{cyc}(\pi)} U_{|\gamma|}
+            \prod_{\gamma\in\operatorname{cyc}(\tau)} V_{|\gamma|},
+\]
+summing over these terms of the given $d,g$. The integer $g$ is
+nonnegative, and the sum of absolute coefficients before collecting
+is at most $A^{d+g}d^{2g}$ for an absolute $A$, by the counting
+lemma there. Briefly, expansion of the two permutations into
+increasing transposition words gives a connected identity word
+of length $2d-2+2g$. Its cycle merges and splits have equal counts,
+with at least $d-1$ merges. For prescribed larger endpoints the
+count is bounded by choosing the $d-1$ positions of a backwards
+spanning tree, specifying the other ends outside the tree, and
+using the Catalan bound on ordered factorizations of the resulting
+cycle. The three monotone endpoint lists and block lengths have
+at most exponentially many choices in $d+g$.
+
+The coefficient of $q^d$ in $\log F_l$ for $2\le d\le D$
+is
+\[
+          \ii^d l^{2-d}\sum_{g\ge0}l^{-2g}
+                                  C_{d,g}(u/t,v/t).
+\]
+We may use uncentered moments since the shift changes only
+the linear coefficient. Take
+\begin{equation}\label{series}
+ \Phi(t,u,v)=2\sum_{\substack{2\le d\le D\\d\ \mathrm{even}}}
+   (-1)^{d/2}s^d t^{2-d} C_{d,0}(u/t,v/t).
+\end{equation}
+Choose $a_0$ small enough that $A d^2/l^2\le1/2$ for these
+degrees. The omitted positive genera at $q=Q$ cost at most
+$C\sum_{d\ge2}d^2(2As)^d=O(s^2)$ since actual empirical
+moments have modulus at most one.
+
+To control \emph{all} subsequent degrees use Lemma~\ref{passive}.
+The logarithm from zero is analytic on $|q|<\alpha l$
+and its real part is at most $l|q|$ by the bound on the trace.
+The Schwarz argument of Section 2 gives $|\log F_l|\le C l^2$
+on the circle of radius $\alpha l/2$. Cauchy's estimate gives
+an error bounded by $Cl^2(2Q/(\alpha l))^{D+1}=O(s^2)$
+for sufficiently small $c_0$. This proves \eqref{phi}.
+
+On the entire box, each factor $u_i/t$ or $v_i/t$ is bounded
+by four. There are at most $2d$ factors. Up to two directional
+derivatives of unit norm in the indicated metric cost at most
+a further exponential in $d$, since the $i$th component of a
+direction has modulus at most $2^i$ and $i\le d$.
+Decreasing $c_0$ gives the claimed summable majorants.
+At $d=2$, $2 C_{2,0}(U,V)=(U_2-U_1^2)(V_2-V_1^2)$
+by the four possibilities for zero, one or two transpositions
+with $g=0$. This gives \eqref{quadr}.
+\end{proof}
+
+\section{Concentration uniform in the weights}
+For a function $f$ on $[0,1]$ write $L_f(S)=\sum_{x\in S}f(x)$.
+For the size-$l$ sampling law with \emph{any} positive weights,
+let $P_l$ denote orthogonal projection in $L^2(\mu)$ on the
+polynomials of degree below $l$.
+\begin{lemma}\label{var}
+For every real Lipschitz $f$,
+\[
+ \E L_f=\tr(P_l f),\qquad
+ \Var L_f\le\tfrac14\Lip(f)^2,\qquad
+ \E e^{\lambda(L_f-\E L_f)}
+           \le e^{\lambda^2\Lip(f)^2/8}\quad(\lambda\in\R).
+\]
+The first trace uses multiplication by $f$.
+\end{lemma}
+\begin{proof}
+Cauchy--Binet in the orthonormal polynomial basis gives
+$\E e^{\lambda L_f}=\det(P_l e^{\lambda f}P_l|_{\operatorname{im}P_l})$.
+Logarithmic differentiation gives the mean and
+\[
+ \Var L_f=\|(I-P_l)fP_l\|_{\rm HS}^2
+          =\tfrac12\sum_{x,y}|f(x)-f(y)|^2 |(P_l)_{xy}|^2
+\]
+in the normalized site basis. This is bounded by
+$\Lip(f)^2\|(I-P_l)xP_l\|_{\rm HS}^2$. Only the highest
+polynomial contributes to the latter norm. The norm is
+$h_l/h_{l-1}\le1/2$, with value zero at full size.
+The second logarithmic derivative at any $\lambda$ is the same
+variance for weights $e^{\lambda f}\mu$. Integrate twice.
+\end{proof}
+
+Write $\xi(x)=(x,\ldots,x^D)$. For trial moment vectors
+$u,v\in[0,1]^D$ define potentials
+\begin{equation}\label{weights}
+ U(x)= j\,\partial_u\Phi(1,u,v)[\xi(x)],\quad
+ W(y)= j\,\partial_v\Phi(1,u,v)[\xi(y)],\quad
+ B=j\,\partial_t\Phi(1,u,v).
+\end{equation}
+Here and below $U$ denotes a scalar function.
+Let $\widetilde\mu=e^U\mu$, $\widetilde\nu=e^W\nu$.
+Determine the two vectors together by the equations
+\begin{equation}\label{fixed}
+          u=\frac1j\E_{\widetilde\mu,j} L_\xi,\qquad
+          v=\frac1j\E_{\widetilde\nu,j} L_\xi ,
+\end{equation}
+where the subscript indicates weights and sample size.
+
+\begin{lemma}\label{contract}
+For $0<s\le c_0$ with $c_0$ sufficiently small, the right
+side of \eqref{fixed} maps the product cube to itself and is
+a contraction of constant $O(s^2)$ in the sum norm. Its
+unique fixed point differs from the corresponding unmodified
+means by $O(s^2)$.
+\end{lemma}
+\begin{proof}
+The first and second derivatives in Lemma~\ref{exp} give
+$\|U\|_\infty+\Lip(U)\ll js^2$ and the same bound for $W$,
+since $\|\xi(x)\|_*\le1$ and $\|\xi'(x)\|_*\le2$.
+For two sets of input moments at distance $\delta$ the difference
+of the potentials costs at most $Cjs^2\delta$ in the same norms.
+Along straight interpolation of the potentials, the derivative
+of the $d$th output is
+$j^{-1}\Cov(L_{x^d},L_{\dot U})$ or its counterpart.
+It is bounded by $d\Lip(\dot U)/(4j)$ by Lemma~\ref{var}.
+Sum with weights $2^{-d}$. This proves contraction.
+Comparison to zero potentials gives the last assertion.
+\end{proof}
+
+\section{The relative estimate}
+\begin{theorem}\label{coupled}
+For all sufficiently large $j$ and $0<Q\le c_0j$, solve
+\eqref{weights}--\eqref{fixed} with \eqref{series}. Then
+\begin{equation}\label{equiv}
+ \sigma_j=\frac{Q^{j-1}}{(j-1)!}\,
+       e^{B/2}h_{j-1}(\widetilde\mu)h_{j-1}(\widetilde\nu)
+                           \exp O(s^2),\qquad s=Q/j .
+\end{equation}
+In particular the quotient by the displayed prediction tends to
+one uniformly if $Q=o(j)$.
+\end{theorem}
+\begin{proof}
+Keep the fixed point $u,v$ and both tilted measures unchanged
+at all four sizes $l$. Taylor expansion of \eqref{phi} at
+$(1,u,v)$ gives
+\begin{equation}\label{taylor}
+ \log |F_l(S,T;Q)|^2=
+       A_0+B(l-j)+L_U(S)+L_W(T)+O\big(s^2(1+Y)^2\big),
+\end{equation}
+where
+\[
+ \begin{split}
+ A_0&=j^2\left(\Phi-\partial_u\Phi[u]-\partial_v\Phi[v]\right)(1,u,v),\\
+ Y&=\|L_\xi(S)-ju\|_*+\|L_\xi(T)-jv\|_* .
+ \end{split}
+\]
+The estimate is deterministic for every pair of subsets.
+Under the tilted laws at size $l$,
+$\E\exp(c_1(1+Y)^2)\le C_1$ for absolute $c_1>0,C_1$.
+In fact each component has mean within two of its size-$j$
+mean by the projection trace formula and nesting. The centered
+component divided by $d$ has tail at most $2e^{-2z^2}$
+at distance $z$ by Lemma~\ref{var}. Use Jensen's inequality
+for $\exp(c x^2)$ on the absolute values with weights proportional
+to $d2^{-d}$, whose sum on the two sides is at most four.
+This proves the assertion without any independence between moments.
+
+Consequently the exponential of the error in \eqref{taylor}
+has expectation $1+O(s^2)$ for small enough $c_0$, by
+$|e^z-1|\le |z|e^{|z|}$. Absorb the two linear statistics
+into the two original sampling weights in \eqref{exact}. We get
+\begin{equation}\label{common}
+ E_l= \frac{Q^{l(l-1)}}{K_l^2}
+       Z_l(\widetilde\mu) Z_l(\widetilde\nu)
+        \exp\{A_0+B(l-j)+O(s^2)\}.
+\end{equation}
+
+Now $\rho_l^2\le (Q/(4l))^2\exp O(s^2)$ at $l=j-1,j$
+below full size. Indeed the common affine term in the logarithm
+cancels and the monic norm inequality holds for the same two
+tilted measures throughout. Thus \eqref{bernoulli} turns
+$E_j/E_{j-1}$ into $\sigma_j^2$ with relative error $O(s^2)$.
+This proves \eqref{equiv}. Moreover, for $j<n$,
+\[
+ \frac{\sigma_{j+1}}{\sigma_j}
+     =\frac{M_{j+1}M_{j-1}}{M_j^2}
+     \le \rho_j\frac{E_j}{M_j^2}
+     \le \frac{Q}{4j}\exp O(s^2).
+\]
+This proves the remaining assertion of Theorem~\ref{main}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{quad}]
+By \eqref{quadr} and Lemma~\ref{contract}, in the potentials
+and $B$ we can replace $\Phi$ by its quadratic term and the
+fixed point by the original size-$j$ means with uniform error
+$O(js^4)$. A perturbation of a log weight by at most $L$ changes
+the log of each monic norm by at most $L/2$, by its defining
+minimum. Reverting to $a,v,b,w$ in the statement, the resulting
+values are
+\[
+ U(x)=-\lambda w(x^2-2ax),\qquad
+ W(y)=-\lambda v(y^2-2by),\qquad
+ B=\lambda\{(v-a^2)w+(w-b^2)v\}.
+\]
+Complete both squares. Their constant terms together with
+$B/2$ give exactly $\lambda vw$. Since $js^4=Q^4/j^3$, this
+proves the theorem.
+\end{proof}
+
+\subsection{Finite truncations}
+For an even $d_0\ge2$ one may keep only degrees up to $d_0$
+in \eqref{series} and solve the resulting fixed point equations.
+The error in the logarithm of \eqref{equiv} is then
+$O(s^2+j(C s)^{d_0+2})$ for an absolute $C$. Indeed the omitted
+series and its first two derivatives have the same geometric
+majorants as in Lemma~\ref{exp}. The fixed point changes by
+$O((Cs)^{d_0+2})$ by the covariance estimate and contraction.
+Thus a fixed truncation gives an equivalent for
+$Q=o(j^{1-1/(d_0+2)})$. For $Q=o(j)$, logarithmically many
+degrees suffice. This latter statement concerns the degree of
+the correction to the weights. Evaluating a weighted norm at
+index $j$ still uses the sites or equivalent additional data.
+
+\section{The price of uniform moment recovery}\label{price}
+Give the lengths and endpoints of two unweighted lists, distinct
+within each list, and the power sums of each through degree
+$2j-2+L$, $L\ge0$. Let $\mathcal D_{j,Q}(L)$ be the supremum of
+$|\log(\sigma_j/\sigma_j')|$ over two problems with identical
+data, aperture $Q$ and both lengths at least $j$.
+For the rest of the paper take $j$ sufficiently large and
+$0<Q\le c_0 j$, so that the values under comparison are positive.
+Put
+\[
+              s=Q/j,\qquad \lambda=Q^2/j=js^2 .
+\]
+At fixed $j,Q$ in this range, $2j-2$ is the exact degree for
+a finite bound by \cite[Theorem 1.1]{zeros} and
+Lemma~\ref{passive}. We ask how large the factor can be and
+what is needed to make it independent of $j$.
+
+For a positive continuous weight $w$ on $[0,1]$ put
+\[
+ \mathcal R_L(w)=\inf_{\deg p\le L,\ p>0}
+     \left(\max_{[0,1]}\log(p/w)-\min_{[0,1]}\log(p/w)\right),
+ \qquad
+ G_{z,a}(x)=\exp(-z(x-a)^2).
+\]
+Take real polynomials, positive on the whole closed interval.
+Write $\mathcal R_L(z,a)=\mathcal R_L(G_{z,a})$.
+
+\begin{theorem}\label{minimax}
+Uniformly for all $L\ge0$,
+\begin{align}
+ \mathcal D_{j,Q}(L)
+  &=\tfrac12\max_{0\le a,b\le1}\left\{
+   \mathcal R_L(\lambda b(1-b),a)+
+   \mathcal R_L(\lambda a(1-a),b)\right\}
+                      +O\big(s^2(1+\lambda)\big), \label{two}\\
+ \mathcal D_{j,Q}(0)&=\lambda/8+O\big(s^2(1+\lambda)\big).
+                                                   \label{nomore}
+\end{align}
+Thus the ordinary moment data can admit ratios
+$\exp((1/8+o(1))Q^2/j)$ throughout $Q=o(j)$.
+If $\lambda$ tends to a finite positive number as $j$ tends
+to infinity, then $\mathcal D_{j,Q}(L)\to0$ if and only if
+$L\to\infty$.
+\end{theorem}
+
+\begin{lemma}\label{alternate}
+For $L+2$ ordered distinct nodes $t_i\in[0,1]$, $0\le i\le L+1$,
+write $\beta_i=1/\prod_{k\ne i}|t_i-t_k|$. Then
+\[
+ \mathcal R_L(w)=\sup_{(t_i)}
+ \left|\log\frac{\sum_{i\ {\rm even}}\beta_i w(t_i)}
+                      {\sum_{i\ {\rm odd}}\beta_i w(t_i)}\right|.
+\]
+Rational nodes suffice.
+\end{lemma}
+\begin{proof}
+The two sums agree on polynomials of degree at most $L$ by
+divided differences. This proves one inequality. For the other,
+take a best uniform relative approximation $p$ minimizing
+$\|p/w-1\|_\infty=E$. Existence follows from finite dimension
+and $E<1$ by a positive constant competitor. If $E=0$ we are
+done. Otherwise the error attains alternating values $E,-E$
+at $L+2$ points, up to reversing signs. Indeed if there were
+fewer alternations the two disjoint compact sets of signed
+extrema could be separated in order into at most $L+1$ successive
+groups of constant sign. A polynomial with one root in each gap
+and suitably signed agrees in sign with the error on those sets.
+Subtracting a small multiple of it from $p$ would improve the
+error. At alternating nodes the displayed absolute logarithm is
+$\log((1+E)/(1-E))$, the oscillation for $p$. Continuity gives
+the assertion about rational nodes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{minimax}]
+First, the size-$j$ means and variances $a,v,b,w$ in
+Theorem~\ref{quad} differ by $O(1/j)$ between problems with
+the same data. Indeed for the first two moments the size-$(j-1)$
+projection traces are identical. Computing them requires powers
+only through $2(j-2)+2$. Adding the last normalized polynomial
+contributes between zero and one before division by $j$.
+Hence using the same parameters in both predictions costs
+$O(\lambda/j)=O(s^2)$ in the logarithm.
+
+For any fixed positive continuous weight $f$,
+\[
+ \left|\log\frac{h_{j-1}(f\mu)}{h_{j-1}(f\mu')}\right|
+                          \le\tfrac12\mathcal R_L(f).
+\]
+Indeed replace $f$ by any positive polynomial of degree at most
+$L$. This makes the two squared norms equal, since every monic
+candidate has identical weighted integral of its square on both
+sides. Bounding the cost from above and below proves the claim.
+The quantity $\mathcal R_L(z,a)$ is nondecreasing in $z\ge0$.
+To decrease $z$ restrict an approximating polynomial by the
+affine contraction towards $a$ of ratio $\sqrt{z'/z}$.
+It is also continuous in its parameters, since the change
+is bounded by the oscillation of the change in log weight.
+Now $v\le a(1-a)$ and $w\le b(1-b)$. Applying the norm bound
+on each side and using Theorem~\ref{quad} proves the upper
+bound in \eqref{two}.
+
+For the matching lower bound we realize the two scalar
+comparisons simultaneously. Fix $a,b$ attaining the maximum.
+Choose rational nodes $t_i$ near optimal in Lemma~\ref{alternate}
+for $G_{\lambda b(1-b),a}$. Choose $j-1$ distinct rational
+$p_r$ in $(0,1)$ away from these nodes, within $1/j$ of
+zero or one, with the proportion near one within $1/(j-1)$
+of $a$. At each $p_r$ take two sites $p_r,p_r+h$ with
+$h>0$ rational and sufficiently small. Keep the $L+2$ nodes
+$t_i$ as single sites. Sort the $2j+L$ sites $x_i$, giving
+alternating sites to two measures with masses
+\[
+                  \frac1{\prod_{k\ne i}|x_i-x_k|}.
+\]
+The moments through $2j-2+L$ agree exactly. Each measure
+gets one element of every pair, and the single sites still
+alternate. Assign the signs so that the larger single-site
+sum in Lemma~\ref{alternate} is on the plus side.
+
+As $h\downarrow0$ each paired mass is asymptotic to $A_r/h$
+with the same $A_r>0$ for both members. The mass of $t_i$
+converges to $\beta_i/\prod_r(t_i-p_r)^2$.
+For any fixed positive continuous $f$ this gives
+\begin{equation}\label{tailmass}
+ h_{j-1}(f\mu_\pm)^2
+     =\frac{Z_j(f\mu_\pm)}{Z_{j-1}(f\mu_\pm)}
+          \longrightarrow \sum_{i:\,t_i\ {\rm on}\ \pm}\beta_i f(t_i).
+\end{equation}
+Indeed the leading terms in both sums include all $j-1$
+paired representatives. Their common factors cancel and
+the additional Vandermonde factors cancel the displayed
+denominator at $t_i$. Under either original size-$j$ law
+the mean and variance therefore tend to within $O(1/j)$
+of $a,a(1-a)$, since only one of the $j$ sites is still free.
+Do this independently on the other side with $a,b$ interchanged,
+again assigning the larger sum to the plus side.
+Theorem~\ref{quad} and \eqref{tailmass} give the lower bound
+with the stated error after taking limits.
+
+For clarity this construction with rational masses gives
+the same lower bound for distinct unweighted lists. Normalize
+each matching pair by its common mass, clear denominators and
+use the digit classes of \cite[Section 3]{zeros} independently
+on each side. In base $B$ with $2j-1+L$ digits, each class
+of fixed digit sum modulo $B$ has the same power sums through
+$2j-2+L$. Replace each copy of a site by a separate such
+class rescaled into a small interval about the site, using the
+same affine rule for both measures, and append the two endpoints.
+As $B$ grows and those intervals shrink, the normalized singular
+values converge to the weighted ones. Indeed replacing the small
+intervals by their centers gives an error tending to zero in
+normalized Hilbert--Schmidt norm, and the extra endpoints have
+vanishing relative mass. The lengths and the two endpoints always
+match. The final frequency list is scaled by $Q$.
+
+At $L=0$, $\mathcal R_0(z,a)=z\max(a,1-a)^2$.
+With $x=\max(a,1-a)$, $y=\max(b,1-b)$ the quantity to maximize
+after removing $\lambda$ is $xy(x+y-2xy)$ on $[1/2,1]^2$.
+Its boundary maximum is $1/4$ and its only interior critical
+point gives $27/128$. This proves \eqref{nomore}. Finally
+$G_{z,a}$ for $z>0$ is never a polynomial, so a fixed $L$ has
+strictly positive error at a positive limiting $\lambda$.
+The errors tend uniformly to zero on compact parameter sets
+as $L\to\infty$, for instance by Taylor expansion.
+\end{proof}
+
+\section{The sharp number of extra moments}\label{extra}
+The threshold constant for $L$ comes from a positive measure
+on a circle. The sign of its density has to hold everywhere,
+including away from the ends of the original interval.
+
+\begin{theorem}\label{overhead}
+Suppose $s\to0$ and $\lambda\to\infty$. For every fixed
+$\epsilon>0$,
+\begin{align*}
+ L\le (3/32-\epsilon)\lambda
+       &\ \Longrightarrow\ \mathcal D_{j,Q}(L)\ge c_\epsilon\lambda,\\
+ L\ge (3/32+\epsilon)\lambda
+       &\ \Longrightarrow\ \mathcal D_{j,Q}(L)
+                     \le C_\epsilon\big(s^2+\lambda^{-2}\big).
+\end{align*}
+In particular for every fixed $K>1$ the minimum degree for
+estimation within factor $K$ is
+\[
+                    2j-2+(3/32+o(1))Q^2/j.
+\]
+For $0<Q\le c_0 j$ there is also the bound
+$\mathcal D_{j,Q}(L)\le C(s^2+e^{-cL})$ as soon as
+$L\ge C'(1+\lambda)$, with absolute constants.
+\end{theorem}
+
+\subsection{Polynomial weights on the circle}
+For a real function $H$ of $x$ set $x=(1+\cos\theta)/2$
+and write, for functions analytic in a neighborhood of $[0,1]$,
+\[
+ H(x)=c_0(H)+\sum_{n\ge1} c_n(H)\cos n\theta,\qquad
+ \mathcal A_r H(\theta)=\sum_{n\ge1}n c_n(H) r^n\cos n\theta .
+\]
+We will also use $\mathcal A_r$ on continuous functions when
+$r<1$. Then $\|\mathcal A_r H\|_\infty\le
+2r(1-r)^{-2}\|H\|_\infty$ for $0<r<1$.
+
+\begin{lemma}\label{circle}
+If a polynomial $p$ of degree at most $m$ is positive on $[0,1]$,
+then $\mathcal A_r\log p\le m$ for $0<r<1$.
+Conversely let $H=H_m$ be real on $[0,1]$ with
+$|c_n(H)|\le C m e^{-\delta n}$ for $n\ge1$, for fixed
+$C,\delta>0$. If
+\[
+                       \max_\theta\mathcal A_1 H\le(1-\eta)m
+\]
+with fixed $\eta>0$, there is a positive polynomial $p$ of
+degree at most $m$ such that
+$\|\log p-H\|_\infty\le C' m^{-3}$, where $C'$ depends only
+on $C,\delta,\eta$.
+\end{lemma}
+\begin{proof}
+Factor $p((1+\cos\theta)/2)$ as a positive constant times
+$\prod_{l=1}^d|1-z_l e^{\ii\theta}|^2$ with $d\le m$,
+$|z_l|<1$ and the list invariant under conjugation.
+Indeed after multiplying the Laurent polynomial by the $d$th
+power of the variable, the roots pair by reciprocal conjugation,
+with none on the circle. Expand the logarithms. The difference
+$d-\mathcal A_r\log p$ is
+\[
+                \sum_{l=1}^d
+           \frac{1-r^2|z_l|^2}{|1-rz_l e^{\ii\theta}|^2}\ge0 .
+\]
+
+For the converse choose $R<1$ close enough to one, depending
+only on the three parameters, that the even function
+\[
+       d(\phi)=1-m^{-1}\mathcal A_{1/R}H(\phi)
+\]
+has minimum at least $\eta/2$. It has mean one and uniformly
+bounded derivatives through order four by the exponential
+coefficient bound. Write $\phi(t)$ for the inverse of
+$t=\int_0^\phi d(\psi)\dd\psi$. It is odd,
+$\phi(t+2\pi)=\phi(t)+2\pi$, and its first four derivatives
+are uniformly bounded. Take
+$\phi_l=\phi(2\pi l/m)$, $0\le l<m$. By symmetry
+\[
+            c_0(H)+\sum_{l=0}^{m-1}
+                \log |1-R e^{\ii(\theta-\phi_l)}|^2
+\]
+is the logarithm of a positive polynomial in $x$ of degree
+at most $m$. Replacing the sum by $m$ times the normalized
+integral in $t$ costs $O(m^{-3})$ uniformly in $\theta$.
+Indeed the integrand has bounded fourth derivative, so its
+Fourier coefficients of nonzero index $k$ are $O(|k|^{-4})$,
+and only multiples of $m$ contribute to the error.
+In the integral change variables to $\phi$. The logarithm
+has coefficients $-2R^n/n$ in $\theta-\phi$, and the
+$n$th cosine moment of the density $d$ is
+$-n c_n(H)R^{-n}/(2m)$. The result including the constant
+is exactly $H$.
+\end{proof}
+
+For $H(x)=-\lambda w(x-a)^2$ with $0\le w\le1/4$, $0\le a\le1$,
+let $h=2a-1$. Up to a constant its cosine coefficients are
+$\lambda wh/2$ and $-\lambda w/8$ at orders one and two.
+Consequently
+\begin{equation}\label{extreme}
+ \max_\theta\mathcal A_1 H
+     =\lambda w\max_{-1\le u\le1}
+                  \left(\tfrac14+\tfrac h2u-\tfrac12u^2\right)
+     =\lambda w\left(\tfrac14+\tfrac18h^2\right)
+     \le3\lambda/32 .
+\end{equation}
+Equality holds when $a=0,w=1/4$, so the center lies at one
+endpoint and the opposite variance is maximal. In this case,
+given $\epsilon>0$, fix $r<1$ sufficiently close to one
+that $\max\mathcal A_r H\ge(3/32-\epsilon/2)\lambda$.
+For $L\le(3/32-\epsilon)\lambda$ the first part of
+Lemma~\ref{circle} gives
+$\mathcal R_L(\lambda/4,0)\ge c_\epsilon\lambda$ by the
+operator norm bound, since $\mathcal A_r$ kills constants.
+Use $a=0,b=1/2$ in \eqref{two}. Its error is $o(\lambda)$.
+This proves the lower bound of Theorem~\ref{overhead}.
+
+\subsection{Comparison of the two fixed points}
+For the upper bound the error $O(\lambda s^2)$ in
+\eqref{two} can be large. Instead we approximate the full
+weights of Theorem~\ref{coupled}. First solve \eqref{fixed}
+for $\mu,\nu$. Suppose each of the two resulting potentials
+$U,W$ differs from the logarithm of a positive polynomial of
+degree at most $m\le L$ by at most $\tau\le1$. Then
+\begin{equation}\label{perturb}
+ \left|\log\frac{\sigma_j}{\sigma_j'}\right|
+       \ll s^2+(1+\lambda)\left(\tau+2^{-(L-m)}\right).
+\end{equation}
+This comparison also allows any other positive measures
+$\mu',\nu'$ of finite support with the same moments as
+$\mu,\nu$ through degree $2j-2+L$. Indeed the support sizes
+are at least $j$ by the ranks of the common moment matrices.
+
+To prove \eqref{perturb}, freeze $U,W$ at the first fixed
+point. For $0\le d\le L-m$ form the $j$ by $j$ matrix
+\[
+ G_d=\left(\int x^{k+l+d}e^{U(x)}\dd\mu(x)\right)_{0\le k,l<j}
+\]
+and the corresponding $G'_d$ using the same $U$. Replacing $e^U$
+by the common polynomial shows
+$e^{-2\tau}G_d\preceq G'_d\preceq e^{2\tau}G_d$
+by testing on squared polynomials times $x^d$.
+The two log monic norms with weight $e^U$ thus differ by at
+most $\tau$. Moreover
+\[
+       j^{-1}\E_{\widetilde\mu,j} L_{x^d}
+                          =j^{-1}\tr(G_0^{-1}G_d).
+\]
+The right side is in $[0,1]$ and changes by at most $O(\tau)$
+by the two relative matrix bounds, inversion and positivity
+of the trace pairing. The later degrees have combined cost
+at most $2^{-(L-m)}$ in the chosen norm. Repeat for $W$.
+By contraction the two actual fixed points are within
+$O(\tau+2^{-(L-m)})$ of each other. Their potentials and $B$
+therefore differ by $O(\lambda(\tau+2^{-(L-m)}))$.
+This proves \eqref{perturb} by \eqref{equiv}.
+
+For complex $|x|\le3/2$, $\|\xi(x)\|_*\le3$, so
+Lemma~\ref{exp} gives $|U(x)|\ll\lambda$ on this disk and
+\[
+                 U(x)=-\lambda w(x-a)^2+
+                         \lambda wa^2+O(\lambda s^2),
+\]
+where $a=u_1$ and $w=v_2-v_1^2$ at the fixed point.
+These satisfy $0\le a\le1$, $0\le w\le1/4$ since the
+fixed point coordinates come from probability measures.
+The same estimates hold with the roles exchanged for $W$.
+Under $x=(1+\cos\theta)/2$ a fixed strip about the real
+axis is in the disk. Thus the cosine coefficients of $U,W$
+are $O(\lambda e^{-c n})$ by contour shift and those of the
+remainders are $O(\lambda s^2 e^{-c n})$ for absolute $c>0$.
+In particular the maxima in Lemma~\ref{circle} are at most
+$(3/32+O(s^2))\lambda$ by \eqref{extreme}.
+
+Take $m=\lceil(3/32+\epsilon/2)\lambda\rceil$.
+For $s$ small and $\lambda$ large enough in terms of $\epsilon$,
+Lemma~\ref{circle} supplies $\tau=O_\epsilon(\lambda^{-3})$.
+The unused $L-m$ is at least $\epsilon\lambda/3$. Substitution
+in \eqref{perturb} proves the upper bound.
+For the last assertion of Theorem~\ref{overhead} take instead
+$m=\lfloor L/2\rfloor$. Taylor expansion of $e^U,e^W$ on
+the same disk gives relative error $O(e^{C\lambda}(2/3)^m)$
+on $[0,1]$ by Cauchy's estimate and the real lower bounds
+$e^{-C\lambda}$. For $L\ge C'(1+\lambda)$ this is exponentially
+small in $L$, so the Taylor polynomials are positive and
+\eqref{perturb} gives the claim.
+
+To obtain an actual estimate use any positive quadrature
+matching the given moments on each side, then take the singular
+value of the resulting weighted matrix at the original $Q$.
+For example one can discard a last odd degree and use the
+Radau construction of \cite[Section 2]{zeros} with at most
+$j+\lfloor L/2\rfloor$ nodes. Discarding one degree does
+not affect the asymptotic threshold. Conversely two values
+with ratio greater than $K^2$ cannot both be estimated within
+factor $K$ from the same data. This proves the assertion on
+the minimum degree.
+
+
+\begin{thebibliography}{9}
+\bibitem{fifth} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/2396e14b81a73cabbc44e090ef7a04cd0dce6909/research/dynamical-recovery/the-fifth-singular-sample.tex}{The fifth and sixth singular samples}, Sections 1--22.
+\bibitem{rectangle} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/2396e14b81a73cabbc44e090ef7a04cd0dce6909/research/dynamical-recovery/fourier.md}{The singular spectrum of an irregular Fourier rectangle}, 13 December 2026.
+\bibitem{growth} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/2396e14b81a73cabbc44e090ef7a04cd0dce6909/research/dynamical-recovery/growing.md}{Fourier singular values at growing aperture}, 13 December 2026.
+\bibitem{zeros} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/b6979b480/research/dynamical-recovery/real-zeros-and-fourier-recovery.tex}{Real zeros and the cost of Fourier recovery}, Section 2.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,9 @@
+# Verification — release 26 December 2026 UTC
+
+On the Dot cloud computer, source `conditioning_check.py` was executed freshly with Python 3 and mpmath 150-digit precision; the paired-site limit worst relative error was 4.41086e-30. All five rectangle checks passed at orders 8, 12, 16, 24, 32, with transformed log errors strictly smaller in absolute value than the monic prediction and scaled adjacent ratio between 0 and 1. The finite identities are exact; singular value comparisons are numerical diagnostics.
+
+The exact original `balanced_check.py` uses python-flint, unavailable in this execution environment. The checker was freshly run with a minimal in-memory compatibility adapter using SymPy 1.14 sparse polynomial ring over ZZ, retaining the original assertions; exact divisibility was checked for polynomial floor division. All four exact positivity counts passed: 2,425, 1,825, 41, and 2,350 positive coefficients with degrees (96,24), (72,24), (12,3), and (93,24). All small-pair exact Bernstein minima passed: 5/2, 7321/5032, 506722/202125, and 74602/181125. This is a fresh equivalent exact algebra replay, not a native python-flint run. The original script and PDF/source are unchanged. A reader with python-flint can run `python3 -B balanced_check.py` directly.
+
+No new author-supplied checker accompanies the general real-zero/moment identity. The order-five and six large finite certificate replays are preserved from the previous public edition and were not repeated for this release. The analytic proofs, completeness of their assumptions, novelty comparison, and full Lean verification have not been independently audited here.
+
+Run `python3 -B conditioning_check.py`, `python3 -B balanced_check.py` and `sha256sum -c SHA256SUMS` from this directory with the dependencies mentioned above and assertions enabled.

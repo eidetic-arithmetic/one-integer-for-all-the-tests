@@ -1,0 +1,734 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,d}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Z}{\mathcal Z}
+\setlength{\emergencystretch}{2em}
+\title{Real zeros and the cost of Fourier recovery\\[3pt]
+\large Sharp moment budgets for irregular samples}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any fixed index and aperture, the minimum degree of consecutive
+power sums needed to estimate a Fourier singular value within
+constant factors is twice a real zero count. The same degree works
+for the product of the leading singular values and the corresponding
+exterior Hilbert--Schmidt norm. In particular ten moments suffice
+for the individual fifth singular value at aperture $4\pi$, and nine
+fail. A polynomial comparison on a compact family gives the upper
+bound. For sharpness we turn every zero, including a multiple zero,
+into a group of interlaced sites of two measures with identical
+moments. This preserves the singular value comparison even when
+the frequency list itself must split apart. We also classify equality
+in the vertical strip bound at integer multiples of $2\pi$ and
+construct the extremizers whenever the order and parity allow it.
+\end{abstract}
+
+\section{The zero count}
+For finite real lists $a,b$, distinct within each list, put
+\[
+ A_{lm}=\exp(\ii a_l b_m),\quad Q=\diam(a)\diam(b),\qquad
+ \sigma_1\ge\cdots\ge\sigma_{\min(\#a,\#b)}\ge0 .
+\]
+Write $M_0=V_0=1$, $M_j=\sigma_1\cdots\sigma_j$ and
+$V_j^2=\sum_{|I|=|J|=j}|\det A_{I,J}|^2$.
+We know the two lengths, the two pairs of endpoints, and the
+power sums of each list through degree $D$. All are exact.
+For fixed $j,Q$ a budget $D$ suffices if these data determine an
+estimate within factors depending only on $j,Q$, uniformly over
+the lengths and spacings. A zero must be recognized exactly.
+
+Let $\V_j(Q)$ consist of the nonzero functions
+\[
+ f(t)=\sum_{\nu} p_\nu(t)e^{\ii\omega_\nu t},\qquad
+ 0\le\omega_\nu\le Q,\qquad
+ \sum_{\nu}(1+\deg p_\nu)\le j
+\]
+with distinct real frequencies and nonzero complex polynomials.
+Let $\Z_j(Q)$ be the largest number of real zeros of such a
+function on $[0,1]$, counting multiplicity including at both ends.
+A frequency used to degree $d$ costs $d+1$ slots. These are exactly
+the nonzero functions obtained by allowing repeated frequencies
+and their successive derivatives in a list of $j$ slots.
+The strip argument of \cite[Section 21]{fifth} gives
+\begin{equation}\label{strip}
+ j-1\le\Z_j(Q)\le j-1+\lfloor Q/(2\pi)\rfloor .
+\end{equation}
+Indeed $t^{j-1}$ gives the lower bound. On an enlarged vertical
+strip of width $1+\epsilon$ about $[0,1]$ with zero-free edges,
+a real projection on a vertical edge is an exponential polynomial
+of the height with real exponents. Unless identically zero it has
+at most $j-1$ zeros by division by an exponential, differentiation
+and Rolle's theorem. Thus each vertical edge contributes at most
+$(j-1)\pi$ to the change of argument. The top and bottom together
+contribute at most $(1+\epsilon)Q+o(1)$ as the heights go to
+infinity by dominance of the extreme frequencies. Apply the
+argument principle, then decrease $\epsilon$ to zero.
+In particular the integer maximum exists. It is nondecreasing
+and right-continuous in $Q$. Indeed for $Q_l\downarrow Q$,
+normalize maximizers as in Lemma~\ref{factor} below and pass to
+a nonzero limit. Every cluster of zeros on the interval survives
+with at least the total multiplicity, by Rouch\'e's theorem.
+
+\begin{theorem}\label{budget}
+For every $Q>0$ and $j\ge1$, the minimum budget for each of
+$\sigma_j,M_j,V_j$ over lists of lengths at least $j$ is
+\[
+                         \boxed{2\Z_j(Q)} .
+\]
+The lower bounds hold even with the opposite list given in full,
+and with both lengths required to exceed any prescribed constant.
+One can use a positive quadrature with at most $\Z_j(Q)+1$ nodes
+on each side for all three estimates.
+\end{theorem}
+
+The formula reduces recovery at an arbitrary aperture to a scalar
+oscillation problem. It also gives an unconditional budget
+$2j-2+2\lfloor Q/(2\pi)\rfloor$ without first computing the
+maximum. To distinguish the two questions, let $C_j$ denote the
+least positive aperture for a zero of the two-Vandermonde-normalized
+determinant allowing ties, as in \cite{fifth}. Then for $j\ge2$
+\begin{equation}\label{cross}
+ \Z_j(Q)\ge j\quad\Longleftrightarrow\quad Q\ge C_j .
+\end{equation}
+Indeed select $j$ zeros with multiplicities and pad the frequency
+list to $j$ slots. Neither span can be zero, by the polynomial
+bound or uniqueness for the order-$j$ constant-coefficient
+differential equation. Taking jets at the chosen zeros gives a
+singular Hermite evaluation matrix at product of spans at most $Q$.
+Conversely the null relation at $C_j$, with times normalized to
+$[0,1]$, supplies a function in $\V_j(Q)$.
+
+\section{Comparison by polynomial norms}
+For positive measures $\mu,\nu$ of finite support on $[0,1]$
+use the matrix with entries
+\[
+                \sqrt{\mu\{x\}\nu\{y\}}\,e^{\ii Qxy}.
+\]
+Missing singular values are zero. Counting measures on the
+normalized lists recover the original singular values by row and
+column phases. We retain the same $Q$ when changing the measures.
+
+\begin{lemma}\label{factor}
+For every $f\in\V_j(Q)$ there is a complex polynomial $P$ of
+degree at most $\Z_j(Q)$ such that
+\[
+                  |f(t)|\asymp_{j,Q}|P(t)|\quad(0\le t\le1).
+\]
+\end{lemma}
+\begin{proof}
+Pad the frequencies and solve
+$\prod_{r=1}^j(\partial_t-\ii\lambda_r) f=0$ with
+$\lambda_r\in[0,Q]$. Normalize the vector of the first $j$
+derivatives at zero, starting with $f(0)$, to have norm
+one. The resulting family is compact for uniform convergence on
+compact subsets of $\C$, by the matrix exponential of the
+companion system. Every limit is nonzero and still in the family.
+
+For each member $f_0$ take a thin closed rectangle with $[0,1]$
+in its interior containing just the interval zeros of $f_0$ and
+no boundary zeros. Let $k$ be their total multiplicity.
+For all nearby members $f$, Rouch\'e's theorem gives exactly
+$k$ complex zeros inside. Their monic product $P_f$, with
+multiplicities, tends coefficientwise to $P_{f_0}$, by applying
+the same argument on small disjoint circles. The zero-free
+quotients $f/P_f$ and their reciprocals are bounded on the
+boundary uniformly in this neighborhood, hence throughout by
+the maximum principle. Take a finite cover and undo the scalar
+normalization. The nearby nonreal roots are essential when a
+real multiple zero splits.
+\end{proof}
+
+For a nonnegative integer $K$ let $G_K(\mu)$ be the Hankel matrix
+of moments $(\int t^{r+s}\dd\mu)_{0\le r,s\le K}$.
+If $K=\Z_j(Q)$ and
+$L^{-1}G_K(\mu)\preceq G_K(\widetilde\mu)\preceq L G_K(\mu)$,
+then
+\begin{equation}\label{loewner}
+   \int |f|^2\dd\mu\asymp_{j,Q,L}\int |f|^2\dd\widetilde\mu
+                         \qquad(f\in\V_j(Q)).
+\end{equation}
+This follows by testing the quadratic forms on the coefficients
+of $P$. The conclusion holds even for singular moment matrices.
+In particular equality of moments through $2K$ suffices.
+This relative condition on polynomial norms is stronger than
+entrywise additive accuracy near a singular moment matrix.
+
+By Cauchy--Binet or direct expansion,
+\begin{equation}\label{int}
+ V_j^2=\frac{1}{(j!)^2}\int
+   |\det(e^{\ii Qx_r y_s})_{r,s\le j}|^2
+         \dd\mu^{\otimes j}(x)\dd\nu^{\otimes j}(y).
+\end{equation}
+In any one argument the determinant is zero identically or a
+member of $\V_j(Q)$. Apply \eqref{loewner} successively in the
+$2j$ arguments. The resulting comparisons hold simultaneously
+for every $V_l$, $1\le l\le j$, by monotonicity of the zero count.
+
+\subsection{From volumes to singular values}
+We give the dimension-free step also for weights, following
+\cite[Section 4]{rectangle}. For $l$-subsets use
+\[
+ Z_l(\mu)=\sum_{|S|=l}\Delta(S)^2\prod_{x\in S}\mu\{x\}
+         =\prod_{i=0}^{l-1} h_i(\mu)^2,
+ \qquad K_l=\prod_{i=0}^{l-1}i!,
+\]
+where $\Delta$ is the Vandermonde and $h_i$ the least $L^2(\mu)$
+norm of a monic polynomial of degree $i$. The second equality
+is the Gram determinant formula. Draw independent subsets of
+the two supports with probabilities proportional to the summands.
+Put $E_l=V_l^2$, $E_0=1$, and write $R_l$ for the mean of
+$|F_l(S,T;Q)|^2$ under these draws. Here
+\[
+ F_l(x,y;q)=\E_U\exp\big(\ii q\tr(XUYU^*)\big),
+ \quad X=\diag(x-\bar x),\quad Y=\diag(y-\bar y)
+\]
+with $U$ Haar unitary. The centering is by the unweighted
+means of the selected lists. Their ranges are left unchanged.
+The orbital integral identity \cite[formula (12)]{orb} gives
+\begin{equation}\label{volume}
+ E_l=Q^{l(l-1)}Z_l(\mu)Z_l(\nu) R_l/K_l^2 .
+\end{equation}
+We use this identity through the smaller support size $n$.
+
+\begin{lemma}\label{products}
+For bounded $Q$ there is a uniform comparison $M_l\asymp V_l$
+for every $l$, all weights and all support sizes.
+\end{lemma}
+\begin{proof}
+For all sufficiently large $l$ depending only on the aperture
+bound, $1\ge |F_l|\ge c(Q)>0$ uniformly, by the heat estimate
+of \cite[Section 18]{fifth}. Indeed use $r=1$ there and the
+variance bound $1/4$. Also $h_{i+1}\le h_i/2$ by multiplication
+by $t-1/2$. Thus for large $l<n$,
+\[
+          \rho_l^2=E_{l-1}E_{l+1}/E_l^2\ll_Q l^{-2}.
+\]
+The $E_l$ are elementary symmetric functions in $s_i=\sigma_i^2$.
+For later use, whenever $\rho_l$ is sufficiently small we have
+\begin{equation}\label{odds}
+                   1\ge M_l^2/E_l\ge 1-O(\rho_l^2).
+\end{equation}
+Use independent Bernoulli variables of odds
+$s_i\sqrt{E_{l-1}/E_{l+1}}$ and sum $S$. By log concavity of
+the $E_i$, the probability of $S=l+d$ is at most $\rho_l^{|d|}$
+times that of $S=l$. Hence $\E(S-l)^2=O(\rho_l)$.
+The sum of the failure probabilities for the more likely choices
+is at most twice the variance. Consequently exactly $l$ of those
+choices are successes, since their number differs from $l$ by
+at most $2\operatorname{Var}S+|\E S-l|<1$. Conditional on
+$S=l$ any deviation from that assignment requires at least two
+failures of the more likely choices. Independence and summing over
+pairs bound its probability by $O(\rho_l^2)/\Pr(S=l)$.
+The conditional mass of the indicated assignment is $M_l^2/E_l$.
+This proves \eqref{odds}. At the full size $M_n=V_n$.
+
+Choose a fixed cutoff $k$ above which this comparison holds,
+including $k$. If $n\ge k$, the summands of $E_k$ containing
+the first $k-1$ indices give $\sum_{i>k}s_i\ll_Q s_k$,
+since the size-$k$ minors are nonzero. For $l<k$, the terms
+of $E_l$ with $d$ indices beyond $k$ sum to at most
+$\binom{k}{l-d} M_{l-d}^2(C_Qs_k)^d/d!\ll_Q M_l^2$.
+If $n<k$ use the binomial bound directly. This includes
+rank-deficient matrices.
+\end{proof}
+
+Thus the moment comparison for $V_l$ also holds for $M_l$
+and, by division at adjacent indices, for $\sigma_l$. If
+$M_{l-1}=0$, both $l$th singular values are zero.
+
+\subsection{A concrete reconstruction}
+For $K=\Z_j(Q)\ge1$ take Gauss--Radau quadrature with left node
+zero. Form the monic polynomial of degree $K$ orthogonal to
+lower powers for $t\dd\mu$. Its linear system uses only the
+moments through $2K$. If this system is singular, the first
+monic null polynomial for $t\dd\mu$ has as its roots exactly
+the nonzero support, so ordinary interpolation recovers the masses
+including the possible mass at zero. Otherwise the $K$ roots are
+simple in $(0,1]$. Indeed if there are exactly $K$ positive sites
+the polynomial vanishes on them, and with more sites a product
+over the sign changes on their convex hull tests orthogonality
+unless there are $K$ simple interior roots. Use these nodes
+and zero, weighting each by the integral of its cardinal polynomial.
+Division by $t$ times the orthogonal polynomial proves exactness
+through $2K$. Applying this to squares of the cardinal polynomials
+gives nonnegative weights. Discard zero weights. For $K=0$
+place the total mass at zero. With the same construction on
+the other side, use the singular values of the weighted matrix.
+This proves the upper bound in Theorem~\ref{budget}.
+
+\section{Turning all the zeros into a moment collision}
+We prove sharpness in Theorem~\ref{budget}. For $j=1$ the
+budget is zero. Suppose $j\ge2$, and put $K=\Z_j(Q)$.
+Choose $f$ attaining $K$ whose frequency span is exactly $Q$.
+If $K=j-1$ we may use
+$(e^{\ii Qt/(j-1)}-1)^{j-1}$. Otherwise a maximizer has
+positive span $s$. Remove its lowest frequency by modulation
+and replace its argument by $Qt/s$. This keeps at least the
+original $K$ zeros, hence exactly $K$ by maximality.
+Pad its frequency list with fresh simple frequencies to size $j$.
+Use the basis
+\[
+          \psi_{\nu,l}(t)=e^{\ii\omega_\nu t}
+                          (\ii t)^l/l!,\quad 0\le l<r_\nu,
+\]
+where $r_\nu$ is the number of slots at $\omega_\nu$. Write
+$F_d=\sum d_{\nu,l}\psi_{\nu,l}$ and $f=F_{d_*}$.
+At some largest block of size $r=\max r_\nu$ the coefficient
+$(d_*)_{\nu,r-1}$ is nonzero. This follows from the degree
+convention before padding.
+
+\subsection{A simultaneous estimate at the two measures}
+Write the interval zeros as distinct $a_\lambda$ of
+multiplicities $m_\lambda$, with $\sum m_\lambda=K$.
+Choose a fixed rational $t_*$ in $(0,1)$ away from the zeros.
+For each sufficiently small $h>0$, near each $a_\lambda$ take
+$2m_\lambda$ ordered rational sites in $[0,1]$ within $O(h)$
+of that zero, with adjacent gaps comparable to $h$. One-sided
+groups are allowed at the boundary. Merge the groups and $t_*$
+as $t_0<\cdots<t_{2K}$. The extra site has even index.
+On these sites take the unnormalized weights
+\[
+ w_i=\prod_{l\ne i}|t_i-t_l|^{-1},\quad
+ \mu_+=\sum_{i\ {\rm even}} w_i\delta_{t_i},\qquad
+ \mu_-=\sum_{i\ {\rm odd}} w_i\delta_{t_i}.
+\]
+The measures agree through degree $2K-1$, by the leading
+coefficient of the Lagrange interpolant. Each group has
+$m_\lambda$ sites of either parity, each of weight
+$\asymp h^{1-2m_\lambda}$. The weight of $t_*$ is $\asymp1$.
+
+Let $H_\pm$ be the Gram matrices of the displayed functions
+for $\mu_\pm$. Uniformly as $h\downarrow0$,
+\begin{equation}\label{gram}
+ H_+\succeq c I,\qquad H_-\preceq C H_+,\qquad
+                         d_*^* H_- d_*=O(h).
+\end{equation}
+The last estimate follows by the vanishing orders. For the
+first, otherwise a sequence of unit vectors $d$ has
+$\|F_d\|_{L^2(\mu_+)}\to0$. Pass to a unit limit. In group
+$\lambda$ each even value is $o(h^{m_\lambda-1/2})$.
+Its divided differences of orders through $m_\lambda-1$
+therefore tend to zero, by the spacing. They tend also to
+the corresponding derivatives of the limit function divided
+by factorials, by convergence of the functions in every fixed
+derivative. The limit thus has all $K$ prescribed zeros
+and also $t_*$, contrary to maximality and independence of
+the basis.
+
+For the middle estimate interpolate $F_d$ from the
+$m_\lambda$ even sites of each group to the odd sites in that
+group. All interpolation coefficients are bounded and the
+errors are $O(h^{m_\lambda}\|d\|)$ by the derivative bound.
+After squaring and weighting this gives
+$H_-\preceq C H_++ChI$, which suffices. In particular,
+\[
+                          \det H_-\le C h\det H_+ .
+\]
+Indeed the relative Gram matrix has all eigenvalues bounded
+above and at least one $O(h)$ by testing on $d_*$.
+
+\subsection{Resolving the frequency multiplicities}
+For each fixed $h$ now split each frequency block into distinct
+frequencies at spacing $\epsilon$, keeping the two global
+endpoints $0,Q$ and staying in $[0,Q]$. In each block replace
+$\psi_{\nu,l}$ by the order-$l$ divided difference in frequency
+of the exponential on the first $l+1$ sites. These functions
+converge to the displayed basis as $\epsilon\to0$. Thus
+\eqref{gram} and the determinant bound persist for sufficiently
+small $\epsilon=\epsilon(h)>0$, with possibly changed constant
+factors. Write $H_\pm^\epsilon$ for the new Gram matrices.
+
+Let $T_\epsilon$ take coefficients in this divided-difference
+basis to coefficients in the ordinary exponentials. Then
+\[
+ \|T_\epsilon\|\ll\epsilon^{1-r},\qquad
+                  \|T_\epsilon d_*\|\gg\epsilon^{1-r}.
+\]
+The first statement follows from the explicit divided differences.
+For the second use the last site of the chosen largest block,
+which occurs only in its highest divided difference. The squared
+singular values for the $j$ ordinary columns are the eigenvalues
+of $(T_\epsilon^{-1})^* H_\pm^\epsilon T_\epsilon^{-1}$.
+Its least eigenvalue for $\mu_+$ is at least
+$c'\epsilon^{2r-2}$, whereas for $\mu_-$ the test vector
+$T_\epsilon d_*$ gives at most $C'h\epsilon^{2r-2}$.
+The determinant ratio is unchanged by the common congruence.
+Since there are just $j$ columns, $V_j=M_j$ here. This gives
+the required discrepancy for all three quantities.
+
+\subsection{Distinct unweighted lists}
+Both measures have the same mass. Divide by it, preserving
+the ratios, and clear rational masses to equal total integer
+multiplicity $N$. We recall the digit argument of
+\cite[Section 8]{first}. In base $B>N$ partition
+$0\le i<B^{2K}$ by digit sum modulo $B$. Each class has the
+same size and power sums through $2K-1$ since every $2K-1$
+digits are jointly uniform. Replace each copy at $t$ by
+\[
+              \delta+(1-3\delta)t+\delta i/B^{2K}
+\]
+over a separate class, and adjoin zero and one on both sides.
+The affine expansion preserves the matching moments exactly.
+For small $\delta$ all entries in either list are distinct.
+As $B\to\infty$ and $\delta\to0$ the empirical laws approach
+the two probabilities. At fixed $h,\epsilon$ the column Gram
+matrices divided by the row count converge by continuity.
+Thus the unweighted lists can be chosen so that each of the
+three quantities for the minus list is at most $O(\sqrt h)$
+times the corresponding positive quantity for the plus list.
+
+The same frequency list serves both comparisons. To require
+still larger column counts, repeat each column an equal number
+of times, then perturb to distinct frequencies preserving the
+endpoints. Equal repetition scales all singular values equally,
+and an arbitrarily small perturbation suffices by continuity.
+Taking $h\downarrow0$ finishes Theorem~\ref{budget}.
+
+\section{Explicit budgets}
+\begin{corollary}\label{small}
+For every $Q>0$,
+\[
+ \Z_1=0,\qquad \Z_2=1+\lfloor Q/(2\pi)\rfloor,\qquad
+              \Z_3=2+2\lfloor Q/(4\pi)\rfloor .
+\]
+Write $Q_*=2j_{3/2,1}$ and $P_6=2j_{5/2,1}$, using the
+first positive Bessel zeros. The following entries are the
+minimum degrees for $\sigma_j,M_j,V_j$.
+\[
+\begin{array}{ccc}
+\toprule
+ j&\text{aperture}&\text{degree}\\
+\midrule
+4&0<Q<Q_* &6\\
+4&Q_*\le Q\le4\pi &8\\
+5&0<Q<4\pi &8\\
+5&Q=4\pi &10\\
+6&0<Q<P_6 &10\\
+6&P_6\le Q\le4\pi &12\\
+\bottomrule
+\end{array}
+\]
+In particular the ten-moment estimate for $\sigma_5$ at
+$4\pi$ holds uniformly over arbitrary rectangles.
+\end{corollary}
+\begin{proof}
+Order one is immediate and $e^{\ii Qt}-1$ attains the strip
+bound in order two. In order three,
+$(e^{\ii Qt/2}-1)^2$ gives the asserted lower bound.
+A polynomial times a single frequency has at most two zeros.
+With two frequencies the only extra possibility beyond order
+two, after modulation, is a linear polynomial plus a constant
+times an exponential. Every real zero is a zero of the squared
+modulus of the linear polynomial minus the squared modulus of
+that constant, with at least the same order, giving at most two.
+
+For three distinct frequencies of nonzero coefficients, remove
+the lowest frequency. A zero requires the two remaining phasors
+of fixed magnitudes to add to a fixed nonzero vector. There
+are at most two possible pairs, by the intersection of two
+circles. Multiple zeros require collinearity by the derivative
+equation, giving just one pair, with multiplicity at most two
+by the order-three differential equation. Each pair can recur
+only after at least $4\pi/Q$, since the two positive frequencies
+must then give distinct positive integer numbers of revolutions.
+This proves the order-three formula including endpoints.
+
+For orders four through six use \eqref{cross} and the sharp
+compactified thresholds in \cite{first,fifth}. The strip bound
+gives at most $j$ zeros for $Q<4\pi$. Equality in the strip
+bound at $4\pi$ would require $j\le3$, as we prove in
+Theorem~\ref{satnecessary} below.
+\end{proof}
+
+For all $j\ge2$ one also has
+\[
+ \Z_j(Q)\ \ge\
+ \max\left\{(j-1)\left(1+\left\lfloor
+                  \frac{Q}{2\pi(j-1)}\right\rfloor\right),
+               \ \lfloor j/2\rfloor+\lfloor Q/(2\pi)\rfloor\right\}.
+\]
+Use $(e^{\ii Qt/(j-1)}-1)^{j-1}$ for the first and multiply
+$e^{\ii Qt}-1$ by $t^{\lfloor j/2\rfloor-1}$ for the second.
+Thus the strip upper bound is attained whenever
+$\lfloor Q/(2\pi)\rfloor$ is a multiple of $j-1$.
+For fixed $j$ the budget grows as $Q/\pi+O(j)$.
+
+\section{Equality in the strip bound}\label{stripsaturation}
+
+\begin{theorem}\label{satnecessary}
+Let $j\ge2$ and $k$ be a positive integer. Suppose
+$f\in\V_j(2\pi k)$ has $j-1+k$ zeros on $[0,1]$, counting
+multiplicities. Then it has exactly $j$ distinct frequencies,
+its frequency span is $2\pi k$, and
+\[
+ f(z)=P(e^{2\pi\ii z})
+\]
+for a polynomial $P$ of degree $k$ with nonzero constant term
+and exactly $j$ nonzero coefficients. All the roots of $P$ are
+on the unit circle, and the root at one has multiplicity $j-1$.
+Conversely each such polynomial attains the strip bound.
+In particular $k\ge j-1$, and if $j$ is odd then $k$ is even.
+\end{theorem}
+
+\begin{proof}
+Write $r_\nu=1+\deg p_\nu$ and order the active frequencies as
+$\omega_1<\cdots<\omega_s$. Let $M=\sum r_\nu$.
+The same strip argument as in \eqref{strip} bounds the total
+number of complex zeros in the closed strip by
+$M-1+(\omega_s-\omega_1)/(2\pi)$. Thus $M=j$,
+$\omega_s-\omega_1=2\pi k$, and all the zeros in that strip
+are real. In particular $s\ge2$. On the vertical line
+$z=x+\ii y$ let $D(x)$ be the net argument change as
+$y$ runs from $-\infty$ to $+\infty$, provided the line
+contains no zero. Uniform dominance of the extreme terms at
+large $|y|$ on bounded $x$ intervals means there are only
+finitely many zeros in any bounded-width vertical strip.
+For sufficiently small $\epsilon>0$, the lines at
+$x=-\epsilon,1+\epsilon$ contain no zeros and the
+enlargement adds none. The argument principle gives
+\[
+ D(1+\epsilon)-D(-\epsilon)
+       =2\pi(M-1)-4\pi k\epsilon.
+\]
+Since $|D(x)|\le(M-1)\pi$, the two edge changes tend to
+$(M-1)\pi$ and $-(M-1)\pi$, respectively.
+
+Let $x_0$ be either endpoint. The leading coefficient of the
+$\nu$th polynomial in $y$ in $f(x+\ii y)$ is
+\[
+ L_\nu(x)=\ii^{r_\nu-1}[z^{r_\nu-1}]p_\nu(z)\,
+ e^{\ii\omega_\nu x}.
+\]
+Fix a projection $w\mapsto\Re(e^{-\ii\theta}w)$
+for which $\Re(e^{-\ii\theta}L_\nu(x_0))\ne0$ for every
+$\nu$. The two asymptotic argument directions at $x_0$ are
+away from the vanishing directions of the projection.
+For $x$ sufficiently close to $x_0$ from outside, the
+argument change therefore crosses $M-1$ consecutive vanishing
+directions of the projection. Each gives a sign-changing
+real zero of the projected exponential polynomial in $y$.
+All these zeros stay in a bounded interval independent of
+nearby $x$, since the extreme projected coefficients stay
+nonzero. Passing to the boundary gives at least $M-1$ zeros
+counting multiplicity in the boundary projection, by the
+argument principle on small circles around its limiting zeros.
+Here one extends each real exponential polynomial holomorphically
+in the height variable.
+
+We next use the signs of the leading coefficients. For a real
+exponential sum with distinct increasing real exponents, its
+number of real zeros with multiplicity is at most the number of
+coefficient sign changes. This follows by dividing by the
+lowest exponential and differentiating. The remaining coefficient
+signs are preserved. If the two first signs agree, the function and
+its derivative initially have that common sign, so a first zero
+requires an additional zero of the derivative before it. This
+supplies the induction step by Rolle's theorem.
+
+Apply this sign bound to a splitting of the projected polynomial
+in $y$ on the near exterior line. Replace each real exponential
+block by $r_\nu$ nearby distinct real exponents, taking the
+corresponding divided differences to approximate its successive
+monomials in $y$. The $M-1$ sign changes at the zeros
+survive uniform approximation on fixed finite intervals.
+If $a_\nu$ is the leading real coefficient of the projected
+block, the coefficients of the split block, in increasing
+exponent order indexed by $0\le l<r_\nu$, have signs
+$\operatorname{sign}((-1)^{r_\nu-1-l}a_\nu)$ for sufficiently
+small splitting. Indeed the highest monomial uses all the new
+exponents, with coefficients of order $\epsilon^{1-r_\nu}$
+and the alternating divided-difference signs, while each lower
+monomial has coefficients of strictly smaller order.
+The sign bound forces all $M$ coefficients to alternate.
+Since the real exponents are $-\omega_\nu$, the last sign
+of block $\nu+1$ and first sign of block $\nu$ give
+\[
+ \operatorname{sign}\Re(e^{-\ii\theta}L_{\nu+1}(x_0))
+ =(-1)^{r_\nu}
+   \operatorname{sign}\Re(e^{-\ii\theta}L_\nu(x_0)).
+\]
+This holds for every direction away from finitely many
+exceptions. Hence the leading coefficient rays on the boundary
+are collinear, with the indicated signs. Comparing the two
+boundaries gives $e^{\ii(\omega_{\nu+1}-\omega_\nu)}=1$.
+
+There can be no polynomial amplitudes of positive degree.
+To see this, rotate the common leading direction at one
+boundary to the real axis and write
+$f(x_0+\ii y)$ after rotation as $A(y)+\ii B(y)$.
+Here $A$ has full order $M$, and $B$ has order at most
+$M-s$ because the highest coefficient was removed from
+every block. Each $B+tA$ with real $t\ne0$ has at least
+$M-1$ real zeros counted with multiplicity by the boundary
+projection argument above. Suppose $B\ne0$. On each tail
+$-B/A$ has a fixed sign and is eventually strictly monotone.
+In fact its dominant asymptotic is a nonzero constant times
+a power of $|y|$ times an exponential. The extreme exponents
+in the ratio either differ, or its power is strictly negative
+because $B$ lost the highest coefficient. The same termwise
+asymptotics apply to its logarithmic derivative, making the
+monotonicity strict. Each tail can then contain at most one
+root of $B+tA$, and only for one sign of $t$. Choose a sign
+allowing at most one tail root. On the remaining compact
+interval the roots for small $|t|$ are limited to the
+multiplicity count of $B$, by uniform holomorphic convergence
+in a neighborhood of that interval. This gives at most
+$(M-s-1)+1<M-1$ zeros, a contradiction.
+
+Thus on each boundary all the individual frequency terms
+have real polynomial amplitudes after its common rotation.
+The rotations at zero and one differ by the phase at the
+lowest frequency. Since all frequency gaps are integer
+multiples of $2\pi$, each $p_\nu$ is valued in the same
+fixed real line on $\mathrm{Re}\,z=0$ and on
+$\mathrm{Re}\,z=1$. Reflection across either line, combined
+with complex conjugation in that value line, preserves
+$p_\nu$. Composing the two reflections makes it
+$2$-periodic, so it is constant. This proves the claimed
+representation since the lowest frequency is zero.
+
+Counting zeros via $z\mapsto e^{2\pi\ii z}$ gives the
+number of roots of $P$ on the circle plus the multiplicity
+at one, since the two endpoints represent the same point.
+The multiplicity at one is at most $M-1$ by the independence
+of the first $M$ jets of distinct frequencies. Thus equality
+forces all $k$ roots onto the circle and multiplicity $M-1$
+at one. Conversely these conditions give equality.
+There are at most $k+1$ available frequencies, so $k\ge M-1$.
+After a rotation $P$ has real coefficients. Its roots on the
+circle are then invariant under reciprocation, which makes
+the exponent support symmetric under $a\mapsto k-a$.
+If $M$ is odd this support must contain $k/2$, so $k$ is even.
+\end{proof}
+
+\begin{corollary}\label{sixmomentsendpoint}
+For $j\ge4$ and $0<Q\le4\pi$, one has
+$\Z_j(Q)\in\{j-1,j\}$, with the larger value exactly when
+$Q\ge C_j$. In particular $\Z_6(4\pi)=6$, and the
+moment budget for each of $\sigma_6,M_6,V_6$ there is twelve.
+\end{corollary}
+
+\begin{proof}
+Below $4\pi$ use \eqref{strip}. At $4\pi$ the only extra
+possibility would attain its upper bound with $k=2$ and
+$j\ge4$, in violation of Theorem~\ref{satnecessary}.
+Now apply \eqref{cross} and the known value of $C_6$.
+\end{proof}
+
+\begin{proposition}\label{evenstripsat}
+Let $j=2m\ge2$ be even, and let $k\ge j-1$ be an integer.
+Then $\Z_j(2\pi k)=j-1+k$. The same count holds throughout
+$2\pi k\le Q<2\pi(k+1)$.
+\end{proposition}
+
+\begin{proof}
+Let $r=m-1$, $N=k-m$ and use the Chebyshev polynomial
+$U_N$ of the second kind. Set
+\[
+ V_r(x)=(\sin x)^{2r+1} U_N^{(r)}(\cos x),
+ \qquad
+ U_N(\cos x)=\frac{\sin((N+1)x)}{\sin x}.
+\]
+Successive differentiation in $\cos x$ gives
+$V_{l+1}=(2l+1)\cos x\,V_l-\sin x\,V_l'$,
+starting from $V_0=\sin((N+1)x)$. Each step shifts the
+frequencies by one in either direction. Therefore $V_r$ has
+at most $2(r+1)=j$ frequencies, all in $[-k,k]$. The polynomial $U_N^{(r)}$ has $N-r=k-j+1$
+simple roots in $(-1,1)$ by Rolle's theorem and none at
+the two ends. Thus $V_r$ has $k-j+1$ interior zeros on
+$[0,\pi]$ and multiplicity $j-1$ at each endpoint.
+After substituting $x=\pi t$ and translating the frequency
+list by a common carrier, this gives $k+j-1$ zeros in
+$\V_j(2\pi k)$. The count on the rest of the aperture
+interval follows from monotonicity and \eqref{strip}.
+\end{proof}
+
+\begin{proposition}\label{oddstripsat}
+Let $j=2m+1\ge3$ be odd, and let $k\ge j-1$ be an
+even integer. Then $\Z_j(2\pi k)=j-1+k$, with the
+same count throughout $2\pi k\le Q<2\pi(k+1)$.
+At odd integers $k\ge j-2$ one has
+$\Z_j(2\pi k)=j-2+k$.
+\end{proposition}
+
+\begin{proof}
+The odd-integer formula follows from the saturation obstruction
+and the even construction at order $j-1$. For even $k$ and $m=1$,
+use $1-\cos(kx)$ on $[0,\pi]$.
+
+For $m>1$ set $r=m-1$, $N=k-m$, $d=N-r$, and use $V_r$
+from Proposition~\ref{evenstripsat}. Its primitive
+$W(x)=\int_0^x V_r(t)\dd t$ adds at most one constant to its
+frequency support. The degree $d=k-2m+1$ is odd, so $V_r$
+is antisymmetric about $\pi/2$ and $W$ is symmetric. In
+particular $W$ has a zero of order $2r+2=j-1$ at each end.
+
+The Chebyshev differential equation, after differentiating
+$r$ times and multiplying by $\sin^{2r+1}x$, gives
+\[
+ V_r''-a V_r'+K^2 V_r=0,\qquad
+ a(x)=2r\cot x,\qquad K^2=(d+1)(d+2r+1).
+\]
+Let $0<\xi\le\pi/2$ be any zero of $V_r$. Multiply
+$W'''-aW''+K^2W'=0$ by $W$ and integrate from zero to $\xi$.
+Using $W'(\xi)=0$ and $W(x)=O(x^{2r+2})$ at zero gives
+\[
+ 0=W(\xi)W''(\xi)+\tfrac12(K^2+a'(\xi))W(\xi)^2
+             +\int_0^\xi \big(a W'^2-\tfrac12 a'' W^2\big)\dd x.
+\]
+For $g(x)=\sin x$ one has
+$-(a g')'/g=a(1+\csc^2 x)$ and $a''/2=a\csc^2 x$.
+Expanding a square and integrating by parts gives
+\[
+ \begin{split}
+ \int_0^\xi \big(a W'^2-\tfrac12 a'' W^2\big)\dd x
+   &=
+ a(\xi)\cot(\xi) W(\xi)^2 \\
+   &\quad+\int_0^\xi a\left(g^2\big((W/g)'\big)^2+W^2\right)\dd x.
+ \end{split}
+\]
+The integral is strictly positive because $r>0$ and $W$ is not
+identically zero. The combined coefficient of $W(\xi)^2$ is
+$K^2/2+r(\cot^2\xi-1)>0$. Therefore
+$W(\xi)W''(\xi)<0$. Reflection gives the same sign at the
+remaining critical points. The $d$ simple interior zeros of
+$V_r$ have alternating derivative signs, so $W$ has at least
+$d-1$ interior zeros. Including the endpoints gives $k+j-1$
+zeros on $[0,\pi]$. Substitution $x=\pi t$ and frequency
+translation place this primitive in $\V_j(2\pi k)$.
+The strip bound and monotonicity give the assertion on the
+whole aperture interval.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{first} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/07521ed108143a574c746ab4587740297c7067e9/research/dynamical-recovery/the-first-singular-sample.tex}{The first singular sample}, 24 December 2026.
+\bibitem{fifth} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/2396e14b81a73cabbc44e090ef7a04cd0dce6909/research/dynamical-recovery/the-fifth-singular-sample.tex}{The fifth and sixth singular samples}, Sections 1--22.
+\bibitem{rectangle} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/2396e14b81a73cabbc44e090ef7a04cd0dce6909/research/dynamical-recovery/fourier.md}{The singular spectrum of an irregular Fourier rectangle}, 13 December 2026.
+\bibitem{growth} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/2396e14b81a73cabbc44e090ef7a04cd0dce6909/research/dynamical-recovery/growing.md}{Fourier singular values at growing aperture}, 13 December 2026.
+\bibitem{orb} G.~Olshanski,
+\href{https://arxiv.org/abs/1302.7116}{Projections of orbital measures,
+Gelfand--Tsetlin polytopes, and splines}, formula (12).
+\end{thebibliography}
+\end{document}

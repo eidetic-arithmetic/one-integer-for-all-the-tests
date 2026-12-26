@@ -1,0 +1,900 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,d}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\op}{\operatorname{op}}
+\setlength{\emergencystretch}{2em}
+\title{Critical length for a balanced Fourier spectrum\\[3pt]
+\large Endpoint selection, a phase derivative and two bounds on one coefficient}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the critical length conjecture of Carnicer, Mainar and
+Pe\~na. The shortest interval containing $2m$ real zeros, counted
+with multiplicity, of a nonzero solution of
+$(\partial_t^2+1)^m g=0$ has length $j_{m-1/2,1}$.
+At equality one endpoint carries $2m-1$ zeros and the other
+carries one. A positive quadratic form forces the knots to
+the endpoints. The zeros there exhaust the degree of a phase
+derivative. The regular and meromorphic solutions of the
+resulting second order equation constrain the same real
+coefficient, one by integration against a positive weight,
+the other by a complex rotation of a finite spin matrix.
+The last comparison uses only polynomial signs and a bound
+on the first Bessel zero. We also give a sharp weighted
+Fourier inequality and a quantitative estimate at equality.
+For two lists supported on two points each, singular apertures
+exist precisely when one split is balanced and the other has
+odd multiplicities. All nonzero complex zeros are simple and
+transcendental.
+\end{abstract}
+
+\section{A balanced endpoint spectrum in every order}
+\label{bal:mainsec}
+Let $m\ge1$ and
+\[
+ \mathcal V_m=\{e^{\ii t}P(t)+e^{-\ii t}Q(t):
+                   \deg P,\deg Q<m\},\qquad
+ a_m=j_{m-1/2,1},
+\]
+where $j_{\nu,1}$ is the first positive zero of $J_\nu$.
+Count zeros with their multiplicities. Prescribing $2m$ real
+zeros of a nonzero member of $\mathcal V_m$ is equivalent to
+singularity of the confluent Fourier matrix at those times
+against the frequencies $(-1^m,1^m)$, where powers on knots
+denote multiplicities. The product of diameters for a time
+interval of length $T$ is $2T$.
+
+\begin{theorem}\label{bal:all}
+The least length of an interval containing $2m$ zeros of a
+nonzero member of $\mathcal V_m$ is $a_m$. Up to translation
+and reflection the prescribed list at equality is
+$(0^{2m-1},a_m)$. The kernel at this list has dimension one.
+\end{theorem}
+
+The theorem gives the critical length of the real span of
+$t^k\sin t,t^k\cos t$ for $0\le k<m$, conjectured in \cite{cmp}.
+Real and complex coefficients give the same length by taking
+real or imaginary parts. Kounchev and Render \cite{kr} treat
+the three-row Hankel condition. Earlier comparisons
+\cite[Sections 9 and 12]{fifth} treat the first four competing
+odd multiplicities. The argument here covers all multiplicities
+together and is independent of those comparisons.
+The first step is a positive quadratic form that decides where
+the zeros can lie. At the resulting two endpoints the degree of
+a phase derivative is exhausted. This produces a second order
+equation with one undetermined real coefficient. Its regular
+solution and its meromorphic solutions give opposite bounds
+on that same coefficient.
+
+\subsection{A quadratic form selects the endpoints}
+For a monic polynomial $X$ of degree $2m$ with real roots define
+on $H^m_0(-1,1)$
+\[
+ F(t)=\int_{-1}^1 e^{\ii tu}G(u)\dd u,\qquad
+ \mathcal Q_X(G)=\int_{\mathbb R} X(t)|F(t)|^2\dd t .
+\]
+Use zero extension for $G$. Let $A_m$ be the least length that
+permits the prescribed zeros in the theorem. It is positive
+and attained. Indeed translate the first knot to zero, normalize
+the coefficients of $g$ in a fixed basis, and take limits, using
+divided differences for coincident zeros. A zero of order $2m$
+of one solution is impossible by uniqueness. Finiteness also
+follows from $\sin t\in\mathcal V_m$. In fact $A_m\le a_m$,
+since the solution proportional to
+$t^{m-1/2}J_{m-1/2}(t)$ on the positive axis has a zero of
+order $2m-1$ at zero. Indeed $f_l=t^{l-1/2}J_{l-1/2}(t)$
+has that order with $m$ replaced by $l$ by its power series.
+For $l\ge2$, $f_l'/t=f_{l-1}$ and
+$(\partial_t^2+1)f_l=(2l-2)f_{l-1}$ by the Bessel equation.
+Start with $f_1$ proportional to $\sin t$.
+
+\begin{lemma}\label{bal:form}
+Multiplication $F\mapsto XF$ identifies the kernel of the
+sesquilinear form associated to $\mathcal Q_X$ with the
+solutions in $\mathcal V_m$ having the prescribed roots of $X$.
+For roots in $[0,A_m]$ this form is nonnegative. It is strictly
+positive on nonzero vectors unless the list consists of odd
+multiplicities at both endpoints.
+\end{lemma}
+\begin{proof}
+A kernel vector satisfies $X(\ii\partial_u)G=0$ on $(-1,1)$
+by testing smooth compactly supported functions and using
+Parseval. Such a solution of the constant coefficient equation
+is smooth up to both ends. Its zero extension has
+$X(\ii\partial_u)G$ supported at the two ends, with delta
+derivatives only through order $m-1$ as all boundary jets
+of $G$ below order $m$ vanish. Fourier transformation gives
+$XF\in\mathcal V_m$. Conversely, for a solution $g$ with the
+prescribed zeros, $F=g/X$ is entire and
+\[
+ |F(z)|=O\big((1+|z|)^{-m-1}e^{|\Im z|}\big).
+\]
+The inverse Fourier transform is supported in $[-1,1]$ by
+closing the contour in the appropriate half plane for $|u|>1$.
+It belongs to $H^m(\mathbb R)$ since $t^mF\in L^2$, and
+hence restricts to $H^m_0(-1,1)$. The pairing of $XF=g$
+with any test transform vanishes by its endpoint jet conditions
+on the inverse transform. Both constructions are linear and
+inverse to one another.
+
+Use the Hilbert norm $\|G^{(m)}\|_2$. The operator of
+$\mathcal Q_X/(2\pi)$ is identity plus compact self-adjoint.
+Indeed in each lower power of $t$ split the derivatives
+between the two factors with orders at most $m$, at least
+one order strictly lower, and use compact Sobolev embedding.
+Scaling all roots from zero to their final positions gives a
+norm-continuous path starting at identity. No zero eigenvalue
+is possible while the diameter is less than $A_m$. Thus
+the form is positive definite there and nonnegative through
+diameter $A_m$.
+
+For fixed $G$ the form is separately affine in the roots.
+Interpolate each root between $0$ and $A_m$. If any root is
+interior, at least one vertex with even endpoint counts has
+strictly positive interpolation weight. At that vertex
+$X(t)\ge0$ on the whole real line, with strict positivity
+outside a finite set. All the other vertices give nonnegative
+forms. This proves the claim.
+\end{proof}
+
+\section{The two endpoint poles}
+Write $T=A_m$. By Lemma~\ref{bal:form} we can take
+\[
+ X(t)=t^{2p+1}(t-T)^{2q+1},\qquad p\ge q\ge0,\quad p+q=m-1 .
+\]
+Here $q$ counts pairs of copies and the aperture is $2T$.
+Choose a real nonzero null function
+$g=\Re(e^{\ii t}P(t))$ on the real axis, possible by conjugation.
+Write $P^\#(z)=\overline{P(\bar z)}$ and put
+\[
+ W=PP^\#+\frac{P'P^\#-P(P^\#)'}{2\ii}.
+\]
+The degree of $W$ is twice that of $P$. At an endpoint where
+$g$ has order $l$ and $P$ has order $j$, the order of $W$
+is at least $l+j-1$. Indeed if $l>j$, divide out the real
+factor of degree $j$ at this point. For the remaining nonzero
+wave the derivative of its phase vanishes to order $l-j-1$,
+and restoring the factor multiplies $W$ by its square.
+If $l\le j$, the order is at least $2j$ by the same factorization.
+The prescribed orders already require $2m-2$ degrees.
+It follows that $P$ has degree $m-1$, is nonzero at both ends,
+and all prescribed orders are exact. In particular the real
+kernel has dimension one by cancellation of a first nonzero jet,
+and the complex kernel has the same dimension by conjugation.
+
+Normalize the leading coefficient of $P$ to modulus one and put
+$R=t^p(t-T)^q$. Then
+\[
+ W=R^2,\qquad (t+\arg P)'=R^2/|P|^2 .
+\]
+There are no other real zeros of $P$ and no interior zeros
+of $g$. An interior zero would allow moving one prescribed
+copy there, contrary to Lemma~\ref{bal:form}. Therefore the
+phase increases by exactly $\pi$ between endpoints.
+
+Set $w=e^{\ii t}P/R$. We have
+$w'w^\#-w(w^\#)'=2\ii$ as meromorphic functions, so
+\[
+ V=1+w''/w=1+(w^\#)''/w^\#
+\]
+is a real rational function. It has no poles away from
+$0,T$ since $w,w^\#$ cannot vanish together there.
+The principal terms of order two follow from the pole orders
+of $w$. At infinity $V=O(t^{-2})$ because $P/R$ tends to a
+nonzero constant. Hence for one real number $C$,
+\begin{equation}\label{bal:sturm}
+ V=\frac{p(p+1)}{t^2}+\frac{q(q+1)}{(T-t)^2}
+       +\frac C{t(T-t)},\qquad
+ -\psi''+V\psi=\psi,\qquad \psi=g/R .
+\end{equation}
+The sign of $\psi$ is constant in $(0,T)$ and the endpoint
+orders are $p+1,q+1$. For $q=0$, the pole at $T$ is absent,
+so $C=0$ and the regular solution is proportional to
+$\sqrt{t}\,J_{m-1/2}(t)$. This gives precisely $T=a_m$.
+
+\paragraph{Reality of the remaining zeros.}
+In fact every zero of $g$ is real. If $F=g/X$ had a nonreal
+zero $\zeta$, the functions $F_\lambda=(t-\lambda)F/(t-\zeta)$
+would be admissible transforms by the same contour and decay
+estimates as in Lemma~\ref{bal:form}. For fixed
+$\Re\lambda=\Re\zeta$, their form values are nonnegative even
+quadratics in $\Im\lambda$, vanishing at $\lambda=\zeta$.
+They must vanish identically. A vector on which a nonnegative
+form vanishes belongs to its kernel. This gives two independent
+kernel vectors, a contradiction.
+
+\subsection{The regular solution bounds the coefficient}
+For $a\ge b>0$ define
+\[
+ \mathcal B(a,b;T)=\min_{x>0}
+      \left\{\frac{a^2}{x}+b^2 x-\frac{T^2 x}{(1+x)^2}\right\}.
+\]
+Its unique minimizing $x$ satisfies $x\ge1$. Indeed compare
+$x$ with $1/x$ and then use the stationary equation
+\begin{equation}\label{bal:stat}
+ b^2x^2=a^2-\frac{T^2 x^2(x-1)}{(x+1)^3}
+\end{equation}
+whose right side strictly decreases on $[1,\infty)$. When
+$a=b$ the minimum is at one by the same equation and symmetry.
+
+\begin{lemma}\label{bal:lower}
+With the parameters of \eqref{bal:sturm},
+\[
+                      -C\ge\mathcal B(p+1,q+1;T).
+\]
+\end{lemma}
+\begin{proof}
+Write $A=p+1$, $B=q+1$. Choose the sign so $f(z)=(g/X)(Tz)$
+is positive on $[0,1]$, including the removable endpoint values.
+Equation \eqref{bal:sturm} becomes
+\[
+ \mathcal L f=H f,\qquad H=C+2AB,\qquad
+ \mathcal L=z(1-z)\partial_z^2+
+      2[A-(A+B)z]\partial_z+T^2 z(1-z).
+\]
+The operator is symmetric for smooth functions in weight
+$z^{2A-1}(1-z)^{2B-1}$ by integration by parts. Test against
+$e^{\lambda z}$, $\lambda$ real. Then $H$ is a positive
+weighted average of
+\[
+ G(z,\lambda)=(T^2+\lambda^2)z(1-z)
+                  +2\lambda[A-(A+B)z].
+\]
+Minimizing pointwise in $\lambda$ gives a smooth function
+on $(0,1)$ tending to $-\infty$ at both ends. At a maximum
+of this function, fix its minimizing $\lambda$. Then $G$
+is stationary in $z$ there and concave in $z$, so its maximum
+for that fixed $\lambda$ equals the maximum of the pointwise
+minimum. This bounds $H$ above. Subtract $2AB$ and put
+$x=z/(1-z)$ to obtain the assertion.
+\end{proof}
+
+\section{The meromorphic solutions and a spin rotation}
+Suppose now $q\ge1$. Expand the rational part of $w$ in
+the basis
+\[
+ r=\frac{t}{t-T},\qquad P/R=\sum_{k=-p}^q c_k r^k .
+\]
+These powers are independent and multiplying by $R$ gives
+polynomials of degree at most $m-1$, so the expansion exists.
+Set outside coefficients to zero. Substituting in
+$-w''+Vw=w$ gives
+\begin{align}
+ (C-2k^2-2\ii Tk)c_k
+  &= [q(q+1)-k(k-1)]c_{k-1}\notag\\
+  &\quad+[p(p+1)-k(k+1)]c_{k+1} .\label{bal:tridiag}
+\end{align}
+Indeed $r'/r=-T/[t(t-T)]$ and $t(t-T)(r^k)''/r^k$
+equals $k^2(r+1/r-2)+k(r-1/r)$.
+The equations on $-q\le k\le q$ form a closed block as
+the coefficient of $c_{-q-1}$ vanishes. Also $c_q\ne0$ by
+$P(T)\ne0$. Consequently $C$ is a real eigenvalue of this
+block.
+
+Use the orthonormal basis $e_k$, $-q\le k\le q$, and write
+\[
+ Ke_k=k e_k,\qquad J_+e_k=\sqrt{(q-k)(q+k+1)}e_{k+1},
+ \qquad J_-=J_+^*,
+\]
+where $J_+e_q=0$. Put
+\[
+ X_1=(J_++J_-)/2,\quad Y_1=(J_+-J_-)/(2\ii),\qquad
+ a=p+1/2,\quad b=\sqrt{q(q+1)}.
+\]
+Direct multiplication gives
+\[
+ [Y_1,K]=\ii X_1,\quad [Y_1,X_1]=-\ii K,\quad
+ [K,X_1]=\ii Y_1,\quad K^2+X_1^2+Y_1^2=b^2 I .
+\]
+The block in \eqref{bal:tridiag} has the same diagonal
+and products of opposite neighboring entries as
+\begin{align*}
+ M&=2K^2+2\ii TK+J_+(p-K)+J_-(p+K)\\
+  &=2K^2+2\ii TK+2aX_1-\ii(Y_1K+KY_1).
+\end{align*}
+Since all these off-diagonal entries are nonzero, matching
+one entry at a time along the upper diagonal gives a diagonal
+similarity between the two matrices.
+
+Conjugate $M$ by $e^{\gamma Y_1}$ with $\gamma\ge0$ real,
+writing $c=\cosh\gamma$, $s=\sinh\gamma$.
+The commutators take $K$ to $cK+\ii sX_1$ and $X_1$ to
+$cX_1-\ii sK$. The Hermitian part of the transformed matrix is
+\begin{equation}\label{bal:spin}
+ 2c^2K^2-2s^2X_1^2+2(ac-Ts)X_1+s(Y_1X_1+X_1Y_1).
+\end{equation}
+Its expectation in a unit eigenvector for $C$ equals $C$.
+
+\begin{lemma}\label{bal:rotate}
+Let $x$ minimize $\mathcal B(a,b;T)$.
+If $Tx\le a(1+x)$ then $-C\le\mathcal B(a,b;T)$.
+Otherwise $d=T-a>0$, $2d^3/T>b^2$, and
+\[
+             -C\le \frac{a q^2}{d}-\frac{a q}{T+a}.
+\]
+\end{lemma}
+\begin{proof}
+In the first case take
+$\tanh\gamma=Tx^2/[a(1+x)^2]$, which is strictly below
+one and gives $ac-Ts\ge0$. For the unit eigenvector $v$
+put $U=\|X_1v\|$, so $\|Y_1v\|\le\sqrt{b^2-U^2}$.
+Cauchy--Schwarz in \eqref{bal:spin} gives
+\[
+ -C\le\max_{0\le U\le b}
+ 2\left(s^2 U^2+sU\sqrt{b^2-U^2}+(ac-Ts)U\right).
+\]
+The bracket is concave in $U^2$. The maximum is attained at
+\[
+ U=\frac{a}{cx},\qquad V_1=\sqrt{b^2-U^2}=\frac{T}{(1+x)^2}.
+\]
+The identity for $V_1$ is \eqref{bal:stat}. To check
+stationarity use $T=2sU+V_1+a s/c$ and $sU^2=V_1 a/c$ in
+$2s^2 U+s(V_1-U^2/V_1)+ac-Ts=0$. The displayed maximum is
+$2a^2/x-2T^2x^2/(1+x)^3$, exactly $\mathcal B(a,b;T)$
+by \eqref{bal:stat}.
+
+In the other case $d>a/x$. As $x\ge1$, \eqref{bal:stat} gives
+\[
+ b^2\le\frac{2(a/x)^2}{x+1}
+       =\frac{2(a/x)^3}{a+a/x}<\frac{2d^3}{T}.
+\]
+Take $\tanh\gamma=a/T$ to remove the linear term in
+\eqref{bal:spin}. In its negative, the real quadratic form
+in $X_1,Y_1$ has eigenvalues $\mu=s(c+s)=a/d$ and
+$-\lambda=-s(c-s)=-a/(T+a)$. A real rotation of $X_1,Y_1$
+diagonalizes that form, with the mixed term read as the
+symmetric product. Each rotated component has norm $q$
+by unitary conjugation with $e^{\ii\theta K}$ and the
+quarter turn about $Y_1$ taking $K$ to $X_1$ up to sign.
+As $2c^2\ge\lambda$, the negative of \eqref{bal:spin} is
+bounded above by
+$(\mu+\lambda)q^2 I-\lambda b^2 I$, proving the claim.
+\end{proof}
+
+The first case already contradicts Lemma~\ref{bal:lower},
+since $a<p+1$, $b<q+1$ give
+$\mathcal B(a,b;T)<\mathcal B(p+1,q+1;T)$ by testing at
+the minimizer of the latter. We now compare the two bounds
+in the other case.
+
+\section{Exclusion by a quartic discriminant}
+\label{bal:quartic}
+Throughout this section $p\ge q\ge1$ are integers,
+$a=p+1/2$, $A=p+1$, $B=q+1$, $\nu=a+q=m-1/2$.
+For $T>a$ set
+\[
+ d=T-a,\qquad D(T)=\frac{a q^2}{d}-\frac{a q}{T+a}.
+\]
+This upper bound for $-C$ in the second case of
+Lemma~\ref{bal:rotate} is positive and decreasing. Let $T_*>a$
+be the unique solution of $2(T_*-a)^3/T_*=q(q+1)$.
+The second case requires $T>T_*$. For $x>0$ consider
+\[
+ E(T,x)=A^2/x+B^2 x-T^2x/(1+x)^2-D(T).
+\]
+It is strictly concave in $T$ at each $x$, since
+$D''(T)=2a q^2/d^3-2a q/(T+a)^3>0$.
+
+At $T_*$ we have $d\le a$ since $q(q+1)\le a^2$.
+The minimizing $x$ for $\mathcal B(a,b;T_*)$, $b=\sqrt{q(q+1)}$,
+is $a/d$ by \eqref{bal:stat}. Hence
+\[
+ \mathcal B(A,B;T_*)>\mathcal B(a,b;T_*)
+           =a b^2/d>D(T_*).
+\]
+Thus $E(T_*,x)>0$ for every $x>0$. It remains to test the
+other end of a suitable interval of $T$.
+
+\subsection{A single sign test}
+Clear the $x$ denominators in $E$ to get
+\[
+ P(x)=(A^2+B^2 x^2-D(T)x)(1+x)^2-T^2 x^2.
+\]
+It has two distinct negative real roots since
+$P(-1)<0<P(0)$ and its leading coefficient is positive.
+If its discriminant is negative, its other two roots are
+nonreal. Then $P(x)>0$ for $x>0$.
+For coefficients $r_4,\ldots,r_0$ in descending order put
+\begin{align*}
+ I&=12r_4r_0-3r_3r_1+r_2^2,\\
+ J&=72r_4r_2r_0+9r_3r_2r_1-27r_4r_1^2-27r_3^2r_0-2r_2^3.
+\end{align*}
+The sign test is $J^2-4I^3>0$, since this is $-27$ times
+the discriminant. It is unchanged by multiplying $P$ by
+a positive scalar.
+
+Write $t=\nu^{1/3}$. The bound of Qu and Wong \cite{quwong} gives
+\begin{equation}\label{bal:qw}
+ a_m=j_{\nu,1}<T_1=t^3+1.856t+1.034/t .
+\end{equation}
+Indeed the two coefficients in their upper bound are
+$b_1=2^{-1/3}|\xi_1|$ and $3b_1^2/10$ where
+$\xi_1=-2.3381074105\ldots$ is the first negative zero of
+$\operatorname{Ai}$ \cite[Table 9.9.1]{airyzeros}.
+All decimals in the sign checks are exact rationals.
+
+\begin{lemma}\label{bal:large}
+For $\nu\ge 11/2$, if $T_1>T_*$, the quartic at $T_1$ has
+negative discriminant.
+\end{lemma}
+\begin{proof}
+Here is the full polynomial calculation. Use
+$U=t^3/2-1/4$, $S=t^3/2-6t$. The allowed range is
+$1\le q\le U$ by $p\ge q$. For $7/4\le t\le6$ test the
+whole range. For $t\ge6$ divide it at $6,7,S$, using
+integrality of $q$ between six and seven. On the middle
+range $[7,S]$ we get instead
+\[
+                    T_1q(q+1)-2(T_1-a)^3>0,
+\]
+which rules out $T_1>T_*$. The following table records the
+expansions, with $u,v\ge0$ and $t=n/r$. Endpoints at infinity
+in the parameter $u$ are included by the top coefficient in $u$.
+\[
+\begin{array}{cccccr}
+\toprule
+ (n,r)&(1+u)q&\text{positive expression}
+        &\deg_v&\deg_u&\#\text{ positive}\\
+\midrule
+ (7+24v,4+4v)&1+Uu&J^2-4I^3&96&24&2425\\
+ (6+v,1)&1+6u&J^2-4I^3&72&24&1825\\
+ (6+v,1)&S+7u&T_1q(q+1)-2d^3&12&3&41\\
+ (6+v,1)&S+Uu&J^2-4I^3&93&24&2350\\
+\bottomrule
+\end{array}
+\]
+Each expansion has no negative coefficients, with positive
+constant and positive coefficient at $v^0u^{\deg_u}$.
+For reproducibility, to expand the table multiply all lengths
+including the unit by $h=500nr^3(1+u)$. Thus the scaled
+$\nu,T_1$ are $500n^4(1+u)$ and
+$(500n^4+928n^2r^2+517r^4)(1+u)$.
+Use the scaled variables in the third row, with $q+1$ replaced
+by $q+h$. In the other rows, still writing the scaled lengths
+as $a,A,B,T_1,d,q$, put
+\[
+ M=d(2a+d),\quad N=a q\{q(2a+d)-hd\},\quad
+ r_0=A^2 M,\quad r_4=B^2 M .
+\]
+Set $r_1=2r_0-N$, $r_3=2r_4-N$,
+$r_2=r_0+r_4-T_1^2M-2N$. These are the coefficients
+after clearing the positive common denominator.
+Substitution in $I,J$ gives the indicated integer expansions.
+The accompanying \texttt{balanced\_check.py} evaluates
+these products directly. The ranges cover all $t$ since
+$(7/4)^3<11/2$. This proves the lemma.
+\end{proof}
+
+\subsection{Four small pairs}
+\begin{proof}[Proof of Theorem~\ref{bal:all}]
+The only remaining case of Lemma~\ref{bal:rotate} requires
+$T_*<T\le a_m$. For $\nu\ge11/2$, Lemma~\ref{bal:large}
+and concavity between $T_*$ and $T_1$ give
+$E(T,x)>0$ for every $x>0$. Evaluate this at the minimizer
+defining $\mathcal B(A,B;T)$ to obtain
+\[
+             -C\ge\mathcal B(A,B;T)>D(T)\ge-C,
+\]
+a contradiction.
+
+For $\nu<11/2$ the following four rows suffice. Each has
+$T_*<T_0$ and $a_m<T_1<\widehat T$ by \eqref{bal:qw},
+and the sign test $J^2-4I^3>0$ holds at $T_0$.
+Concavity again excludes $T\le T_0$. For $T\ge T_0$ use the
+positive test polynomial $h$ displayed by its Bernstein
+coefficients in degree three on the last row and four elsewhere.
+\[
+\begin{array}{cccccl}
+\toprule
+ p&q&T_0&\widehat T&D(T_0)& h\\
+\midrule
+ 1&1&5.5&5.8&9/56 &(125,141,200,142,130)\\
+ 2&1&6.75&7 &200/629 &(77,100,100,61,47)\\
+ 2&2&8&8.2 &310/231 &(78,50,100,49,67)\\
+ 3&1&8&8.2 &98/207 &(94,100,47,21)\\
+\bottomrule
+\end{array}
+\]
+Write $\mathcal L_T$ for the operator of Lemma~\ref{bal:lower}.
+All degree-eight Bernstein coefficients of
+\[
+            \big(2AB-D(T_0)-\mathcal L_{\widehat T}\big)h
+\]
+are greater than $2/5$. In row order their minima are
+$5/2$, $7321/5032$, $506722/202125$ and $74602/181125$.
+These rational substitutions are also in
+\texttt{balanced\_check.py}. For example the coefficient
+of index $k$ on elevating $\binom ni z^i(1-z)^{n-i}$ to
+degree eight is $\binom ni\binom{8-n}{k-i}/\binom8k$.
+Since $T\le\widehat T$ the strict inequality persists for
+$\mathcal L_T$. Integrating against the positive $f$ and
+the weight in Lemma~\ref{bal:lower} gives
+$C+2AB<2AB-D(T_0)$, again contradicting $-C\le D(T)$.
+This eliminates every $q\ge1$. The case $q=0$ in
+\eqref{bal:sturm} proves the theorem.
+\end{proof}
+
+\section{Stability and two consequences}
+For $X$ with ordered roots $x$ in $[0,a_m]$ let
+$\mathcal E$ consist of the permutations of $(0^{2m-1},a_m)$
+and their reflections in the interval midpoint. Let
+$\mathcal K_X$ be the operator of $\mathcal Q_X/(2\pi)$ in
+the norm $\|G^{(m)}\|_2$ used above.
+\begin{corollary}\label{bal:gap}
+Uniformly in the knots,
+\[
+             \inf\operatorname{spec}\mathcal K_X
+                    \asymp_m \dist_{\ell^1}(x,\mathcal E).
+\]
+\end{corollary}
+\begin{proof}
+Every vertex outside $\mathcal E$ has strictly positive
+spectral lower bound by Theorem~\ref{bal:all} and compact
+perturbation of identity. Multilinear interpolation thus
+bounds the left side below by a constant times the probability
+of landing outside $\mathcal E$ when each root is independently
+rounded to an endpoint with its mean preserved. This probability
+is positive away from $\mathcal E$ by Lemma~\ref{bal:form}
+and its interpolation argument. Near a particular vertex in
+$\mathcal E$, changing exactly one coordinate gives an even
+split, so the probability is at least a constant times the
+sum of the change probabilities. This sum is the distance
+divided by $a_m$. Compactness supplies the bound elsewhere.
+The reverse bound follows by testing on a normalized kernel
+vector of the nearest vertex and using the Lipschitz dependence
+of the form on the roots.
+\end{proof}
+
+\begin{corollary}\label{bal:weighted}
+Let $F$ be the transform of a nonzero $G\in H_0^m(-1,1)$,
+$c=a_m/2$, $b\in\mathbb R$, and let $P$ be monic of degree
+$m-1$ with all roots in $[b-c,b+c]$. Then
+\[
+              \|(t-b)PF\|_2\ge c\|PF\|_2 .
+\]
+Equality holds precisely when all roots of $P$ are at the same
+endpoint and $F$ belongs to the corresponding one-dimensional
+kernel, with either choice when $m=1$.
+\end{corollary}
+\begin{proof}
+Translate the knots, which modulates the transform's inverse.
+Apply Lemma~\ref{bal:form} and Theorem~\ref{bal:all} to
+$X=((t-b)^2-c^2)P^2$. The kernel transforms are $g/X$ from
+that lemma.
+\end{proof}
+
+\begin{corollary}\label{bal:odd}
+Let $m\ge2$. For frequencies with multiplicities $m$ and
+$m-1$ at the two ends of $[-1,1]$, any singular list of
+$2m-1$ real times, with arbitrary ties, has diameter strictly
+greater than $a_m$. At least three time locations have odd
+multiplicity.
+\end{corollary}
+\begin{proof}
+Write the null solution as $g=e^{\ii t}P+e^{-\ii t}Q$ with
+$\deg P\le m-1$, $\deg Q\le m-2$, reflecting if needed.
+At each time knot the two waves agree up to sign to the
+prescribed order. Hence $PP^\#-QQ^\#$ vanishes to all the
+prescribed orders. Its degree is at most $2m-2$, so it
+vanishes identically and $\deg P\le m-2$ as well.
+For every real $c$ the function $(t-c)g$ belongs to
+$\mathcal V_m$, with the original $2m-1$ zeros and the
+additional zero $c$. Choosing $c$ in the interior proves the
+strict inequality by Theorem~\ref{bal:all}. If only one
+location had odd multiplicity, choosing it for $c$ would
+give all even multiplicities. The associated form would
+then be strictly positive on nonzero vectors at every
+diameter, impossible by the kernel identity of
+Lemma~\ref{bal:form}. The number of odd multiplicities
+is odd, proving the last assertion.
+\end{proof}
+
+\section{Two endpoint spectra without a balanced split}
+\label{unequal:sec}
+One can also settle the two endpoint problem when both lists
+are unbalanced. In that case the conclusion holds at every
+positive aperture. The distinction between even and odd orders
+appears in the powers of a polynomial, before any comparison of
+Bessel zeros.
+
+\begin{theorem}\label{unequal:all}
+Suppose each list consists of two distinct locations with
+positive multiplicities. If neither list has two equal
+multiplicities, the confluent Fourier matrix is nonsingular
+at every positive aperture.
+\end{theorem}
+
+Together with Theorem~\ref{bal:all}, this classifies the first
+zeros in the whole two endpoint family. In particular there are
+no such zeros in any odd order. The proof will use the
+Hermite--Lindemann theorem that $e^z$ is transcendental for
+nonzero algebraic $z$.
+
+\begin{proof}
+By exchanging and reflecting the lists put the smallest of
+the four multiplicities last on the first side. Normalize
+the locations to $0,1$ on both sides and write the lists as
+\[
+ (0^{n-r},1^r),\qquad (0^M,1^m),\qquad
+ M=r+\beta,\quad m=r+\alpha,\quad 0\le\alpha<\beta .
+\]
+Here $M+m=n$ and the kernel is $e^{zxy}$ with $z$ nonzero
+and purely imaginary. We keep the value $w=e^z$ as a second
+variable. For $z,w\ne0$ the interpolation equations are
+\begin{equation}\label{unequal:interp}
+ \begin{split}
+ Q(u)&\equiv e^{zu}P(u)\pmod{u^M},\\
+ Q(u)&\equiv w e^{z(u-1)}P(u)\pmod{(u-1)^m},
+ \end{split}
+ \qquad \deg P<r,\quad \deg Q<n-r.
+\end{equation}
+Congruences mean equality of the corresponding jets. At
+$w=e^z$ a nontrivial solution is precisely a dependence
+of the first list of rows, using the polynomial factors
+from the repeated rows.
+
+\paragraph{A polynomial in two variables.}
+Put $Y(u)=u^M(u-1)^m$. For polynomials $h$ define
+\[
+ \ell(h)=\operatorname*{res}_{u=0}
+       \frac{e^{zu}h(u)}{Y(u)}
+    +w\operatorname*{res}_{u=1}
+       \frac{e^{z(u-1)}h(u)}{Y(u)} .
+\]
+This is the coefficient in degree $n-1$ of the
+Hermite remainder of the two weighted jets of $h$, by summing
+residues of the remainder divided by $Y$. Thus for a given
+nonzero $P$ a $Q$ as in \eqref{unequal:interp} exists exactly
+when $\ell(u^kP)=0$ for $0\le k<r$. Indeed each successive
+multiplication by $u$ tests the next coefficient once the higher
+ones vanish. Consequently the polynomial
+\[
+ D(z,w)=\det\big(\ell(u^{i+j})\big)_{0\le i,j<r}
+       =\sum_{j=0}^r P_j(z)w^j
+\]
+has rational coefficients and detects the required dependence.
+
+\paragraph{Degrees and leading coefficients.}
+Write $m_0=M$, $m_1=m$, and
+\[
+ f_\xi(z)=\operatorname*{res}_{u=\xi}\frac{e^{z(u-\xi)}}{Y(u)}
+       \quad(\xi=0,1).
+\]
+Its degree is $m_\xi-1$ and its leading coefficient has modulus
+$1/(m_\xi-1)!$. Use the rectangular matrix
+$V_{i,(\xi,h)}=\binom ih \xi^{i-h}$ for $0\le i,h<r$ and
+$\xi=0,1$, with entries zero for $h>i$ and $0^0=1$.
+The moment matrix is
+\[
+ V\,\operatorname{diag}(B_0,w B_1)\,V^{\mathsf T},
+ \qquad (B_\xi)_{hk}= f_\xi^{(h+k)}(z).
+\]
+This follows by expanding each monomial about $\xi$.
+In the double Cauchy--Binet expansion of the coefficient of
+$w^j$, the two minors must select $k_0=r-j$ indices at zero
+and $k_1=j$ at one on each side of the middle matrix.
+The degree at an endpoint is bounded by $k_\xi(m_\xi-1)$ minus
+the sum of its selected row and column indices. The maximum
+requires indices $0,\ldots,k_\xi-1$ on both sides. The resulting
+minor of $V$ has determinant one, by taking the first $k_0$
+coordinate columns and then the binomial coefficients at one.
+For the leading coefficient of the $B_\xi$ minor, factor the
+successive falling factorials of $m_\xi-1$ from the rows. What
+remains, apart from the powers of the leading coefficient of
+$f_\xi$, is a Vandermonde on $m_\xi-1,\ldots,m_\xi-k_\xi$.
+In particular the leading terms are nonzero and
+\begin{align}
+ E_j:=\deg P_j&=(r-j)(M-r+j)+j(m-j),\notag\\
+ C_j:=|\operatorname{lc}P_j|
+     &=\prod_{h=0}^{r-j-1}\frac{h!}{(M-1-h)!}
+       \prod_{h=0}^{j-1}\frac{h!}{(m-1-h)!} .\label{unequal:lc}
+\end{align}
+
+\paragraph{No common roots at large parameter.}
+For a purely imaginary $z$ and $w=e^z$, conjugation
+would give a common root of $D(z,w)$ and
+$w^r D(-z,1/w)$. Their resultant in $w$ is a nonzero
+polynomial in $z$. To see this, specialize $z$ to large
+positive real values. The $r$ roots of the first polynomial
+can be labeled so their moduli are asymptotic to
+\[
+ \frac{C_{j-1}}{C_j}z^{d_j},\qquad
+ d_j=E_{j-1}-E_j=4j-2-2r+\beta-\alpha,
+       \quad 1\le j\le r .
+\]
+Indeed substitute $w=z^{d_j}v$ and divide by the highest
+power of $z$. Since the $d_j$ strictly increase, only terms
+$j-1,j$ survive. They give a simple nonzero root of the
+limiting polynomial in $v$. These $r$ distinct scales account
+for all roots. For the reciprocal polynomial the same formulas
+hold with $\alpha,\beta$ exchanged, since reversing the
+coefficient order exchanges the two ends in \eqref{unequal:lc}
+and replacing $z$ by $-z$ preserves leading moduli.
+
+If $\beta-\alpha$ is odd, the two sets of powers are disjoint.
+If $\beta-\alpha=2\delta$ is even, equality of powers requires
+index $j$ in the first list and $j+\delta$ in the second.
+At those indices the ratio of the two leading moduli is
+\[
+ \prod_{h=0}^{\delta-1}
+  \frac{r-j-h}{r-j+\alpha+\delta-h}
+  \frac{j+h}{j+\alpha+\delta+h}<1 .
+\]
+In fact the first leading modulus is
+$(r-j)!(r-j+\alpha)!/[(j-1)!(j-1+\beta)!]$.
+Thus even the matching powers separate. This proves the
+nonvanishing of the resultant and forces any purely imaginary
+parameter giving a singular matrix to be algebraic.
+
+\paragraph{No exceptional vertical factor.}
+It remains to exclude the possibility that the entire polynomial
+$D(z,\cdot)$ vanishes for a particular nonzero algebraic $z$.
+We prove that for every fixed complex $z\ne0$ only finitely
+many $w\ne0$ satisfy \eqref{unequal:interp} nontrivially.
+For such a solution put $U=e^{zu}P$ and $V_0=Q$.
+Neither polynomial factor is zero. The polynomial
+\[
+ e^{-zu}(U'V_0-UV_0')=(P'+zP)Q-PQ'
+\]
+is nonzero, has degree at most $n-2$, and vanishes at zero
+and one to orders at least $M-1,m-1$, respectively, by
+subtracting the corresponding multiple of $U$ from $V_0$.
+Hence it is a nonzero multiple of $u^{M-1}(u-1)^{m-1}$.
+Both degrees in \eqref{unequal:interp} are maximal and $P,Q$
+have no common root. Indeed any common root outside the two
+ends is impossible, and a common factor of order $j>0$ at an
+end with prescribed order $l$ raises the lower bound there
+to at least $l+j-1$ by factoring it out of both functions.
+The congruences now show both polynomials are nonzero at
+both ends.
+
+Put $N=n-r-1$. The Wronskian identity implies that $U,V_0$
+satisfy one equation
+\begin{align*}
+ u(u-1)y''-&[zu(u-1)+(M-1)(u-1)+(m-1)u]y'\\
+            &\hspace{35mm}+[zNu+c]y=0
+\end{align*}
+for some constant $c$. Indeed the coefficient of $y'$ after
+division by $u(u-1)$ is minus the logarithmic derivative of
+the Wronskian. The remaining coefficient, computed from $Q$
+or from $U$, is rational and cannot have a pole away from
+the endpoints since the two functions do not vanish together.
+At the endpoints it has at most simple poles by nonvanishing
+of $Q$ there and at infinity it is $zN/u+O(u^{-2})$.
+This proves the equation.
+
+The operator before adding $c$ preserves the polynomials of
+degree at most $N$. On $u^k$ the coefficient of $u^{k+1}$
+is $z(N-k)$, nonzero for $k<N$. There are therefore finitely
+many choices of $c$ and each gives at most one monic $Q$,
+since two such eigenvectors would give one of lower degree.
+For fixed $Q$ the Wronskian determines $P$ up to a scalar.
+Indeed the linear map $P\mapsto(P'+zP)Q-PQ'$ is injective,
+since $e^{zu}P/Q$ cannot be constant for nonzero $P$.
+The first congruence fixes the relative scale of $P,Q$ and
+the second fixes $w$. This proves the finiteness assertion.
+
+Thus the algebraic $z\ne0$ would give a nonzero polynomial in
+$w$ with algebraic coefficients vanishing at $e^z$. This
+contradicts Hermite--Lindemann and completes the proof.
+\end{proof}
+
+
+\begin{corollary}\label{unequal:simple}
+For two lists supported on two points each, every nonzero
+complex zero of the confluent determinant as a function of $z$
+is simple and transcendental. Positive real apertures giving
+singularity exist precisely when one split is balanced and
+the other has odd multiplicities. In that case there are
+infinitely many. If the smaller multiplicity of the other
+split is $r$ and
+\[
+                  d=\tfrac12\big(r(n-r)+1\big),
+\]
+the large positive singular apertures are given by
+\[
+                q=(d+1)\pi+2k\pi+O(1/k)
+                      \qquad (k\to+\infty),
+\]
+one per indicated center. Every positive singular aperture
+of these two-point lists is a strict local minimum in the
+normalized shape variables and is approached by zeros with
+both lists distinct.
+\end{corollary}
+
+\begin{proof}
+The argument ruling out an exceptional vertical factor did
+not use $\alpha<\beta$, conjugation or reality of the aperture.
+Thus at every nonzero algebraic $z$, the polynomial $D(z,\cdot)$
+is nonzero with algebraic coefficients. Its value at $e^z$
+is nonzero by Hermite--Lindemann.
+
+At a zero, the same Wronskian argument forces the prescribed
+orders to be exact and the two polynomial degrees maximal.
+In particular the kernel is one-dimensional by cancellation
+of leading terms. The transposed relation likewise uses both
+highest jets. To differentiate, move the second knot of
+multiplicity $m$ in the variable $u$, holding the first fixed.
+Only the derivative of the last jet contributes to the
+determinant derivative as all preceding derivatives duplicate
+a column. This last derivative pairs nontrivially with the
+null relation by the exact order of vanishing. Its cofactor
+vector is nonzero by corank one and the transposed highest
+jet condition. The derivative therefore does not vanish.
+Moving the knot to $1+h$ amounts to replacing $z$ by $(1+h)z$
+up to nonzero analytic row and column factors. This proves
+simplicity in $z$.
+
+By Theorem~\ref{unequal:all} only the balanced case remains
+on the imaginary axis. Then $\alpha=\beta$, $m=M=n/2$.
+An even $r$ gives a nonnegative knot polynomial everywhere
+on the line, so Lemma~\ref{bal:form} excludes all zeros on
+that axis except possibly zero itself. Let $r$ be odd. Up
+to a fixed nonzero real scalar the centered normalized volume
+at $q>0$ is
+\[
+       (\ii q)^{-r(n-r)} e^{-\ii qr/2} D(\ii q,e^{\ii q}).
+\]
+Indeed taking the successive jets on the first side supplies
+powers of $z$ totaling $\binom n2-r(n-r)$. Eliminating the
+first $n-r$ monomials in the second Hermite remainder leaves
+the last $r$ coefficients of each of $u^i e^{zu}$, $0\le i<r$.
+Their conversion to the residue tests has triangular form
+after reversal with ones on the diagonal. The remaining
+power and phase are the two-Vandermonde normalization and
+centering. This volume is real by reflection of the balanced
+list.
+
+Now the two highest degrees $E_j$ in \eqref{unequal:lc} both
+equal $r(n-r)-d$, at $j=(r\pm1)/2$. Their coefficients are
+real and nonzero. After multiplying the volume by $q^d$
+these terms give a nonzero real multiple of
+$\cos((q-d\pi)/2)$, since reality forces conjugate
+coefficients of the two opposite exponentials. All other
+terms and their first derivatives are $O(1/q)$. This proves
+the asserted enumeration by the simple crossings of cosine.
+Finally, at any such crossing the equal copies at an endpoint
+have equal partial derivatives of the normalized volume.
+To first order one may replace their velocities by their mean.
+This makes the whole motion a translation and a dilation on
+each side. With endpoints fixed, every nonzero inward motion
+reduces the product of the mean spans to first order by at least
+a fixed multiple of the sum of the displacements. The simple
+aperture derivative therefore forces an aperture increase at
+nearby distinct shapes giving zero. Keeping the balanced list
+symmetric while resolving all ties gives a real zero branch by
+the implicit function theorem, as in \cite[Section 8]{fifth}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{cmp} J.~M.~Carnicer, E.~Mainar and J.~M.~Pe\~na,
+\href{https://doi.org/10.1007/s13398-022-01365-8}{Spherical Bessel functions and critical lengths}.
+\bibitem{kr} O.~Kounchev and H.~Render,
+\href{https://arxiv.org/abs/2505.09964}{On the critical length conjecture for spherical Bessel functions in CAGD}.
+
+\bibitem{quwong}
+C.~K.~Qu and R.~Wong,
+\emph{\textquotedblleft Best possible\textquotedblright\ upper
+and lower bounds for the zeros of the Bessel function $J_\nu(x)$},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{351} (1999), 2833--2859.
+\href{https://doi.org/10.1090/S0002-9947-99-02165-0}{doi:10.1090/S0002-9947-99-02165-0}.
+
+\bibitem{airyzeros}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/9.9.T1}{Table 9.9.1, zeros of $\operatorname{Ai}$
+and $\operatorname{Ai}'$}.
+
+\bibitem{fifth} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/2396e14b81a73cabbc44e090ef7a04cd0dce6909/research/dynamical-recovery/the-fifth-singular-sample.tex}{The fifth and sixth singular samples}, Sections 8, 9 and 12.
+\end{thebibliography}
+\end{document}
