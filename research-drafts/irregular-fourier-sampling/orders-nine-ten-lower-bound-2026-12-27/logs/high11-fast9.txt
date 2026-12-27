@@ -1,0 +1,30 @@
+labels 9 59825
+degree 9 0
+degree 9 2
+degree 9 4
+degree 9 6
+degree 9 8
+degree 9 10
+degree 9 12
+degree 9 14
+loss 9 0.0002513570488125
+live groups 9 2 leaves 0
+live groups 9 4 leaves 0
+live groups 9 8 leaves 0
+live groups 9 16 leaves 0
+live groups 9 30 leaves 1
+live groups 9 52 leaves 5
+live groups 9 90 leaves 12
+live groups 9 166 leaves 19
+live groups 9 290 leaves 40
+live groups 9 500 leaves 80
+live groups 9 820 leaves 170
+live groups 9 1132 leaves 424
+live groups 9 1454 leaves 829
+live groups 9 1516 leaves 1525
+live groups 9 1188 leaves 2447
+live groups 9 626 leaves 3322
+live groups 9 164 leaves 3866
+live groups 9 10 leaves 4025
+live groups 9 0 leaves 4035
+accepted 9 11 4035 346467195 / 16000000000000

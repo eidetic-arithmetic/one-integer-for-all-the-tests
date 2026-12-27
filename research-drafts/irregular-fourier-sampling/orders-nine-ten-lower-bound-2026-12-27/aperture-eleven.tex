@@ -1,0 +1,40 @@
+\subsection{Unrestricted order-nine and order-ten positivity through eleven}
+
+\begin{theorem}\label{thm:eleven}
+For arbitrary normalized lists of length nine or ten, including
+ties, \(\Re F_n(x,y;q)>0\) for \(0\le q\le11\).
+\end{theorem}
+
+The argument follows the moment certificate for \(52/5\) with
+an even minorant of degree fourteen. Its coefficients, in the
+basis \(10^{-13}(t/13)^{2j}\), \(0\le j\le7\), are
+\begin{align*}
+ &9983956185975,\ -842297342432637,\ 11747543440770664,\\
+ &-64167850485707888,\ 177605435456736000,\ -269772049664794720,\\
+ &215143111911759744,\ -70294752369486424.
+\end{align*}
+The polynomial plus one has negative coefficients when expanded
+in \((t/13)^2-1\). On \(0\le t^2\le169\), the program
+checks that the Taylor polynomial through degree seventy exceeds
+it on every unit interval in \(t^2\).
+
+The Schur expectation uses moments through degree fourteen.
+Use degree fourteen for each shape coordinate and degree seven
+in \(q^2\) on \([9^2,11^2]\). The exact moment matrices are
+formed by the character formula. The integer word decompositions
+for the distinct-index coefficients and for the matrix products
+are described separately. The program checks the upper absolute
+bound on every product sum and the rounding allowance for the
+feature vectors. It obtains these positive margins after the
+allowance at scale \(S=4\cdot10^6\).
+\[
+\begin{array}{c|r|r|r}
+n&\text{shape label lists}&\text{accepted groups}&S^2\text{ margin}\\\hline
+9 &59825&4035&346467195\\
+10&164141&8824&43852002
+\end{array}
+\]
+The integer construction and comparisons are in
+\texttt{high-minorant.py}, with the exact word products in
+\texttt{exact\_dot.py}. Compactness again gives \(C_n>11\)
+and \(Q_n>11\) in both orders.

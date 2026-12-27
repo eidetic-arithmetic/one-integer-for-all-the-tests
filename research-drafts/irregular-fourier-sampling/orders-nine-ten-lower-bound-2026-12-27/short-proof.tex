@@ -1,0 +1,75 @@
+\subsection{An unrestricted lower bound in orders nine and ten}
+
+\begin{theorem}\label{thm:nine-ten-real}
+For arbitrary normalized lists of length nine or ten, including
+ties, \(\Re F_n(x,y;q)>0\) for \(0\le q\le52/5\).
+Consequently \(C_n>52/5\) and \(Q_n>52/5\) in both orders.
+\end{theorem}
+
+By the earlier small-aperture bound it suffices to cover
+\(9\le q\le52/5\). Use the even polynomial
+\[
+ P(t)=10^{-13}\sum_{j=0}^5 p_j(t/9)^{2j},
+\]
+with coefficients in increasing order given by
+\begin{align*}
+ &9842240413329,\ -393785093378603,\ 2486069835273132,\\
+ &-5648322225571588,\ 5399330078323236,\ -1864207197335044.
+\end{align*}
+It is a minorant for cosine on the real axis. For \(t^2\ge81\)
+translate \(t^2/81\) by one and check that every coefficient
+of \(P(t)+1\) is negative. On \(0\le t^2\le81\), subtract
+\(P(t)\) from the cosine Taylor polynomial through degree fifty.
+That Taylor polynomial is a minorant by repeated integration
+from \(\cos t\le1\). The script \texttt{short-aperture.py}
+checks that the difference has positive Bernstein coefficients
+on each half-unit interval in \(t^2\).
+
+Apply the Schur moment calculation and the distinct-index
+Bernstein expansion from Sections~5--6 of \emph{The first
+singular sample}. The expectation of \(P(qT)\) uses the even
+trace moments through order ten. Keep the two extreme shape
+labels fixed at 0 and 10 in each list. This is valid because
+the physical endpoints are fixed at 0 and 1. For each degree
+\(2j\), replace its old scalar multiplier by the exact new
+factor \(10^{-13}p_j(q/36)^{2j}\) in the trace formula with
+the shapes rescaled to \([-1,1]\). Interpolate this multiplier
+in the Bernstein basis of degree five in \(q^2\). In fractional
+position \(s\) of the interval \([9^2,(52/5)^2]\), the
+Bernstein coefficient at label \(r\) of the power \((q^2)^j\)
+is
+\[
+ \sum_{k=0}^{\min(j,r)} \binom jk
+       81^{j-k}\bigl((52/5)^2-81\bigr)^k
+       \frac{\binom rk}{\binom5k}.
+\]
+This supplies six exact moment matrices for the aperture labels.
+
+Scale the shape feature coefficients and the six transformed
+opposite feature matrices by \(S=4\cdot10^6\), rounding down
+coordinatewise. The exact rational comparisons use integer
+matrix products on the rounded vectors. To bound a set of
+left feature vectors, take the minima and maxima of all its
+coordinates. Use the minima for nonnegative opposite
+coordinates and the maxima for negative coordinates. If this
+lower bound falls below the accumulated rounding allowance,
+divide the set at the midpoint of a coordinate with maximum
+range times opposite absolute bound, and test again. The rounding
+allowance for the product before division by \(S^2\) is the sum
+of the two sets' maximum absolute values over all coordinates,
+plus the number of coordinates. The script checks that the sum
+of products of those maximum absolute values is less than
+\(2^{62}\), so every integer comparison fits.
+
+The replay yields the following lower bounds on the exact
+coefficients after rounding allowances.
+\[
+\begin{array}{c|r|r|r}
+n&\text{shape label lists}&\text{accepted groups}&S^2\text{ margin}\\\hline
+9 &10091&545&5694945817\\
+10&22636&719&1593218548
+\end{array}
+\]
+This proves positivity of the minorant expectation on the
+whole shape and aperture domain. Compactness and continuity at
+\(q=52/5\) give the strict bounds on the first zeros.

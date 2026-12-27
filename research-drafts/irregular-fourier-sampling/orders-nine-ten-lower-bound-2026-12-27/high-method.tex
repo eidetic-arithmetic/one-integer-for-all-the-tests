@@ -1,0 +1,26 @@
+\paragraph{Higher-degree moment arithmetic.}
+The degree-fourteen variant uses two signed-integer arrays
+for each distinct-index polynomial coefficient. The low word
+is the residue modulo \(2^{30}\), and the high word is its
+floor quotient. The injection recurrence is applied to both
+words before carrying. The absolute injection bound is
+\(n^{\underline\ell}\prod_j\binom{14}{d_j}\) for factor
+degrees \(d_j\). For orders nine and ten the largest such
+bound has at most 71 bits, while the two-word operations
+fit in signed 64-bit integers. The central moment transforms
+again use unbounded integers.
+
+For the larger groups of vectors the dot product also admits
+exact word decomposition. Split each signed integer entry
+into \(a_0+2^{20}a_1\), with \(a_0,a_1\) of the same sign.
+For two split matrices the required three products are
+\(A_0B_0\), \(A_1B_1\), and \((A_0+A_1)(B_0+B_1)\).
+The last minus the first two gives the middle term. Before
+each product the program bounds the sum of absolute products
+in any output entry by a number below \(2^{53}\). Every
+input, scalar product and partial sum is therefore an exactly
+representable binary64 integer. A binary64 matrix multiplication
+returns the exact integer sums even if it changes their order.
+Recombining the three terms in integer arithmetic recovers the
+same bound as a wide integer dot product, with the absolute
+64-bit bound checked before splitting.
